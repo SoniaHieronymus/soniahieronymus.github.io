@@ -59,6 +59,10 @@ summary{cursor:pointer;color:#6fc98a;font-size:13px}
 button.opt{text-align:left;flex:1 1 220px;max-width:100%}
 button.opt .d{display:block;font-size:11px;font-weight:700;color:#6fc98a;margin-top:2px;line-height:1.45}
 button.opt:hover .d{color:#0a3a1a}
+input.other-input{width:100%;font-family:inherit;font-weight:900;font-size:15px;background:#000;color:#eaffef;border:1px solid #39ff6a;padding:8px 10px;margin-top:2px}
+input.other-input::placeholder{color:#6fc98a;font-weight:700;font-size:13px}
+input.other-input:focus{outline:2px solid #39ff6a;outline-offset:1px}
+input.other-inline{display:inline-block;width:min(260px,80%);vertical-align:middle}
 .theme{font-family:"DotGothic16",sans-serif;font-size:19px;color:#b9ffd0;text-shadow:0 0 8px rgba(57,255,106,.7)}
 </style></head><body><div class="scan"></div>
 <h1>らくらくホムンクルス</h1>
@@ -75,7 +79,7 @@ const D={
  pers:["冷静沈着","熱血漢","マイペース","皮肉屋","面倒見がいい","臆病だが芯は強い","好奇心旺盛","無口で職人気質","残虐","狡猾","自己中心的","執念深い"],
  goal:["家族や仲間を守ること","自分の出自を知ること","出世して認められること","平穏な日常を取り戻すこと","強くなって過去に決着をつけること","お金を稼いで自由になること","世界の真実に触れること","快楽のみを追うこと","復讐を果たすこと","支配と征服","破壊衝動のままに壊すこと","不老不死を探求すること","他人を実験台にすること"],
  age:["0〜10歳","10代前半","10代後半","20代","30代","40代以上","年齢不詳"],
- race:["人間","吸血鬼","獣人","エルフ","ドワーフ","妖怪・怪異の血を引く者","ホムンクルス","人造人間・アンドロイド","龍の血を引く者","悪魔・天使系"]
+ race:["人間","吸血鬼","獣人","エルフ","ドワーフ","怪異","龍の血を引く者","悪魔"]
 };
 const QS=[
  ["age","年齢層は？（長命種は見た目年齢）"],["race","種族は？"],["zone","住んでいる・活動している場所は？"],["org","所属・立場は？"],
@@ -105,11 +109,10 @@ const DESC={
  "無所属のフリーランス":"組織に属さず、依頼ごとに動く何でも屋",
  "研究者・技術者":"魔術・異能の研究や魔導具開発に携わる者",
  "一般家庭の子・一般住民":"特区で普通に暮らす住民"},
- race:{"人間":"最も一般的な種族","吸血鬼":"血鬼術と再生能力を持つ長命種。日光や銀に弱く、社会的に保証された立場には就けず無所属",
+ race:{"人間":"【推奨】最も一般的な種族。迷ったらまず人間","吸血鬼":"血鬼術と再生能力を持つ長命種。日光や銀に弱く、社会的に保証された立場には就けず無所属",
  "獣人":"亜人種の中で最も数が多い。獣の身体能力を持つ","エルフ":"極めて希少で長命な種族",
- "ドワーフ":"鍛冶と工芸に長けた種族","妖怪・怪異の血を引く者":"妖術や怪異の性質を受け継ぐ者",
- "ホムンクルス":"錬金術で生み出された人造生命","人造人間・アンドロイド":"魔導技術で作られた人工の存在",
- "龍の血を引く者":"龍の力を宿す希少な血筋","悪魔・天使系":"魔界や天界に連なる存在"}
+ "ドワーフ":"鍛冶と工芸に長けた種族","怪異":"怪異そのもの。人ならざる存在で、正体や存在の条件に縛られる",
+ "龍の血を引く者":"龍の力を宿す希少な血筋","悪魔":"魔界に連なる存在。契約と代償を重んじる"}
 };
 const NEG_PERS=["残虐","狡猾","自己中心的","執念深い"];
 const NEG_GOAL=["快楽のみを追うこと","復讐を果たすこと","支配と征服","破壊衝動のままに壊すこと","不老不死を探求すること","他人を実験台にすること"];
@@ -127,7 +130,7 @@ const NAMES={
 };
 const CLASSIC_NAMES=[["Carmilla","カーミラ"],["Varney","ヴァーニー"],["Ruthven","ラスヴェン"],["Clarimonde","クラリモンド"],["Ligeia","ライジーア"],["Morella","モレラ"],["Berenice","ベレニス"],["Lenore","レノーア"],["Isolde","イゾルデ"],["Ophelia","オフィーリア"],["Cordelia","コーデリア"],["Miranda","ミランダ"],["Prospero","プロスペロー"],["Faustus","ファウスト"],["Mephisto","メフィスト"],["Oberon","オベロン"],["Titania","ティターニア"],["Puck","パック"],["Ariel","エアリエル"],["Caliban","キャリバン"],["Sycorax","シコラクス"],["Undine","ウンディーネ"],["Melusine","メリュジーヌ"],["Lorelei","ローレライ"],["Erlking","エルケーニヒ"],["Ahasver","アハスフェル"],["Gilgamesh","ギルガメシュ"],["Enkidu","エンキドゥ"],["Circe","キルケー"],["Medea","メーデイア"],["Cassandra","カッサンドラ"],["Orpheus","オルフェウス"],["Eurydice","エウリュディケー"],["Icarus","イカロス"],["Daedalus","ダイダロス"],["Prometheus","プロメテウス"],["Sisyphus","シーシュポス"],["Tantalus","タンタロス"],["Midas","ミダス"],["Narcissus","ナルキッソス"]];
 function rnd(a){return a[Math.floor(Math.random()*a.length)]}
-const LONG_LIVED=["吸血鬼","エルフ","悪魔・天使系","龍の血を引く者","妖怪・怪異の血を引く者"];
+const LONG_LIVED=["吸血鬼","エルフ","悪魔","龍の血を引く者","怪異"];
 function genName(zone,race){
   if(LONG_LIVED.includes(race)&&Math.random()<0.45){const c=rnd(CLASSIC_NAMES);return c[0]+'（'+c[1]+'）'}
   let pool=NAMES.west;
@@ -140,6 +143,14 @@ function genName(zone,race){
   return f[0]+'・'+l[0]+'（'+f[1]+'・'+l[1]+'）';
 }
 const isChild=a=>a.age==='0〜10歳';
+/* 「その他」は表示・コピー用に保持し、内部計算は無難な既定値で行う */
+const OTHER_DEFAULT={age:'20代',race:'人間',zone:'特区外',org:'無所属のフリーランス',power:'魔法（術式）',attr:'無',style:'索敵・情報収集',pers:'冷静沈着',weak:'人付き合いが苦手で、誤解されやすい',goal:'平穏な日常を取り戻すこと'};
+function effective(disp){
+  const a={...disp};a._other={};
+  for(const k in OTHER_DEFAULT)if(a[k]==='その他'){a._other[k]=true;a[k]=OTHER_DEFAULT[k]}
+  return a;
+}
+const isOther=(a,k)=>!!(a._other&&a._other[k]);
 function correlate(a){
   // 0〜10歳: 所属・目的・弱点を子供相応に寄せる
   if(isChild(a)){
@@ -155,9 +166,8 @@ function correlate(a){
   }
   // 種族×力の相関
   if(a.race==='吸血鬼'&&a.power.startsWith('無能力'))a.power='異能力';
-  if(a.race==='ホムンクルス'&&a.power.startsWith('無能力'))a.power='魔法（術式）';
-  if(a.race==='人造人間・アンドロイド'&&a.power.startsWith('無能力'))a.power='魔導具の使い手';
-  if(a.race==='悪魔・天使系'&&a.power.startsWith('無能力'))a.power=rnd(['魔法（術式）','異能力']);
+  if(a.race==='怪異'&&a.power.startsWith('無能力'))a.power=rnd(['呪術','異能力']);
+  if(a.race==='悪魔'&&a.power.startsWith('無能力'))a.power=rnd(['魔法（術式）','異能力']);
   if(a.org.includes('生徒')&&!a.age.includes('10代')&&!isChild(a))a.age=rnd(["10代前半","10代後半"]);
   if(a.org.includes('エルドレッド')&&a.age==='10代前半')a.age='10代後半';
   if(a.org==='牙狩り'&&a.power.startsWith('無能力'))a.power=rnd(["魔法（術式）","呪術","魔導具の使い手"]);
@@ -198,9 +208,9 @@ const ORG_TITLE={NOIZ職員:['番人','監察者','執行者'],エルドレッ�
 const PERS_ADJ={冷静沈着:['静かなる','冷徹な','沈黙の'],熱血漢:['燃える','猪突猛進の','全力の'],マイペース:['のんびりした','気まぐれな','自由な'],皮肉屋:['毒舌の','斜に構えた','笑う'],面倒見がいい:['世話焼きの','頼れる','温かな'],臆病だが芯は強い:['震える','小さな勇気の','逃げない'],好奇心旺盛:['知りたがりの','冒険好きの','目を輝かせた'],無口で職人気質:['無口な','一徹な','手仕事の'],残虐:['血に飢えた','嗜虐の','残忍な'],狡猾:['狡猾な','策謀の','裏切りの'],自己中心的:['傲慢な','我が儘な','独善の'],執念深い:['執念の','怨念の','追い詰める']};
 const WEAPON={近接戦闘:['魔導具の短剣','強化グローブ','伸縮する警棒','愛用の木刀'],遠距離攻撃:['魔導具の弓','刻印入りの投擲ナイフ','小型の魔導銃','仕込み傘'],支援・治癒:['治癒の杖','薬草ポーチ','聖水の小瓶','応急キット'],索敵・情報収集:['探知の羅針盤','双眼鏡','録音ペン','地図と手帳'],防御・結界:['結界の腕輪','折りたたみ盾','護符の束','防護コート'],工作・罠:['工具一式','仕掛け爆弾（非殺傷）','ワイヤーリール','部品ポーチ'],交渉・口八丁:['名刺入れ','録音機','お茶セット','勝負ネクタイ・リボン']};
 const HAIR={火:'赤みがかった髪',水:'青みがかった髪',風:'風になびく明るい髪',土:'落ち着いた茶髪',雷:'跳ねた金髪',氷:'白に近い銀髪',光:'淡い金髪',闇:'艶のある黒髪',無:'飾り気のない髪'};
-const RACE_SKILL={吸血鬼:'血鬼術',獣人:'獣化・身体強化',エルフ:'精霊魔法',ドワーフ:'鍛冶魔法・武具強化','妖怪・怪異の血を引く者':'妖術',ホムンクルス:'錬金術・再生','人造人間・アンドロイド':'魔導回路・演算','龍の血を引く者':'龍化・ブレス','悪魔・天使系':'権能'};
-const RACE_WEAK={吸血鬼:'日光と銀に弱く、吸血の衝動を抱える',獣人:'銀に弱く、本能が暴走することがある',エルフ:'鉄と文明の汚染に弱い',ドワーフ:'酒と金への執着が強い','妖怪・怪異の血を引く者':'正体や真名を握られると逆らえない',ホムンクルス:'寿命が短く、培養液や薬に依存する','人造人間・アンドロイド':'魔力供給と整備が途絶えると動けない','龍の血を引く者':'龍の本能と財宝への執着に振り回される','悪魔・天使系':'契約や戒律に縛られ、破ると代償を払う'};
-const RACE_LOOK={吸血鬼:'血の気のない白い肌と、瞳に宿る赤い光',獣人:'獣耳と尻尾、鋭い爪と牙',エルフ:'長く尖った耳と、歳を感じさせない容姿',ドワーフ:'がっしりした体格と、立派な髭や編み込んだ髪','妖怪・怪異の血を引く者':'人ならざる気配と、どこか影の濃い姿',ホムンクルス:'作り物めいた均整の取れた容姿と、継ぎ目のような痕','人造人間・アンドロイド':'関節の継ぎ目と、瞬きの少ない瞳','龍の血を引く者':'鱗の痕と、縦に裂けた瞳孔','悪魔・天使系':'角や翼の名残を隠した、人間離れした美貌'};
+const RACE_SKILL={吸血鬼:'血鬼術',獣人:'獣化・身体強化',エルフ:'精霊魔法',ドワーフ:'鍛冶魔法・武具強化',怪異:'妖術','龍の血を引く者':'龍化・ブレス',悪魔:'権能'};
+const RACE_WEAK={吸血鬼:'日光と銀に弱く、吸血の衝動を抱える',獣人:'銀に弱く、本能が暴走することがある',エルフ:'鉄と文明の汚染に弱い',ドワーフ:'酒と金への執着が強い',怪異:'正体や真名、存在を保つ条件を握られると逆らえない','龍の血を引く者':'龍の本能と財宝への執着に振り回される',悪魔:'契約に縛られ、破ると重い代償を払う'};
+const RACE_LOOK={吸血鬼:'血の気のない白い肌と、瞳に宿る赤い光',獣人:'獣耳と尻尾、鋭い爪と牙',エルフ:'長く尖った耳と、歳を感じさせない容姿',ドワーフ:'がっしりした体格と、立派な髭や編み込んだ髪',怪異:'人ならざる気配と、どこか影の濃い姿。人の形を保つこと自体が条件めいている','龍の血を引く者':'鱗の痕と、縦に裂けた瞳孔',悪魔:'角や翼の名残を隠した、人間離れした美貌'};
 function realAge(a){
   if(!LONG_LIVED.includes(a.race))return a.age;
   const base={'0〜10歳':[30,300],'10代前半':[50,400],'10代後半':[80,600],'20代':[100,900],'30代':[200,1200],'40代以上':[300,2000],'年齢不詳':[100,3000]}[a.age];
@@ -210,19 +220,22 @@ function realAge(a){
 function flavor(a){
   const aw=rnd(ATTR_WORD[a.attr]),sn=rnd(STYLE_NOUN[a.style]);
   const skill=RACE_SKILL[a.race]||null;
-  const ability=a.power.startsWith('無能力')
+  const ability=(isOther(a,'power')||isOther(a,'style'))
+    ?{name:'その他（自由に設定）',effect:'力の詳細は自由に設定できる'}
+    :a.power.startsWith('無能力')
     ?{name:'なし（一般人）',effect:`特別な力はないが、${a.style}の腕前と土地勘で切り抜ける`}
     :{name:`『${aw}${sn}』`,effect:(skill?skill+'。':'')+STYLE_EFFECT[a.style](aw)};
-  const epithet=`${rnd(PERS_ADJ[a.pers])}${aw}の${rnd(ORG_TITLE[a.org])}`;
-  const weapon=isChild(a)?rnd(['お守りのキーホルダー','大切なぬいぐるみ','虫取り網','お気に入りの帽子','絵本とクレヨン']):rnd(WEAPON[a.style]);
+  const epithet=(isOther(a,'pers')||isOther(a,'org')||isOther(a,'attr'))?'名もなき存在':`${rnd(PERS_ADJ[a.pers])}${aw}の${rnd(ORG_TITLE[a.org])}`;
+  const weapon=isOther(a,'style')?'愛用の道具（自由に設定）':isChild(a)?rnd(['お守りのキーホルダー','大切なぬいぐるみ','虫取り網','お気に入りの帽子','絵本とクレヨン']):rnd(WEAPON[a.style]);
   const look=(RACE_LOOK[a.race]?RACE_LOOK[a.race]+'。':'')+`${HAIR[a.attr]}に、${rnd(['鋭い目つき','穏やかな目元','眠そうな半眼','大きな瞳','三白眼気味の目'])}。${rnd(['左頬に小さなほくろ','耳に小さなピアス','首元の傷跡','指先の絆創膏','眼鏡がトレードマーク','いつも同じ上着','寝癖が直らない','背筋の伸びた姿勢'])}`;
   const speech=isChild(a)
     ?{first:rnd(['ぼく','わたし','あたし','おれ']),tone:rnd(['元気で素直な口調','少し大人びた口調','恥ずかしがりな小声']),phrase:rnd(['「ねえねえ、聞いて！」','「まかせて！」','「……内緒だよ？」','「すごいでしょ」'])}
+    :isOther(a,'pers')?{first:'自由に設定',tone:'口調は自由に設定',phrase:'口癖は自由に設定'}
     :{first:{冷静沈着:'私',熱血漢:'俺',マイペース:'僕',皮肉屋:'私',面倒見がいい:'あたし',臆病だが芯は強い:'僕',好奇心旺盛:'私',無口で職人気質:'俺',残虐:'俺',狡猾:'私',自己中心的:'私',執念深い:'私'}[a.pers],
       tone:{冷静沈着:'淡々と要点だけを話す',熱血漢:'声が大きく、勢いで押す',マイペース:'のんびり間延びした話し方',皮肉屋:'一言多い皮肉交じり',面倒見がいい:'世話焼きで距離が近い',臆病だが芯は強い:'どもるが、言うべきことは言う',好奇心旺盛:'質問攻めが止まらない',無口で職人気質:'必要最低限しか話さない',残虐:'楽しそうに残酷なことを言う',狡猾:'言葉の裏に本音を隠す',自己中心的:'自分の話ばかりする',執念深い:'過去の恨みを何年も覚えている'}[a.pers],
       phrase:rnd(['「まあ、なんとかなる」','「面倒だな」','「任せろ」','「……で、結論は？」','「面白くなってきた」','「知らんけど」','「大丈夫、慣れてる」'])};
-  const hobby=rnd({冷静沈着:['読書','詰将棋・チェス','紅茶の飲み比べ'],熱血漢:['筋トレ','食べ歩き','スポーツ観戦'],マイペース:['昼寝','散歩','釣り'],皮肉屋:['映画批評','人間観察','古本漁り'],面倒見がいい:['料理','園芸','手芸'],臆病だが芯は強い:['模型作り','天体観測','日記'],好奇心旺盛:['遺跡巡り','新作スイーツ巡り','図鑑集め'],無口で職人気質:['木工','刃物研ぎ','修理'],残虐:['標本集め','狩猟','格闘技観戦'],狡猾:['賭け事','情報収集','チェス'],自己中心的:['自分磨き','贅沢な食事','コレクション自慢'],執念深い:['記録と日記','標的の観察','古い手紙の保存']}[a.pers]);
-  const origin=`${a.zone}の${rnd(['下町の路地','駅前の商店街','丘の上の住宅地','川沿いの古い家','市場近くの長屋','学校近くの通り','港に近い一角','森に近い集落'])}で育った`;
+  const hobby=isOther(a,'pers')?'自由に設定':rnd({冷静沈着:['読書','詰将棋・チェス','紅茶の飲み比べ'],熱血漢:['筋トレ','食べ歩き','スポーツ観戦'],マイペース:['昼寝','散歩','釣り'],皮肉屋:['映画批評','人間観察','古本漁り'],面倒見がいい:['料理','園芸','手芸'],臆病だが芯は強い:['模型作り','天体観測','日記'],好奇心旺盛:['遺跡巡り','新作スイーツ巡り','図鑑集め'],無口で職人気質:['木工','刃物研ぎ','修理'],残虐:['標本集め','狩猟','格闘技観戦'],狡猾:['賭け事','情報収集','チェス'],自己中心的:['自分磨き','贅沢な食事','コレクション自慢'],執念深い:['記録と日記','標的の観察','古い手紙の保存']}[a.pers]);
+  const origin=isOther(a,'zone')?'出身地は自由に設定':`${a.zone}の${rnd(['下町の路地','駅前の商店街','丘の上の住宅地','川沿いの古い家','市場近くの長屋','学校近くの通り','港に近い一角','森に近い集落'])}で育った`;
   return {epithet,ability,weapon,look,speech,hobby,origin,skill,raceWeak:RACE_WEAK[a.race]||null,ageText:realAge(a)};
 }
 /* ---- テーマ（装飾語+名詞。意味カテゴリで目的・性格と連動/反発） ---- */
@@ -236,7 +249,8 @@ function theme(a){
   const cats=[adj[1],noun[1]];
   const gc=GOAL_CAT[a.goal],pc=PERS_CAT[a.pers];
   let relation;
-  if(cats.includes(gc))relation=`テーマは本人の目的（${gc}）と共鳴し、生き様そのものを象徴している`;
+  if(isOther(a,'goal')&&isOther(a,'pers'))relation='テーマと本人の関係は、自由記述の設定次第で形を変える';
+  else if(cats.includes(gc))relation=`テーマは本人の目的（${gc}）と共鳴し、生き様そのものを象徴している`;
   else if(cats.includes(OPPOSITE[gc]))relation=`テーマは本人の目的（${gc}）と反発しており、内面の葛藤になっている`;
   else if(cats.includes(pc))relation=`テーマは性格（${pc}）と響き合い、周囲の印象を形作っている`;
   else if(cats.includes(OPPOSITE[pc]))relation=`テーマは本人の性格（${pc}）と反発し、意外な一面を覗かせる`;
@@ -245,10 +259,11 @@ function theme(a){
 }
 /* ---- 魔導適性（組み合わせで算出。同じ組み合わせでは安定） ---- */
 function magicAptitude(a){
+  if(isOther(a,'power')||isOther(a,'attr'))return {none:false,text:'その他（詳細は自由に設定）'};
   if(a.power.startsWith('無能力'))return {none:true,text:'なし（魔導適性なし）'};
   const system=a.power==='異能力'?'異能の型：'+{近接戦闘:'身体強化型',遠距離攻撃:'放出型',支援・治癒:'治癒型',索敵・情報収集:'知覚型',防御・結界:'障壁型',工作・罠:'生成型',交渉・口八丁:'精神干渉型'}[a.style]
     :{近接戦闘:'強化系',遠距離攻撃:'放出系',支援・治癒:'操作系',索敵・情報収集:'特質系',防御・結界:'具現化系',工作・罠:'具現化系',交渉・口八丁:'操作系'}[a.style];
-  const school=(a.race==='吸血鬼'||a.race==='妖怪・怪異の血を引く者'||a.race==='悪魔・天使系')?'独自（流派なし）'
+  const school=(a.race==='吸血鬼'||a.race==='怪異'||a.race==='悪魔')?'独自（流派なし）'
     :a.power==='異能力'?'―'
     :a.zone.includes('華宮府')||a.zone==='特区外'?'日本魔法'
     :a.zone==='O-L-L'?'現代英国魔法'
@@ -270,7 +285,7 @@ function magicAptitude(a){
   let eff=base+(a.pers==='冷静沈着'||a.pers==='無口で職人気質'?1:0)+(a.weak.includes('消費が激しく')?-2:0)+(a.weak.includes('失う')?-1:0)+jitter(6);
   const efficiency=clamp(eff);
   const barrier=clamp(base-1+(a.style==='防御・結界'?2:a.style==='支援・治癒'?1:0)+(a.zone.includes('華宮府')?0.5:0)+jitter(9));
-  const familiar=clamp(base-1+(school==='日本魔法'?1.5:0)+(a.style==='索敵・情報収集'?1:0)+(a.race==='妖怪・怪異の血を引く者'?1:0)+jitter(12));
+  const familiar=clamp(base-1+(school==='日本魔法'?1.5:0)+(a.style==='索敵・情報収集'?1:0)+(a.race==='怪異'?1:0)+jitter(12));
   const g=i=>GRADES[i];
   const stats=`魔力総量${g(total)}／魔力出力${g(output)}／魔力効率${g(efficiency)}／結界術${g(barrier)}／式神術${g(familiar)}`;
   const potential=isChild(a)?'（潜在能力は成長で開花する）':'';
@@ -292,17 +307,17 @@ function derive(a){
     -(a.weak.includes('倒れる')?8:a.weak.includes('失う')?5:0);
   const growth=Math.max(5,Math.min(98,growthBase));
   const growthRank=growth>=80?'S':growth>=65?'A':growth>=50?'B':growth>=35?'C':'D';
-  const styleName=(a.power.startsWith('無能力')?'非戦闘・':a.attr==='無'?'概念干渉・':a.attr+'属性・')
-    +{近接戦闘:'接近制圧型',遠距離攻撃:'遠距離狙撃型',支援・治癒:'後方支援型',索敵・情報収集:'情報優位型',防御・結界:'拠点防衛型',工作・罠:'地形支配型',交渉・口八丁:'交渉解決型'}[a.style];
-  const position=isChild(a)?'保護対象（将来枠）'
+  const styleName=(isOther(a,'style')||isOther(a,'power'))?'その他型':((a.power.startsWith('無能力')?'非戦闘・':a.attr==='無'?'概念干渉・':a.attr+'属性・')
+    +{近接戦闘:'接近制圧型',遠距離攻撃:'遠距離狙撃型',支援・治癒:'後方支援型',索敵・情報収集:'情報優位型',防御・結界:'拠点防衛型',工作・罠:'地形支配型',交渉・口八丁:'交渉解決型'}[a.style]);
+  const position=isOther(a,'org')?'自由な立ち位置':isChild(a)?'保護対象（将来枠）'
     :a.org.includes('生徒')?(a.pers==='熱血漢'||a.pers==='好奇心旺盛'?'寮のムードメーカー':'堅実な中堅')
     :a.org==='NOIZ職員'?(a.style==='索敵・情報収集'?'情報部門の要':'現場の実働員')
     :a.org==='裏社会の構成員'?(a.style==='交渉・口八丁'?'組織の交渉窓口':'現場の切り込み役')
     :a.org==='牙狩り'?'単独行動の狩人'
     :a.pers==='面倒見がいい'?'周囲のまとめ役':'組織の潤滑油';
-  const partner={冷静沈着:'感情豊かで行動力のある相手',熱血漢:'冷静にブレーキをかける相手',マイペース:'締切と計画を管理する相手',皮肉屋:'皮肉を流せる大らかな相手',面倒見がいい:'素直に甘えられる相手',臆病だが芯は強い:'背中を押してくれる相手',好奇心旺盛:'知識で応えてくれる相手',無口で職人気質:'黙って隣にいられる相手',残虐:'残虐さを止められる強い相手',狡猾:'裏を読める対等な相手',自己中心的:'自分を立ててくれる相手',執念深い:'執着を受け止められる相手'}[a.pers]
-    +(a.style==='近接戦闘'||a.style==='遠距離攻撃'?'／支援・治癒型':a.style==='支援・治癒'?'／前衛型':'／前衛・後衛どちらでも');
-  const future=isChild(a)?'進学先と能力の目覚め次第で大きく分岐する'
+  const partner=isOther(a,'pers')?'自由に設定':{冷静沈着:'感情豊かで行動力のある相手',熱血漢:'冷静にブレーキをかける相手',マイペース:'締切と計画を管理する相手',皮肉屋:'皮肉を流せる大らかな相手',面倒見がいい:'素直に甘えられる相手',臆病だが芯は強い:'背中を押してくれる相手',好奇心旺盛:'知識で応えてくれる相手',無口で職人気質:'黙って隣にいられる相手',残虐:'残虐さを止められる強い相手',狡猾:'裏を読める対等な相手',自己中心的:'自分を立ててくれる相手',執念深い:'執着を受け止められる相手'}[a.pers]
+    +(isOther(a,'pers')||isOther(a,'style')?'':a.style==='近接戦闘'||a.style==='遠距離攻撃'?'／支援・治癒型':a.style==='支援・治癒'?'／前衛型':'／前衛・後衛どちらでも');
+  const future=(isOther(a,'goal')||isOther(a,'org'))?'自由記述の設定次第で大きく分岐する':isChild(a)?'進学先と能力の目覚め次第で大きく分岐する'
     :a.goal.includes('出自')?'出自の真実に触れたとき、所属を離れる可能性がある'
     :a.goal.includes('出世')?'組織の中核へ進むか、反発して独立するかの分岐点にいる'
     :a.goal.includes('平穏')?'日常を守るために、再び戦いの場へ戻る日が来る'
@@ -314,6 +329,8 @@ function derive(a){
   return {danger,dangerLabel,growth,growthRank,styleName,position,partner,future};
 }
 function career(a){
+  if(isOther(a,'org')||isOther(a,'zone')||isOther(a,'goal')||isOther(a,'weak'))
+    return '活動拠点・所属・目的・弱点の詳細は、自由記述の設定に委ねられる。たたき台として、特区の日常と事件の狭間で生きる人物像を想定している。';
   if(isChild(a)){
     const where=a.org.includes('生徒')?`${a.zone}の学校に通う低学年の子供`:`${a.zone}で家族と暮らす子供`;
     return `${where}。${rnd(['特区の不思議な日常を、子供なりの目で見て育っている','周りの大人たちに可愛がられながら、少しずつ世界の仕組みを知っていく','能力や事件の話を聞くたび、目を輝かせている'])}。${a.goal}という願いは、まだ小さな胸の中の約束だ。ただし${a.weak}ため、大人の見守りは欠かせない。`;
@@ -356,7 +373,8 @@ function ask(){
   const [k,q]=QS[step];
   const desc=DESC[k]||{};
   app.innerHTML='<div class="card"><div class="gauge"><div style="width:'+Math.round(step/QS.length*100)+'%"></div></div><div class="q">'+(step+1)+' / '+QS.length+'　'+q+'</div><div class="row">'+
-   D[k].map(v=>'<button class="'+(desc[v]?'opt':'')+'" onclick="pick(\''+k+'\',\''+v+'\')">'+v+(desc[v]?'<span class="d">'+desc[v]+'</span>':'')+'</button>').join('')+
+   D[k].map(v=>'<button class="'+(desc[v]?'opt':'')+'" onclick="pick(\''+k+'\',\''+v+'\')">'+(v==='人間'?'人間【推奨】':v)+(desc[v]?'<span class="d">'+desc[v]+'</span>':'')+'</button>').join('')+
+   '<button class="opt" onclick="pick(\''+k+'\',\'その他\')">その他<span class="d">結果画面で自由に書き込めます</span></button>'+
    '<button onclick="pick(\''+k+'\',\'\')">おまかせ</button></div>'+
    (step>0?'<div class="row" style="margin-top:10px"><button onclick="back()">← 前の質問に戻る</button></div>':'')+'</div>';
 }
@@ -373,44 +391,62 @@ function weightedPick(k){
 function pick(k,v){answers[k]=v||weightedPick(k);step++;ask()}
 function randomAll(){for(const k in D)answers[k]=weightedPick(k);result()}
 function result(){
-  const a=correlate({...answers});
+  const disp={...answers};
+  const a=correlate(effective(disp));
+  if(a.race==='吸血鬼')disp.org=a.org; // 吸血鬼は確定で無所属（その他でも上書き）
   const bubbles=Array.from({length:26},()=>'<span class="bubble" style="left:'+(4+Math.random()*90)+'%;width:'+(4+Math.random()*9)+'px;height:'+(4+Math.random()*9)+'px;animation-duration:'+(1.6+Math.random()*2.4)+'s;animation-delay:'+(Math.random()*2)+'s"></span>').join('');
   app.innerHTML='<div class="card"><div class="tube"><div class="liquid"></div>'+bubbles+'<div class="silhouette">?</div></div><div class="log" id="log"></div></div>';
   const lines=['培養槽を起動……','培養液を注入……','魂の器を成形中……','記憶と経歴を刻印中……','生命反応を確認。生成完了。'];
   const log=document.getElementById('log');let i=0;
-  const timer=setInterval(()=>{log.innerHTML+=lines[i]+'<br>';i++;if(i>=lines.length){clearInterval(timer);setTimeout(()=>showResult(a),650)}},620);
+  const timer=setInterval(()=>{log.innerHTML+=lines[i]+'<br>';i++;if(i>=lines.length){clearInterval(timer);setTimeout(()=>showResult(a,disp),650)}},620);
 }
-let lastA=null,lastName="",lastRate="",lastCareer="",lastFlavor=null,lastDerive=null,lastProf="",lastTheme=null,lastMagic=null;
+let lastA=null,lastDisp=null,lastName="",lastRate="",lastCareer="",lastFlavor=null,lastDerive=null,lastProf="",lastTheme=null,lastMagic=null;
 function field(k,v){return '<div class="field"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div></div>'}
-function showResult(a){
-  lastA=a;lastName=genName(a.zone,a.race);lastRate=rate(a);lastCareer=career(a);
-  lastFlavor=flavor(a);lastDerive=derive(a);lastTheme=theme(a);lastMagic=magicAptitude(a);
+function dispVal(k){
+  if(lastDisp&&lastDisp[k]==='その他'){
+    const el=document.getElementById('other-'+k);
+    const v=el?el.value.trim():'';
+    return v||'その他';
+  }
+  return lastDisp?lastDisp[k]:lastA[k];
+}
+function otherInput(k,inline){return '<input class="other-input'+(inline?' other-inline':'')+'" id="other-'+k+'" type="text" placeholder="その他（ここに自由に書いてください）" oninput="refreshProf()">'}
+function ageDisp(){return (lastDisp&&lastDisp.age==='その他')?dispVal('age'):lastFlavor.ageText}
+function refreshProf(){const el=document.getElementById('prof');if(el)el.textContent=buildProf()}
+function fieldDisp(k,label,extra){
+  if(lastDisp&&lastDisp[k]==='その他')
+    return '<div class="field"><div class="k">'+esc(label)+'</div><div class="v">'+otherInput(k)+(extra?esc(extra):'')+'</div></div>';
+  return field(label,(k==='age'?lastFlavor.ageText:lastA[k])+(extra||''));
+}
+function inlineDisp(k){
+  return (lastDisp&&lastDisp[k]==='その他')?otherInput(k,true):esc(lastA[k]);
+}
+function buildProf(){
   const f=lastFlavor,d=lastDerive;
-  lastProf=
-`名前：${lastName}（自由に変更可）
+  return `名前：${lastName}（自由に変更可）
 二つ名：『${f.epithet}』
 テーマ：『${lastTheme.text}』（${lastTheme.cats}）
 テーマと本人の関係：${lastTheme.relation}
-種族：${a.race}
-年齢層：${f.ageText}
-活動拠点：${a.zone}
-所属・立場：${a.org}
-力の種類：${a.power}／属性：${a.attr}
+種族：${dispVal('race')}
+年齢層：${ageDisp()}
+活動拠点：${dispVal('zone')}
+所属・立場：${dispVal('org')}
+力の種類：${dispVal('power')}／属性：${dispVal('attr')}
 能力名：${f.ability.name}
 能力の効果：${f.ability.effect}
 魔導適性：${lastMagic.text}
 NOIZレート目安：${lastRate}
-得意分野：${a.style}
+得意分野：${dispVal('style')}
 戦闘スタイル：${d.styleName}
 得意武器・魔導具：${f.weapon}
-性格：${a.pers}
+性格：${dispVal('pers')}
 容姿：${f.look}
 一人称・口調：${f.speech.first}／${f.speech.tone}
 口癖：${f.speech.phrase}
 趣味：${f.hobby}
 出身：${f.origin}
-弱点・代償：${a.weak}${f.raceWeak?'／種族の弱点：'+f.raceWeak:''}
-目的・動機：${a.goal}
+弱点・代償：${dispVal('weak')}${f.raceWeak?'／種族の弱点：'+f.raceWeak:''}
+目的・動機：${dispVal('goal')}
 危険度・警戒レベル：${d.dangerLabel}（${d.danger}/10）
 成長性：${d.growthRank}（${d.growth}）
 組織内での立ち位置：${d.position}
@@ -421,24 +457,30 @@ NOIZレート目安：${lastRate}
 ${lastCareer}
 
 【一言紹介】
-${a.zone}で活動する${a.org}。『${f.epithet}』と呼ばれる。${a.pers}な性格で、${a.style}を得意とする。${a.weak}という弱点を抱えながら、${a.goal}を目指している。
+${dispVal('zone')}で活動する${dispVal('org')}。『${f.epithet}』と呼ばれる。${dispVal('pers')}な性格で、${dispVal('style')}を得意とする。${dispVal('weak')}という弱点を抱えながら、${dispVal('goal')}を目指している。
 
 -# Made by RakuRakuHomunculus`;
+}
+function showResult(a,disp){
+  lastA=a;lastDisp=disp||{...a};lastName=genName(a.zone,a.race);lastRate=rate(a);lastCareer=career(a);
+  lastFlavor=flavor(a);lastDerive=derive(a);lastTheme=theme(a);lastMagic=magicAptitude(a);
+  const f=lastFlavor,d=lastDerive;
+  lastProf=buildProf();
   app.innerHTML=
   '<div class="pcard"><div class="phead">'+
     '<div class="epithet">『'+esc(f.epithet)+'』</div>'+
     '<div class="pname">'+esc(lastName)+'</div>'+
-    '<div class="theme">テーマ：『'+esc(lastTheme.text)+'』</div>'+'<div class="note">'+esc(lastTheme.relation)+'</div>'+'<div class="badges"><span class="badge">'+esc(a.race)+'</span><span class="badge">'+esc(a.zone)+'</span><span class="badge">'+esc(a.org)+'</span>'+
+    '<div class="theme">テーマ：『'+esc(lastTheme.text)+'』</div>'+'<div class="note">'+esc(lastTheme.relation)+'</div>'+'<div class="badges"><span class="badge">'+esc(dispVal('race'))+'</span><span class="badge">'+esc(dispVal('zone'))+'</span><span class="badge">'+esc(dispVal('org'))+'</span>'+
     '<span class="badge dim">RATE '+esc(lastRate)+'</span><span class="badge dim">'+esc(d.styleName)+'</span></div></div>'+
   '<div class="pbody">'+
     '<div class="sec">基本情報</div><div class="grid">'+
-      field('種族',a.race)+field('年齢層',f.ageText)+field('活動拠点',a.zone)+field('所属・立場',a.org)+field('出身',f.origin)+
-      field('性格',a.pers)+field('趣味',f.hobby)+field('一人称・口調',f.speech.first+'／'+f.speech.tone)+field('口癖',f.speech.phrase)+
+      fieldDisp('race','種族')+fieldDisp('age','年齢層')+fieldDisp('zone','活動拠点')+fieldDisp('org','所属・立場')+field('出身',f.origin)+
+      fieldDisp('pers','性格')+field('趣味',f.hobby)+field('一人称・口調',f.speech.first+'／'+f.speech.tone)+field('口癖',f.speech.phrase)+
     '</div>'+
     '<div class="sec">容姿</div><div class="ptext">'+esc(f.look)+'</div>'+
     '<div class="sec">能力</div><div class="ability"><div class="aname">'+esc(f.ability.name)+'</div>'+
-      '<div class="ptext">'+esc(a.power)+'／属性：'+esc(a.attr)+'<br>'+esc(f.ability.effect)+'</div></div>'+'<div class="sec">魔導適性</div><div class="ptext">'+esc(lastMagic.text)+'</div>'+
-    '<div class="grid" style="margin-top:8px">'+field('得意分野',a.style)+field('得意武器・魔導具',f.weapon)+field('弱点・代償',a.weak+(f.raceWeak?'／種族の弱点：'+f.raceWeak:''))+field('目的・動機',a.goal)+'</div>'+
+      '<div class="ptext">'+inlineDisp('power')+'／属性：'+inlineDisp('attr')+'<br>'+esc(f.ability.effect)+'</div></div>'+'<div class="sec">魔導適性</div><div class="ptext">'+esc(lastMagic.text)+'</div>'+
+    '<div class="grid" style="margin-top:8px">'+fieldDisp('style','得意分野')+field('得意武器・魔導具',f.weapon)+fieldDisp('weak','弱点・代償',f.raceWeak?'／種族の弱点：'+f.raceWeak:'')+fieldDisp('goal','目的・動機')+'</div>'+
     '<div class="sec">算出分析</div>'+
       '<div class="meter"><div class="mk"><span>危険度・警戒レベル</span><span>'+esc(d.dangerLabel)+'（'+d.danger+'/10）</span></div><div class="bar warn"><div style="width:'+(d.danger*10)+'%"></div></div></div>'+
       '<div class="meter"><div class="mk"><span>成長性</span><span>'+esc(d.growthRank)+'（'+d.growth+'）</span></div><div class="bar"><div style="width:'+d.growth+'%"></div></div></div>'+
@@ -450,7 +492,7 @@ ${a.zone}で活動する${a.org}。『${f.epithet}』と呼ばれる。${a.pers}
   '<button onclick="copyDiscord()">Discord用テキストをコピー</button>'+
   '<button onclick="randomAll()">ランダムで作り直す</button>'+
   '<button onclick="start()">最初から</button></div>'+
-  '<div class="note">レートは目安です。危険度・成長性などは選択の組み合わせから算出され、同じ組み合わせでは安定します。二つ名や能力名などの細部は毎回変わります。</div></div>';
+  '<div class="note">レートは目安です。危険度・成長性などは選択の組み合わせから算出され、同じ組み合わせでは安定します。二つ名や能力名などの細部は毎回変わります。「その他」の欄に書き込んだ内容は、コピーとDiscord用テキストにそのまま反映されます。</div></div>';
 }
 function copyText(t,msg){
   const done=()=>alert(msg);
@@ -470,26 +512,26 @@ function copyDiscord(){
 **二つ名**: 『${f.epithet}』
 **テーマ**: 『${lastTheme.text}』（${lastTheme.cats}）
 **テーマと本人の関係**: ${lastTheme.relation}
-**種族**: ${a.race}
-**年齢層**: ${f.ageText}
-**活動拠点**: ${a.zone}
-**所属・立場**: ${a.org}
+**種族**: ${dispVal('race')}
+**年齢層**: ${ageDisp()}
+**活動拠点**: ${dispVal('zone')}
+**所属・立場**: ${dispVal('org')}
 **出身**: ${f.origin}
-**力の種類**: ${a.power}／**属性**: ${a.attr}
+**力の種類**: ${dispVal('power')}／**属性**: ${dispVal('attr')}
 **能力名**: ${f.ability.name}
 **能力の効果**: ${f.ability.effect}
 **魔導適性**: ${lastMagic.text}
 **NOIZレート目安**: ${lastRate}
-**得意分野**: ${a.style}
+**得意分野**: ${dispVal('style')}
 **戦闘スタイル**: ${d.styleName}
 **得意武器・魔導具**: ${f.weapon}
-**性格**: ${a.pers}
+**性格**: ${dispVal('pers')}
 **容姿**: ${f.look}
 **一人称・口調**: ${f.speech.first}／${f.speech.tone}
 **口癖**: ${f.speech.phrase}
 **趣味**: ${f.hobby}
-**弱点・代償**: ${a.weak}${f.raceWeak?'／種族の弱点：'+f.raceWeak:''}
-**目的・動機**: ${a.goal}
+**弱点・代償**: ${dispVal('weak')}${f.raceWeak?'／種族の弱点：'+f.raceWeak:''}
+**目的・動機**: ${dispVal('goal')}
 **危険度・警戒レベル**: ${d.dangerLabel}（${d.danger}/10）
 **成長性**: ${d.growthRank}（${d.growth}）
 **組織内での立ち位置**: ${d.position}
@@ -500,11 +542,11 @@ function copyDiscord(){
 ${lastCareer}
 
 **一言紹介**
-${a.zone}で活動する${a.org}。『${f.epithet}』と呼ばれる。${a.pers}な性格で、${a.style}を得意とする。${a.weak}という弱点を抱えながら、${a.goal}を目指している。
+${dispVal('zone')}で活動する${dispVal('org')}。『${f.epithet}』と呼ばれる。${dispVal('pers')}な性格で、${dispVal('style')}を得意とする。${dispVal('weak')}という弱点を抱えながら、${dispVal('goal')}を目指している。
 
 -# Made by RakuRakuHomunculus`;
   copyText(t,'Discord用テキストをコピーしました');
 }
-function copyProf(){copyText(lastProf,'コピーしました')}
+function copyProf(){lastProf=buildProf();copyText(lastProf,'コピーしました')}
 start();
 </script></body></html>
