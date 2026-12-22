@@ -36,6 +36,7 @@ h1,.sub,#app{position:relative;z-index:3}
 .silhouette{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-family:"DotGothic16",sans-serif;font-size:64px;color:rgba(2,20,8,.85);text-shadow:0 0 18px rgba(57,255,106,.9);animation:floaty 2.6s ease-in-out infinite alternate}
 @keyframes floaty{from{transform:translate(-50%,-46%)}to{transform:translate(-50%,-56%)}}
 .log{font-family:"DotGothic16",sans-serif;color:#39ff6a;font-size:15px;min-height:110px;text-shadow:0 0 6px rgba(57,255,106,.7)}
+.gauge{height:14px;border:2px solid #39ff6a;background:#000;margin:0 0 14px;position:relative;overflow:hidden}.gauge>div{height:100%;background:repeating-linear-gradient(90deg,#39ff6a 0 10px,#1d7a38 10px 12px);transition:width .35s ease;box-shadow:0 0 12px rgba(57,255,106,.8)}
 </style></head><body><div class="scan"></div>
 <h1>らくらくホムンクルス</h1>
 <div class="sub">質問に答えるか、ランダム生成で、特区住民のたたき台を作ります。</div>
@@ -121,7 +122,7 @@ function start(){
 function ask(){
   if(step>=QS.length)return result();
   const [k,q]=QS[step];
-  app.innerHTML='<div class="card"><div class="q">'+(step+1)+' / '+QS.length+'　'+q+'</div><div class="row">'+
+  app.innerHTML='<div class="card"><div class="gauge"><div style="width:'+Math.round(step/QS.length*100)+'%"></div></div><div class="q">'+(step+1)+' / '+QS.length+'　'+q+'</div><div class="row">'+
    D[k].map(v=>'<button onclick="pick(\''+k+'\',\''+v+'\')">'+v+'</button>').join('')+
    '<button onclick="pick(\''+k+'\',\'\')">おまかせ</button></div></div>';
 }
