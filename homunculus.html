@@ -322,10 +322,10 @@ function magicAptitude(a){
   const barrier=clamp(base-1+(a.style==='防御・結界'?2:a.style==='支援・治癒'?1:0)+(a.zone.includes('華宮府')?0.5:0)+lean*0.3+revLean*0.4+jitter(9));
   const familiar=clamp(base-1+(school==='日本魔法'?1.5:0)+(a.style==='索敵・情報収集'?1:0)+(a.race==='怪異'?1:0)+lean*0.35+revLean*0.4+jitter(12));
   const g=i=>GRADES[i];
-  const stats=`魔力総量${g(total)}／魔力出力${g(output)}／魔力効率${g(efficiency)}／結界術${g(barrier)}／式神術${g(familiar)}`;
+  const stats=`魔力総量${g(total)}、魔力出力${g(output)}、魔力効率${g(efficiency)}、結界術${g(barrier)}、式神術${g(familiar)}`;
   const potential=isChild(a)?'（潜在能力は成長で開花する）':'';
   return {none:false,system,school,stats,type,axis,axisLabel,outlier,reverseTrait,
-    text:`属性 ${a.attr}／系統 ${system}／流派 ${school}。`+(typeNote?typeNote+'。':'')+`${stats}${potential}`};
+    text:`属性・${a.attr}、系統・${system}、流派・${school}。${stats}。`+(typeNote?typeNote+'。':'')+potential};
 }
 /* ---- 算出要素（組み合わせで決まる。同じ組み合わせなら安定） ---- */
 function derive(a){
