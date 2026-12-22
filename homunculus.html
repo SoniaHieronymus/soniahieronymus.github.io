@@ -60,20 +60,26 @@ const QS=[
 ];
 
 const NAMES={
- jp:{f:["ユウキ","アオイ","レン","ソラ","ハル","ミオ","カイ","リン","ショウ","ナギ"],l:["佐藤","鈴木","高橋","田中","渡辺","山本","中村","小林","加藤","吉田"]},
- west:{f:["Oliver","Emma","Lucas","Mia","Ethan","Ava","Noah","Lily","Leo","Ruby"],l:["Smith","Brown","Taylor","Wilson","Evans","Thomas","Roberts","Walker","Wright","Thompson"]},
- ru:{f:["Ivan","Anna","Dmitri","Olga","Sergei","Natasha","Alexei","Maria","Pavel","Elena"],l:["Ivanov","Smirnov","Kuznetsov","Popov","Vasiliev","Petrov","Sokolov","Mikhailov","Novikov","Fedorov"]},
- cn:{f:["ウェイ","リン","タオ","メイ","ロン","ファン","ジェン","シュエ","カン","ユエ"],l:["王","李","張","劉","陳","楊","黄","周","呉","徐"]}
+ jp:{f:[["ユウキ","ゆうき"],["アオイ","あおい"],["レン","れん"],["ソラ","そら"],["ハル","はる"],["ミオ","みお"],["カイ","かい"],["リン","りん"],["ショウ","しょう"],["ナギ","なぎ"]],
+     l:[["佐藤","さとう"],["鈴木","すずき"],["高橋","たかはし"],["田中","たなか"],["渡辺","わたなべ"],["山本","やまもと"],["中村","なかむら"],["小林","こばやし"],["加藤","かとう"],["吉田","よしだ"]]},
+ west:{f:[["Oliver","オリバー"],["Emma","エマ"],["Lucas","ルーカス"],["Mia","ミア"],["Ethan","イーサン"],["Ava","エイヴァ"],["Noah","ノア"],["Lily","リリー"],["Leo","レオ"],["Ruby","ルビー"]],
+       l:[["Smith","スミス"],["Brown","ブラウン"],["Taylor","テイラー"],["Wilson","ウィルソン"],["Evans","エヴァンス"],["Thomas","トーマス"],["Roberts","ロバーツ"],["Walker","ウォーカー"],["Wright","ライト"],["Thompson","トンプソン"]]},
+ ru:{f:[["Ivan","イヴァン"],["Anna","アンナ"],["Dmitri","ドミトリー"],["Olga","オリガ"],["Sergei","セルゲイ"],["Natasha","ナターシャ"],["Alexei","アレクセイ"],["Maria","マリア"],["Pavel","パーヴェル"],["Elena","エレーナ"]],
+     l:[["Ivanov","イヴァノフ"],["Smirnov","スミルノフ"],["Kuznetsov","クズネツォフ"],["Popov","ポポフ"],["Vasiliev","ヴァシリエフ"],["Petrov","ペトロフ"],["Sokolov","ソコロフ"],["Mikhailov","ミハイロフ"],["Novikov","ノヴィコフ"],["Fedorov","フョードロフ"]]},
+ cn:{f:[["ウェイ","ウェイ"],["リン","リン"],["タオ","タオ"],["メイ","メイ"],["ロン","ロン"],["ファン","ファン"],["ジェン","ジェン"],["シュエ","シュエ"],["カン","カン"],["ユエ","ユエ"]],
+     l:[["王","ワン"],["李","リー"],["張","ヂャン"],["劉","リウ"],["陳","チェン"],["楊","ヤン"],["黄","ホアン"],["周","ジョウ"],["呉","ウー"],["徐","シュー"]]}
 };
-function rnd(a){return a[Math.floor(Math.random()*a.length)]}
 function genName(zone){
   let pool=NAMES.west;
   if(zone.includes('華宮府')||zone==='特区外')pool=NAMES.jp;
   else if(zone==='NVS'||zone==='TSP')pool=NAMES.ru;
   else if(zone==='LS'||zone==='SAVE')pool=NAMES.cn;
   const f=rnd(pool.f),l=rnd(pool.l);
-  return pool===NAMES.jp?l+f:f+'・'+l;
+  if(pool===NAMES.jp)return l[0]+f[0]+'（'+l[1]+f[1]+'）';
+  if(pool===NAMES.cn)return l[0]+f[0]+'（'+l[1]+'・'+f[1]+'）';
+  return f[0]+'・'+l[0]+'（'+f[1]+'・'+l[1]+'）';
 }
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
 function correlate(a){
   // 相関ルール: 矛盾する組み合わせを補正する
   if(a.org.includes('生徒')&&!a.age.includes('10代'))a.age=rnd(["10代前半","10代後半"]);
