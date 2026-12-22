@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>らくらくホムンクルス</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap');
+*{box-sizing:border-box}
+body{margin:0;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;background:#020604;color:#eaffef;padding:18px;line-height:1.7}
+h1{font-family:"DotGothic16",sans-serif;font-weight:400;font-size:30px;color:#39ff6a;text-shadow:0 0 8px rgba(57,255,106,.8);margin:0 0 4px}
+.sub{color:#6fc98a;font-size:13px;margin-bottom:16px}
+.card{border:1px solid rgba(57,255,106,.55);background:rgba(0,18,7,.9);padding:16px;margin:10px 0;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.q{font-family:"DotGothic16",sans-serif;font-size:20px;color:#39ff6a;margin-bottom:10px}
+button{font-family:inherit;font-weight:900;font-size:15px;background:#020604;color:#eaffef;border:2px solid #39ff6a;padding:10px 16px;margin:4px;cursor:pointer}
+button:hover,button.sel{background:#39ff6a;color:#020604}
+button.big{font-family:"DotGothic16",sans-serif;font-size:18px;background:#39ff6a;color:#020604;width:100%;padding:14px;margin:8px 0}
+pre{white-space:pre-wrap;font-family:inherit;font-size:15px;background:#000;border:1px solid rgba(57,255,106,.4);padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:12px;color:#6fc98a}
+</style></head><body>
+<h1>らくらくホムンクルス</h1>
+<div class="sub">質問に答えるか、ランダム生成で、特区住民のたたき台を作ります。</div>
+<div id="app"></div>
+<script>
+const D={
+ zone:["華宮府（HP）","O-L-L","BH","NVS","TSP","NNG","NPVP","DD","UJ","SAVE","W","特区外"],
+ org:["NOIZ職員","エルドレッド魔法学園の生徒","アルトリーゼ記念学校の生徒","牙狩り","民間企業・商店の従業員","裏社会の構成員","無所属のフリーランス","研究者・技術者"],
+ power:["魔法（術式）","呪術","異能力","魔導具の使い手","無能力（一般人）"],
+ attr:["火","水","風","土","雷","氷","光","闇","無"],
+ style:["近接戦闘","遠距離攻撃","支援・治癒","索敵・情報収集","防御・結界","工作・罠","交渉・口八丁"],
+ weak:["魔力の消費が激しく、長く戦えない","能力の発動に条件や準備が必要","特定の物質・環境で能力が弱まる","体が弱く、無理をすると倒れる","過去の事件がトラウマになっている","金銭感覚がなく、常に金欠","人付き合いが苦手で、誤解されやすい","能力を使うたびに何かを失う"],
+ pers:["冷静沈着","熱血漢","マイペース","皮肉屋","面倒見がいい","臆病だが芯は強い","好奇心旺盛","無口で職人気質"],
+ goal:["家族や仲間を守ること","自分の出自を知ること","出世して認められること","平穏な日常を取り戻すこと","強くなって過去に決着をつけること","お金を稼いで自由になること","世界の真実に触れること"],
+ age:["10代前半","10代後半","20代","30代","40代以上","年齢不詳"]
+};
+const QS=[
+ ["age","年齢層は？"],["zone","住んでいる・活動している場所は？"],["org","所属・立場は？"],
+ ["power","力の種類は？"],["attr","属性は？（無能力の場合は「無」）"],["style","得意な戦い方・役割は？"],
+ ["pers","性格は？"],["weak","弱点・代償は？"],["goal","目的・動機は？"]
+];
+let answers={},step=0;
+const app=document.getElementById('app');
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function start(){
+  answers={};step=0;
+  app.innerHTML='<div class="card"><div class="q">作り方を選んでください</div>'+
+  '<button class="big" onclick="ask()">質問に答えて作る</button>'+
+  '<button class="big" onclick="randomAll()">完全ランダム生成</button>'+
+  '<div class="note">生成されるのはたたき台です。名前や細部は自由に変えてください。</div></div>';
+}
+function ask(){
+  if(step>=QS.length)return result();
+  const [k,q]=QS[step];
+  app.innerHTML='<div class="card"><div class="q">'+(step+1)+' / '+QS.length+'　'+q+'</div><div class="row">'+
+   D[k].map(v=>'<button onclick="pick(\''+k+'\',\''+v+'\')">'+v+'</button>').join('')+
+   '<button onclick="pick(\''+k+'\',\'\')">おまかせ</button></div></div>';
+}
+function pick(k,v){answers[k]=v||D[k][Math.floor(Math.random()*D[k].length)];step++;ask()}
+function randomAll(){for(const k in D)answers[k]=D[k][Math.floor(Math.random()*D[k].length)];result()}
+function rate(){
+  if(answers.power.startsWith('無能力'))return 'D（一般人）';
+  const r=Math.random();
+  return r<.35?'C':r<.65?'B':r<.85?'A':r<.97?'S':'SS';
+}
+function result(){
+  const a=answers;
+  const prof=
+`名前：（自由に決めてください）
+年齢層：${a.age}
+活動拠点：${a.zone}
+所属・立場：${a.org}
+力の種類：${a.power}／属性：${a.attr}
+NOIZレート目安：${rate()}
+得意分野：${a.style}
+性格：${a.pers}
+弱点・代償：${a.weak}
+目的・動機：${a.goal}
+
+【一言紹介】
+${a.zone}で活動する${a.org}。${a.pers}な性格で、${a.style}を得意とする。${a.weak}という弱点を抱えながら、${a.goal}を目指している。`;
+  app.innerHTML='<div class="card"><div class="q">生成結果</div><pre id="prof">'+esc(prof)+'</pre>'+
+  '<div class="row"><button onclick="copyProf()">コピーする</button>'+
+  '<button onclick="randomAll()">ランダムで作り直す</button>'+
+  '<button onclick="start()">最初から</button></div>'+
+  '<div class="note">レートは目安です。強さよりも、弱点と目的がそのキャラらしさを作ります。</div></div>';
+}
+function copyProf(){
+  const t=document.getElementById('prof').textContent;
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('コピーしました'));
+}
+start();
+</script></body></html>
