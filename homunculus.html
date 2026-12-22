@@ -27,6 +27,15 @@ body::after{content:"";position:fixed;left:0;right:0;height:120px;top:-140px;poi
 .scan{position:fixed;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
 h1,.sub,#app{position:relative;z-index:3}
 @media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+
+.tube{width:130px;height:260px;margin:10px auto;border:3px solid rgba(57,255,106,.8);border-radius:18px 18px 60px 60px;position:relative;overflow:hidden;background:rgba(0,20,8,.6);box-shadow:0 0 24px rgba(57,255,106,.35),inset 0 0 30px rgba(57,255,106,.25)}
+.liquid{position:absolute;left:0;right:0;bottom:0;height:72%;background:linear-gradient(180deg,rgba(57,255,106,.25),rgba(20,180,70,.55));animation:slosh 2.2s ease-in-out infinite alternate}
+@keyframes slosh{from{height:68%}to{height:76%}}
+.bubble{position:absolute;bottom:-12px;border-radius:50%;background:rgba(190,255,210,.75);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-230px);opacity:0}}
+.silhouette{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-family:"DotGothic16",sans-serif;font-size:64px;color:rgba(2,20,8,.85);text-shadow:0 0 18px rgba(57,255,106,.9);animation:floaty 2.6s ease-in-out infinite alternate}
+@keyframes floaty{from{transform:translate(-50%,-46%)}to{transform:translate(-50%,-56%)}}
+.log{font-family:"DotGothic16",sans-serif;color:#39ff6a;font-size:15px;min-height:110px;text-shadow:0 0 6px rgba(57,255,106,.7)}
 </style></head><body><div class="scan"></div>
 <h1>らくらくホムンクルス</h1>
 <div class="sub">質問に答えるか、ランダム生成で、特区住民のたたき台を作ります。</div>
@@ -121,6 +130,13 @@ function rate(){
 }
 function result(){
   const a=correlate({...answers});
+  const bubbles=Array.from({length:26},()=>'<span class="bubble" style="left:'+(4+Math.random()*90)+'%;width:'+(4+Math.random()*9)+'px;height:'+(4+Math.random()*9)+'px;animation-duration:'+(1.6+Math.random()*2.4)+'s;animation-delay:'+(Math.random()*2)+'s"></span>').join('');
+  app.innerHTML='<div class="card"><div class="tube"><div class="liquid"></div>'+bubbles+'<div class="silhouette">?</div></div><div class="log" id="log"></div></div>';
+  const lines=['培養槽を起動……','培養液を注入……','魂の器を成形中……','記憶と経歴を刻印中……','生命反応を確認。生成完了。'];
+  const log=document.getElementById('log');let i=0;
+  const timer=setInterval(()=>{log.innerHTML+=lines[i]+'<br>';i++;if(i>=lines.length){clearInterval(timer);setTimeout(()=>showResult(a),650)}},620);
+}
+function showResult(a){
   const name=genName(a.zone);
   const prof=
 `名前：${name}（自由に変更可）
