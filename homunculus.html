@@ -130,8 +130,10 @@ function ask(){
   const [k,q]=QS[step];
   app.innerHTML='<div class="card"><div class="gauge"><div style="width:'+Math.round(step/QS.length*100)+'%"></div></div><div class="q">'+(step+1)+' / '+QS.length+'　'+q+'</div><div class="row">'+
    D[k].map(v=>'<button onclick="pick(\''+k+'\',\''+v+'\')">'+v+'</button>').join('')+
-   '<button onclick="pick(\''+k+'\',\'\')">おまかせ</button></div></div>';
+   '<button onclick="pick(\''+k+'\',\'\')">おまかせ</button></div>'+
+   (step>0?'<div class="row" style="margin-top:10px"><button onclick="back()">← 前の質問に戻る</button></div>':'')+'</div>';
 }
+function back(){if(step>0){step--;ask()}}
 function pick(k,v){answers[k]=v||D[k][Math.floor(Math.random()*D[k].length)];step++;ask()}
 function randomAll(){for(const k in D)answers[k]=D[k][Math.floor(Math.random()*D[k].length)];result()}
 function rate(a){
