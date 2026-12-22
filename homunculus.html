@@ -149,8 +149,9 @@ function result(){
   const log=document.getElementById('log');let i=0;
   const timer=setInterval(()=>{log.innerHTML+=lines[i]+'<br>';i++;if(i>=lines.length){clearInterval(timer);setTimeout(()=>showResult(a),650)}},620);
 }
-function showResult(a){
-  const name=genName(a.zone);
+let lastA=null,lastName="",lastRate="";
+function showResult(a){lastA=a;
+  const name=genName(a.zone);lastName=name;lastRate=rate();
   const prof=
 `名前：${name}（自由に変更可）
 年齢層：${a.age}
@@ -170,10 +171,41 @@ ${career(a)}
 ${a.zone}で活動する${a.org}。${a.pers}な性格で、${a.style}を得意とする。${a.weak}という弱点を抱えながら、${a.goal}を目指している。`;
   app.innerHTML='<div class="card"><div class="q">生成結果</div><pre id="prof">'+esc(prof)+'</pre>'+
   '<div class="row"><button onclick="copyProf()">コピーする</button>'+
+  '<button onclick="copyDiscord()">Discord用テキストをコピー</button>'+
   '<button onclick="randomAll()">ランダムで作り直す</button>'+
   '<button onclick="start()">最初から</button></div>'+
   '<div class="note">レートは目安です。強さよりも、弱点と目的がそのキャラらしさを作ります。</div></div>';
 }
+
+function copyDiscord(){
+  const a=lastA;if(!a)return;
+  const t=`### ${lastName}
+**年齢層**: ${a.age}
+**活動拠点**: ${a.zone}
+**所属・立場**: ${a.org}
+**力の種類**: ${a.power}／**属性**: ${a.attr}
+**NOIZレート目安**: ${lastRate}
+**得意分野**: ${a.style}
+**性格**: ${a.pers}
+**弱点・代償**: ${a.weak}
+**目的・動機**: ${a.goal}
+
+**経歴**
+${career(a)}
+
+**一言紹介**
+${a.zone}で活動する${a.org}。${a.pers}な性格で、${a.style}を得意とする。${a.weak}という弱点を抱えながら、${a.goal}を目指している。`;
+  const done=()=>alert('Discord用テキストをコピーしました');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(()=>fallbackCopy(t,done))}
+  else fallbackCopy(t,done);
+}
+function fallbackCopy(t,done){
+  const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');done()}catch(e){alert('コピーできませんでした。長押しで選択してください')}
+  ta.remove();
+}
+
 function copyProf(){
   const t=document.getElementById('prof').textContent;
   const done=()=>alert('コピーしました');
