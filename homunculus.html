@@ -251,7 +251,7 @@ function flavor(a){
     :w.includes('組織に弱み')?'ただし組織に弱みを握られており、自由には振るえない'
     :null;
   const cost=isOther(a,'weak')?null:COST_NOTE(a.weak);
-  const nameRoll=Math.random();
+  const nameRoll=diagPrefs?(diagPrefs.abilityDir==='漢字熟語＋カタカナ読み型'?0.2:diagPrefs.abilityDir==='カタカナ名型'?0.8:diagPrefs.abilityDir==='漢字熟語型'?0.55:0.95):Math.random();
   const abilityName=nameRoll<0.45?`『${aw}${sn}（${KANA_ABILITY[a.attr]}・${KANA_STYLE[a.style]}）』`
     :nameRoll<0.7?`『${aw}${sn}』`
     :nameRoll<0.88?`『${KANA_ABILITY[a.attr]}・${KANA_STYLE[a.style]}』`
@@ -262,7 +262,7 @@ function flavor(a){
     ?{name:'なし（一般人）',effect:`特別な力はないが、${a.style}の腕前と土地勘で切り抜ける`}
     :{name:abilityName,effect:(skill?skill+'。':'')+STYLE_EFFECT[a.style](aw)+(cost?'。'+cost+'。':'。')};
   const epithet=(isOther(a,'pers')||isOther(a,'org')||isOther(a,'attr'))?'名もなき存在'
-    :Math.random()<0.18?`${rnd(['クラック','ノーマン','ギー','ヴェル','ルーク','セラ','ドロテア','カイン'])}・ザ・${aw}${sn}`
+    :(diagPrefs?diagPrefs.epithetDir==='通り名型（X・ザ・Y）':Math.random()<0.18)?`${rnd(['クラック','ノーマン','ギー','ヴェル','ルーク','セラ','ドロテア','カイン'])}・ザ・${aw}${sn}`
     :`${rnd(PERS_ADJ[a.pers])}${aw}の${rnd(ORG_TITLE[a.org])}`;
   const weapon=isOther(a,'style')?'愛用の道具（自由に設定）':isChild(a)?rnd(['お守りのキーホルダー','大切なぬいぐるみ','虫取り網','お気に入りの帽子','絵本とクレヨン']):rnd(WEAPON[a.style]);
   const look=(RACE_LOOK[a.race]?RACE_LOOK[a.race]+'。':'')+`${HAIR[a.attr]}に、${rnd(['鋭い目つき','穏やかな目元','眠そうな半眼','大きな瞳','三白眼気味の目'])}。${rnd(['左頬に小さなほくろ','耳に小さなピアス','首元の傷跡','指先の絆創膏','眼鏡がトレードマーク','いつも同じ上着','寝癖が直らない','背筋の伸びた姿勢'])}`;
@@ -272,6 +272,7 @@ function flavor(a){
     :{first:{冷静沈着:'私',熱血漢:'俺',マイペース:'僕',皮肉屋:'私',面倒見がいい:'あたし',臆病だが芯は強い:'僕',好奇心旺盛:'私',無口で職人気質:'俺',残虐:'俺',狡猾:'私',自己中心的:'私',執念深い:'私',飄々として掴み所がない:'僕',頑固一徹:'俺'}[a.pers],
       tone:{冷静沈着:'淡々と要点だけを話す',熱血漢:'声が大きく、勢いで押す',マイペース:'のんびり間延びした話し方',皮肉屋:'一言多い皮肉交じり',面倒見がいい:'世話焼きで距離が近い',臆病だが芯は強い:'どもるが、言うべきことは言う',好奇心旺盛:'質問攻めが止まらない',無口で職人気質:'必要最低限しか話さない',残虐:'楽しそうに残酷なことを言う',狡猾:'言葉の裏に本音を隠す',自己中心的:'自分の話ばかりする',執念深い:'過去の恨みを何年も覚えている',飄々として掴み所がない:'はぐらかすように軽く話す',頑固一徹:'一度言ったら曲げない'}[a.pers],
       phrase:rnd(['「まあ、なんとかなる」','「面倒だな」','「任せろ」','「……で、結論は？」','「面白くなってきた」','「知らんけど」','「大丈夫、慣れてる」'])};
+  if(diagPrefs&&!isChild(a)){speech.first=diagPrefs.firstPerson;speech.tone=diagPrefs.tone}
   const hobby=isOther(a,'pers')?'自由に設定':rnd({冷静沈着:['読書','詰将棋・チェス','紅茶の飲み比べ'],熱血漢:['筋トレ','食べ歩き','スポーツ観戦'],マイペース:['昼寝','散歩','釣り'],皮肉屋:['映画批評','人間観察','古本漁り'],面倒見がいい:['料理','園芸','手芸'],臆病だが芯は強い:['模型作り','天体観測','日記'],好奇心旺盛:['遺跡巡り','新作スイーツ巡り','図鑑集め'],無口で職人気質:['木工','刃物研ぎ','修理'],残虐:['標本集め','狩猟','格闘技観戦'],狡猾:['賭け事','情報収集','チェス'],自己中心的:['自分磨き','贅沢な食事','コレクション自慢'],執念深い:['記録と日記','標的の観察','古い手紙の保存'],飄々として掴み所がない:['旅','賭け事','昼寝'],頑固一徹:['道具の手入れ','同じ店に通うこと','鍛錬']}[a.pers]);
   const origin=isOther(a,'zone')?'出身地は自由に設定':`${a.zone}の${rnd(['下町の路地','駅前の商店街','丘の上の住宅地','川沿いの古い家','市場近くの長屋','学校近くの通り','港に近い一角','森に近い集落'])}で育った`;
   const relation=isOther(a,'org')?'関係性は自由に設定':isChild(a)
@@ -286,7 +287,7 @@ function flavor(a){
     :a.org.includes('生徒')?rnd(['授業と寮生活に追われ、課題の締切に怯えている','部活や寮の行事で忙しく、青春らしい日々も送っている','食堂の常連で、店員とは顔なじみ'])
     :a.org==='民間企業・商店の従業員'||a.org==='一般家庭の子・一般住民'?rnd(['仕事と家事に追われる、ごく普通の日常を送っている','近所付き合いが濃く、街の噂話には詳しい','休日は趣味と買い物で潰れる、平凡な暮らし'])
     :rnd(['表向きは普通の勤め人として、定時で帰る日も多い','行きつけの店があり、常連たちとは日常の顔で付き合う','家ではだらしなく、部屋は散らかり放題','近所では温厚な住民として知られている']);
-  return {epithet,ability,weapon,look,speech,hobby,origin,relation,daily,skill,raceWeak:RACE_WEAK[a.race]||null,ageText:realAge(a)};
+  return {epithet,ability,weapon,look,speech,hobby,origin,relation:diagPrefs?diagPrefs.relationText:relation,daily:diagPrefs?diagPrefs.dailyText:daily,skill,raceWeak:RACE_WEAK[a.race]||null,ageText:realAge(a),styleDetail:diagPrefs?diagPrefs.styleDetail:null};
 }
 /* ---- テーマ（装飾語+名詞。意味カテゴリで目的・性格と連動/反発） ---- */
 const THEME_ADJ=[["錆びた","停滞"],["凍てついた","停滞"],["囁く","自由"],["燃え盛る","破壊"],["砕けた","破壊"],["優しい","救済"],["祈る","救済"],["芽吹く","成長"],["若き","成長"],["王冠を戴く","支配"],["鉄の","支配"],["風に舞う","自由"],["沈黙する","停滞"],["血塗られた","破壊"],["慈悲深き","救済"],["彷徨う","自由"],["黄金の","支配"],["朽ちゆく","停滞"],["目覚める","成長"],["断罪の","破壊"]];
@@ -295,7 +296,9 @@ const GOAL_CAT={"家族や仲間を守ること":"救済","自分の出自を知
 const PERS_CAT={冷静沈着:"停滞",熱血漢:"成長",マイペース:"自由",皮肉屋:"自由",面倒見がいい:"救済",臆病だが芯は強い:"成長",好奇心旺盛:"自由",無口で職人気質:"停滞",残虐:"破壊",狡猾:"支配",自己中心的:"支配",執念深い:"停滞",飄々として掴み所がない:"自由",頑固一徹:"停滞"};
 const OPPOSITE={破壊:"救済",救済:"破壊",支配:"自由",自由:"支配",停滞:"成長",成長:"停滞"};
 function theme(a){
-  const adj=rnd(THEME_ADJ),noun=rnd(THEME_NOUN);
+  const adjPool=diagPrefs?THEME_ADJ.filter(x=>x[1]===diagPrefs.themeCat):THEME_ADJ;
+  const nounPool=diagPrefs?THEME_NOUN.filter(x=>x[1]===diagPrefs.themeCat):THEME_NOUN;
+  const adj=rnd(adjPool.length?adjPool:THEME_ADJ),noun=rnd(nounPool.length?nounPool:THEME_NOUN);
   const cats=[adj[1],noun[1]];
   const gc=GOAL_CAT[a.goal],pc=PERS_CAT[a.pers];
   let relation;
@@ -317,10 +320,10 @@ function magicAptitude(a){
   if(a.power.startsWith('無能力'))return {none:true,text:'なし（魔導適性なし）'};
   const SYSTEM_POOL={近接戦闘:['強化系','強化系','放出系'],遠距離攻撃:['放出系','放出系','変化系'],支援・治癒:['操作系','操作系','具現化系'],索敵・情報収集:['特質系','操作系','特質系'],防御・結界:['具現化系','具現化系','操作系'],工作・罠:['具現化系','変化系','具現化系'],交渉・口八丁:['操作系','特質系','操作系'],召喚・式神:['操作系','特質系','操作系']};
   const systemSeed=[...((a.zone+a.org+a.power+a.attr+a.style+a.pers+a.goal+a.race))].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
-  const system=a.power==='異能力'?'異能の型：'+{近接戦闘:'身体強化型',遠距離攻撃:'放出型',支援・治癒:'治癒型',索敵・情報収集:'知覚型',防御・結界:'障壁型',工作・罠:'生成型',交渉・口八丁:'精神干渉型',召喚・式神:'召喚型'}[a.style]
+  const system=(diagPrefs&&a.power!=='異能力'&&diagPrefs.magicSystem)?diagPrefs.magicSystem:a.power==='異能力'?'異能の型：'+{近接戦闘:'身体強化型',遠距離攻撃:'放出型',支援・治癒:'治癒型',索敵・情報収集:'知覚型',防御・結界:'障壁型',工作・罠:'生成型',交渉・口八丁:'精神干渉型',召喚・式神:'召喚型'}[a.style]
     :SYSTEM_POOL[a.style][systemSeed%3];
   const unique=(a.race==='吸血鬼'||a.race==='怪異'||a.race==='悪魔');
-  const school=unique?'独自（流派なし）'
+  const school=(diagPrefs&&!unique&&a.power!=='異能力'&&diagPrefs.magicSchool)?diagPrefs.magicSchool:unique?'独自（流派なし）'
     :a.power==='異能力'?'―'
     :(systemSeed%12===0)?'ユニーク魔法'
     :(a.org==='研究者・技術者'||a.org==='NOIZ職員')&&(systemSeed%3===0)?'総合魔法'
@@ -338,6 +341,7 @@ function magicAptitude(a){
   const noType=unique||a.power==='異能力'||zoneOther;
   let type=noType?(zoneOther&&!unique&&a.power!=='異能力'?'その他（自由に設定）':'型なし')
     :axis>=0.3?'アジア型':axis<=-0.3?'西洋型':'混合型（東西混交）';
+  if(diagPrefs&&!noType&&diagPrefs.magicType&&diagPrefs.magicType!=='混合型（東西混交）'&&Math.random()<0.65)type=diagPrefs.magicType;
   // あくまで傾向: 約12%で外れ値（出自と逆の型／混交の偏り）
   let outlier=false;
   if(!noType&&Math.random()<0.12){
@@ -466,12 +470,12 @@ let answers={},step=0;
 const app=document.getElementById('app');
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function start(){
-  answers={};step=0;diagMode=false;
+  answers={};step=0;diagMode=false;diagPrefs=null;
   app.innerHTML='<div class="card"><div class="q">作り方を選んでください</div>'+
   '<button class="big" onclick="ask()">質問に答えて作る</button>'+
     '<button class="big" onclick="randomAll()">完全ランダム生成</button>'+
   '<button class="big" onclick="diagStart()">診断で作る</button>'+
-  '<div class="note">診断は性格・行動の質問に答えると、お前の特区と力が分かる。</div>'+
+  '<div class="note">診断は20問。性格・戦い方・見た目・話し方・日常・過去の影まで答えると、そのまま使えるキャラのたたき台が出る。</div>'+
   '<div class="note">生成されるのはたたき台です。名前や細部は自由に変えてください。同じ選択でも二つ名・能力・容姿などは毎回変わります。</div></div>';
 }
 function ask(){
@@ -501,7 +505,7 @@ function weightedPick(k){
   return rnd(D[k]);
 }
 function pick(k,v){answers[k]=v||weightedPick(k);step++;ask()}
-function randomAll(){diagMode=false;for(const k in D)answers[k]=weightedPick(k);result()}
+function randomAll(){diagMode=false;diagPrefs=null;for(const k in D)answers[k]=weightedPick(k);result()}
 function result(){
   const disp={...answers};
   const a=correlate(effective(disp));
@@ -549,7 +553,7 @@ function buildProf(){
 能力の効果：${f.ability.effect}
 魔導適性：${lastMagic.text}
 NOIZレート目安：${lastRate}
-得意分野：${dispVal('style')}
+得意分野：${dispVal('style')}${f.styleDetail?'（'+f.styleDetail+'）':''}
 戦闘スタイル：${d.styleName}
 得意武器・魔導具：${f.weapon}
 性格：${dispVal('pers')}
@@ -576,12 +580,12 @@ ${dispVal('zone')}で活動する${dispVal('org')}。『${f.epithet}』と呼ば
 
 -# Made by RakuRakuHomunculus`;
 }
-function showResult(a,disp){
+function showResult(a,disp,targetId){
   lastA=a;lastDisp=disp||{...a};lastName=genName(a.zone,a.race);lastRate=rate(a);lastCareer=career(a);
   lastFlavor=flavor(a);lastDerive=derive(a);lastTheme=theme(a);lastMagic=magicAptitude(a);
   const f=lastFlavor,d=lastDerive;
   lastProf=buildProf();
-  app.innerHTML=
+  const _html=
   '<div class="pcard"><div class="phead">'+
     '<div class="epithet">『'+esc(f.epithet)+'』</div>'+
     '<div class="pname">'+esc(lastName)+'</div>'+
@@ -590,7 +594,7 @@ function showResult(a,disp){
   '<div class="pbody">'+
     '<div class="sec">基本情報</div><div class="grid">'+
       fieldDisp('race','種族')+fieldDisp('age','年齢層')+fieldDisp('zone','活動拠点')+fieldDisp('org','所属・立場')+field('出身',f.origin)+
-      fieldDisp('pers','性格')+field('趣味',f.hobby)+field('因縁・関係',f.relation)+field('日常の顔',f.daily)+field('一人称・口調',f.speech.first+'／'+f.speech.tone)+field('口癖',f.speech.phrase)+
+      fieldDisp('pers','性格')+(diagMode?field('名前候補',[lastName,genName(a.zone,a.race),genName(a.zone,a.race)].join(' ／ ')):'')+field('趣味',f.hobby)+field('因縁・関係',f.relation)+field('日常の顔',f.daily)+field('一人称・口調',f.speech.first+'／'+f.speech.tone)+field('口癖',f.speech.phrase)+
     '</div>'+
     '<div class="sec">容姿</div><div class="ptext">'+esc(f.look)+'</div>'+
     '<div class="sec">能力</div><div class="ability"><div class="aname">'+esc(f.ability.name)+'</div>'+
@@ -605,9 +609,11 @@ function showResult(a,disp){
   '</div></div>'+
   '<div class="card"><div class="row"><button onclick="copyProf()">コピーする</button>'+
   '<button onclick="copyDiscord()">Discord用テキストをコピー</button>'+
-  '<button onclick="randomAll()">ランダムで作り直す</button>'+
+  (targetId?'<button onclick="diagReroll()">名前・能力名・二つ名を引き直す</button><button onclick="diagStart()">診断をやり直す</button>'
+           :'<button onclick="randomAll()">ランダムで作り直す</button>')+
   '<button onclick="start()">最初から</button></div>'+
   '<div class="note">レートは目安です。危険度・成長性などは選択の組み合わせから算出され、同じ組み合わせでは安定します。二つ名や能力名などの細部は毎回変わります。「その他」の欄に書き込んだ内容は、コピーとDiscord用テキストにそのまま反映されます。</div></div>';
+  if(targetId){document.getElementById(targetId).innerHTML=_html}else{app.innerHTML=_html}
 }
 function copyText(t,msg){
   const done=()=>alert(msg);
@@ -637,7 +643,7 @@ function copyDiscord(){
 **能力の効果**: ${f.ability.effect}
 **魔導適性**: ${lastMagic.text}
 **NOIZレート目安**: ${lastRate}
-**得意分野**: ${dispVal('style')}
+**得意分野**: ${dispVal('style')}${f.styleDetail?'（'+f.styleDetail+'）':''}
 **戦闘スタイル**: ${d.styleName}
 **得意武器・魔導具**: ${f.weapon}
 **性格**: ${dispVal('pers')}
@@ -666,24 +672,24 @@ ${dispVal('zone')}で活動する${dispVal('org')}。『${f.epithet}』と呼ば
 }
 function copyProf(){lastProf=buildProf();copyText(lastProf,'コピーしました')}
 /* ---- 診断モード ---- */
-let diagMode=false,diagStep=0,diagAns=[],diagResultData=null;
-const TRAIT_LABEL={justice:'正義感',freedom:'自由への渇望',knowledge:'知識欲',power:'力への意志',compassion:'他者への思いやり',ambition:'野心',mystery:'未知への惹かれ',nature:'自然との親和',technology:'技術への関心',tradition:'伝統への敬意',wealth:'富と安らぎへの志向',solitude:'孤独を厭わない気質'};
+let diagMode=false,diagStep=0,diagAns=[],diagResultData=null,diagPrefs=null;
+const TRAIT_LABEL={justice:'正義感',freedom:'自由への渇望',knowledge:'知識欲',power:'力への意志',compassion:'他者への思いやり',ambition:'野心',mystery:'未知への惹かれ',nature:'自然との親和',technology:'技術への関心',tradition:'伝統への敬意',wealth:'富と安らぎへの志向',solitude:'孤独を厭わない気質',shadow:'過去の影',bond:'絆への執着',precision:'精密さ',wild:'荒々しさ',elegance:'美意識'};
 const DIAG_QS=[
  ["敵と出会ったら、まずどうする？",[
-  ["正面から立ち向かう",{power:2,justice:1}],["弱点と状況を探る",{knowledge:2}],
-  ["仲間を守る位置に立つ",{compassion:2,justice:1}],["退いて機会を窺う",{freedom:1,solitude:1,knowledge:1}]]],
+  ["正面から立ち向かう",{power:2,justice:1,wild:1}],["弱点と状況を探る",{knowledge:2,precision:1}],
+  ["仲間を守る位置に立つ",{compassion:2,justice:1,bond:1}],["退いて機会を窺う",{freedom:1,solitude:1,knowledge:1}]]],
  ["仲間が倒れたら？",[
-  ["すぐに駆け寄って手当てする",{compassion:2}],["敵を倒してから助ける",{justice:1,power:1}],
-  ["倒れた原因を冷静に分析する",{knowledge:2}],["まず自分が生き残ることを考える",{solitude:2,ambition:1}]]],
+  ["すぐに駆け寄って手当てする",{compassion:2,bond:1}],["敵を倒してから助ける",{justice:1,power:1}],
+  ["倒れた原因を冷静に分析する",{knowledge:2,precision:1}],["まず自分が生き残ることを考える",{solitude:2,ambition:1}]]],
  ["一番欲しいものは？",[
   ["世界の真理と知識",{knowledge:2,mystery:1}],["力と地位",{ambition:2,power:1}],
   ["誰にも縛られない自由",{freedom:2}],["富と穏やかな暮らし",{wealth:2,compassion:1}]]],
  ["休日はどう過ごす？",[
-  ["街を歩いて人と会う",{compassion:1,freedom:1}],["読書や研究に没頭する",{knowledge:2,solitude:1}],
+  ["街を歩いて人と会う",{compassion:1,freedom:1,bond:1}],["読書や研究に没頭する",{knowledge:2,solitude:1}],
   ["自然の中で静かに過ごす",{nature:2,solitude:1}],["鍛錬して腕を磨く",{power:2,tradition:1}]]],
  ["一番許せないことは？",[
-  ["弱い者いじめ",{justice:2,compassion:1}],["信頼を裏切ること",{justice:1,tradition:1}],
-  ["自由を奪われること",{freedom:2}],["無知と非効率",{knowledge:1,technology:1,ambition:1}]]],
+  ["弱い者いじめ",{justice:2,compassion:1}],["信頼を裏切ること",{justice:1,tradition:1,bond:1,shadow:1}],
+  ["自由を奪われること",{freedom:2}],["無知と非効率",{knowledge:1,technology:1,ambition:1,precision:1}]]],
  ["大きな力を手に入れたら？",[
   ["人々を守るために使う",{justice:2,compassion:1}],["真理の探究に使う",{knowledge:2}],
   ["成り上がるために使う",{ambition:2,power:1}],["面白いことに使う",{freedom:2,mystery:1}]]],
@@ -694,61 +700,94 @@ const DIAG_QS=[
   ["由緒ある剣",{power:1,tradition:1}],["知識の詰まった書物",{knowledge:2}],
   ["最新式の魔導具",{technology:2}],["契約書か、お守り",{mystery:2,tradition:1}]]],
  ["人との距離感は？",[
-  ["みんなと賑やかに",{compassion:2}],["信頼できる少数と深く",{justice:1,solitude:1}],
+  ["みんなと賑やかに",{compassion:2,bond:1}],["信頼できる少数と深く",{justice:1,solitude:1,bond:1}],
   ["基本は一人でいる",{solitude:2}],["交渉と駆け引きで渡り合う",{ambition:1,wealth:1,knowledge:1}]]],
+ ["戦うなら、どう勝ちたい？",[
+  ["近づいて一気に押し切る",{power:2,wild:2}],["遠くから正確に射抜く",{precision:2,knowledge:1}],
+  ["守り抜いて相手を疲弊させる",{justice:1,tradition:1,precision:1}],["仕掛けと読みで嵌める",{technology:1,knowledge:2,precision:1}]]],
+ ["見た目で惹かれるのは？",[
+  ["黒と銀、影のある装い",{mystery:2,elegance:1,solitude:1}],["白と金、凛とした装い",{justice:1,elegance:2,tradition:1}],
+  ["実用一辺倒の装備",{technology:2,precision:1}],["自然素材の素朴な装い",{nature:2,compassion:1}]]],
+ ["話し方はどれに近い？",[
+  ["短く、要点だけ",{solitude:1,precision:2}],["勢いよく、声も大きい",{power:1,wild:2,freedom:1}],
+  ["皮肉と含みが多い",{knowledge:1,freedom:1,elegance:1}],["穏やかで、聞き上手",{compassion:2,bond:1}]]],
+ ["日常で一番落ち着くのは？",[
+  ["仕事場・工房",{technology:2,precision:1}],["書斎・図書館",{knowledge:2,solitude:1}],
+  ["人の集まる店",{compassion:1,wealth:1,bond:1}],["一人きりの部屋",{solitude:2,mystery:1}]]],
+ ["過去に影があるとしたら？",[
+  ["失った人がいる",{shadow:2,compassion:1,bond:1}],["裏切られた／裏切った",{shadow:2,ambition:1}],
+  ["交わした契約に縛られている",{shadow:1,mystery:2,tradition:1}],["影はない。前だけ見る",{freedom:1,justice:1,wild:1}]]],
+ ["誰かと組むなら？",[
+  ["師匠・先達に師事する",{tradition:2,knowledge:1}],["幼馴染と背中を預け合う",{bond:2,compassion:1}],
+  ["ライバルと競い合う",{ambition:2,power:1}],["誰とも組まない",{solitude:2,freedom:1}]]],
+ ["力の使い心地として近いのは？",[
+  ["緻密に術式を編む",{precision:2,knowledge:1}],["圧倒的な出力で放つ",{wild:2,power:1}],
+  ["契約や式神に借りる",{mystery:1,tradition:2}],["道具や武器に宿す",{technology:2}]]],
+ ["年齢の感覚は？",[
+  ["若く、勢いで生きる",{power:1,freedom:1,wild:1}],["働き盛り、実績を積む",{wealth:1,ambition:2}],
+  ["落ち着いた年長者",{tradition:2,knowledge:1,precision:1}],["年齢不詳、掴み所がない",{mystery:2,solitude:1,elegance:1}]]],
+ ["惹かれる言葉は？",[
+  ["錆びた歯車",{shadow:1,tradition:1,solitude:1}],["囁く翼",{freedom:2,mystery:1}],
+  ["燃える剣",{power:2,wild:1}],["祈る灯火",{compassion:1,justice:1,elegance:1}]]],
+ ["二つ名が付くなら？",[
+  ["恐れられる名",{mystery:1,power:1,wild:1}],["頼られる名",{compassion:1,justice:1,bond:1}],
+  ["通り名のような名",{freedom:1,ambition:1,elegance:1}],["名乗らない方がいい",{solitude:2,shadow:1}]]],
  ["最後に残したいものは？",[
-  ["守り抜いた日常",{compassion:1,justice:1}],["名声と実績",{ambition:2}],
+  ["守り抜いた日常",{compassion:1,justice:1,bond:1}],["名声と実績",{ambition:2}],
   ["誰も知らなかった発見",{knowledge:2}],["語り継がれる物語と謎",{mystery:2,freedom:1}]]]
 ];
 /* 各値: [基礎値, 特性の重み]。基礎値で人間・一般的な選択を厚く、希少種族・負の要素を薄くする */
 const DIAG_MAP={
- zone:{'華宮府（HP）':[0.6,{justice:.8,tradition:.6,compassion:.4}],'O-L-L':[-0.6,{tradition:1,knowledge:.7}],'BH':[0.6,{technology:1.2,knowledge:.5}],
+ zone:{'華宮府（HP）':[0.6,{justice:.8,tradition:.6,compassion:.4}],'O-L-L':[-0.6,{tradition:1,knowledge:.7}],'BH':[0.2,{technology:1.2,knowledge:.5}],
   'NVS':[-.6,{mystery:.9,solitude:.7}],'TSP':[-1.0,{knowledge:.9,tradition:.7}],'NNG':[-.2,{freedom:1,ambition:.5}],
-  'NPVP':[0.8,{tradition:.9,justice:.6}],'LS':[0.4,{ambition:.9,wealth:.8}],'DD':[0.6,{technology:1,knowledge:.6}],
+  'NPVP':[-0.4,{tradition:.9,justice:.6,elegance:.5}],'LS':[0.4,{ambition:.9,wealth:.8}],'DD':[-1.0,{technology:1,knowledge:.6,precision:.5}],
   'UJ':[-.8,{freedom:.8,solitude:.7}],'SAVE':[0.8,{freedom:.9,wealth:.6}],'W':[-.8,{nature:1.1,solitude:.6}],
   '特区外':[1.0,{compassion:.8,wealth:.5}]},
- org:{'NOIZ職員':[0.2,{justice:1,knowledge:.4}],'エルドレッド魔法学園の生徒':[-0.4,{knowledge:1,tradition:.5}],
-  'アルトリーゼ記念学校の生徒':[2.2,{tradition:.9,justice:.5}],'聖サザンクロス騎士団員':[0,{justice:1.1,tradition:.7}],
-  '魔術協会・陰陽師協会の関係者':[0.2,{tradition:.8,knowledge:.7}],'牙狩り':[-0.8,{power:.9,justice:.6,solitude:.4}],
-  '民間企業・商店の従業員':[2.2,{wealth:.9,compassion:.5}],'裏社会の構成員':[-2.2,{ambition:1,freedom:.6}],
-  '無所属のフリーランス':[0,{freedom:1,solitude:.5}],'研究者・技術者':[-0.8,{knowledge:1.1,technology:.7}],
-  '一般家庭の子・一般住民':[0.8,{compassion:.9,wealth:.4}]},
- race:{'人間':[4.2,{compassion:.3,justice:.2}],'吸血鬼':[-0.2,{mystery:.9,solitude:.8}],'獣人':[0.8,{nature:1,power:.5}],
-  'エルフ':[-2.2,{nature:1.1,knowledge:.7}],'ドワーフ':[-0.2,{technology:.9,tradition:.8}],'怪異':[0.2,{mystery:1.2}],
-  '龍人':[-2.2,{ambition:.9,power:.9}],'悪魔':[-0.6,{ambition:1,mystery:.7}]},
- power:{'魔法（術式）':[0.2,{knowledge:.9,tradition:.4}],'呪術':[0.8,{tradition:.8,mystery:.7}],
-  '異能力':[0.6,{freedom:.8,power:.4}],'魔導具の使い手':[1.4,{technology:1.2}],'無能力（一般人）':[0,{compassion:.8,wealth:.4}]},
- attr:{'火':[.4,{power:.9,ambition:.3}],'水':[.2,{compassion:.8,nature:.4}],'風':[.4,{freedom:1}],
-  '土':[.4,{tradition:.7,justice:.4}],'雷':[0,{power:.7,knowledge:.5}],'氷':[-.2,{solitude:.9,knowledge:.3}],
-  '光':[0,{justice:1,compassion:.4}],'闇':[.4,{mystery:1,solitude:.3}],'霊':[.2,{mystery:.8,tradition:.5}],
-  '熱':[-.4,{ambition:.8,power:.5}],'肉':[-.4,{power:.9,nature:.4}],'音':[-.6,{compassion:.6,freedom:.6}],'無':[-.2,{knowledge:.4,solitude:.4}]},
- style:{'近接戦闘':[.8,{power:1.1}],'遠距離攻撃':[.4,{power:.7,knowledge:.4}],'支援・治癒':[.2,{compassion:1.2}],
-  '索敵・情報収集':[.2,{knowledge:1.1}],'防御・結界':[.2,{justice:.7,tradition:.5}],'召喚・式神':[-.2,{mystery:.8,tradition:.6}],
-  '工作・罠':[-.4,{technology:.9,knowledge:.5}],'交渉・口八丁':[-.4,{wealth:.7,ambition:.5,compassion:.3}]},
- pers:{'冷静沈着':[-0.2,{knowledge:.8,solitude:.3}],'熱血漢':[0.2,{power:.8,justice:.5}],'マイペース':[1.2,{freedom:.8}],
-  '皮肉屋':[0.8,{knowledge:.6,solitude:.4}],'面倒見がいい':[0,{compassion:1.1}],'臆病だが芯は強い':[1.0,{compassion:.5,justice:.5}],
-  '好奇心旺盛':[-0.2,{knowledge:.7,mystery:.6}],'無口で職人気質':[1.0,{technology:.7,solitude:.6}],
-  '飄々として掴み所がない':[0.6,{freedom:.7,mystery:.5}],'頑固一徹':[0.8,{tradition:.9,justice:.4}],
-  '残虐':[-3.4,{power:.8,ambition:.6}],'狡猾':[-3.2,{ambition:.9,knowledge:.5}],
-  '自己中心的':[-3.2,{ambition:.8,solitude:.5}],'執念深い':[-3.2,{ambition:.7,mystery:.4}]},
- goal:{'家族や仲間を守ること':[0,{compassion:1.1,justice:.4}],'自分の出自を知ること':[1.2,{mystery:.8,knowledge:.4}],
+ org:{'NOIZ職員':[0.2,{justice:1,knowledge:.4,precision:.4}],'エルドレッド魔法学園の生徒':[-0.4,{knowledge:1,tradition:.5}],
+  'アルトリーゼ記念学校の生徒':[1.0,{tradition:.9,justice:.5}],'聖サザンクロス騎士団員':[0,{justice:1.1,tradition:.7,elegance:.3}],
+  '魔術協会・陰陽師協会の関係者':[0.2,{tradition:.8,knowledge:.7}],'牙狩り':[-0.8,{power:.9,justice:.6,solitude:.4,wild:.4}],
+  '民間企業・商店の従業員':[1.2,{wealth:.9,compassion:.5}],'裏社会の構成員':[-2.2,{ambition:1,freedom:.6,shadow:.5}],
+  '無所属のフリーランス':[0,{freedom:1,solitude:.5}],'研究者・技術者':[-0.8,{knowledge:1.1,technology:.7,precision:.5}],
+  '一般家庭の子・一般住民':[0.8,{compassion:.9,wealth:.4,bond:.4}]},
+ race:{'人間':[4.4,{compassion:.3,justice:.2}],'吸血鬼':[-1.2,{mystery:.9,solitude:.8,elegance:.5,shadow:.4}],'獣人':[0.2,{nature:1,power:.5,wild:.5}],
+  'エルフ':[-1.0,{nature:1.1,knowledge:.7,elegance:.6}],'ドワーフ':[-0.6,{technology:.9,tradition:.8,precision:.5}],'怪異':[0.2,{mystery:1.2,shadow:.4}],
+  '龍人':[-2.4,{ambition:.9,power:.9,wild:.5}],'悪魔':[-0.6,{ambition:1,mystery:.7,elegance:.4}]},
+ power:{'魔法（術式）':[0.2,{knowledge:.9,tradition:.4,precision:.6}],'呪術':[0.8,{tradition:.8,mystery:.7,shadow:.3}],
+  '異能力':[0.6,{freedom:.8,power:.4,wild:.5}],'魔導具の使い手':[1.4,{technology:1.2}],'無能力（一般人）':[0,{compassion:.8,wealth:.4,bond:.3}]},
+ attr:{'火':[.4,{power:.9,ambition:.3,wild:.5}],'水':[.2,{compassion:.8,nature:.4}],'風':[.4,{freedom:1}],
+  '土':[.4,{tradition:.7,justice:.4}],'雷':[0,{power:.7,knowledge:.5,precision:.3}],'氷':[-.2,{solitude:.9,knowledge:.3,elegance:.4}],
+  '光':[0,{justice:1,compassion:.4}],'闇':[.4,{mystery:1,solitude:.3,shadow:.4}],'霊':[.2,{mystery:.8,tradition:.5,shadow:.3}],
+  '熱':[-.4,{ambition:.8,power:.5,wild:.4}],'肉':[-.4,{power:.9,nature:.4,wild:.4}],'音':[-.6,{compassion:.6,freedom:.6,elegance:.4}],'無':[-.2,{knowledge:.4,solitude:.4,precision:.3}]},
+ style:{'近接戦闘':[.8,{power:1.1,wild:.6}],'遠距離攻撃':[.4,{power:.7,knowledge:.4,precision:.8}],'支援・治癒':[.2,{compassion:1.2,bond:.5}],
+  '索敵・情報収集':[.2,{knowledge:1.1,precision:.5}],'防御・結界':[.2,{justice:.7,tradition:.5,precision:.4}],'召喚・式神':[-.2,{mystery:.8,tradition:.6}],
+  '工作・罠':[-.4,{technology:.9,knowledge:.5,precision:.6}],'交渉・口八丁':[-.4,{wealth:.7,ambition:.5,compassion:.3,elegance:.3}]},
+ pers:{'冷静沈着':[-0.2,{knowledge:.8,solitude:.3,precision:.6}],'熱血漢':[0.2,{power:.8,justice:.5,wild:.6}],'マイペース':[1.2,{freedom:.8}],
+  '皮肉屋':[0.8,{knowledge:.6,solitude:.4,elegance:.4}],'面倒見がいい':[0,{compassion:1.1,bond:.6}],'臆病だが芯は強い':[1.0,{compassion:.5,justice:.5,shadow:.3}],
+  '好奇心旺盛':[-0.2,{knowledge:.7,mystery:.6}],'無口で職人気質':[1.0,{technology:.7,solitude:.6,precision:.5}],
+  '飄々として掴み所がない':[0.6,{freedom:.7,mystery:.5,elegance:.3}],'頑固一徹':[0.8,{tradition:.9,justice:.4}],
+  '残虐':[-3.4,{power:.8,ambition:.6,wild:.6}],'狡猾':[-3.2,{ambition:.9,knowledge:.5}],
+  '自己中心的':[-3.2,{ambition:.8,solitude:.5}],'執念深い':[-3.2,{ambition:.7,mystery:.4,shadow:.6,bond:.4}]},
+ goal:{'家族や仲間を守ること':[-1.0,{compassion:1.1,justice:.4,bond:.7}],'自分の出自を知ること':[0.0,{mystery:.8,knowledge:.4,shadow:.5}],
   '出世して認められること':[0.8,{ambition:1}],'平穏な日常を取り戻すこと':[2.2,{compassion:.7,wealth:.4}],
-  '強くなって過去に決着をつけること':[0.6,{power:1}],'お金を稼いで自由になること':[1.8,{wealth:.9,freedom:.5}],
+  '強くなって過去に決着をつけること':[0.6,{power:1,shadow:.7}],'お金を稼いで自由になること':[1.8,{wealth:.9,freedom:.5}],
   '世界の真実に触れること':[-1.6,{knowledge:1.1,mystery:.4}],
-  '快楽のみを追うこと':[-3.6,{freedom:.9}],'復讐を果たすこと':[-3.6,{power:.7,ambition:.5}],
-  '支配と征服':[-3.8,{ambition:1.2}],'破壊衝動のままに壊すこと':[-3.8,{power:1}],
-  '不老不死を探求すること':[-3.4,{knowledge:.8,mystery:.6}],'他人を実験台にすること':[-3.8,{knowledge:.8,ambition:.5}],
-  '大切な人を取り戻すこと':[1.8,{compassion:1}],'契約や呪いから解放されること':[-0.4,{freedom:.9,mystery:.4}],
-  '師匠や先達を超えること':[0.8,{tradition:.7,power:.5}],'家名を継ぐか、捨てるかの決着をつけること':[1.8,{tradition:1}]},
- weak:{'魔力の消費が激しく、長く戦えない':[.6,{power:.6}],'能力の発動に条件や準備が必要':[.6,{knowledge:.6,tradition:.4}],
+  '快楽のみを追うこと':[-3.6,{freedom:.9,wild:.5}],'復讐を果たすこと':[-3.6,{power:.7,ambition:.5,shadow:1}],
+  '支配と征服':[-3.8,{ambition:1.2}],'破壊衝動のままに壊すこと':[-3.8,{power:1,wild:.8}],
+  '不老不死を探求すること':[-3.4,{knowledge:.8,mystery:.6,shadow:.4}],'他人を実験台にすること':[-3.8,{knowledge:.8,ambition:.5}],
+  '大切な人を取り戻すこと':[0.0,{compassion:.7,bond:.5,shadow:.4}],'契約や呪いから解放されること':[-0.4,{freedom:.9,mystery:.4,shadow:.8}],
+  '師匠や先達を超えること':[0.8,{tradition:.7,power:.5}],'家名を継ぐか、捨てるかの決着をつけること':[0.4,{tradition:1,shadow:.3}]},
+ weak:{'魔力の消費が激しく、長く戦えない':[.6,{power:.6,wild:.5}],'能力の発動に条件や準備が必要':[.6,{knowledge:.6,tradition:.4,precision:.5}],
   '特定の物質・環境で能力が弱まる':[.4,{nature:.5}],'体が弱く、無理をすると倒れる':[.4,{compassion:.5}],
-  '過去の事件がトラウマになっている':[.6,{mystery:.5,compassion:.3}],'金銭感覚がなく、常に金欠':[.2,{wealth:.7,freedom:.3}],
-  '人付き合いが苦手で、誤解されやすい':[.4,{solitude:.9}],'能力を使うたびに何かを失う':[.4,{mystery:.7}],
-  '衝動を抑えられず、つい手を出してしまう':[-2.8,{power:.8}],'他人の痛みに鈍感で、平気で切り捨てる':[-3,{ambition:.7,solitude:.4}],
-  '執着が強く、裏切りを絶対に許さない':[-2.8,{tradition:.6,justice:.4}],'快楽や刺激に弱く、我慢が利かない':[-2.8,{freedom:.8}],
-  '契約や縛りで行動が制限されている':[.4,{mystery:.6,tradition:.4}],'力が暴走しやすく、制御に神経を使う':[.4,{power:.8}],
-  '使うたびに寿命や記憶を少しずつ削る':[.2,{knowledge:.6,mystery:.4}],'組織に弱みを握られている':[.2,{ambition:.5,wealth:.3}],
-  '力の体質のせいで日常生活に支障が出る':[.4,{compassion:.4,nature:.3}]}
+  '過去の事件がトラウマになっている':[.6,{mystery:.5,compassion:.3,shadow:1}],'金銭感覚がなく、常に金欠':[.2,{wealth:.7,freedom:.3}],
+  '人付き合いが苦手で、誤解されやすい':[.4,{solitude:.9}],'能力を使うたびに何かを失う':[.4,{mystery:.7,shadow:.6}],
+  '衝動を抑えられず、つい手を出してしまう':[-2.8,{power:.8,wild:.8}],'他人の痛みに鈍感で、平気で切り捨てる':[-3,{ambition:.7,solitude:.4}],
+  '執着が強く、裏切りを絶対に許さない':[-2.8,{tradition:.6,justice:.4,bond:.8,shadow:.6}],'快楽や刺激に弱く、我慢が利かない':[-2.8,{freedom:.8,wild:.5}],
+  '契約や縛りで行動が制限されている':[.4,{mystery:.6,tradition:.4,shadow:.7}],'力が暴走しやすく、制御に神経を使う':[.4,{power:.8,wild:.8}],
+  '使うたびに寿命や記憶を少しずつ削る':[.2,{knowledge:.6,mystery:.4,shadow:.5}],'組織に弱みを握られている':[.2,{ambition:.5,wealth:.3,shadow:.5}],
+  '力の体質のせいで日常生活に支障が出る':[.4,{compassion:.4,nature:.3}]},
+ age:{'10代前半':[-2.0,{freedom:.6,compassion:.3}],'10代後半':[0.6,{freedom:.7,power:.4,wild:.4}],
+  '20代':[2.2,{ambition:.6,wealth:.4}],'30代':[1.0,{tradition:.5,precision:.5,wealth:.3}],
+  '40代以上':[-2.0,{tradition:.9,knowledge:.5}],'年齢不詳':[-2.6,{mystery:1,solitude:.5,elegance:.4}]}
 };
 function diagTraits(ans){
   const t={};for(const k in TRAIT_LABEL)t[k]=0;
@@ -762,9 +801,9 @@ function diagJudge(ans){
     let best=null,bestScore=-1e9,bestTrait=null;
     for(const v in DIAG_MAP[cat]){
       const [base,w]=DIAG_MAP[cat][v];let sc=base,topT=null,topC=-1;
-      for(const k in w){const c=t[k]*w[k];sc+=c;if(c>topC){topC=c;topT=k}}
+      for(const k in w){const c=t[k]*w[k]*0.5;sc+=c;if(c>topC){topC=c;topT=k}}
       let h=0;const s=seed+cat+v;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;
-      sc+=(h%100)/100*0.35; /* 同点付近の決定的な揺らぎ */
+      sc+=(h%100)/100*0.35;
       if(sc>bestScore){bestScore=sc;best=v;bestTrait=topT}
     }
     out[cat]=best;
@@ -772,14 +811,39 @@ function diagJudge(ans){
   }
   return {values:out,reasons,traits:t};
 }
-function diagComplete(values){
-  const a={...values};
-  if(a.org.includes('生徒'))a.age=Math.random()<0.75?'10代後半':'10代前半';
-  else if(a.org==='NOIZ職員'||a.org.includes('騎士団'))a.age=rnd(['20代','20代','30代']);
-  else a.age=wpick([['10代後半',.28],['20代',.38],['30代',.18],['40代以上',.08],['年齢不詳',.08]]);
-  return correlate(effective({...a}));
+/* 診断の答えから導く細部（決定的） */
+function diagDerivePrefs(t,a){
+  const top=(pairs)=>pairs.slice().sort((x,y)=>y[1]-x[1])[0][0];
+  const battleDir=t.wild>=t.precision+2?'圧倒・制圧寄り':t.precision>=t.wild+2?'精密・読み寄り':'状況対応型';
+  const styleDetail={
+   '近接戦闘':t.precision>t.wild?'剣術・体術の型を極める近接':'打撃と突進で押し切る近接',
+   '遠距離攻撃':t.precision>t.wild?'一点狙撃特化':'弾幕と制圧射撃',
+   '支援・治癒':t.bond>t.knowledge?'身内を優先して守る治癒':'戦場全体を診る医療支援',
+   '索敵・情報収集':t.technology>t.mystery?'機器と記録による情報戦':'気配と直感による探知',
+   '防御・結界':t.precision>t.tradition?'緻密な結界構築':'古式の守護結界',
+   '召喚・式神':t.bond>t.mystery?'眷属との絆で戦う召喚':'契約と代償で縛る召喚',
+   '工作・罠':t.technology>t.knowledge?'魔導具工作と仕掛け':'地形と心理を読む罠',
+   '交渉・口八丁':t.elegance>t.wealth?'礼儀と含みで場を制する交渉':'損得と情報で渡り合う交渉'}[a.style];
+  const epi=top([['通り名型（X・ザ・Y）',t.freedom+t.ambition+t.elegance],['恐れられる異名型',t.mystery+t.wild+t.shadow],['頼られる称号型',t.compassion+t.justice+t.bond]]);
+  const abilityDir=top([['漢字熟語＋カタカナ読み型',t.tradition+t.elegance],['カタカナ名型',t.technology+t.freedom],['漢字熟語型',t.precision+t.knowledge],['『○○の○○』型',t.mystery+t.nature]]);
+  const themeCat=top([['破壊',t.wild+t.power],['救済',t.compassion+t.justice],['支配',t.ambition],['自由',t.freedom],['停滞',t.shadow+t.solitude],['成長',t.knowledge+t.bond]]);
+  const speechPick=top([['short',t.solitude+t.precision],['loud',t.wild+t.power],['irony',t.knowledge+t.elegance],['calm',t.compassion+t.bond]]);
+  const speechMap={short:['私','短く要点だけを話し、沈黙も武器にする'],loud:['俺','勢いよく、声も大きい'],irony:['私','皮肉と含みが多く、本音は裏に隠す'],calm:['私','穏やかで聞き上手、距離の詰め方が自然']};
+  const relationType=top([['師弟',t.tradition+t.knowledge],['幼馴染・相棒',t.bond+t.comp],['ライバル・因縁',t.ambition+t.shadow],['孤独・一匹狼',t.solitude+t.freedom]]);
+  const relationText={'師弟':'師匠・先達に師事し、恩義と反発の両方を抱えている','幼馴染・相棒':'幼馴染／相棒がいて、互いの弱みを知り尽くしている','ライバル・因縁':'ライバルであり因縁の相手がおり、再会のたびに決着を迫られる','孤独・一匹狼':'基本は一人で動き、深く踏み込ませない相手ばかり増えていく'}[relationType];
+  const dailyFace=top([['仕事場・工房の顔',t.technology+t.precision],['書斎・図書館の顔',t.knowledge+t.solitude],['街の常連の顔',t.compassion+t.wealth+t.bond],['一人の部屋の顔',t.solitude+t.mystery]]);
+  const dailyText={'仕事場・工房の顔':'日常は仕事場や工房に入り浸り、手を動かしていると落ち着く','書斎・図書館の顔':'日常は書斎や図書館で過ごし、静かな場所を自分の居場所にしている','街の常連の顔':'行きつけの店があり、常連たちとは日常の顔で付き合う','一人の部屋の顔':'家では一人で過ごす時間が長く、部屋がそのまま内面を映している'}[dailyFace];
+  const magicSystem=top([['強化系',t.wild+t.power],['放出系',t.power+t.freedom],['操作系',t.precision+t.bond],['具現化系',t.technology+t.precision],['変化系',t.elegance+t.nature],['特質系',t.mystery+t.shadow]]);
+  const magicSchool=a.zone.includes('華宮府')||a.zone==='特区外'?'日本魔法':a.zone==='O-L-L'?'現代英国魔法':a.zone==='NPVP'||a.zone==='DD'?'西欧魔法':a.zone==='LS'||a.zone==='SAVE'?'中国魔法':a.zone==='NVS'||a.zone==='TSP'?'ロシア魔法':(t.technology>t.tradition?'総合魔法':null);
+  const magicType=t.precision+t.tradition>=t.wild+t.freedom+2?'アジア型':t.wild+t.power>=t.precision+t.tradition+2?'西洋型':'混合型（東西混交）';
+  return {battleDir,styleDetail,epithetDir:epi,abilityDir,themeCat,firstPerson:speechMap[speechPick][0],tone:speechMap[speechPick][1],
+    relationType,relationText,dailyFace,dailyText,magicSystem,magicSchool,magicType,
+    magicTendency:'系統は'+magicSystem+'寄り、型は'+magicType+'寄り'+(magicSchool?'、流派は'+magicSchool:'')};
 }
-function diagStart(){diagStep=0;diagAns=[];diagAsk()}
+function diagComplete(values){
+  return correlate(effective({...values}));
+}
+function diagStart(){diagStep=0;diagAns=[];diagPrefs=null;diagAsk()}
 function diagAsk(){
   if(diagStep>=DIAG_QS.length)return diagShowResult();
   const [q,choices]=DIAG_QS[diagStep];
@@ -791,33 +855,56 @@ function diagAsk(){
 }
 function diagPick(i){diagAns[diagStep]=i;diagStep++;diagAsk()}
 function diagBack(){if(diagStep>0){diagStep--;diagAsk()}}
-const DIAG_FIELDS=[['zone','お前の特区'],['org','所属・立場'],['race','種族'],['power','力の種類'],['attr','属性'],['style','得意分野'],['pers','性格'],['goal','目的・動機'],['weak','弱点・代償'],['age','年齢層']];
+const DIAG_FIELDS=[['zone','お前の特区'],['org','所属・立場'],['race','種族'],['age','年齢層'],['power','力の種類'],['attr','属性'],['style','得意分野'],['pers','性格'],['goal','目的・動機'],['weak','弱点・代償']];
 function diagShowResult(){
   const j=diagJudge(diagAns);
   const a=diagComplete(j.values);
-  diagResultData={a,reasons:j.reasons};
+  diagResultData={a,reasons:j.reasons,traits:j.traits};
+  diagPrefs=diagDerivePrefs(j.traits,a);
+  diagRender();
+}
+function diagRender(){
+  const {a,reasons}=diagResultData;
   const cards=DIAG_FIELDS.map(([k,label],i)=>{
     const desc=(DESC[k]&&DESC[k][a[k]])?DESC[k][a[k]]:'';
-    const reason=k==='age'?'診断では決まらないため補完（下で変更可）':j.reasons[k];
     const opts=D[k].filter(v=>!(k==='age'&&v==='0〜10歳')).map(v=>'<option value="'+esc(v)+'"'+(v===a[k]?' selected':'')+'>'+esc(v)+'</option>').join('');
-    return '<div class="tarot" style="animation-delay:'+(i*0.12)+'s"><div class="tarot-in">'+
+    return '<div class="tarot" style="animation-delay:'+(i*0.1)+'s"><div class="tarot-in">'+
      '<div class="tarot-k">'+esc(label)+'</div><div class="tarot-v">'+esc(a[k])+'</div>'+
      (desc?'<div class="tarot-d">'+esc(desc)+'</div>':'')+
-     '<div class="tarot-r">'+esc(reason)+'</div>'+
+     '<div class="tarot-r">'+esc(reasons[k]||'')+'</div>'+
      '<select class="diag-sel" onchange="diagChange(\''+k+'\',this.value)">'+opts+'</select></div></div>';
   }).join('');
+  const extra=[['戦闘スタイルの方向',diagPrefs.battleDir],['得意分野の細分',diagPrefs.styleDetail],
+   ['二つ名の方向性',diagPrefs.epithetDir],['能力名の方向性',diagPrefs.abilityDir],
+   ['テーマの方向性','『装飾語＋名詞』（'+diagPrefs.themeCat+'）'],['一人称・口調',diagPrefs.firstPerson+'／'+diagPrefs.tone],
+   ['因縁・関係の型',diagPrefs.relationType],['日常の顔',diagPrefs.dailyFace],['魔導適性の傾向',diagPrefs.magicTendency]]
+   .map(([k,v],i)=>'<div class="tarot" style="animation-delay:'+((DIAG_FIELDS.length+i)*0.1)+'s"><div class="tarot-in"><div class="tarot-k">'+esc(k)+'</div><div class="tarot-v" style="font-size:17px">'+esc(v)+'</div><div class="tarot-r">診断の答えの組み合わせから算出</div></div></div>').join('');
   app.innerHTML='<div class="card"><div class="q">診断結果</div>'+
-   '<div class="ptext">カードは示した。お前の特区は<b style="color:#39ff6a">'+esc(a.zone)+'</b>、力は<b style="color:#39ff6a">'+esc(a.power)+'</b>（属性：'+esc(a.attr)+'）。各項目は下の選択で選び直せる。</div>'+
-   '<div class="tarots">'+cards+'</div>'+
-   '<button class="big" onclick="diagGenerate()">この診断で生成する</button>'+
+   '<div class="ptext">カードは示した。お前の特区は<b style="color:#39ff6a">'+esc(a.zone)+'</b>、力は<b style="color:#39ff6a">'+esc(a.power)+'</b>（属性：'+esc(a.attr)+'）。下に、そのまま使えるキャラのたたき台まで出した。各項目は選択で選び直せて、選び直すと下のプロフィールも作り直される。</div>'+
+   '<div class="tarots">'+cards+extra+'</div>'+
    '<div class="row"><button onclick="diagStart()">診断をやり直す</button>'+
-   '<button onclick="step=0;answers={};ask()">質問方式で作り直す</button>'+
-   '<button onclick="start()">最初から</button></div></div>';
+   '<button onclick="diagPrefs=null;step=0;answers={};ask()">質問方式で作り直す</button>'+
+   '<button onclick="start()">最初から</button></div></div>'+
+   '<div id="diagGen"></div>';
+  diagGenerateInline();
 }
-function diagChange(k,v){if(diagResultData)diagResultData.a[k]=v}
-function diagGenerate(){
+function diagChange(k,v){
   if(!diagResultData)return;
-  answers={...diagResultData.a};diagMode=true;result();
+  diagResultData.a[k]=v;
+  diagResultData.a=diagComplete(diagResultData.a);
+  diagPrefs=diagDerivePrefs(diagResultData.traits,diagResultData.a);
+  diagRender();
 }
+function diagGenerateInline(){
+  if(!diagResultData)return;
+  answers={...diagResultData.a};diagMode=true;
+  const disp={...answers};
+  const a=correlate(effective(disp));
+  if(a.race==='吸血鬼')disp.org=a.org;
+  if(disp.zone!=='その他'&&(a.org.includes('エルドレッド')||a.org.includes('アルトリーゼ')||a.org.includes('騎士団')))disp.zone=a.zone;
+  showResult(a,disp,'diagGen');
+}
+function diagReroll(){diagGenerateInline()}
+function diagGenerate(){diagGenerateInline()}
 start();
-</script></body></html>
+</script><p style="text-align:center;margin:18px 0 6px"><a href="tools.html" style="color:#39ff6a;font-size:13px">← ツール一覧へ</a></p></body></html>
