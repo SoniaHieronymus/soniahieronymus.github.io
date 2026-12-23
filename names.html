@@ -21,23 +21,91 @@ a.more{color:#39ff6a;font-size:13px}
 .note{font-size:12px;color:#6fc98a;line-height:1.7;margin-top:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
 .badge{display:inline-block;border:1px solid #39ff6a;color:#39ff6a;font-size:12px;padding:2px 8px;margin:2px 4px 2px 0;font-family:"DotGothic16",sans-serif}
-</style></head><body><div class="wrap"><h1>能力名・二つ名ジェネレータ</h1><p class="sub">属性と系統を選ぶか、ランダムで。候補を複数出すので、気に入ったものをコピーして使ってください。</p><div class="row"><select id="attr"><option value="">属性ランダム</option></select><select id="sys"><option value="">系統ランダム</option></select></div>
+</style></head><body><div class="wrap"><h1>能力名・二つ名ジェネレータ</h1><p class="sub">力の種類を選ぶか、ランダムで。魔術は属性と系統、異能は効果を表す名前、呪術は術式名として切り分けて出します。候補を複数出すので、気に入ったものをコピーして使ってください。</p><div class="row"><select id="kind"><option value="">力の種類ランダム</option><option value="魔術">魔術</option><option value="異能">異能</option><option value="呪術">呪術（術式）</option></select><select id="attr"><option value="">属性ランダム（魔術のみ）</option></select><select id="sys"><option value="">系統ランダム（魔術のみ）</option></select></div><p class="note" id="kindNote"></p>
 <p><button id="gen">候補を出す</button></p><div id="out"></div><p class="note"><a class="more" href="tools.html">← ツール一覧へ</a></p></div><script>const ATTRS={火:['灼熱','炎獄','紅蓮','業火'],水:['深淵','蒼流','霧氷','潮騒'],風:['疾風','旋風','天翔','颪'],土:['大地','岩盤','塵埃','地脈'],雷:['雷霆','紫電','霹靂','電光'],氷:['凍結','霜華','氷獄','雪崩'],光:['閃光','聖輝','曙光','白昼'],闇:['暗黒','宵闇','影縫','冥府'],霊:['幽玄','魂魄','霊廟','冥途'],熱:['灼熱','熱波','陽炎','熔解'],肉:['血肉','筋骨','獣身','再生'],音:['音叉','共鳴','旋律','轟音'],無:['虚無','無貌','空蝉','零式']};
 const NOUNS={放出系:['砲','弾','槍','波動','閃'],強化系:['拳','脚','鎧','剛体','爪'],変化系:['変転','転化','錬成','変貌'],操作系:['操糸','傀儡','支配','誘導'],具現化系:['剣','盾','城','扉','獣'],特質系:['眼','心','夢','鏡','鍵']};
 const KATA={火:'バーニング',水:'アビス',風:'テンペスト',土:'グランド',雷:'サンダー',氷:'フローズン',光:'シャイニング',闇:'ダークネス',霊:'スピリット',熱:'ヒート',肉:'ビースト',音:'レゾナンス',無:'ヴォイド'};
 const KATA2=['フィスト','ブレード','ハート','アイ','ウィング','クロウ','ソング','ゲート','ミラー','チェーン'];
+/* 異能: 効果そのものを表す名前。属性は無、系統なし。魔術の用語では説明しない */
+const INOU=[
+['逆刻環','リバース・クロック','自身の肉体を数秒前の状態に戻す'],
+['心音読','ハートビート・リーダー','他者の心拍の乱れから嘘や動揺を読み取る'],
+['重力偏向','グラビティ・シフト','触れた物の重さの向きを一時的に変える'],
+['痛覚転写','ペイン・トランスファー','自身の痛みを、触れた相手へそのまま移す'],
+['記憶残響','メモリー・エコー','物に残った直前の出来事の残響を感じ取る'],
+['筋力倍化','ダブル・マッスル','短時間だけ筋力を数倍に跳ね上げる'],
+['視線固定','ロックオン・ゲイズ','見据えた相手の動きを一瞬だけ鈍らせる'],
+['体温操作','サーモ・コントロール','自身の体温を自在に上げ下げする'],
+['声色模倣','ボイス・ミミック','一度聞いた声をそっくりに真似る'],
+['確率偏り','ラッキー・バイアス','小さな偶然が自分に有利な側へ偏る'],
+['傷口縫合','セルフ・ステッチ','自身の傷を意識だけで閉じていく'],
+['平衡感覚','パーフェクト・バランス','どんな足場でも決して倒れない'],
+['高速思考','オーバークロック','思考速度だけを数倍に加速させる'],
+['気配消去','ノー・プレゼンス','自分の気配と足音を周囲から消す'],
+['触覚拡張','タッチ・センサー','触れた物の内部のひびや空洞を感じ取る'],
+['睡眠圧縮','ショート・スリーパー','数分の眠りで一晩分の休息を得る'],
+['方向感覚','コンパス・センス','一度通った道を決して忘れない'],
+['反射神経','クイック・リフレックス','攻撃を見てから避けるまでの間が極端に短い'],
+['代謝加速','メタボリズム・ブースト','食事と休息で傷の治りを早める'],
+['感情共鳴','エンパシー・リンク','近くの人の感情の波をそのまま感じ取る'],
+['骨格変形','ボーン・モーフ','関節の可動域を常人の限界まで広げる'],
+['残像歩行','アフターイメージ・ステップ','一瞬の残像を残して位置をずらす'],
+['言語理解','ユニバーサル・イヤー','知らない言語の意味の大筋を掴める'],
+['疲労移譲','ファティーグ・ギフト','自分の疲労を眠っている物へ押し付ける'],
+['集中持続','ディープ・フォーカス','一度集中すると周囲の音が遠のく'],
+['味覚分析','テイスト・アナライザー','口にした物の成分や毒を味で見分ける'],
+['皮膚硬化','アーマー・スキン','皮膚を短時間だけ硬くして刃を通しにくくする'],
+['予感的中','バッド・フィーリング','危険が迫ると具体性のない嫌な予感が当たる']];
+/* 呪術: 術式名として生成。属性・系統は出さない */
+const JUJUTSU=[
+['血','ブラッド','自身の血を操り、刃や糸のように形作る'],
+['影','シャドウ','影を媒介に相手の足元を縛る'],
+['骨','ボーン','骨を硬化・伸長させて武器にする'],
+['糸','スレッド','呪力を糸状に編んで絡め取る'],
+['鏡','ミラー','鏡面に映った像へ干渉する'],
+['夢','ドリーム','眠りと夢の境目に触れる'],
+['釘','ネイル','打ち込んだ釘を起点に呪いを流し込む'],
+['鈴','ベル','鈴の音で呪霊の注意を引きつける'],
+['札','タリスマン','札に込めた呪いを貼り付けて発動する'],
+['髪','ヘア','髪を伸ばして絡め、締め上げる'],
+['声','ボイス','声に呪いを乗せて相手を縛る'],
+['眼','アイ','視線の先に呪いの印を刻む'],
+['墓','グレイヴ','土と死の気配を呼び寄せる'],
+['蟲','インセクト','小さな呪いの蟲を操る'],
+['鎖','チェーン','呪力の鎖で相手を拘束する'],
+['傘','アンブレラ','開いた傘の内側を結界のように使う'],
+['人形','ドール','人形を依り代に呪いを肩代わりさせる'],
+['文字','スクリプト','書いた文字そのものに呪いを宿す']];
+const JUJUTSU_FORM=['操術','縛術','還術','喚術','封術','廻術'];
 const EPITHET_A=['燃える','凍てついた','囁く','錆びた','眠らない','笑う','泣く','踊る','沈黙する','彷徨う'];
 const EPITHET_B=['紅蓮','深淵','歯車','王冠','祈り','獣','影','星屑','墓守','旅人'];
-const attrEl=document.getElementById('attr'),sysEl=document.getElementById('sys');
+const kindEl=document.getElementById('kind'),attrEl=document.getElementById('attr'),sysEl=document.getElementById('sys'),noteEl=document.getElementById('kindNote');
 Object.keys(ATTRS).forEach(a=>attrEl.add(new Option(a+'属性',a)));
 Object.keys(NOUNS).forEach(s=>sysEl.add(new Option(s,s)));
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function gen(){const attr=attrEl.value||rnd(Object.keys(ATTRS)),sys=sysEl.value||rnd(Object.keys(NOUNS));
-const abilities=[];for(let i=0;i<6;i++){const k=rnd(ATTRS[attr])+rnd(NOUNS[sys]);
-abilities.push(i%2? '『'+rnd(KATA2)+'・オブ・'+KATA[attr]+'』' : '『'+k+'（'+KATA[attr]+'・'+rnd(KATA2)+'）』')}
-const epithets=[];for(let i=0;i<6;i++){epithets.push(i%3===2? '○○・ザ・'+rnd(['ファントム','ガーデナー','バーニングフィスト','オルカ','スラッシュエッジ','アラライラオ']) : '『'+rnd(EPITHET_A)+rnd(EPITHET_B)+'』')}
-const item=(label,arr)=>'<div class="card"><div class="t">'+label+'</div>'+arr.map(x=>'<div class="x">'+esc(x)+' <button class="chip" onclick="copyText(this)" data-v="'+esc(x)+'">コピー</button></div>').join('')+'</div>';
-document.getElementById('out').innerHTML='<p><span class="badge">'+attr+'属性</span><span class="badge">'+sys+'</span></p>'+item('能力名の候補',abilities)+item('二つ名の候補',epithets)}
+function syncKind(){const k=kindEl.value;const magicOnly=(k==='異能'||k==='呪術');attrEl.disabled=magicOnly;sysEl.disabled=magicOnly;
+noteEl.textContent=k==='異能'?'異能は属性・無で、系統はありません。効果を表す名前として出します。':k==='呪術'?'呪術は術式名として出します。属性と系統はありません。':k==='魔術'?'魔術は属性と系統で出します。魔導適性の表記に沿います。':'ランダムの場合、属性と系統の指定は魔術が選ばれたときだけ効きます。'}
+kindEl.onchange=syncKind;syncKind();
+function genMagic(){const attr=attrEl.value||rnd(Object.keys(ATTRS)),sys=sysEl.value||rnd(Object.keys(NOUNS));
+const items=[];for(let i=0;i<6;i++){const k=rnd(ATTRS[attr])+rnd(NOUNS[sys]);
+const name=i%2?'『'+rnd(KATA2)+'・オブ・'+KATA[attr]+'』':'『'+k+'（'+KATA[attr]+'・'+rnd(KATA2)+'）』';
+items.push({name,desc:'魔導適性：属性・'+attr+'、系統・'+sys+'。',copy:'魔術'+name+'（属性・'+attr+'、系統・'+sys+'）'})}
+return{kind:'魔術',badges:['魔術',attr+'属性',sys],label:'魔術名の候補',items}}
+function genInou(){const pool=[...INOU].sort(()=>Math.random()-.5).slice(0,6);
+const items=pool.map((x,i)=>{const name=i%3===2?'『'+x[1]+'』':i%3===1?'『'+x[0]+'（'+x[1]+'）』':'『'+x[0]+'』';
+return{name,desc:'異能。'+x[2]+'。',copy:'異能'+name+'（属性・無）― '+x[2]}});
+return{kind:'異能',badges:['異能','属性・無'],label:'異能名の候補',items}}
+function genJujutsu(){const pool=[...JUJUTSU].sort(()=>Math.random()-.5).slice(0,6);
+const items=pool.map((x,i)=>{const form=rnd(JUJUTSU_FORM);const sub=i%2?'術式':'生得術式';
+const name=i%3===2?'『'+x[1]+'・カース』':'『'+x[0]+form+'』';
+return{name,desc:sub+'。'+x[2]+'。',copy:sub+name+'（呪術）― '+x[2]}});
+return{kind:'呪術',badges:['呪術','術式'],label:'術式名の候補',items}}
+function gen(){const kind=kindEl.value||rnd(['魔術','異能','呪術']);
+const r=kind==='魔術'?genMagic():kind==='異能'?genInou():genJujutsu();
+const epithets=[];for(let i=0;i<6;i++){epithets.push(i%3===2?'○○・ザ・'+rnd(['ファントム','ガーデナー','バーニングフィスト','オルカ','スラッシュエッジ','アラライラオ']):'『'+rnd(EPITHET_A)+rnd(EPITHET_B)+'』')}
+const abilityCard='<div class="card"><div class="t">'+r.label+'</div>'+r.items.map(x=>'<div class="x"><span class="badge">'+r.kind+'</span>'+esc(x.name)+' <button class="chip" onclick="copyText(this)" data-v="'+esc(x.copy)+'">コピー</button><div style="font-size:13px;color:#9fe8b4">'+esc(x.desc)+'</div></div>').join('')+'</div>';
+const epithetCard='<div class="card"><div class="t">二つ名の候補</div>'+epithets.map(x=>'<div class="x">'+esc(x)+' <button class="chip" onclick="copyText(this)" data-v="'+esc(x)+'">コピー</button></div>').join('')+'</div>';
+document.getElementById('out').innerHTML='<p>'+r.badges.map(b=>'<span class="badge">'+esc(b)+'</span>').join('')+'</p>'+abilityCard+epithetCard}
 function copyText(b){const t=b.dataset.v;if(navigator.clipboard)navigator.clipboard.writeText(t);b.textContent='コピーした'}
 document.getElementById('gen').onclick=gen;gen();</script></body></html>
