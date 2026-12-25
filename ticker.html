@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>検証特区 電光掲示板</title>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;background:#000;overflow:hidden}
+  #ticker-container{position:relative;width:100%;height:40px;background:#000;overflow:hidden}
+  #ticker-text{display:inline-block;white-space:nowrap;color:#33ff33;
+    font-family:'DotGothic16',monospace;font-size:24px;line-height:40px;
+    will-change:transform}
+</style>
+</head>
+<body>
+<div id="ticker-container"><span id="ticker-text"></span></div>
+<script>
+(function(){
+  var container=document.getElementById('ticker-container');
+  var ticker=document.getElementById('ticker-text');
+  var messages=[], position=0, textWidth=0, waiting=false;
+  function pick(){
+    if(!messages.length)return;
+    var msg=messages[Math.floor(Math.random()*messages.length)];
+    ticker.textContent=msg+'\u3000\u3000\u3000';
+    textWidth=ticker.offsetWidth;
+    position=container.offsetWidth;
+  }
+  function tick(){
+    if(waiting)return;
+    position-=1.5;
+    ticker.style.transform='translateX('+position+'px)';
+    if(position<-textWidth){
+      waiting=true;
+      ticker.textContent='';
+      setTimeout(function(){waiting=false;pick();},3000);
+    }
+  }
+  function load(){
+    fetch('ticker.json?v='+new Date().toISOString().slice(0,10))
+      .then(function(r){return r.json();})
+      .then(function(d){messages=d.messages||[];if(!ticker.textContent)pick();})
+      .catch(function(){});
+  }
+  load();
+  setInterval(load,5*60*1000);
+  setInterval(tick,30);
+})();
+</script>
+</body>
+</html>
