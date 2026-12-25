@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>検索窓 ― ヒエロニュムス図書館</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap');
+*{box-sizing:border-box}
+body{margin:0;font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-weight:900;background:transparent;color:#eaffef}
+form{display:flex;gap:6px}
+input{flex:1;font-family:inherit;font-weight:900;font-size:16px;background:#020604;border:2px solid #39ff6a;color:#eaffef;padding:8px 12px;outline:none;min-width:0}
+input::placeholder{color:#5da873}
+button{font-family:"DotGothic16",sans-serif;font-size:15px;background:#39ff6a;color:#020604;border:2px solid #39ff6a;padding:8px 14px;cursor:pointer;white-space:nowrap}
+</style></head><body>
+<form id="f"><input id="q" placeholder="人物・組織・用語を検索" autocomplete="off" aria-label="サイト内検索"><button type="submit">SEARCH</button></form>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=document.getElementById('q').value.trim();
+  if(!v)return;
+  window.open('search.html?q='+encodeURIComponent(v),'_blank','noopener');
+});
+</script></body></html>
