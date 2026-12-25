@@ -164,7 +164,7 @@ footer{color:#4d7a5e;font-size:12px;line-height:1.8;margin-top:26px;border-top:1
   <section id="screen-home">
     <div class="hero">
       <h1>検証特区<br>ドット絵ミニゲーム集</h1>
-      <p>既存キャラとオリキャラで遊ぶ、同一企画のミニゲーム集。技と性能は公開設定に寄せてある。均等バランスにはしていない。<span class="warn">チートはチート、弱い子は弱いまま。ジャッジには何をどうやってもダメージが通らないし、晴明は呪力もHPも桁違いに多い。</span></p>
+      <p>既存キャラとオリキャラで遊ぶ、同一企画のミニゲーム集。技と性能は公開設定に寄せてある。均等バランスにはしていない。<span class="warn">チートはチート、弱い子は弱いまま。ジャッジは体力そのものは1だが、何をどうやってもダメージが通らない。晴明は呪力もHPも桁違いに多い。</span></p>
       <div class="hero-sprites" aria-hidden="true">
         <img data-hero="judge" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><img data-hero="seimei" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><img data-hero="sonia" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><img data-hero="ilya" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><img data-hero="kafka" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><img data-hero="mary" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><img data-hero="valter" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
       </div>
@@ -188,7 +188,7 @@ footer{color:#4d7a5e;font-size:12px;line-height:1.8;margin-top:26px;border-top:1
     <div class="panel">
       <h2>遊ぶ前の注意</h2>
       <p>・キャラの強さは原作寄り。レート差が大きい組み合わせは、普通に勝てない。<br>
-      ・ジャッジ相手は通常の物理・魔術・呪術・異能がすべて透過してダメージ0。勝ち筋ではなく、撤退か生存が目的になる。<br>
+      ・ジャッジは体力そのものは1。当たれば即死だが、そもそも当たらない。通常の物理・魔術・呪術・異能がすべて透過してダメージ0になるため、勝ち筋ではなく、撤退か生存が目的になる。<br>
       ・連戦「格闘王への道」は残HPをそのまま引き継ぐ。HPは原則回復なし。魔力は戦闘ごとに初期値へ戻る。<br>
       ・魔力（資源）は自動回復する。回復幅はキャラごとに違い、チートは速く、弱い子や燃費の悪い子は遅い。クローディアは魔力を練れないので回復しない。<br>
       ・ドット絵は公開されている外見要素（髪・瞳・服装・装備など）から新規に描いたもの。公式サイトの画像は使っていない。</p>
@@ -402,21 +402,21 @@ C("king","NOIZの王","SSSSS","五現神／NOIZ","異能","無",1600,800,170,60,
  ["不可視の斬撃",0,1.5,"pierce","見えない。避けようがない。再生もできない。"],
  ["処刑宣告",60,2.4,"pierce","射程は全世界。逃げ場はない。"],
  ["王の裁き",180,5.0,"pierce","存在が露見した時点で終わっている。"]],{cheat:true,unavoidable:true}),
-C("uno","二瀞うの","SSSS","その他","能力なし","肉",420,120,78,98,30,"burst",V("messy","#5b3a2a","#2b2b2b","#6e2434","#d8d8d8","coat","chainsaw"),"ボロボロの青襟黒セーラー服に散切りボブ、ぼんやりした顔。能力は持たない。ただ回避が異常で、鉈とチェーンソーで戦う。能力なしでこのレートにいること自体が異常。",[
- ["鉈",0,1.1,"dmg","素の斬撃。能力の補助は一切ない。"],
- ["チェーンソー",25,1.9,"multi","当たれば削り続ける。"],
- ["回避特化",40,0,"buff","攻撃がまず当たらない。回避が大きく上がる。"]],{cheat:true,evasion:.55}),
+C("uno","二瀞うの","SSSS","その他","能力なし","肉",700,120,150,98,30,"burst",V("messy","#5b3a2a","#2b2b2b","#6e2434","#d8d8d8","coat","chainsaw"),"ボロボロの青襟黒セーラー服に散切りボブ、ぼんやりした顔。能力は一切持たない華奢な生身でありながら、SSSSレートの中でも最強格とされる異常な戦闘能力・戦闘技術の持ち主。関節を故意に外し、可動域の限界を超えて敵の攻撃をすれすれで躱す。武器は鉈『無尽刀』とチェーンソーで、重たい武器の遠心力を利用して戦う。晴明との勝負が成立する数少ない相手（五現神を除けばジャッジ・鬼一・うの）。能力なしでこのレートにいること自体が異常。",[
+ ["鉈『無尽刀』",0,1.4,"dmg","重たい鉈の遠心力を利用した斬撃。能力の補助は一切ない。"],
+ ["チェーンソー",25,2.6,"multi","遠心力で振り回すチェーンソーが、当たれば削り続ける。"],
+ ["回避特化",40,0,"buff","関節を外し可動域の限界を超えて、攻撃をすれすれで躱す。回避が大きく上がる。"]],{cheat:true,evasion:.70}),
 C("seimei","安倍晴明","SSSS","陰陽師","呪術","無",2600,999,125,72,65,"orbit",V("long","#1c1c22","#a03040","#f2efe6","#2e8a4a","kimono","none","fox"),"長い黒髪に白い和装と市松模様、赤い耳飾り。史上最強の呪術師。術式は借用・摘出・投影の単一術式『理御』のみ。狐の血を引き、たまに尻尾が出る。異能は持たない。呪力もHPも桁違い。",[
  ["理御・借用投影",0,1.3,"dmg","借りた術式を投影する。出力は本来より落ちる。"],
  ["理御・摘出投影",70,2.6,"pierce","死体から摘出した術式は本来の性能で使える。"],
  ["領域展開『毘藍婆神威』",220,4.2,"multi","半径180km。結界で閉じない領域。"]],{cheat:true}),
-C("judge","ジャッジ","SSSS","エルドレッド魔法学園","術式（区分未公表）","月",70,900,95,38,10,"laser",V("bob","#f4f4f8","#e02040","#f2f2f6","#c0c8d8","robe","crutch"),"エルドレッド生徒会長。白い短めボブ・白肌・赤瞳。アホ毛のある白ボブ。薄紫がかった白いフード付きコートに袖を通し、インナーはハイネックの白ジャージと縞ネクタイ、ズボンも白。片手で杖（クラッチ）をつく。身体は最弱級でロフストランドクラッチなしでは歩行も難しい。だがあらゆる攻撃が透過し、魔力も素通りする。『ヴァーチャル・インサニティ』は術式名として伝わるが効果は不明。",[
+C("judge","ジャッジ","SSSS","エルドレッド魔法学園","術式（区分未公表）","月",1,900,95,38,10,"laser",V("bob","#f4f4f8","#e02040","#f2f2f6","#c0c8d8","robe","crutch"),"エルドレッド生徒会長。白い短めボブ・白肌・赤瞳。アホ毛のある白ボブ。薄紫がかった白いフード付きコートに袖を通し、インナーはハイネックの白ジャージと縞ネクタイ、ズボンも白。片手で杖（クラッチ）をつく。身体は最弱級でロフストランドクラッチなしでは歩行も難しい。だがあらゆる攻撃が透過し、魔力も素通りする。体力そのものは1。当たれば即死だが、そもそも当たらない。『ヴァーチャル・インサニティ』は術式名として伝わるが効果は不明。",[
  ["指先のレーザー",0,1.2,"pierce","観測された現象。細く、速く、貫く。"],
  ["衝撃波",45,2.0,"multi","周囲を薙ぎ払う。"],
  ["爆破",110,3.4,"burn","当たれば終わる火力。"]],{cheat:true,invulnerable:true,float:true}),
-C("oniichi","鬼一法眼","SSSS","エルダーズ","呪術","風",950,850,118,84,50,"wave",V("messy","#c02020","#e02040","#2c1a1e","#c9a227","kimono","fan","wings"),"ハイネックのノースリーブに黒袖の現代的な装い。生得術式『天候操術』。六韜・三略 外典の諸技と領域展開『天憑綴音』を持つ。晴明に比肩する実力とされる。翼を持つ。",[
+C("oniichi","鬼一法眼","SSSS","エルダーズ","呪術","風",950,850,118,84,50,"wave",V("messy","#c02020","#e02040","#2c1a1e","#c9a227","kimono","fan","wings"),"ハイネックのノースリーブに黒袖の現代的な装い。生得術式『天候操術』。六韜・三略 外典の諸技と領域展開『天憑綴音』を持ち、反転術式の使い手でもある。晴明に比肩する実力とされる。翼を持つ。",[
  ["天候操術・霹靂",0,1.3,"stun","天候そのものを武器にする。"],
- ["穿血／山嵐",70,2.5,"pierce","外典の諸技。"],
+ ["反転術式",80,0,"heal","負の呪力を掛け合わせ正の呪力を生む治癒技術。アウトプットはできない。"],
  ["領域展開『天憑綴音』",200,4.0,"multi","必中の領域。"]],{cheat:true}),
 C("shigure","姫桐時雨","SSSS","姫桐家","呪術","水",900,880,115,76,48,"wave",V("hime","#141418","#7fc4e8","#23232a","#c22b3a","kimono","spear"),"特級呪術師。姫桐家最強。水の呪力と自動迎撃、呪具『御手杵』を扱う。基礎的実力は同年代の晴明を上回るとされる。",[
  ["水の呪力",0,1.3,"dmg","水が自動で迎撃する。"],
@@ -486,9 +486,9 @@ C("sourin","玄颯懍","未公表","エルドレッド魔法学園","魔術","�
  ["借风使船・吸収",0,1.1,"shield","相手の運動エネルギーを吸う。"],
  ["蓄積解放",55,2.3,"pierce","溜めたエネルギーを一気に返す。"],
  ["結界・全開",140,3.0,"reflect","寮長中でも高峰とされる結界。"]],{}),
-C("nie","饗庭贄","未公表","エルドレッド魔法学園","魔術","肉",460,430,80,76,36,"burst",V("messy","#7a2a3a","#ffd23f","#3e2230","#ff8fb3","blazer","none"),"アイアイエ寮長、5年生。ピンクボブで、制服の代わりにピンクパーカーをワンピースのように着てケープコート風ローブを羽織る。アンニュイな雰囲気。戦闘中に様々な生物へ変身する（爬虫類が多く、虫もある）。属性は『肉』。強さがピーキーで汎用性に欠ける。",[
+C("nie","饗庭贄","未公表","エルドレッド魔法学園","魔術","肉",460,430,80,76,36,"burst",V("messy","#7a2a3a","#ffd23f","#3e2230","#ff8fb3","blazer","none"),"アイアイエ寮長、5年生。ピンクボブで、制服の代わりにピンクパーカーをワンピースのように着てケープコート風ローブを羽織る。アンニュイな雰囲気。戦闘中に様々な生物へ変身する（爬虫類が多く、虫もある）。属性は『肉』。治癒魔術は肉属性のみ例外で、初心者でも自他の回復が可能とされる。強さがピーキーで汎用性に欠ける。",[
  ["変身・爬虫類",0,1.3,"poison","牙と毒。"],
- ["変身・蟲",50,2.1,"multi","群れで襲う。条件があるらしい。"],
+ ["肉属性の治癒",60,0,"heal","治癒魔術は肉属性のみ例外で、初心者でも自他の回復が可能。"],
  ["変身・大型獣",140,3.3,"stun","ピーキーな全力。"]],{}),
 C("solgunna","ソルグンナ・サルコファガス","未公表","エルドレッド魔法学園","魔術","霊",430,600,73,64,34,"homing",V("long","#d8d0e8","#c792ff","#332a44","#e8dcff","blazer","lamp"),"ゴエティア寮長、6年生。霊魔法の名門の令嬢。『悲しきラグ・ドール』は触れた対象の生霊をコピーし式神とする。",[
  ["式神",0,1.2,"multi","生霊コピーの式神が戦う。"],
@@ -518,9 +518,9 @@ C("hermann","ヘルマン・ヴァン=ヘルシング","SSS〜SSSS","ヘルシ�
  ["クインケ",0,1.3,"dmg","ヘルシング家の装備。"],
  ["生首式神",60,2.1,"multi","式神が襲う。"],
  ["翼の狩人",150,3.3,"pierce","上空から仕留める。"]],{}),
-C("genei","白金幻影","SSS","その他","術式（区分未公表）","無",520,520,80,94,32,"slash",V("messy","#f0f0f4","#7a7e8a","#f2f2f6","#2a2a34","coat","katana"),"回避と仏の境地。直死の魔眼は使わない。まず当たらない。",[
+C("genei","白金幻影","SSS","その他","術式（区分未公表）","無",520,520,80,94,32,"slash",V("messy","#f0f0f4","#7a7e8a","#f2f2f6","#2a2a34","coat","katana"),"回避が異常で、まず当たらない。直死の魔眼は使わない。脇差『鯉患』の鯉『大正三色』は反転術式を自動的に流す。",[
  ["回避からの斬撃",0,1.25,"pierce","避けて、斬る。"],
- ["仏の境地",55,0,"buff","心を無にし、回避が大きく上がる。"],
+ ["大正三色（反転術式）",70,0,"heal","脇差『鯉患』の鯉『大正三色』が反転術式を自動的に流し、傷を癒す。"],
  ["幻影の連撃",140,3.1,"multi","残像の数だけ斬る。"]],{evasion:.4}),
 C("debora","デボラ・フィッツェンハーゲン","未公表","異能遊撃隊","異能","闇",560,540,82,70,42,"orbit",V("long","#f0c040","#e02040","#1a1a20","#c9a227","dress","mace"),"金髪に黒い修道服。『クローズド・サークル』と再生、モルゲンシュテルンを使う。周囲被害のリスクを彼女の能力で解決する位置づけ。",[
  ["モルゲンシュテルン",0,1.3,"dmg","棘付き鉄球。"],
@@ -538,10 +538,10 @@ C("amy","エイミー・マッカートニー","SS〜SSS","その他","術式（
  ["狙撃",0,1.35,"pierce","遠くから正確に。"],
  ["雷弾",55,2.1,"stun","雷を纏った弾丸。"],
  ["雷霆の一射",140,3.4,"pierce","溜めに溜めた一発。"]],{}),
-C("valter","ヴァルター","SSS","その他","魔術","無",620,640,90,74,44,"orbit",V("short","#6e4a2e","#3a3a44","#1e2a4a","#7a4ac8","suit","umbrella"),"現在SSS。茶髪で眼鏡なし・ひげなし、鋭い目つき。濃紺スーツに紫のネクタイ、傘を持つ腰の曲がった老魔法士。ひげも魔法使い帽子もない。吸収して再利用する魔術。若返りには制限がある。かつてオーウェンら三人を同時に相手取って圧勝していた。",[
+C("valter","ヴァルター","SSS","その他","魔術","無",620,640,90,74,44,"orbit",V("short","#6e4a2e","#3a3a44","#1e2a4a","#7a4ac8","suit","umbrella"),"現在SSS。茶髪で眼鏡なし・ひげなし、鋭い目つき。濃紺スーツに紫のネクタイ、傘を持つ腰の曲がった老魔法士。ひげも魔法使い帽子もない。吸収して再利用する魔術。若返り術式は細胞を無理矢理治し時間を逆行させるが、リスクが高く制限がある。かつてオーウェンら三人を同時に相手取って圧勝していた。",[
  ["吸収",0,1.1,"drain","相手の魔力を吸う。"],
  ["再利用",60,2.3,"dmg","吸った力をそのまま撃ち返す。"],
- ["老練の魔術",150,3.4,"multi","洗練された術式の連打。"]],{}),
+ ["若返り（細胞修復）",120,0,"heal","細胞を無理矢理治し時間を逆行させる。リスクが高く、5分を超えると壊死する。"]],{}),
 C("termidor","テルミドール・ザ・オルカ","未公表","黄金の鍵関係者","術式（区分未公表）","火",520,580,78,66,38,"wave",V("messy","#eef0f4","#3a3a44","#1e1e26","#f4f6f8","coat","none","shades"),"『反災逆火』で治癒と業火を使い分ける。負傷した鍵メンバーを治癒している。",[
  ["業火",0,1.3,"burn","災いを燃やす火。"],
  ["反災逆火・治癒",60,0,"heal","火が傷を癒す。"],
@@ -1480,10 +1480,10 @@ function renderSetup(){
   list.forEach(c=>{
     const b=document.createElement("button");
     b.className="char-card"+(c.id===state.playerId?" sel-player":"")+(c.id===state.enemyId&&modeNeedsEnemy(state.mode)?" sel-enemy":"");
-    b.setAttribute("aria-label",c.name+" レート"+c.rate);
+    b.setAttribute("aria-label",c.name+" レート"+c.rate+" HP"+c.hp);
     b.appendChild(spriteCanvas(c,72,96,20));
     const nm=document.createElement("div");nm.className="nm";nm.textContent=c.name;b.appendChild(nm);
-    const rt=document.createElement("div");rt.className="rt";rt.textContent=c.rate+(c.cheat?" ★":"")+(c.weak?" ・弱":"");b.appendChild(rt);
+    const rt=document.createElement("div");rt.className="rt";rt.textContent=c.rate+(c.cheat?" ★":"")+(c.weak?" ・弱":"")+(c.hp===1?" HP1":"");b.appendChild(rt);
     b.addEventListener("click",()=>{
       if(state.target==="player")state.playerId=c.id;else state.enemyId=c.id;
       state.detailId=c.id;renderSetup();
@@ -1506,7 +1506,7 @@ function renderDetail(c){
     "<h3>"+esc(c.name)+"</h3>"+
     '<div class="badges"><span class="badge rate">'+esc(c.rate)+'</span><span class="badge">'+esc(c.group)+'</span><span class="badge">'+esc(c.kind)+'</span><span class="badge">属性：'+esc(c.element)+"</span>"+
     (c.cheat?'<span class="badge cheat">チート級</span>':"")+(c.weak?'<span class="badge">弱いまま</span>':"")+
-    (c.invulnerable?'<span class="badge cheat">攻撃透過・ダメージ0</span>':"")+"</div>"+
+    (c.invulnerable?'<span class="badge cheat">攻撃透過・ダメージ0</span>':"")+(c.hp===1?'<span class="badge cheat">HP1・当たれば即死</span>':"")+"</div>"+
     (isP?'<p class="small" style="color:var(--green)">▶ 自キャラに選択中</p>':"")+
     (isE&&modeNeedsEnemy(state.mode)?'<p class="small" style="color:var(--red)">▶ 敵キャラに選択中</p>':"")+
     "</div></div>"+
@@ -2178,7 +2178,7 @@ function updateShootingHud(){
     fighterHud({ch:G.player,hp:G.php,maxHp:G.pmax,en:G.gauge,maxEn:100,regenLabel:"毎秒+"+regenPerSec(G.player),status:G.shield>0?{shield:1}:{}},"自機・魔力ゲージ",false)+
     '<div class="vs">VS</div>'+bossHtml;
   const sp=$("btn-special");
-  if(sp){sp.disabled=G.gauge<100;sp.innerHTML=esc(G.player.skills[2][0])+"<small>魔力ゲージ "+Math.floor(G.gauge)+" / 100（毎秒+"+regenPerSec(G.player)+"自動回復）　"+esc(G.player.skills[2][4])+"</small>"}
+  if(sp){sp.disabled=G.gauge<100;const healSk=G.player.skills.find(sk=>sk[3]==="heal");sp.innerHTML=esc(G.player.skills[2][0])+"<small>魔力ゲージ "+Math.floor(G.gauge)+" / 100（毎秒+"+regenPerSec(G.player)+"自動回復）　"+esc(G.player.skills[2][4])+(healSk&&healSk!==G.player.skills[2]?"　発動時に『"+esc(healSk[0])+"』でHP30%回復":"")+"</small>"}
 }
 function spawnWave(){
   G.wave++;
@@ -2196,7 +2196,7 @@ function spawnWave(){
 }
 function spawnBoss(){
   G.bossSpawned=true;
-  const hp=G.enemy.hp*3;
+  const hp=G.enemy.invulnerable?G.enemy.hp:G.enemy.hp*3;
   G.boss={x:240,y:110,hp,maxHp:hp,t:0,shootT:50,r:52,hurtT:0,atkT:0};
   log("ボス "+G.enemy.name+" 出現。HP "+hp+"。","bad");
 }
@@ -2229,9 +2229,10 @@ function useSpecial(){
   const s=G.player.skills[2];
   log("特殊技「"+s[0]+"」！","sys");
   const dmg=s[2]*G.player.atk*2.2;
-  if(s[3]==="heal"||s[0].includes("再生")||s[0].includes("治癒")){
+  const healSkill=G.player.skills.find(sk=>sk[3]==="heal");
+  if(healSkill){
     const heal=Math.round(G.pmax*.3);G.php=clamp(G.php+heal,0,G.pmax);
-    log("HPを"+heal+"回復した。","good");
+    log("『"+healSkill[0]+"』でHPを"+heal+"回復した。","good");
   }
   if(s[3]==="shield"||s[3]==="reflect"||s[3]==="buff")G.shield+=Math.round(G.pmax*.35);
   if(s[3]==="control"||s[3]==="freeze"||s[3]==="stun"){G.freezeT=240;log("敵の動きが止まった。","good")}
