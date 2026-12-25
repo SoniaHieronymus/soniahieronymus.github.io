@@ -29,7 +29,7 @@ mark{background:#39ff6a;color:#020604;padding:0 2px}
 let idx=[];
 const q=document.getElementById('q'),list=document.getElementById('list'),status=document.getElementById('status');
 ['NOIZ','エルドレッド','華宮府','吸血鬼','黄金の鍵','五現神','魔導適性','寮長','劇団','検証特区'].forEach(w=>{const b=document.createElement('button');b.className='chip';b.textContent=w;b.onclick=()=>{q.value=w;run()};document.getElementById('chips').appendChild(b)});
-fetch('search-index.json').then(r=>r.json()).then(d=>{idx=d;status.textContent=d.length+'ページを検索できます';q.focus()}).catch(()=>status.textContent='索引の読み込みに失敗しました');
+fetch('search-index.json').then(r=>r.json()).then(d=>{idx=d;status.textContent=d.length+'ページを検索できます';const init=new URLSearchParams(location.search).get('q');if(init){q.value=init;run()}else{q.focus()}}).catch(()=>status.textContent='索引の読み込みに失敗しました');
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function run(){
   const terms=q.value.trim().split(/\s+/).filter(Boolean);
