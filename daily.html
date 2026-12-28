@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今日の特区 ― ヒエロニュムス図書館</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap');
+*{box-sizing:border-box}
+body{margin:0;font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-weight:900;background:#020604;color:#eaffef;padding:16px}
+h1{font-family:"DotGothic16",sans-serif;font-weight:400;font-size:24px;color:#39ff6a;text-shadow:0 0 8px rgba(57,255,106,.8);margin:0 0 4px;letter-spacing:.06em}
+#date{font-size:12px;color:#6fc98a;margin-bottom:12px}
+.card{border:1px solid rgba(57,255,106,.55);background:rgba(0,18,7,.9);padding:12px 14px;margin:10px 0;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.label{font-family:"DotGothic16",sans-serif;font-size:13px;color:#6fc98a;letter-spacing:.15em}
+a.name{font-family:"DotGothic16",sans-serif;font-size:22px;color:#39ff6a;text-decoration:none}
+a.name:hover{text-shadow:0 0 10px rgba(57,255,106,.9)}
+.x{font-size:13px;line-height:1.7;color:#c9f5d6;margin-top:4px}
+.quote{font-size:16px;line-height:1.8;color:#eaffef}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{font-family:"DotGothic16",sans-serif;font-size:15px;background:transparent;color:#39ff6a;border:2px solid #39ff6a;padding:9px 16px;cursor:pointer}
+button:hover{background:#39ff6a;color:#020604}
+</style></head><body>
+<h1>今日の特区</h1>
+<div id="date"></div>
+<div id="main">読み込み中…</div>
+<div class="row">
+<button id="rand">ランダムページ</button>
+<button id="requote">もう一言</button>
+</div>
+<script>
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function pick(arr,seed){return arr[hash(seed)%arr.length]}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'});
+document.getElementById('date').textContent=today+' ― 毎日0時に切り替わります';
+let idx=[],quotes=[];
+Promise.all([
+  fetch('search-index.json').then(r=>r.json()),
+  fetch('ticker.json').then(r=>r.json()).catch(()=>({messages:[]}))
+]).then(([d,t])=>{
+  idx=d;
+  quotes=(t.messages||[]).filter(m=>m.length>=8&&m.length<=90);
+  render();
+}).catch(()=>{document.getElementById('main').textContent='読み込みに失敗しました'});
+function render(){
+  const people=idx.filter(e=>e.u.includes('%E4%BA%BA%E7%89%A9')&&e.x.length>30);
+  const terms=idx.filter(e=>e.u.includes('%E7%94%A8%E8%AA%9E')&&e.x.length>20);
+  const p=pick(people,today+'person'),w=pick(terms,today+'term');
+  const q=quotes.length?pick(quotes,today+'quote'):'';
+  document.getElementById('main').innerHTML=
+    '<div class="card"><div class="label">今日の人物</div><a class="name" href="'+p.u+'" target="_top">'+esc(p.t)+'</a><div class="x">'+esc(p.x.slice(0,120))+'…</div></div>'+
+    (q?'<div class="card"><div class="label">今日の一言</div><div class="quote" id="qtext">'+esc(q)+'</div></div>':'')+
+    '<div class="card"><div class="label">今日の用語</div><a class="name" href="'+w.u+'" target="_top">'+esc(w.t)+'</a><div class="x">'+esc(w.x.slice(0,120))+'…</div></div>';
+}
+document.getElementById('rand').onclick=()=>{
+  const pool=idx.filter(e=>e.x.length>30);
+  const e=pool[Math.floor(Math.random()*pool.length)];
+  window.open(e.u,'_top');
+};
+document.getElementById('requote').onclick=()=>{
+  const el=document.getElementById('qtext');
+  if(el&&quotes.length)el.textContent=quotes[Math.floor(Math.random()*quotes.length)];
+};
+</script></body></html>
