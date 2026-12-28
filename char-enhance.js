@@ -12,7 +12,9 @@
     var slug=decodeURIComponent(location.pathname).split('/').filter(Boolean).pop()||'';
     var jpName=slug.replace(/-\d+$/,'');
     var ALIAS={'メルティ・キッス':'メル','パルシャコフ':'パルシャコフ'};
-    var firstName=ALIAS[jpName]||jpName.split(/[・=＝]/)[0]||name;
+    // slugは「ベレト-ハートフィリア」のようにハイフン区切りが多いので、
+    // ファーストネームはページ名（h1）から取る
+    var firstName=ALIAS[name]||ALIAS[jpName]||name.split(/[・=＝]/)[0]||jpName;
     var bodyText=document.body.innerText||'';
     var rate=(bodyText.match(/(SSSSS|SSSS|SSS|SS|S\+|S|A|B|C|D|X)\s*レート/)||bodyText.match(/レート[：:\s]*(SSSSS|SSSS|SSS|SS|S\+|S|A|B|C|D|X)/)||[])[1];
     var age=(bodyText.match(/(\d{1,3})\s*歳/)||[])[1];
@@ -33,14 +35,14 @@
       '<div id="ce-related" style="font-size:13px;color:#6fc98a">関連人物を検索中…</div>'+
       '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">'+
       '<a href="https://soniahieronymus.github.io/search.html?q='+encodeURIComponent(name)+'" style="color:#020604;background:#39ff6a;font-weight:900;font-size:13px;padding:7px 13px;text-decoration:none;border-radius:4px">言及を検索</a>'+
-      '<a href="https://soniahieronymus.github.io/relations-char.html?v=2&name='+encodeURIComponent(jpName)+'&first='+encodeURIComponent(firstName)+'" style="color:#39ff6a;border:1px solid #39ff6a;font-weight:900;font-size:13px;padding:7px 13px;text-decoration:none;border-radius:4px">関係図</a>'+
+      '<a href="https://soniahieronymus.github.io/relations-char.html?v=3&name='+encodeURIComponent(jpName)+'&first='+encodeURIComponent(firstName)+'&title='+encodeURIComponent(name)+'" style="color:#39ff6a;border:1px solid #39ff6a;font-weight:900;font-size:13px;padding:7px 13px;text-decoration:none;border-radius:4px">関係図</a>'+
       '<button id="ce-random" style="color:#39ff6a;background:transparent;border:1px solid #39ff6a;font-weight:900;font-size:13px;padding:7px 13px;border-radius:4px;cursor:pointer">ランダム人物</button>'+
       '</div>';
     if(h1&&h1.parentNode){h1.parentNode.insertBefore(panel,h1.nextSibling)}
     else{document.body.insertBefore(panel,document.body.firstChild)}
     fetch('https://soniahieronymus.github.io/search-index.json').then(function(r){return r.json()}).then(function(idx){
-      var rel=idx.filter(function(e){return e.t!==name&&e.u.includes('%E4%BA%BA%E7%89%A9')&&(e.x.includes(jpName)||(firstName.length>=2&&e.x.includes(firstName)))})
-        .map(function(e){return{e:e,n:e.x.split(jpName).length-1+(firstName.length>=2?e.x.split(firstName).length-1:0)}})
+      var rel=idx.filter(function(e){return e.t!==name&&e.u.includes('%E4%BA%BA%E7%89%A9')&&(e.x.includes(name)||(firstName.length>=3&&e.x.includes(firstName)))})
+        .map(function(e){return{e:e,n:(e.x.split(name).length-1)*3+(firstName.length>=3?e.x.split(firstName).length-1:0)}})
         .sort(function(a,b){return b.n-a.n}).slice(0,6);
       var el=document.getElementById('ce-related');
       if(el){
