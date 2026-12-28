@@ -33,7 +33,7 @@
       '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">'+
       '<a href="https://soniahieronymus.github.io/search.html?q='+encodeURIComponent(name)+'" style="color:#020604;background:#39ff6a;font-weight:900;font-size:13px;padding:7px 13px;text-decoration:none;border-radius:4px">言及を検索</a>'+
       '<a href="https://soniahieronymus.github.io/quotes.html?mode=speaker&q='+encodeURIComponent(firstName)+'" style="color:#39ff6a;border:1px solid #39ff6a;font-weight:900;font-size:13px;padding:7px 13px;text-decoration:none;border-radius:4px">台詞検索</a>'+
-      '<a href="https://soniahieronymus.github.io/relations.html" style="color:#39ff6a;border:1px solid #39ff6a;font-weight:900;font-size:13px;padding:7px 13px;text-decoration:none;border-radius:4px">関係図</a>'+
+      '<a href="https://soniahieronymus.github.io/relations-char.html?name='+encodeURIComponent(jpName)+'&first='+encodeURIComponent(firstName)+'" style="color:#39ff6a;border:1px solid #39ff6a;font-weight:900;font-size:13px;padding:7px 13px;text-decoration:none;border-radius:4px">関係図</a>'+
       '<button id="ce-random" style="color:#39ff6a;background:transparent;border:1px solid #39ff6a;font-weight:900;font-size:13px;padding:7px 13px;border-radius:4px;cursor:pointer">ランダム人物</button>'+
       '</div>';
     if(h1&&h1.parentNode){h1.parentNode.insertBefore(panel,h1.nextSibling)}
