@@ -8,11 +8,15 @@
     var h1=document.querySelector('h1');
     var name=(h1?h1.textContent:document.title).trim().replace(/\s+/g,' ');
     if(!name)return;
+    var slug=decodeURIComponent(location.pathname).split('/').filter(Boolean).pop()||'';
+    var jpName=slug.replace(/-\d+$/,'');
+    var ALIAS={'メルティ・キッス':'メル','パルシャコフ':'パルシャコフ'};
+    var firstName=ALIAS[jpName]||jpName.split(/[・=＝]/)[0]||name;
     var bodyText=document.body.innerText||'';
     var rate=(bodyText.match(/(SSSSS|SSSS|SSS|SS|S\+|S|A|B|C|D|X)\s*レート/)||bodyText.match(/レート[：:\s]*(SSSSS|SSSS|SSS|SS|S\+|S|A|B|C|D|X)/)||[])[1];
     var age=(bodyText.match(/(\d{1,3})\s*歳/)||[])[1];
     var attr=(bodyText.match(/(炎|水|氷|雷|風|土|光|闇|霊|肉|血|影|夢|音|時|空|重|毒|植物|金属|電気)属性/)||[])[1];
-    var orgs=ORGS.filter(function(o){return bodyText.includes(o)}).slice(0,4);
+    var orgs=ORGS.filter(function(o){return bodyText.includes(o)});if(orgs.includes('総合監督機関NOIZ'))orgs=orgs.filter(function(o){return o!=='NOIZ'});orgs=orgs.slice(0,4);
     var fileNo='NOIZ-P-'+String(hash(name)%90000+10000);
     var chips=[];
     if(rate)chips.push('レート '+rate);
@@ -24,19 +28,19 @@
     panel.innerHTML=
       '<div style="font-family:monospace;font-size:12px;color:#6fc98a;letter-spacing:.18em">NOIZ PERSONNEL FILE ― '+fileNo+'</div>'+
       '<div style="font-size:24px;font-weight:900;color:#39ff6a;margin:4px 0">'+esc(name)+'</div>'+
-      (chips.length?'<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">'+chips.map(function(c){return '<span style="border:1px solid rgba(57,255,106,.6);color:#c9f5d6;font-size:12px;padding:3px 9px;border-radius:20px">'+esc(c)+'</span>'}).join('')+'</div>':'')+
+      (chips.length?'<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">'+chips.map(function(c){var q=c.replace('レート ','')===c?c:c.replace('レート ','')+'レート';return '<a href="https://soniahieronymus.github.io/search.html?q='+encodeURIComponent(q)+'" title="タグ検索" style="border:1px solid rgba(57,255,106,.6);color:#c9f5d6;font-size:12px;padding:3px 9px;border-radius:20px;text-decoration:none">'+esc(c)+'</a>'}).join('')+'</div>':'')+
       '<div id="ce-related" style="font-size:13px;color:#6fc98a">関連人物を検索中…</div>'+
       '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">'+
       '<a href="https://soniahieronymus.github.io/search.html?q='+encodeURIComponent(name)+'" style="color:#020604;background:#39ff6a;font-weight:900;font-size:13px;padding:7px 13px;text-decoration:none;border-radius:4px">言及を検索</a>'+
+      '<a href="https://soniahieronymus.github.io/quotes.html?q='+encodeURIComponent(firstName)+'" style="color:#39ff6a;border:1px solid #39ff6a;font-weight:900;font-size:13px;padding:7px 13px;text-decoration:none;border-radius:4px">台詞検索</a>'+
       '<a href="https://soniahieronymus.github.io/relations.html" style="color:#39ff6a;border:1px solid #39ff6a;font-weight:900;font-size:13px;padding:7px 13px;text-decoration:none;border-radius:4px">関係図</a>'+
       '<button id="ce-random" style="color:#39ff6a;background:transparent;border:1px solid #39ff6a;font-weight:900;font-size:13px;padding:7px 13px;border-radius:4px;cursor:pointer">ランダム人物</button>'+
       '</div>';
     if(h1&&h1.parentNode){h1.parentNode.insertBefore(panel,h1.nextSibling)}
     else{document.body.insertBefore(panel,document.body.firstChild)}
     fetch('https://soniahieronymus.github.io/search-index.json').then(function(r){return r.json()}).then(function(idx){
-      var short=name.split(/[・=＝\s]/).pop();
-      var rel=idx.filter(function(e){return e.t!==name&&e.u.includes('%E4%BA%BA%E7%89%A9')&&(e.x.includes(name)||(short.length>=2&&e.x.includes(short)))})
-        .map(function(e){return{e:e,n:e.x.split(name).length-1+(short.length>=2?e.x.split(short).length-1:0)}})
+      var rel=idx.filter(function(e){return e.t!==name&&e.u.includes('%E4%BA%BA%E7%89%A9')&&(e.x.includes(jpName)||(firstName.length>=2&&e.x.includes(firstName)))})
+        .map(function(e){return{e:e,n:e.x.split(jpName).length-1+(firstName.length>=2?e.x.split(firstName).length-1:0)}})
         .sort(function(a,b){return b.n-a.n}).slice(0,6);
       var el=document.getElementById('ce-related');
       if(el){
