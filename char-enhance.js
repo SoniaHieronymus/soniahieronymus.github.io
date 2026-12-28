@@ -59,7 +59,9 @@
       '<a href="https://soniahieronymus.github.io/relations-char.html?v=3&name='+encodeURIComponent(jpName)+'&first='+encodeURIComponent(firstName)+'&title='+encodeURIComponent(name)+'" style="color:#39ff6a;border:1px solid #39ff6a;font-weight:900;font-size:13px;padding:7px 13px;text-decoration:none;border-radius:4px">関係図</a>'+
       '<button id="ce-random" style="color:#39ff6a;background:transparent;border:1px solid #39ff6a;font-weight:900;font-size:13px;padding:7px 13px;border-radius:4px;cursor:pointer">ランダム人物</button>'+
       '</div>';
-    if(h1&&h1.parentNode){h1.parentNode.insertBefore(panel,h1.nextSibling)}
+    var header=document.querySelector('.jtpl-main__inner .j-header')||document.querySelector('.j-header');
+    if(header&&header.parentNode){header.parentNode.insertBefore(panel,header.nextSibling)}
+    else if(h1&&h1.parentNode){h1.parentNode.insertBefore(panel,h1.nextSibling)}
     else{document.body.insertBefore(panel,document.body.firstChild)}
     fetch('https://soniahieronymus.github.io/search-index.json').then(function(r){return r.json()}).then(function(idx){
       var rel=idx.filter(function(e){return e.t!==name&&e.u.includes('%E4%BA%BA%E7%89%A9')&&(e.x.includes(name)||(firstName.length>=3&&e.x.includes(firstName)))})
