@@ -14,8 +14,9 @@
       +'<a href="https://soniahieronymus.github.io/search.html" style="'+btn+'">サイト内検索</a>'
       +'<a href="https://soniahieronymus.github.io/random.html" style="'+btn+'">ランダムページ</a>'
       +'<a href="https://soniahieronymus.github.io/guide.html" style="'+btn+'">はじめての検証特区</a>';
-    var h1=document.querySelector('h1');
-    if(h1&&h1.parentNode)h1.parentNode.insertBefore(d,h1.nextSibling);else document.body.insertBefore(d,document.body.firstChild);
+    var main=document.querySelector('.jtpl-main__inner')||document.querySelector('main');
+    if(main)main.insertBefore(d,main.firstChild);
+    else{var h1=document.querySelector('h1');if(h1&&h1.parentNode)h1.parentNode.insertBefore(d,h1.nextSibling);else document.body.insertBefore(d,document.body.firstChild);}
   }
   if(isIndex){
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',indexBanner);else indexBanner();
