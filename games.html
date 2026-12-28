@@ -54,14 +54,43 @@ label{font-size:12px;color:var(--dim);display:block;margin:10px 0 5px;letter-spa
 /* setup */
 .setup-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:16px 0 4px}
 .setup-head h1{font-size:clamp(24px,5vw,38px);color:var(--green2);text-shadow:0 0 14px rgba(57,255,136,.5)}
-.filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin:12px 0}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto auto;gap:8px;margin:12px 0}
 @media(max-width:700px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
-.target-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+/* 選択対象（自キャラ／敵）の取り違え防止: タブ＋バナーを常時見せる */
+#screen-setup{padding-bottom:132px}
+.target-sticky{position:sticky;top:0;z-index:35;background:rgba(2,8,5,.97);padding:8px 0;border-bottom:1px solid var(--line);margin:10px 0 4px}
+.target-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.target-tabs.solo{grid-template-columns:1fr}
+.target-tab{text-align:left;padding:8px 12px;background:var(--panel);border:2px solid #23402e;color:var(--dim);min-height:66px;width:100%}
+.target-tab .tt-label{font-size:11px;letter-spacing:.14em;display:block}
+.target-tab .tt-name{font-family:"DotGothic16","Hiragino Maru Gothic ProN","Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif;font-size:20px;line-height:1.25;color:var(--ink);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.target-tab .tt-meta{font-size:11px;color:var(--dim);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.target-tab.tab-enemy{border-color:#4a1e2c}
+.target-tab.active-player{background:#0d3b20;border-color:var(--green);box-shadow:0 0 0 1px var(--green),0 0 18px rgba(57,255,136,.35)}
+.target-tab.active-player .tt-label{color:var(--green)}
+.target-tab.active-enemy{background:#3b0d18;border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 0 18px rgba(255,77,109,.4)}
+.target-tab.active-enemy .tt-label{color:#ff8fa5}
+.target-tab:not(.active-player):not(.active-enemy){opacity:.72}
+.target-banner{margin-top:8px;padding:8px 10px;border:1px solid var(--green);background:rgba(13,59,32,.55);display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:13px;line-height:1.55;color:var(--green2)}
+.target-banner.enemy{border-color:var(--red);background:rgba(59,13,24,.65);color:#ffd7de}
+.target-banner b{color:#fff}
+#btn-next-target{flex:none;padding:8px 12px;font-size:14px;min-height:42px}
+.setup-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.setup-actions .btn{flex:1;min-width:150px}
+@media(max-width:560px){.setup-actions .btn{min-width:calc(50% - 4px);font-size:14px;padding:9px 8px}
+ .target-tab .tt-name{font-size:17px}.target-banner{font-size:12px}}
+#screen-setup[data-target="enemy"] .char-card:hover,#screen-setup[data-target="enemy"] .char-card:focus-visible{border-color:var(--red)}
+#screen-setup[data-target="enemy"] .detail{border-color:#7a2438}
+#screen-setup[data-target="player"] .char-card:hover,#screen-setup[data-target="player"] .char-card:focus-visible{border-color:var(--green)}
 .char-layout{display:grid;grid-template-columns:1fr 330px;gap:14px;align-items:start}
 @media(max-width:860px){.char-layout{grid-template-columns:1fr}}
-.char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;max-height:560px;overflow:auto;padding-right:4px}
-@media(max-width:860px){.char-grid{max-height:380px}}
-.char-card{background:var(--panel);border:1px solid #143d24;padding:8px 4px 7px;text-align:center;color:var(--ink);min-height:132px}
+.char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+@media(max-width:560px){.char-grid{grid-template-columns:repeat(3,1fr)}}
+.char-card{position:relative;background:var(--panel);border:1px solid #143d24;padding:8px 4px 7px;text-align:center;color:var(--ink);min-height:132px}
+.card-badge{position:absolute;top:5px;z-index:2;font-size:11px;font-weight:700;line-height:1.5;padding:1px 7px;pointer-events:none}
+.card-badge.badge-self{left:5px;background:var(--green);color:#02150a}
+.card-badge.badge-enemy{right:5px;background:var(--red);color:#fff}
+.char-card.sel-player.sel-enemy{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber),0 0 16px rgba(255,210,63,.35)}
 .char-card canvas{image-rendering:pixelated;width:64px;height:86px}
 .char-card .nm{font-size:12px;line-height:1.35;min-height:32px;display:flex;align-items:center;justify-content:center}
 .char-card .rt{font-size:11px;color:var(--amber)}
@@ -91,9 +120,14 @@ label{font-size:12px;color:var(--dim);display:block;margin:10px 0 5px;letter-spa
 .stage-card b{font-family:"DotGothic16","Hiragino Maru Gothic ProN","Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif;font-weight:400;color:var(--green2);display:block;font-size:16px;margin-bottom:5px}
 .stage-card span{font-size:12px;color:var(--dim);line-height:1.6;display:block}
 .stage-card.sel{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
-.startbar{position:sticky;bottom:0;background:rgba(2,8,5,.96);border-top:1px solid var(--line);padding:12px 0 calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:10px;flex-wrap:wrap;align-items:center;z-index:20}
+.startbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(1080px,100%);background:rgba(2,8,5,.97);border:1px solid var(--line);border-bottom:none;padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:10px;flex-wrap:wrap;align-items:center;z-index:40}
 .startbar .summary{flex:1;min-width:200px;font-size:13px;color:var(--dim);line-height:1.6}
-.startbar .summary b{color:var(--green2)}
+.startbar .summary b{color:#fff}
+.startbar .sum-self{color:var(--green);font-weight:700}
+.startbar .sum-enemy{color:#ff8fa5;font-weight:700}
+@media(max-width:560px){.startbar .summary{font-size:12px;min-width:0}.startbar #btn-start{font-size:17px!important;padding:12px 16px!important}}
+.detail-main{width:100%;font-size:18px;padding:13px 16px}
+.detail-switch{width:100%;margin-top:8px;font-size:13px}
 /* game */
 .game-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:14px 0 8px}
 .game-top h1{font-size:clamp(20px,4.5vw,30px);color:var(--green2)}
@@ -268,16 +302,32 @@ body.playing .wrap{padding-top:6px}
       <button class="btn secondary" data-nav="home">← モード選択へ</button>
     </div>
     <p class="small" id="setup-desc"></p>
-    <div class="target-tabs" id="target-tabs">
-      <button class="btn active" id="tab-player">自キャラを選ぶ</button>
-      <button class="btn secondary" id="tab-enemy">敵キャラを選ぶ</button>
+    <div class="target-sticky" id="target-sticky">
+      <div class="target-tabs" id="target-tabs" role="tablist" aria-label="いま選んでいる対象">
+        <button class="target-tab tab-player" id="tab-player" role="tab" aria-selected="true"></button>
+        <button class="target-tab tab-enemy" id="tab-enemy" role="tab" aria-selected="false"></button>
+      </div>
+      <div class="target-banner" id="target-banner">
+        <span id="target-banner-text" aria-live="polite"></span>
+        <button class="btn danger" id="btn-next-target">次に敵を選ぶ →</button>
+      </div>
+    </div>
+    <div class="setup-actions">
       <button class="btn secondary" id="btn-random-char">ランダム</button>
+      <button class="btn secondary" id="btn-same-rank-random">同格の敵をランダム</button>
       <button class="btn secondary" id="btn-setup-creator">オリキャラを作る／金庫</button>
     </div>
     <div class="filters">
       <input type="search" id="char-search" placeholder="名前・所属・技で検索" aria-label="キャラ検索">
       <select id="filter-rate" aria-label="レートで絞り込み"><option value="">レート：すべて</option></select>
       <select id="filter-group" aria-label="所属で絞り込み"><option value="">所属：すべて</option></select>
+      <select id="sort-chars" aria-label="並び替え">
+        <option value="default">並び：既定順</option>
+        <option value="rate-desc">並び：レート強い順</option>
+        <option value="rate-asc">並び：レート弱い順</option>
+        <option value="name">並び：名前順</option>
+      </select>
+      <button class="btn secondary" id="btn-same-rank-filter" aria-pressed="false">同格のみ</button>
       <button class="btn secondary" id="btn-clear-filter">絞り込み解除</button>
     </div>
     <div class="char-layout">
@@ -770,8 +820,8 @@ function resolveStage(stage){
 const MODES=[
 {id:"shooting",tag:"SHOOTING",name:"シューティング",desc:"キャラ固有の弾幕・特殊技・エフェクトで敵波とボスを撃ち抜く。射程制限があり、近接・短射程は近づかないと届かない（射程は選択画面に表示）。ボスは通常敵より明確に格上で、予告付きで自分の特殊技（バフ／デバフ・回復・結界含む）を使ってくる。開始画面はスクロールなしで収まる。"},
 {id:"turn",tag:"TURN BATTLE",name:"ターン制バトル",desc:"技選択、資源消費、バフ／デバフ・状態異常（持続ターン表示）、ステージ効果。相手AIと1対1。"},
-{id:"road-shooting",tag:"ROAD / SHOOTING",name:"格闘王への道・射撃編",desc:"連戦シューティング。残HPをそのまま引き継ぐ。原則回復なし（紫苑の自動回復・蘇生は連戦全体で効くが蘇生は1回だけ）。射程制限あり。ボスは特殊技を使ってくるが、連戦用に少しだけ抑えてある。"},
-{id:"road-turn",tag:"ROAD / TURN",name:"格闘王への道・ターン編",desc:"連戦ターン制。相手は段階的に強くなる。残HP引き継ぎ。"},
+{id:"road-shooting",tag:"ROAD / SHOOTING",name:"格闘王への道・射撃編",desc:"連戦シューティング。最終戦の相手は自分で選べる。残HPをそのまま引き継ぐ。原則回復なし（紫苑の自動回復・蘇生は連戦全体で効くが蘇生は1回だけ）。射程制限あり。ボスは特殊技を使ってくるが、連戦用に少しだけ抑えてある。"},
+{id:"road-turn",tag:"ROAD / TURN",name:"格闘王への道・ターン編",desc:"連戦ターン制。相手は段階的に強くなり、最終戦の相手は自分で選べる。残HP引き継ぎ。"},
 {id:"library",tag:"MINI GAME",name:"図書館あかれこ回収",desc:"見下ろし型。ヒエロニュムス図書館で散らばったページを制限時間内に回収。眠気の影に注意。"},
 {id:"run",tag:"MINI GAME",name:"検証特区ラン",desc:"横スクロール。タップでジャンプ、キャラごとの特殊技（クールダウン制）で13特区を駆け抜ける。"}
 ];
@@ -782,7 +832,11 @@ document.querySelectorAll("img[data-hero]").forEach(function(im){im.src=SPRITE_D
 const SPRITE_IMGS={};
 CHARS.forEach(c=>{
   const img=new Image();
-  img.onload=()=>{if(!$("screen-setup").classList.contains("hidden"))renderSetup()};
+  img.onload=()=>{
+    document.querySelectorAll('#char-grid .char-card[data-id="'+c.id+'"] canvas').forEach(cv=>{
+      cv.replaceWith(spriteCanvas(c,72,96,20));
+    });
+  };
   img.src=SPRITE_DATA[c.id]||"";
   SPRITE_IMGS[c.id]=img;
 });
@@ -858,7 +912,7 @@ function ocSpriteURL(id){return SPRITE_DATA[id]||""}
 const OC_TPL_IMGS={};
 OC_TPL_SPRITES.forEach(t=>{
   const img=new Image();
-  img.onload=()=>{if(!$("screen-setup").classList.contains("hidden"))renderSetup()};
+  img.onload=()=>{if(!$("screen-creator").classList.contains("hidden"))drawCreatorPreview()};
   img.src=ocSpriteURL(t.id);
   OC_TPL_IMGS[t.id]=img;
 });
@@ -1489,7 +1543,7 @@ function spriteCanvas(ch,w,h,frame){
 
 /* ============ state ============ */
 const state={
-  mode:"shooting",target:"player",
+  mode:"shooting",target:"player",feedback:"",sameRankOnly:false,
   playerId:"judge",enemyId:"seimei",stageId:"random",
   customChars:[],vaultCodes:[],unlocked:false,
   detailId:"judge"
@@ -1578,20 +1632,53 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="ArrowLeft")openSpriteZoom(spriteZoomIndex-1);
   else if(e.key==="ArrowRight")openSpriteZoom(spriteZoomIndex+1);
 });
-/* ============ setup ============ */
-const modeNeedsEnemy=m=>m==="shooting"||m==="turn";
+/* ============ setup ============
+   選択対象（自キャラ／敵）の取り違え防止が最優先。
+   - カード／ランダム／詳細の主ボタンは state.target の側だけを変える。
+     もう一方は絶対に変えない。対象の切替はタブと明示ボタンだけ。
+   - 敵選択中はタブ・バナー・枠が赤、自キャラ選択中は緑。
+     タブには現在の自キャラ名／敵名を常時出す。
+   - カードタップでは一覧を再描画せず、選択表示だけ部分更新するので
+     スクロール位置が飛ばない。スマホは入れ子スクロールなし（ページ一本）。
+   - 連戦では選んだ敵が最終戦の相手になる。 */
+const modeNeedsEnemy=m=>m==="shooting"||m==="turn"||m==="road-shooting"||m==="road-turn";
 const modeNeedsStage=m=>m!=="library"&&m!=="run";
+const isRoadMode=m=>m.startsWith("road");
+function enemyLabel(){return isRoadMode(state.mode)?"最終戦の相手":"敵"}
+/* レートの強さ順。Xは規格外として最上位、未公表は中堅扱い（同帯は戦力で並べる）。 */
+function rateRank(rate){
+  if(rate==="X")return 110;
+  if(rate.includes("SSSSS"))return 100;
+  if(rate.includes("SSS〜SSSS"))return 85;
+  if(rate.includes("SSSS"))return 90;
+  if(rate.includes("SS〜SSS"))return 75;
+  if(rate.includes("SSS+"))return 82;
+  if(rate.includes("SSS"))return 80;
+  if(rate.includes("SS+"))return 72;
+  if(rate.includes("SS"))return 70;
+  if(rate==="S")return 60;
+  if(rate==="A")return 50;
+  if(rate==="B")return 40;
+  if(rate==="C")return 30;
+  if(rate==="D")return 20;
+  return 55; /* 未公表 */
+}
 function openSetup(mode){
-  state.mode=mode;state.target="player";
+  state.mode=mode;
+  /* 対象は勝手に自キャラへ戻さない。敵選択の続きなら敵選択のまま開く。
+     敵のいないモードだけ自キャラに固定する。 */
+  if(!modeNeedsEnemy(mode))state.target="player";
+  state.feedback="";
   const m=MODES.find(x=>x.id===mode);
   $("setup-title").textContent=m.name+"：キャラ選択";
-  $("setup-desc").textContent=m.desc+(mode.startsWith("road")?" 相手は連戦の梯子で決まる。":"")+(modeNeedsEnemy(mode)?" 敵も選べる。ジャッジや晴明を選ぶと本当に勝てないことがある。":"");
-  $("tab-enemy").style.display=modeNeedsEnemy(mode)?"":"none";
+  $("setup-desc").textContent=m.desc
+    +(isRoadMode(mode)?" 敵タブで選んだ相手が最終戦に出る（それ以外は段階的に強くなる梯子）。":"")
+    +(mode==="shooting"||mode==="turn"?" 敵も選べる。ジャッジや晴明を選ぶと本当に勝てないことがある。":"");
   $("stage-panel").style.display=modeNeedsStage(mode)?"":"none";
   buildFilters();renderSetup();showScreen("setup");
 }
 function buildFilters(){
-  const rates=[...new Set(allChars().map(c=>c.rate))];
+  const rates=[...new Set(allChars().map(c=>c.rate))].sort((a,b)=>rateRank(b)-rateRank(a));
   const groups=[...new Set(allChars().map(c=>c.group))];
   const fr=$("filter-rate"),fg=$("filter-group");
   const rv=fr.value,gv=fg.value;
@@ -1602,37 +1689,139 @@ function buildFilters(){
 function filteredChars(){
   const q=$("char-search").value.trim().toLowerCase();
   const r=$("filter-rate").value,g=$("filter-group").value;
-  return allChars().filter(c=>{
+  const player=charById(state.playerId);
+  const list=allChars().filter(c=>{
     if(r&&c.rate!==r)return false;
     if(g&&c.group!==g)return false;
+    if(state.sameRankOnly&&modeNeedsEnemy(state.mode)&&c.rate!==player.rate)return false;
     if(q){
       const hay=(c.name+" "+c.group+" "+c.kind+" "+c.element+" "+rangeText(c)+" "+passiveText(c)+" "+c.skills.map(s=>s[0]).join(" ")).toLowerCase();
       if(!hay.includes(q))return false;
     }
     return true;
   });
+  const sort=$("sort-chars").value;
+  if(sort==="rate-desc")list.sort((a,b)=>rateRank(b.rate)-rateRank(a.rate)||powerScore(b)-powerScore(a));
+  else if(sort==="rate-asc")list.sort((a,b)=>rateRank(a.rate)-rateRank(b.rate)||powerScore(a)-powerScore(b));
+  else if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"ja"));
+  return list;
+}
+/* いまの対象の側だけを変える。もう一方には触らない。 */
+function selectChar(id){
+  const c=charById(id),p=charById(state.playerId),e=charById(state.enemyId);
+  if(state.target==="enemy"&&modeNeedsEnemy(state.mode)){
+    state.enemyId=id;
+    state.feedback=enemyLabel()+"を<b>"+esc(c.name)+"</b>にしました。自キャラ："+esc(p.name)+"は変わっていません。";
+  }else{
+    state.playerId=id;
+    state.feedback="自キャラを<b>"+esc(c.name)+"</b>にしました。"
+      +(modeNeedsEnemy(state.mode)?enemyLabel()+"："+esc(e.name)+"は変わっていません。":"");
+  }
+  state.detailId=id;
+  /* 同格フィルタ中は自キャラ変更で帯が変わるので一覧だけ作り直す（スクロール保持） */
+  if(state.sameRankOnly&&state.target==="player"&&modeNeedsEnemy(state.mode))renderGrid(true);
+  updateSelectionUI();
+}
+function setTarget(t){
+  if(t==="enemy"&&!modeNeedsEnemy(state.mode))t="player";
+  state.target=t;state.feedback="";
+  updateSelectionUI();
 }
 function renderSetup(){
-  $("tab-player").className="btn"+(state.target==="player"?" active":" secondary");
-  $("tab-enemy").className="btn"+(state.target==="enemy"?" active":" secondary");
+  renderGrid(false);
+  renderStages();
+  updateSelectionUI();
+}
+function renderGrid(keepScroll){
+  const y=window.scrollY;
   const list=filteredChars();
   const grid=$("char-grid");grid.innerHTML="";
   list.forEach(c=>{
     const b=document.createElement("button");
-    b.className="char-card"+(c.id===state.playerId?" sel-player":"")+(c.id===state.enemyId&&modeNeedsEnemy(state.mode)?" sel-enemy":"");
-    b.setAttribute("aria-label",c.name+" レート"+c.rate+" HP"+c.hp+" "+rangeText(c));
+    b.className="char-card";b.dataset.id=c.id;
     b.appendChild(spriteCanvas(c,72,96,20));
+    const bs=document.createElement("span");bs.className="card-badge badge-self hidden";bs.textContent="自";b.appendChild(bs);
+    const be=document.createElement("span");be.className="card-badge badge-enemy hidden";be.textContent=isRoadMode(state.mode)?"最終戦":"敵";b.appendChild(be);
     const nm=document.createElement("div");nm.className="nm";nm.textContent=c.name;b.appendChild(nm);
     const rt=document.createElement("div");rt.className="rt";rt.textContent=c.rate+(c.cheat?" ★":"")+(c.weak?" ・弱":"")+(c.hp===1?" HP1":"")+"／射程・"+rangeFor(c).label;b.appendChild(rt);
-    b.addEventListener("click",()=>{
-      if(state.target==="player")state.playerId=c.id;else state.enemyId=c.id;
-      state.detailId=c.id;renderSetup();
-    });
+    b.addEventListener("click",()=>selectChar(c.id));
     grid.appendChild(b);
   });
-  $("char-count").textContent=list.length+"名表示中（全"+allChars().length+"名）"+(state.unlocked?"／オリキャラ含む":"／オリキャラは金庫の中");
+  if(!list.length){
+    const d=document.createElement("p");d.className="small";
+    d.textContent="絞り込みに合うキャラがいない。検索・フィルタを緩めてほしい。";
+    grid.appendChild(d);
+  }
+  $("char-count").textContent=list.length+"名表示中（全"+allChars().length+"名）"
+    +(state.sameRankOnly&&modeNeedsEnemy(state.mode)?"／自キャラと同格（"+charById(state.playerId).rate+"）のみ":"")
+    +(state.unlocked?"／オリキャラ含む":"／オリキャラは金庫の中");
+  updateCardSelection();
+  if(keepScroll)window.scrollTo({top:y});
+}
+function updateCardSelection(){
+  document.querySelectorAll("#char-grid .char-card").forEach(b=>{
+    const id=b.dataset.id,c=charById(id);
+    const isP=id===state.playerId,isE=id===state.enemyId&&modeNeedsEnemy(state.mode);
+    b.classList.toggle("sel-player",isP);
+    b.classList.toggle("sel-enemy",isE);
+    const bs=b.querySelector(".badge-self"),be=b.querySelector(".badge-enemy");
+    if(bs)bs.classList.toggle("hidden",!isP);
+    if(be){be.classList.toggle("hidden",!isE);be.textContent=isRoadMode(state.mode)?"最終戦":"敵"}
+    b.setAttribute("aria-label",c.name+" レート"+c.rate+" HP"+c.hp+" "+rangeText(c)
+      +(isP?" 自キャラに選択中":"")+(isE?" "+enemyLabel()+"に選択中":"")
+      +"。タップすると"+(state.target==="enemy"&&modeNeedsEnemy(state.mode)?enemyLabel():"自キャラ")+"になる");
+    b.setAttribute("aria-pressed",(state.target==="enemy"&&modeNeedsEnemy(state.mode)?isE:isP)?"true":"false");
+  });
+}
+function tabHTML(label,c,active){
+  return '<span class="tt-label">'+(active?"● "+esc(label)+"選択中":esc(label)+"（タップで切替）")+"</span>"
+    +'<span class="tt-name">'+esc(c.name)+"</span>"
+    +'<span class="tt-meta">'+esc(c.rate)+"／射程・"+esc(rangeFor(c).label)+"</span>";
+}
+function updateBanner(){
+  const p=charById(state.playerId),e=charById(state.enemyId);
+  const enemyMode=state.target==="enemy"&&modeNeedsEnemy(state.mode);
+  const banner=$("target-banner");
+  banner.className="target-banner"+(enemyMode?" enemy":"");
+  let t;
+  if(state.feedback)t=state.feedback;
+  else if(!modeNeedsEnemy(state.mode))t="<b>自キャラを選んでいます。</b>このモードに敵選択はない。";
+  else if(enemyMode)t="<b>"+enemyLabel()+"を選んでいます。</b>カードをタップしても自キャラ："+esc(p.name)+"は変わりません。";
+  else t="<b>自キャラを選んでいます。</b>"+enemyLabel()+"："+esc(e.name)+"は変わりません。";
+  $("target-banner-text").innerHTML=t;
+  const next=$("btn-next-target");
+  if(!modeNeedsEnemy(state.mode)){next.classList.add("hidden");return}
+  next.classList.remove("hidden");
+  if(enemyMode){next.textContent="自キャラを選び直す";next.className="btn secondary"}
+  else{next.textContent=isRoadMode(state.mode)?"次に最終戦の相手を選ぶ →":"次に敵を選ぶ →";next.className="btn danger"}
+}
+function updateSelectionUI(){
+  const p=charById(state.playerId),e=charById(state.enemyId);
+  const needsEnemy=modeNeedsEnemy(state.mode);
+  const enemyMode=state.target==="enemy"&&needsEnemy;
+  $("screen-setup").dataset.target=enemyMode?"enemy":"player";
+  $("target-tabs").className="target-tabs"+(needsEnemy?"":" solo");
+  const tp=$("tab-player"),te=$("tab-enemy");
+  tp.innerHTML=tabHTML("自キャラ",p,!enemyMode);
+  tp.className="target-tab tab-player"+(!enemyMode?" active-player":"");
+  tp.setAttribute("aria-selected",!enemyMode?"true":"false");
+  te.style.display=needsEnemy?"":"none";
+  te.innerHTML=tabHTML(enemyLabel(),e,enemyMode);
+  te.className="target-tab tab-enemy"+(enemyMode?" active-enemy":"");
+  te.setAttribute("aria-selected",enemyMode?"true":"false");
+  $("btn-random-char").textContent=enemyMode?enemyLabel()+"をランダム（絞り込み内）":"自キャラをランダム（絞り込み内）";
+  const sr=$("btn-same-rank-random");
+  sr.style.display=needsEnemy?"":"none";
+  sr.textContent="同格（"+p.rate+"）の"+enemyLabel()+"をランダム";
+  const sf=$("btn-same-rank-filter");
+  sf.style.display=needsEnemy?"":"none";
+  sf.textContent="同格（"+p.rate+"）のみ";
+  sf.setAttribute("aria-pressed",state.sameRankOnly?"true":"false");
+  sf.className="btn"+(state.sameRankOnly?" amber":" secondary");
+  updateBanner();
+  updateCardSelection();
   renderDetail(charById(state.detailId));
-  renderStages();renderSummary();
+  renderSummary();
 }
 function statBar(label,val,max,cls){
   const pct=clamp(val/max*100,2,100);
@@ -1640,7 +1829,9 @@ function statBar(label,val,max,cls){
 }
 function renderDetail(c){
   const el=$("char-detail");
-  const isP=c.id===state.playerId,isE=c.id===state.enemyId;
+  const needsEnemy=modeNeedsEnemy(state.mode);
+  const enemyMode=state.target==="enemy"&&needsEnemy;
+  const isP=c.id===state.playerId,isE=c.id===state.enemyId&&needsEnemy;
   el.innerHTML=
     '<div class="bigwrap"><canvas id="detail-sprite" width="144" height="192"></canvas><div>'+
     "<h3>"+esc(c.name)+"</h3>"+
@@ -1648,7 +1839,7 @@ function renderDetail(c){
     '<span class="badge">射程・'+esc(rangeFor(c).label)+"</span>"+(c.cheat?'<span class="badge cheat">チート級</span>':"")+(c.weak?'<span class="badge">弱いまま</span>':"")+
     (c.invulnerable?'<span class="badge cheat">攻撃透過・ダメージ0</span>':"")+(c.hp===1?'<span class="badge cheat">HP1・当たれば即死</span>':"")+"</div>"+
     (isP?'<p class="small" style="color:var(--green)">▶ 自キャラに選択中</p>':"")+
-    (isE&&modeNeedsEnemy(state.mode)?'<p class="small" style="color:var(--red)">▶ 敵キャラに選択中</p>':"")+
+    (isE?'<p class="small" style="color:var(--red)">▶ '+enemyLabel()+'に選択中</p>':"")+
     "</div></div>"+
     statBar("HP",c.hp,2600,"hp")+statBar("資源",c.en,999,"en")+statBar("魔力回復",regenPerTurn(c),60,"en")+statBar("攻撃",c.atk,170)+statBar("速度",c.spd,100)+statBar("防御",c.def,70)+
     '<p class="small">魔力は自動回復する：ターン制で毎ターン+'+regenPerTurn(c)+'、シューティングで毎秒+'+regenPerSec(c)+'（特殊ゲージ）。回復幅はキャラごとに違う。連戦では残HPだけを引き継ぎ、魔力は戦闘ごとに初期値へ戻る。</p>'+
@@ -1657,8 +1848,12 @@ function renderDetail(c){
     '<p class="small">'+esc(c.desc)+"</p>"+
     '<ul class="skill-list">'+c.skills.map((s,i)=>{const pt=profileText(c,i);return "<li><b>"+esc(s[0])+'</b> <span class="cost">消費'+s[1]+"／威力"+s[2]+"</span><span class=\"desc\">"+esc(s[4])+"</span>"+(pt?'<span class="fx">'+esc(pt)+"</span>":"")+"</li>"}).join("")+"</ul>"+
     '<p class="small">検証特区ラン特殊技：<b style="color:var(--amber)">'+esc(runSpecialFor(c).name)+"</b>（クールダウン"+runSpecialFor(c).cd+"秒）"+esc(runSpecialFor(c).desc)+"。</p>"+
-    '<div class="row"><button class="btn" id="detail-as-player">自キャラにする</button>'+
-    (modeNeedsEnemy(state.mode)?'<button class="btn danger" id="detail-as-enemy">敵にする</button>':"")+"</div>";
+    /* 主ボタンは現在の対象に合わせる。逆側へ入れるボタンは置かず、対象切替だけ分離する。 */
+    (enemyMode
+      ?'<button class="btn danger detail-main" id="detail-main">'+esc(c.name)+"を"+enemyLabel()+"にする</button>"
+       +'<button class="btn secondary detail-switch" id="detail-switch">自キャラを選ぶ画面に切り替える（まだ変えない）</button>'
+      :'<button class="btn detail-main" id="detail-main">'+esc(c.name)+"を自キャラにする</button>"
+       +(needsEnemy?'<button class="btn secondary detail-switch" id="detail-switch">'+enemyLabel()+'を選ぶ画面に切り替える（まだ変えない）</button>':""));
   const cv=$("detail-sprite"),ctx=cv.getContext("2d");ctx.imageSmoothingEnabled=false;
   let f=0;const iv=setInterval(()=>{
     if(!document.body.contains(cv)){clearInterval(iv);return}
@@ -1666,17 +1861,22 @@ function renderDetail(c){
     drawSprite(ctx,c,72,184,5.2,{frame:f,attack:(f%90)>70?1:0});
     f++;
   },50);
-  $("detail-as-player").addEventListener("click",()=>{state.playerId=c.id;state.target="player";renderSetup()});
-  const de=$("detail-as-enemy");
-  if(de)de.addEventListener("click",()=>{state.enemyId=c.id;state.target="enemy";renderSetup()});
+  $("detail-main").addEventListener("click",()=>selectChar(c.id));
+  const sw=$("detail-switch");
+  if(sw)sw.addEventListener("click",()=>setTarget(enemyMode?"player":"enemy"));
 }
 function renderStages(){
   const grid=$("stage-grid");grid.innerHTML="";
   const mk=(id,name,desc)=>{
     const b=document.createElement("button");
     b.className="stage-card"+(state.stageId===id?" sel":"");
+    b.dataset.stage=id;
     b.innerHTML="<b>"+esc(name)+"</b><span>"+esc(desc)+"</span>";
-    b.addEventListener("click",()=>{state.stageId=id;renderSetup()});
+    b.addEventListener("click",()=>{
+      state.stageId=id;
+      grid.querySelectorAll(".stage-card").forEach(x=>x.classList.toggle("sel",x.dataset.stage===id));
+      renderSummary();
+    });
     grid.appendChild(b);
   };
   mk("random","ランダム","どの特区になるかは始まってからのお楽しみ。");
@@ -1688,22 +1888,48 @@ function chosenStage(){
 }
 function renderSummary(){
   const p=charById(state.playerId),e=charById(state.enemyId);
-  let t="自キャラ <b>"+esc(p.name)+"</b>（"+esc(p.rate)+"／"+esc(rangeText(p))+"）";
-  if(modeNeedsEnemy(state.mode))t+=" vs 敵 <b>"+esc(e.name)+"</b>（"+esc(e.rate)+"／"+esc(rangeText(e))+"）";
+  let t='<span class="sum-self">自キャラ</span> <b>'+esc(p.name)+"</b>（"+esc(p.rate)+"／射程・"+esc(rangeFor(p).label)+"）";
+  if(modeNeedsEnemy(state.mode))
+    t+=' vs <span class="sum-enemy">'+enemyLabel()+'</span> <b>'+esc(e.name)+"</b>（"+esc(e.rate)+"／射程・"+esc(rangeFor(e).label)+"）"
+      +(e.invulnerable?"／攻撃透過":"");
   if(modeNeedsStage(state.mode))t+="／ステージ <b>"+(state.stageId==="random"?"ランダム":esc((STAGES.find(s=>s.id===state.stageId)||{}).name||""))+"</b>";
-  if(state.mode.startsWith("road"))t+="／残HP引き継ぎ・HP原則回復なし／魔力は戦闘ごとに初期値へ戻る";
+  if(isRoadMode(state.mode))t+="／連戦の梯子の最後に出る。残HP引き継ぎ・HP原則回復なし";
   $("setup-summary").innerHTML=t;
 }
-$("tab-player").addEventListener("click",()=>{state.target="player";renderSetup()});
-$("tab-enemy").addEventListener("click",()=>{state.target="enemy";renderSetup()});
+$("tab-player").addEventListener("click",()=>setTarget("player"));
+$("tab-enemy").addEventListener("click",()=>setTarget("enemy"));
+$("btn-next-target").addEventListener("click",()=>setTarget(state.target==="enemy"?"player":"enemy"));
+/* ランダムは現在の絞り込みの中で引く。反対側と同じキャラは避ける（ミラーはカードで選べる）。 */
 $("btn-random-char").addEventListener("click",()=>{
-  const c=pick(allChars());
-  if(state.target==="player")state.playerId=c.id;else state.enemyId=c.id;
-  state.detailId=c.id;renderSetup();
+  const needsEnemy=modeNeedsEnemy(state.mode);
+  const otherId=state.target==="enemy"&&needsEnemy?state.playerId:state.enemyId;
+  let pool=filteredChars();
+  if(needsEnemy&&pool.length>1)pool=pool.filter(c=>c.id!==otherId);
+  if(!pool.length){state.feedback="絞り込みの中に引けるキャラがいない。検索・フィルタを緩めてほしい。";updateBanner();return}
+  selectChar(pick(pool).id);
+});
+/* 同格ランダムは敵側だけを変え、対象も敵選択へ移す（バナーが赤くなる）。 */
+$("btn-same-rank-random").addEventListener("click",()=>{
+  if(!modeNeedsEnemy(state.mode))return;
+  const p=charById(state.playerId);
+  const pool=filteredChars().filter(c=>c.rate===p.rate&&c.id!==p.id);
+  if(!pool.length){
+    state.feedback="絞り込みの中に同格（"+esc(p.rate)+"）の相手がいない。検索・フィルタを緩めてほしい。";
+    updateBanner();return;
+  }
+  state.target="enemy";
+  selectChar(pick(pool).id);
+});
+$("btn-same-rank-filter").addEventListener("click",()=>{
+  state.sameRankOnly=!state.sameRankOnly;
+  renderGrid(true);updateSelectionUI();
 });
 $("btn-setup-creator").addEventListener("click",()=>{showScreen("creator");drawCreatorPreview()});
-["char-search","filter-rate","filter-group"].forEach(id=>$(id).addEventListener("input",renderSetup));
-$("btn-clear-filter").addEventListener("click",()=>{$("char-search").value="";$("filter-rate").value="";$("filter-group").value="";renderSetup()});
+["char-search","filter-rate","filter-group","sort-chars"].forEach(id=>$(id).addEventListener("input",()=>renderGrid(true)));
+$("btn-clear-filter").addEventListener("click",()=>{
+  $("char-search").value="";$("filter-rate").value="";$("filter-group").value="";
+  state.sameRankOnly=false;renderGrid(true);updateSelectionUI();
+});
 
 /* ============ original character creator + encrypted vault ============ */
 const RATE_BUDGET={D:140,C:200,B:280,A:380,S:520,SS:720,SSS:980,SSSS:1400,X:1100};
@@ -2053,7 +2279,7 @@ $("btn-oc-save").addEventListener("click",async()=>{
 });
 $("btn-oc-use-now").addEventListener("click",()=>{
   const ch=buildOcChar();
-  state.customChars.push(ch);state.unlocked=true;state.playerId=ch.id;state.detailId=ch.id;
+  state.customChars.push(ch);state.unlocked=true;state.playerId=ch.id;state.detailId=ch.id;state.target="player";
   updateVaultUI();openSetup(state.mode);
 });
 $("btn-code-copy").addEventListener("click",async()=>{
@@ -2176,17 +2402,20 @@ $("btn-game-pause").addEventListener("click",e=>{
   log(G.paused?"一時停止中。":"再開。","sys");
 });
 function roadLadder(count){
-  const pool=CHARS.filter(c=>!c.invulnerable&&c.id!==state.playerId).slice().sort((a,b)=>powerScore(a)-powerScore(b));
-  const ladder=[];
-  for(let i=0;i<count;i++){
-    const lo=Math.floor(pool.length*(i/count)),hi=Math.max(lo+1,Math.floor(pool.length*((i+1)/count)));
-    let c=pick(pool.slice(lo,hi));
-    if(ladder.includes(c))c=pool[hi-1];
-    ladder.push(c);
+  /* 選んだ敵が最終戦の相手。それ以外は段階的に強くなる梯子で、
+     最終相手（と自キャラ）は梯子から外す。 */
+  const final=charById(state.enemyId);
+  const pool=CHARS.filter(c=>!c.invulnerable&&c.id!==state.playerId&&c.id!==final.id)
+    .slice().sort((a,b)=>powerScore(a)-powerScore(b));
+  const ladder=[],used=new Set();
+  const steps=count-1;
+  for(let i=0;i<steps;i++){
+    const lo=Math.floor(pool.length*(i/steps)),hi=Math.max(lo+1,Math.floor(pool.length*((i+1)/steps)));
+    let cands=pool.slice(lo,hi).filter(c=>!used.has(c.id));
+    if(!cands.length)cands=pool.filter(c=>!used.has(c.id));
+    const c=pick(cands);used.add(c.id);ladder.push(c);
   }
-  /* final boss is a cheat-tier character */
-  const finals=CHARS.filter(c=>c.cheat&&!c.invulnerable&&c.id!==state.playerId);
-  ladder[count-1]=pick(finals);
+  ladder.push(final);
   return ladder;
 }
 function startGame(){
