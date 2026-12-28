@@ -31,13 +31,14 @@ const first=params.get('first')||jpName.split(/[・=＝]/)[0];
 document.getElementById('title').textContent=(jpName||first)+' の関係図';
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function count(hay,needle){return needle?hay.split(needle).length-1:0}
-fetch('relations-data.json').then(r=>r.json()).catch(()=>null).then(data=>{
+if(!jpName&&!first){document.getElementById('status').innerHTML='人物ページの「関係図」ボタンから開いてください。 <a href="relations.html">主要人物の関係図一覧</a>';}
+else fetch('relations-data.json?v=2').then(r=>r.json()).catch(()=>null).then(data=>{
   if(data&&(data[jpName]||data[first])){
     const entry=data[jpName]||data[first];
     const rel=entry.rel.map(r=>({e:{t:r.to,u:(data[r.to]||{}).url||''},n:r.score,label:r.label,first:r.first}));
     render(rel,entry.url);return;
   }
-  return fetch('search-index.json').then(r=>r.json()).then(idx=>{
+  return fetch('search-index.json?v=2').then(r=>r.json()).then(idx=>{
   const people=idx.filter(e=>e.u.includes('%E4%BA%BA%E7%89%A9'));
   const center=people.find(e=>decodeURIComponent(e.u).includes('/'+jpName+'/')||decodeURIComponent(e.u).includes('/'+jpName+'-'));
   const rel=people.filter(e=>e!==center&&e.x.length>0)
