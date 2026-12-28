@@ -609,10 +609,11 @@ function showResult(a,disp,targetId){
   '</div></div>'+
   '<div class="card"><div class="row"><button onclick="copyProf()">コピーする</button>'+
   '<button onclick="copyDiscord()">Discord用テキストをコピー</button>'+
+  '<button onclick="copyGameCode()">ミニゲーム用コードをコピー</button>'+
   (targetId?'<button onclick="diagReroll()">名前・能力名・二つ名を引き直す</button><button onclick="diagStart()">診断をやり直す</button>'
            :'<button onclick="randomAll()">ランダムで作り直す</button>')+
   '<button onclick="start()">最初から</button></div>'+
-  '<div class="note">レートは目安です。危険度・成長性などは選択の組み合わせから算出され、同じ組み合わせでは安定します。二つ名や能力名などの細部は毎回変わります。「その他」の欄に書き込んだ内容は、コピーとDiscord用テキストにそのまま反映されます。</div></div>';
+  '<div class="note">レートは目安です。危険度・成長性などは選択の組み合わせから算出され、同じ組み合わせでは安定します。二つ名や能力名などの細部は毎回変わります。「その他」の欄に書き込んだ内容は、コピーとDiscord用テキストにそのまま反映されます。「ミニゲーム用コード」はドット絵ミニゲーム集のオリキャラ工房で貼り付けると、そのままオリキャラとして取り込めます。</div></div>';
   if(targetId){document.getElementById(targetId).innerHTML=_html}else{app.innerHTML=_html}
 }
 function copyText(t,msg){
@@ -671,6 +672,21 @@ ${dispVal('zone')}で活動する${dispVal('org')}。『${f.epithet}』と呼ば
   copyText(t,'Discord用テキストをコピーしました');
 }
 function copyProf(){lastProf=buildProf();copyText(lastProf,'コピーしました')}
+/* ---- ミニゲーム連携: HOMU1. + base64url(UTF-8 JSON) ---- */
+function copyGameCode(){
+  if(!lastA)return;
+  const f=lastFlavor,d=lastDerive;
+  const data={v:1,src:'homunculus',name:lastName,epithet:f.epithet,race:dispVal('race'),age:ageDisp(),
+    zone:dispVal('zone'),org:dispVal('org'),power:dispVal('power'),attr:dispVal('attr'),
+    abilityName:f.ability.name,abilityEffect:f.ability.effect,magic:lastMagic.text,rate:lastRate,
+    style:dispVal('style'),styleDetail:f.styleDetail||'',weapon:f.weapon,look:f.look,
+    pers:dispVal('pers'),weak:dispVal('weak'),goal:dispVal('goal'),
+    danger:d.danger,growth:d.growth,theme:lastTheme.text};
+  const bytes=new TextEncoder().encode(JSON.stringify(data));
+  let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));
+  const code='HOMU1.'+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  copyText(code,'ミニゲーム用コードをコピーしました。ドット絵ミニゲーム集の「オリキャラ工房と金庫」で貼り付けて取り込めます');
+}
 /* ---- 診断モード ---- */
 let diagMode=false,diagStep=0,diagAns=[],diagResultData=null,diagPrefs=null;
 const TRAIT_LABEL={justice:'正義感',freedom:'自由への渇望',knowledge:'知識欲',power:'力への意志',compassion:'他者への思いやり',ambition:'野心',mystery:'未知への惹かれ',nature:'自然との親和',technology:'技術への関心',tradition:'伝統への敬意',wealth:'富と安らぎへの志向',solitude:'孤独を厭わない気質',shadow:'過去の影',bond:'絆への執着',precision:'精密さ',wild:'荒々しさ',elegance:'美意識'};
