@@ -60,7 +60,7 @@ function render(rel,centerUrl){
   rel.forEach((r,i)=>rel.forEach((s,j)=>{
     if(j<=i)return;
     const sFirst=decodeURIComponent(s.e.u).split('/').filter(Boolean).pop().replace(/-\d+$/,'').split(/[・=＝]/)[0];
-    if(sFirst.length>=2&&r.e.x.includes(sFirst)){
+    if(sFirst.length>=2&&r.e.x&&r.e.x.includes(sFirst)){
       svg+='<line class="edge2" x1="'+pos[i].x+'" y1="'+pos[i].y+'" x2="'+pos[j].x+'" y2="'+pos[j].y+'"/>';
     }
   }));
