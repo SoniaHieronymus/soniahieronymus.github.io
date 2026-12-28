@@ -689,9 +689,9 @@ function resolveStage(stage){
   return Object.assign({},base,{id:"zone13",name:"第13特区（今回："+base.name+"寄り）",desc:"詳細不明。今回は「"+base.name+"」に近い効果が出ている（推測）。"+base.desc});
 }
 const MODES=[
-{id:"shooting",tag:"SHOOTING",name:"シューティング",desc:"キャラ固有の弾幕・特殊技・エフェクトで敵波とボスを撃ち抜く。特殊技でバフ／デバフも付く。開始画面はスクロールなしで収まる。"},
+{id:"shooting",tag:"SHOOTING",name:"シューティング",desc:"キャラ固有の弾幕・特殊技・エフェクトで敵波とボスを撃ち抜く。ボスは通常敵より明確に格上で、予告付きで自分の特殊技（バフ／デバフ・回復・結界含む）を使ってくる。開始画面はスクロールなしで収まる。"},
 {id:"turn",tag:"TURN BATTLE",name:"ターン制バトル",desc:"技選択、資源消費、バフ／デバフ・状態異常（持続ターン表示）、ステージ効果。相手AIと1対1。"},
-{id:"road-shooting",tag:"ROAD / SHOOTING",name:"格闘王への道・射撃編",desc:"連戦シューティング。残HPをそのまま引き継ぐ。原則回復なし。"},
+{id:"road-shooting",tag:"ROAD / SHOOTING",name:"格闘王への道・射撃編",desc:"連戦シューティング。残HPをそのまま引き継ぐ。原則回復なし。ボスは特殊技を使ってくるが、連戦用に少しだけ抑えてある。"},
 {id:"road-turn",tag:"ROAD / TURN",name:"格闘王への道・ターン編",desc:"連戦ターン制。相手は段階的に強くなる。残HP引き継ぎ。"},
 {id:"library",tag:"MINI GAME",name:"図書館あかれこ回収",desc:"見下ろし型。ヒエロニュムス図書館で散らばったページを制限時間内に回収。眠気の影に注意。"},
 {id:"run",tag:"MINI GAME",name:"検証特区ラン",desc:"横スクロール。タップでジャンプ、キャラごとの特殊技（クールダウン制）で13特区を駆け抜ける。"}
@@ -2925,7 +2925,7 @@ function endTurnBattle(won,retreated){
 /* ============ shooting ============ */
 function startShooting(mode,player){
   canvas.width=480;canvas.height=640;canvas.className="";
-  $("game-help").innerHTML="操作：ドラッグ／<span class='kbd'>←↑↓→</span>・<span class='kbd'>WASD</span>で移動、弾は自動。特殊技はボタンか<span class='kbd'>Space</span>で、技ごとにバフ（自分）／デバフ（ボス・敵波）が数秒付く。残り秒数は名前の下に表示される。魔力ゲージは時間で自動回復する（"+esc(player.name)+"は毎秒+"+regenPerSec(player)+"、命中・撃破でも少し増える）。回復幅はキャラごとに違う。連戦では残HPだけを引き継ぎ、魔力ゲージは各戦闘の開始時に初期値へ戻る。ジャッジ相手は弾が透過する。";
+  $("game-help").innerHTML="操作：ドラッグ／<span class='kbd'>←↑↓→</span>・<span class='kbd'>WASD</span>で移動、弾は自動。特殊技はボタンか<span class='kbd'>Space</span>で、技ごとにバフ（自分）／デバフ（ボス・敵波）が数秒付く。ボスも予告（⚠と技名の溜め）付きで自分の特殊技を使い、バフ・デバフ・回復・結界も張ってくる。通常ボスの溜めは特殊技で中断できるが、チート格の溜めは止まらない。HPが減るとボスの弾幕と移動は激しくなる。残り秒数は名前の下に表示される。魔力ゲージは時間で自動回復する（"+esc(player.name)+"は毎秒+"+regenPerSec(player)+"、命中・撃破でも少し増える）。回復幅はキャラごとに違う。連戦では残HPだけを引き継ぎ、魔力ゲージは各戦闘の開始時に初期値へ戻る。ジャッジ相手は弾が透過する。";
   const road=mode==="road-shooting";
   G={kind:"shooting",mode,road,player,stage:chosenStage(),round:0,ladder:road?roadLadder(6):null,
      carryHp:null,frame:0,paused:false,over:false,timers:[],score:0};
@@ -2954,8 +2954,9 @@ function nextShootingRound(){
   G.gauge=clamp(18+regenPerTurn(G.player),0,80);G.shield=0;G.invulnT=0;G.fireT=0;G.specialT=0;
   G.bullets=[];G.ebullets=[];G.enemies=[];G.particles=[];
   G.wave=0;G.waveT=40;G.boss=null;G.bossSpawned=false;G.roundT=0;G.freezeT=0;
-  G.buffs={atkUp:0,defUp:0,accUp:0,evaUp:0,spdUp:0,regenUp:0,atkDown:0,defDown:0,accDown:0,spdDown:0};
+  G.buffs={atkUp:0,defUp:0,accUp:0,evaUp:0,spdUp:0,regenUp:0,atkDown:0,defDown:0,accDown:0,evaDown:0,spdDown:0,bind:0};
   G.bossDebuffs={atkDown:0,defDown:0,accDown:0,evaDown:0,spdDown:0,bind:0};
+  G.bossBuffs={atkUp:0,defUp:0,accUp:0,evaUp:0,spdUp:0,regenUp:0};G.bossShield=0;G.bossHazards=[];
   G.dying=false;G.dyingPlayer=false;G.deathT=0;initFx();
   stageInfoText(G.stage,G.road?("連戦 "+(G.round+1)+" / "+G.ladder.length+"戦目・残HP引き継ぎ中・魔力ゲージは初期値"):"ボス："+enemy.name);
   log("―― 出撃："+G.player.name+" ／ ボス "+enemy.name+"（"+enemy.rate+"）／ "+G.stage.name+" ――","sys");
@@ -2969,10 +2970,33 @@ function shootStatusObj(map,shieldAmt){
   if(shieldAmt>0)o.shield=Math.ceil(shieldAmt);
   return o;
 }
-function bossDamageMult(){return G.bossDebuffs&&G.bossDebuffs.defDown>0?1.4:1}
+function bossTier(){return G.enemy.invulnerable?"judge":G.enemy.cheat?"cheat":G.enemy.weak?"weak":"normal"}
+function bossDamageMult(){
+  let m=100/(100+(G.enemy.def||0)*.7); /* 防御ステータスもボスの硬さに効く */
+  if(G.bossDebuffs&&G.bossDebuffs.defDown>0)m*=1.4;
+  if(G.bossBuffs&&G.bossBuffs.defUp>0)m*=.65;
+  return m;
+}
+function bossDodgeChance(){
+  let d=(G.enemy.evasion||0)*.45; /* うの・幻影・ベア子はボスでも躱す（上限あり） */
+  if(G.bossBuffs&&G.bossBuffs.evaUp>0)d+=.14;
+  if(G.bossDebuffs&&G.bossDebuffs.evaDown>0)d-=.15;
+  return clamp(d,0,.42);
+}
+function damageBoss(amount){
+  if(!G.boss||G.enemy.invulnerable)return 0;
+  let dmg=amount*bossDamageMult();
+  if(G.bossShield>0){
+    const absorbed=Math.min(G.bossShield,dmg);G.bossShield-=absorbed;dmg-=absorbed;
+    if(absorbed>1&&G.frame%20===0)fxFloater(G.boss.x,G.boss.y-92,"結界 -"+Math.round(absorbed),"#9fe8ff");
+  }
+  G.boss.hp-=dmg;G.boss.hurtT=Math.max(G.boss.hurtT,6);
+  if(G.boss.hp<=0)startBossDeath();
+  return dmg;
+}
 function updateShootingHud(){
   const bossHtml=G.boss
-    ?fighterHud({ch:G.enemy,hp:G.boss.hp,maxHp:G.boss.maxHp,en:0,maxEn:1,status:shootStatusObj(G.bossDebuffs)},G.dying?"ボス・撃破中":"ボス",true)
+    ?fighterHud({ch:G.enemy,hp:G.boss.hp,maxHp:G.boss.maxHp,en:0,maxEn:1,status:shootStatusObj(Object.assign({},G.bossDebuffs,G.bossBuffs),G.bossShield)},G.dying?"ボス・撃破中":"ボス",true)
     :'<div class="who right"><b>'+esc(G.enemy.name)+'</b><span class="hptext">ボス接近中… 波 '+(G.wave)+"/3</span></div>";
   $("game-hud").innerHTML=
     fighterHud({ch:G.player,hp:G.php,maxHp:G.pmax,en:G.gauge,maxEn:100,regenLabel:"毎秒+"+regenPerSec(G.player)+(G.buffs&&G.buffs.regenUp>0?"→"+Math.round(regenPerSec(G.player)*15)/10:""),status:shootStatusObj(G.buffs,G.shield)},"自機・魔力ゲージ",false)+
@@ -2999,12 +3023,20 @@ function spawnWave(){
 }
 function spawnBoss(){
   G.bossSpawned=true;
-  const hp=G.enemy.invulnerable?G.enemy.hp:G.enemy.hp*3;
-  G.boss={x:240,y:110,hp,maxHp:hp,t:0,shootT:50,r:52,hurtT:0,atkT:0};
+  const tier=bossTier();
+  /* 格付け維持: ジャッジはHP1透過のまま、弱い子は弱いまま、チートは桁違いのまま。
+     連戦（残HP引き継ぎ・原則回復なし）では少しだけ抑えて破綻を防ぐ。 */
+  const hpMult=tier==="judge"?1:tier==="weak"?3.8:tier==="cheat"?8.4:8.6;
+  const hp=Math.round(G.enemy.hp*hpMult*(G.road&&tier!=="judge"?.82:1));
+  const firstSpecial=(tier==="cheat"||tier==="judge"?240:tier==="weak"?270:255)+(G.road?50:0);
+  G.boss={x:240,y:110,hp,maxHp:hp,t:0,shootT:55,r:52,hurtT:0,atkT:0,
+    phase:1,volleyN:0,state:"normal",specialT:firstSpecial,chargeT:0,chargeDur:60,
+    skillIdx:1,rotI:0,healCount:0,interrupts:0,dashT:0,dashCd:irand(200,320),dashX:240};
+  G.bossBuffs={atkUp:0,defUp:0,accUp:0,evaUp:0,spdUp:0,regenUp:0};G.bossShield=0;G.bossHazards=[];
   fxBanner("WARNING",G.enemy.name+"（"+G.enemy.rate+"）出現","#ff4d6d",95);
   fxShake(7,18);fxFlash("#ff4d6d",7);sfx("boss");
   spawnFx("burst",240,110,240,110,"#ff4d6d",1.6);
-  log("ボス "+G.enemy.name+" 出現。HP "+hp+"。","bad");
+  log("ボス "+G.enemy.name+" 出現。HP "+hp+"。通常敵とは格が違う。予告付きで特殊技を使ってくる。","bad");
 }
 function playerShot(){
   const ch=G.player;
@@ -3022,11 +3054,16 @@ function playerShot(){
     default:mk(G.px,G.py-38,0,-spd);if(ch.atk>70){mk(G.px-13,G.py-28,0,-spd);mk(G.px+13,G.py-28,0,-spd)}
   }
 }
-function enemyShot(x,y,atk,pattern){
-  let dmg=Math.max(3,atk/4.2);
-  if(G.boss&&G.bossDebuffs.atkDown>0)dmg*=.62;
-  const dx=G.px-x,dy=G.py-y,len=Math.hypot(dx,dy)||1;
-  const mk=(vx,vy)=>G.ebullets.push({x,y,vx,vy,dmg,r:6,t:0,kind:pattern==="slash"?"slash":"",col:G.boss?fxColorFor(G.enemy,fxKindFor(G.enemy,G.enemy.skills[0])):"#ff4d6d"});
+const EBULLET_R={slash:8,claw:8,thread:7,star:8,crack:8,book:8,heart:8,flame:7,ice:7,bugs:7,smoke:9};
+function enemyShot(x,y,atk,pattern,opts){
+  opts=opts||{};
+  let dmg=Math.max(3,atk/4.2)*(opts.dmgMul||1);
+  if(opts.boss&&G.bossDebuffs.atkDown>0)dmg*=.62;
+  const dx=G.px-x,dy=G.py-y,len=Math.hypot(dx,dy)||1,sm=opts.spdMul||1;
+  const kind=opts.kind||(pattern==="slash"?"slash":"");
+  const col=opts.boss?fxColorFor(G.enemy,fxKindFor(G.enemy,G.enemy.skills[0])):"#ff4d6d";
+  const mk=(vx,vy)=>G.ebullets.push({x,y,vx:vx*sm,vy:vy*sm,dmg,r:EBULLET_R[kind]||6,t:0,kind,col,
+    bind:opts.boss&&kind==="thread"?85:0});
   if(pattern==="spread"||pattern==="burst"){for(let a=-.45;a<=.45;a+=.225){const s=3.4;mk(Math.sin(a)*s+dx/len*1.2,Math.cos(a)*s)}}
   else if(pattern==="laser"){mk(dx/len*5.2,dy/len*5.2)}
   else if(pattern==="rain"){for(let i=0;i<5;i++)mk(rand(-2,2),rand(2.6,4))}
@@ -3034,6 +3071,323 @@ function enemyShot(x,y,atk,pattern){
   else if(pattern==="slash"){mk(dx/len*4.4,dy/len*4.4);mk(dx/len*4.4-1,dy/len*4.4);mk(dx/len*4.4+1,dy/len*4.4)}
   else mk(dx/len*3.6,dy/len*3.6);
 }
+
+/* ============ boss special attacks ============
+   ボスも自分の技を使う。溜め（予告）→発動の2段階で、必ず回避の余地がある。
+   バフはボス自身へ、デバフは自機へ。回復・結界・解除もボス側が使う。 */
+function bossAtkMul(){
+  let m=G.road?.88:1;
+  if(G.bossBuffs.atkUp>0)m*=1.3;
+  if(G.bossDebuffs.atkDown>0)m*=.62;
+  if(G.boss)m*=[1,1,1.08,1.16][G.boss.phase]||1;
+  return m;
+}
+function bossBullet(x,y,vx,vy,dmg,kind,opts){
+  opts=opts||{};
+  G.ebullets.push({x,y,vx,vy,dmg:dmg*bossAtkMul(),r:opts.r||EBULLET_R[kind]||6,t:0,kind,
+    col:fxColorFor(G.enemy,kind),bind:opts.bind||0,slow:opts.slow||0,
+    gaugeDrain:opts.gaugeDrain||0,homing:opts.homing||0,wobble:opts.wobble||0});
+}
+function bossFan(n,speed,spread,kind,dmg,opts){
+  const b=G.boss;opts=opts||{};
+  let base=Math.atan2(G.py-(b.y+26),G.px-b.x);
+  if(G.bossDebuffs.accDown>0)base+=rand(-.22,.22); /* 命中↓はボスの狙いもずらす */
+  for(let i=0;i<n;i++){
+    const a=base+(n===1?0:(i/(n-1)-.5)*spread);
+    bossBullet(b.x,b.y+26,Math.cos(a)*speed,Math.sin(a)*speed,dmg,kind,opts);
+  }
+}
+function bossRing(n,speed,kind,dmg,opts){
+  const b=G.boss;
+  const gap=Math.atan2(G.py-b.y,G.px-b.x); /* 自機方向に逃げ道の隙間を残す */
+  for(let i=0;i<n;i++){
+    const a=(i/n)*Math.PI*2+b.t*.01;
+    let d=Math.abs(((a-gap)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI);
+    if(d<.24)continue;
+    bossBullet(b.x,b.y+10,Math.cos(a)*speed,Math.sin(a)*speed+ .7,dmg,kind,opts);
+  }
+}
+function bossSkillDelivery(skill,idx){
+  const ch=G.enemy,kind=fxKindFor(ch,skill),eff=skill[3],ult=idx===2;
+  if(ch.id==="judge")return idx===0?"beam":idx===1?"ring":"blast";
+  if(eff==="heal")return "self";
+  if(kind==="crack")return "columns";
+  if(kind==="lightning")return "columns";
+  if(kind==="laser")return ult||skill[2]>=2?"beam":"fan";
+  if(kind==="thread")return "thread";
+  if(eff==="burn"&&ult)return "blast";
+  if(eff==="buff"||eff==="shield")return "self";
+  if(eff==="reflect")return "selfring";
+  if(kind==="ice"||kind==="book")return ult?"columns":"fan";
+  if(eff==="multi")return "ringfan";
+  return "fan";
+}
+function bossNextSkillIdx(){
+  const ch=G.enemy,b=G.boss;
+  const healIdx=ch.skills.findIndex(sk=>sk[3]==="heal");
+  const hpFrac=b.hp/b.maxHp;
+  /* 回復技持ちは、減ってから回復を優先する（回数で逓減） */
+  if(healIdx>=0&&hpFrac<.58&&b.healCount<3&&!ch.invulnerable)return healIdx;
+  const rotation=(ch.id==="sara"||ch.id==="judge")?[0,1,2]:[1,2];
+  let idx=rotation[b.rotI%rotation.length];b.rotI++;
+  if(ch.skills[idx][3]==="heal"&&hpFrac>.85){idx=rotation[b.rotI%rotation.length];b.rotI++}
+  return idx;
+}
+function startBossCharge(){
+  const b=G.boss,ch=G.enemy,tier=bossTier();
+  const idx=bossNextSkillIdx(),skill=ch.skills[idx];
+  b.skillIdx=idx;b.state="charge";b.atkT=20;
+  const ult=idx===2;
+  b.chargeDur=Math.max(42,(ult?74:60)+(tier==="weak"?16:(tier==="cheat"||tier==="judge")?-8:0)
+    +((G.bossDebuffs.bind>0||G.bossDebuffs.spdDown>0)?18:0));
+  b.chargeT=b.chargeDur;
+  const delivery=bossSkillDelivery(skill,idx);
+  b.delivery=delivery;
+  /* 予告ハザード: 発動位置を溜め開始時点で固定するので、見て避けられる */
+  if(delivery==="beam"){
+    const ang=Math.atan2(G.py-(b.y+16),G.px-b.x)+(G.bossDebuffs.accDown>0?rand(-.14,.14):0);
+    G.bossHazards.push({type:"beam",state:"warn",x:b.x,y:b.y+16,ang,width:ult?36:27,t:0,
+      dmg:ch.atk*(ult?.55:.44),kind:fxKindFor(ch,skill)});
+  }else if(delivery==="blast"){
+    G.bossHazards.push({type:"blast",state:"warn",x:G.px,y:G.py,r:ult?108:90,t:0,
+      dmg:ch.atk*(ult?.56:.44),kind:fxKindFor(ch,skill)});
+  }else if(delivery==="columns"){
+    const n=ult?5:4,xs=[G.px];
+    for(let i=1;i<n;i++)xs.push(clamp(G.px+(i%2?1:-1)*rand(85,190)*Math.ceil(i/2),36,444));
+    G.bossHazards.push({type:"columns",state:"warn",xs,t:0,dmg:ch.atk*(ult?.5:.4),
+      kind:fxKindFor(ch,skill),ult});
+  }
+  log("⚠ ボスが「"+skill[0]+"」を溜めている！","bad");
+  fxFloater(b.x,b.y-96,"⚠ "+skill[0],"#ff7a9a",true);
+  sfx("boss");
+}
+function applyPlayerDebuff(key,frames){
+  if(G.player.invulnerable)return false; /* ジャッジ自機にはデバフも透過する */
+  if(G.buffs[key]==null)return false;
+  G.buffs[key]=Math.max(G.buffs[key],Math.round(frames));
+  return true;
+}
+function executeBossSkill(){
+  const b=G.boss,ch=G.enemy,tier=bossTier();
+  const idx=b.skillIdx,skill=ch.skills[idx],ult=idx===2;
+  const kind=fxKindFor(ch,skill),profile=skillProfile(ch,idx);
+  const tierN=tier==="weak"?.72:tier==="cheat"?1.22:1;
+  const dmg=ch.atk*(.3+skill[2]*.075)*(tier==="weak"?.85:1);
+  b.state="recover";b.chargeT=36;b.atkT=22;
+  fxBanner(skill[0],ch.name+"の特殊技","#ff7a9a",56);
+  log("ボス特殊技「"+skill[0]+"」！","bad");
+  const bits=[];
+  /* 自分へのバフ（サラの書き換え・指揮・回避特化など） */
+  profile.self.forEach(x=>{
+    if(x[0].endsWith("Up")&&G.bossBuffs[x[0]]!=null){
+      G.bossBuffs[x[0]]=Math.max(G.bossBuffs[x[0]],Math.min(720,x[1]*150));
+      bits.push("ボスに"+STATUS_DEFS[x[0]][0]+Math.round(x[1]*2.5)+"秒");
+    }else if(x[0].endsWith("Down")&&G.bossDebuffs[x[0]]!=null){
+      G.bossDebuffs[x[0]]=Math.max(G.bossDebuffs[x[0]],x[1]*150);
+    }
+  });
+  if(profile.dispelSelf){
+    const had=Object.keys(G.bossDebuffs).some(k=>G.bossDebuffs[k]>0);
+    Object.keys(G.bossDebuffs).forEach(k=>G.bossDebuffs[k]=0);
+    if(had)bits.push("ボスが自分の弱体を書き換えて消した");
+  }
+  /* 相手へのデバフ（ヘイル・トゥ・ザ・シーフの命令、粘糸の絡み等） */
+  if(profile.enemy.length){
+    if(G.player.invulnerable)log("デバフはジャッジを透過した。","good");
+    else profile.enemy.forEach(x=>{
+      if(applyPlayerDebuff(x[0],Math.min(600,x[1]*120*(tier==="weak"?.8:1))))
+        bits.push("自機に"+STATUS_DEFS[x[0]][0]+Math.round(x[1]*2)+"秒");
+    });
+  }
+  if(profile.dispel&&!G.player.invulnerable){
+    let n=0;Object.keys(G.buffs).forEach(k=>{if(k.endsWith("Up")&&G.buffs[k]>0){G.buffs[k]=0;n++}});
+    if(G.shield>0){G.shield=0;n++}
+    if(n)bits.push("自機の強化・結界を解除（"+n+"件）");
+  }
+  /* 回復・結界 */
+  if(skill[3]==="heal"&&!ch.invulnerable){
+    const frac=[.18,.12,.08][Math.min(2,b.healCount)]*(tier==="weak"?.8:1);
+    const heal=Math.round(b.maxHp*frac);b.healCount++;
+    b.hp=Math.min(b.maxHp,b.hp+heal);
+    fxFloater(b.x,b.y-84,"+"+heal,"#5eff9a",true);
+    spawnFx("heal",b.x,b.y,b.x,b.y,"#5eff9a",1.2);
+    log(ch.name+"がHPを"+heal+"回復した。","bad");sfx("heal");
+  }
+  if((skill[3]==="shield"||skill[3]==="reflect"||skill[3]==="buff")&&!ch.invulnerable){
+    const add=Math.round(b.maxHp*(ult?.1:.07));
+    G.bossShield=Math.min(Math.round(b.maxHp*.16),G.bossShield+add);
+    bits.push("ボスに結界"+add);
+  }
+  if(bits.length)log("　"+bits.join("／")+"。","bad");
+  if(profile.self.length)spawnFx("buff",b.x,b.y,b.x,b.y,"#ff9db0",1);
+  /* 固有エフェクト（既存演出の流用） */
+  if(kind==="thread"){
+    spawnFx("thread",b.x,b.y+10,G.px,G.py,"#bfefff",1.15,72);
+    spawnFx("thread",b.x,b.y+10,clamp(G.px-120,40,440),G.py-40,"#bfefff",.9,64);
+    spawnFx("thread",b.x,b.y+10,clamp(G.px+120,40,440),G.py-40,"#bfefff",.9,64);
+    sfx("special");
+  }else if(kind==="crack"){
+    spawnFx("crack",b.x,b.y,G.px,G.py,"#dff6ff",1.7,86,{big:true});
+    fxShake(12,28);fxFlash("#dff6ff",10);sfx("crack");
+  }else{
+    spawnSkillFx(ch,skill,b.x,b.y+16,G.px,G.py,ult?1.45:1.1);
+  }
+  /* 弾・ハザードの発動 */
+  const delivery=b.delivery||"fan";
+  const nFan=Math.round((ult?9:6)*tierN)+(b.phase>=3?2:0);
+  if(delivery==="beam"||delivery==="blast"||delivery==="columns"){
+    G.bossHazards.forEach(hz=>{
+      if(hz.state!=="warn")return;
+      hz.state="active";hz.t=0;
+      if(hz.type==="blast"){
+        spawnParticles(hz.x,hz.y,54,fxColorFor(ch,hz.kind),6.5,44,5);
+        spawnFx("burst",hz.x,hz.y,hz.x,hz.y,fxColorFor(ch,hz.kind),1.9,44);
+        fxShake(8,18);sfx("explosion");
+        if(Math.hypot(G.px-hz.x,G.py-hz.y)<hz.r)damagePlayer(hz.dmg*bossAtkMul(),"ボス特殊技「"+skill[0]+"」");
+        hz.life=26;
+      }else if(hz.type==="beam"){
+        hz.life=26;sfx("special");
+      }else if(hz.type==="columns"){
+        hz.life=10;
+        hz.xs.forEach(x=>{
+          if(hz.kind==="lightning"){
+            G.bossHazards.push({type:"column",state:"active",x,width:hz.ult?40:34,t:0,life:20,
+              dmg:hz.dmg,kind:"lightning"});
+          }else{
+            bossBullet(x,-24,0,5.4,hz.dmg,hz.kind,{r:9,bind:hz.kind==="ice"?110:0});
+          }
+        });
+        if(ult)bossRing(Math.round(14*tierN),2.6,kind,dmg*.8,{});
+      }
+    });
+  }else if(delivery==="thread"){
+    bossFan(nFan+2,3.5,.95,"thread",dmg*.72,{bind:170,slow:240});
+  }else if(delivery==="ringfan"){
+    bossRing(Math.round((ult?20:15)*tierN),2.7,kind,dmg*.82,{wobble:kind==="water"?1:0});
+    bossFan(3,4,.4,kind,dmg,{});
+  }else if(delivery==="ring"){
+    bossRing(Math.round((ult?22:17)*tierN),2.9,kind,dmg*.85,{});
+  }else if(delivery==="selfring"){
+    bossRing(Math.round(16*tierN),2.8,kind,dmg*.8,{});
+  }else if(delivery==="self"){
+    if(ch.id==="uno"||kind==="smoke"){ /* 回避特化・煙化: 位置を変える */
+      spawnParticles(b.x,b.y,26,fxColorFor(ch,kind),4,30,4);
+      b.x=clamp(480-b.x+rand(-40,40),80,400);b.dashX=b.x;
+    }
+    if(ult)bossFan(5,3.8,.8,kind,dmg*.8,{});
+  }else{ /* fan: 斬撃・星・蟲・煙・音・霊など固有弾の扇 */
+    const opts={};
+    if(kind==="bugs"||kind==="vines"||kind==="spirit"||kind==="dark")opts.homing=.028;
+    if(kind==="dark"||skill[3]==="drain")opts.gaugeDrain=14;
+    if(kind==="heart"||kind==="water"||kind==="smoke")opts.wobble=1;
+    if(skill[3]==="freeze"||skill[3]==="stun")opts.slow=200;
+    if(kind==="vines")opts.bind=120;
+    const speed=kind==="slash"||kind==="claw"?4.5:kind==="star"?4.1:3.7;
+    bossFan(nFan,speed+(ult?.35:0),kind==="slash"||kind==="claw"?.8:1.0,kind,dmg,opts);
+    if(ult)bossRing(Math.round(12*tierN),2.5,kind,dmg*.75,opts);
+  }
+  /* 次の特殊技までの間隔 */
+  const base=tier==="weak"?rand(600,720):(tier==="cheat"||tier==="judge")?rand(430,550):rand(480,600);
+  b.specialT=Math.round(base*(b.phase>=3?.8:1)*(G.road?1.12:1));
+  updateShootingHud();
+}
+function interruptBossCharge(){
+  const b=G.boss;
+  if(!b||b.state!=="charge")return false;
+  if(G.enemy.cheat){log("チート格の溜めは止まらない。避けるしかない。","bad");return false}
+  if(b.interrupts>=1){log("二度目の溜めは止まらない。避けるしかない。","bad");return false}
+  b.interrupts++;b.state="normal";b.specialT=170;b.chargeT=0;
+  G.bossHazards=G.bossHazards.filter(hz=>hz.state!=="warn");
+  fxFloater(b.x,b.y-96,"溜めを中断！","#ffd23f",true);
+  log("特殊技でボスの溜めを中断した。","good");
+  return true;
+}
+function updateBossHazards(){
+  G.bossHazards=G.bossHazards.filter(hz=>{
+    hz.t++;
+    if(hz.state==="active"){
+      if(hz.type==="beam"&&!hz.hitDone){
+        const dx=Math.cos(hz.ang),dy=Math.sin(hz.ang);
+        const px=G.px-hz.x,py=G.py-hz.y;
+        const along=px*dx+py*dy,perp=Math.abs(px*dy-py*dx);
+        if(along>0&&perp<hz.width/2+12){
+          hz.hitDone=true;
+          damagePlayer(hz.dmg*bossAtkMul(),"ボスのビーム");
+        }
+      }
+      if(hz.type==="column"&&!hz.hitDone&&Math.abs(G.px-hz.x)<hz.width/2+10&&G.py>70){
+        hz.hitDone=true;
+        damagePlayer(hz.dmg*bossAtkMul(),"ボスの落雷");
+        applyPlayerDebuff("spdDown",160);
+      }
+      if(hz.t>=(hz.life||24))return false;
+    }
+    return true;
+  });
+}
+function drawBossHazards(ctx,w,h){
+  const b=G.boss;
+  G.bossHazards.forEach(hz=>{
+    ctx.save();
+    if(hz.state==="warn"){
+      const pulse=.55+.45*Math.sin(G.frame*.5);
+      ctx.strokeStyle="rgba(255,60,90,"+(.55*pulse+.3)+")";ctx.fillStyle="rgba(255,60,90,.13)";
+      ctx.lineWidth=2.4;ctx.setLineDash([8,7]);
+      if(hz.type==="beam"){
+        ctx.beginPath();ctx.moveTo(hz.x,hz.y);
+        ctx.lineTo(hz.x+Math.cos(hz.ang)*920,hz.y+Math.sin(hz.ang)*920);ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle="rgba(255,60,90,"+(.7*pulse)+")";
+        ctx.beginPath();ctx.arc(hz.x,hz.y,13+5*pulse,0,Math.PI*2);ctx.fill();
+      }else if(hz.type==="blast"){
+        ctx.beginPath();ctx.arc(hz.x,hz.y,hz.r,0,Math.PI*2);ctx.fill();ctx.stroke();
+        ctx.setLineDash([]);
+        const p=b?1-clamp(b.chargeT/b.chargeDur,0,1):0;
+        ctx.fillStyle="rgba(255,60,90,.3)";
+        ctx.beginPath();ctx.arc(hz.x,hz.y,hz.r*p,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle="#ff8fb3";ctx.font="bold 22px 'DotGothic16',sans-serif";ctx.textAlign="center";
+        ctx.fillText("⚠",hz.x,hz.y-hz.r-8);
+      }else if(hz.type==="columns"){
+        hz.xs.forEach(x=>{
+          ctx.fillRect(x-19,0,38,h);
+          ctx.beginPath();ctx.moveTo(x-19,0);ctx.lineTo(x-19,h);ctx.moveTo(x+19,0);ctx.lineTo(x+19,h);ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle="rgba(255,60,90,"+(.75*pulse)+")";
+          ctx.font="bold 20px 'DotGothic16',sans-serif";ctx.textAlign="center";
+          ctx.fillText("⚠",x,30);
+          ctx.setLineDash([8,7]);ctx.fillStyle="rgba(255,60,90,.13)";
+        });
+      }
+    }else if(hz.type==="beam"){
+      const fade=1-hz.t/(hz.life||26);
+      ctx.globalAlpha=clamp(fade,0,1);
+      ctx.strokeStyle=fxColorFor(G.enemy,hz.kind);ctx.lineCap="round";
+      ctx.shadowColor=fxColorFor(G.enemy,hz.kind);ctx.shadowBlur=REDUCED_MOTION?0:18;
+      ctx.lineWidth=hz.width;
+      ctx.beginPath();ctx.moveTo(hz.x,hz.y);
+      ctx.lineTo(hz.x+Math.cos(hz.ang)*920,hz.y+Math.sin(hz.ang)*920);ctx.stroke();
+      ctx.strokeStyle="#ffffff";ctx.lineWidth=hz.width*.38;
+      ctx.beginPath();ctx.moveTo(hz.x,hz.y);
+      ctx.lineTo(hz.x+Math.cos(hz.ang)*920,hz.y+Math.sin(hz.ang)*920);ctx.stroke();
+    }else if(hz.type==="column"){
+      const fade=1-hz.t/(hz.life||20);
+      ctx.globalAlpha=clamp(fade,0,1);
+      ctx.strokeStyle="#fff7c4";ctx.lineWidth=5;ctx.shadowColor="#ffd23f";ctx.shadowBlur=REDUCED_MOTION?0:16;
+      ctx.beginPath();let x=hz.x;ctx.moveTo(x,0);
+      for(let y=44;y<h;y+=44){x=hz.x+rand(-13,13);ctx.lineTo(x,y)}
+      ctx.lineTo(hz.x,h);ctx.stroke();
+      ctx.strokeStyle="rgba(255,210,63,.5)";ctx.lineWidth=hz.width*.7;
+      ctx.beginPath();ctx.moveTo(hz.x,0);ctx.lineTo(hz.x,h);ctx.stroke();
+    }else if(hz.type==="blast"){
+      const p=hz.t/(hz.life||26);
+      ctx.globalAlpha=clamp(1-p,0,1);
+      ctx.strokeStyle="#ffd23f";ctx.lineWidth=7*(1-p)+2;
+      ctx.beginPath();ctx.arc(hz.x,hz.y,hz.r*(0.4+0.75*p),0,Math.PI*2);ctx.stroke();
+    }
+    ctx.restore();
+  });
+}
+
 function useSpecial(){
   if(!G||G.kind!=="shooting"||G.over||G.paused||G.dying||G.dyingPlayer||G.gauge<100)return;
   G.gauge=0;G.specialT=24;
@@ -3059,7 +3413,12 @@ function useSpecial(){
     G.enemies.forEach(e=>{e.bindT=Math.max(e.bindT||0,300)});
     if(G.enemies.length)bits.push("敵波に絡み・鈍足5秒");
   }
-  if(profile.dispel&&G.bossDebuffs){/* 解除系は自分の弱体も剥がす */}
+  if(profile.dispel&&G.boss&&!G.enemy.invulnerable){
+    let n=0;Object.keys(G.bossBuffs).forEach(k=>{if(G.bossBuffs[k]>0){G.bossBuffs[k]=0;n++}});
+    if(G.bossShield>0){G.bossShield=0;n++}
+    if(n)bits.push("ボスの強化・結界を解除（"+n+"件）");
+  }
+  if(G.boss&&G.boss.state==="charge")interruptBossCharge();
   if(G.player.id==="eredi"||profile.dispelSelf){Object.keys(G.buffs).forEach(k=>{if(k.endsWith("Down"))G.buffs[k]=0});bits.push("自分の弱体を解除")}
   if(bits.length)log("　"+bits.join("／")+"。","good");
   if(profile.self.length){spawnFx("buff",G.px,G.py,G.px,G.py,"#5eff9a",1);sfx("buff")}
@@ -3085,11 +3444,9 @@ function useSpecial(){
   if(G.boss){
     if(G.enemy.invulnerable)log("特殊技もジャッジを透過した。ダメージ0。デバフも通らない。","bad");
     else{
-      const bd=Math.round(dmg*bossDamageMult());
-      G.boss.hp-=bd;G.boss.hurtT=14;
+      const bd=Math.round(damageBoss(dmg));
       fxFloater(G.boss.x,G.boss.y-76,bd,"#ffd23f",true);
       log("ボスに"+bd+"ダメージ。","good");
-      if(G.boss.hp<=0)startBossDeath();
     }
   }
   spawnParticles(G.px,G.py-20,42,G.player.vis.accent,5.5,38,4);
@@ -3097,7 +3454,7 @@ function useSpecial(){
 }
 function startBossDeath(){
   if(!G||G.dying||G.over)return;
-  G.dying=true;G.deathT=0;G.ebullets=[];
+  G.dying=true;G.deathT=0;G.ebullets=[];G.bossHazards=[];
   fxBanner("撃破！",G.enemy.name+"を倒した","#ffd23f",150);
   fxShake(13,34);fxFlash("#ffffff",13);sfx("explosion");
   if(G.boss){
@@ -3127,12 +3484,14 @@ function canvasPos(e){
   return{x:(e.clientX-r.left)/r.width*canvas.width,y:(e.clientY-r.top)/r.height*canvas.height};
 }
 function damagePlayer(dmg,src){
-  if(G.invulnT>0||G.over||G.dying||G.dyingPlayer)return;
-  if(G.player.invulnerable){log("攻撃はジャッジを透過した。ダメージ0。","good");fxFloater(G.px,G.py-66,"透過 0","#c9d4de");G.invulnT=30;return}
+  if(G.invulnT>0||G.over||G.dying||G.dyingPlayer)return false;
+  if(G.player.invulnerable){log("攻撃はジャッジを透過した。ダメージ0。","good");fxFloater(G.px,G.py-66,"透過 0","#c9d4de");G.invulnT=30;return false}
   let eva=(G.player.evasion||0)*.7;
   if(G.buffs.evaUp>0)eva+=.22;
   if(G.buffs.spdUp>0)eva+=.08;
-  if(eva>0&&Math.random()<clamp(eva,0,.92)){log(G.player.name+"は回避した。","good");fxFloater(G.px,G.py-66,"回避！","#9fe8ff");G.invulnT=24;return}
+  if(G.buffs.evaDown>0)eva-=.2;
+  if(G.buffs.bind>0)eva=0;
+  if(eva>0&&Math.random()<clamp(eva,0,.92)){log(G.player.name+"は回避した。","good");fxFloater(G.px,G.py-66,"回避！","#9fe8ff");G.invulnT=24;return false}
   if(G.stage.cover)dmg*=G.stage.cover;
   if(G.buffs.defUp>0)dmg*=.62;
   if(G.buffs.defDown>0)dmg*=1.4;
@@ -3144,6 +3503,7 @@ function damagePlayer(dmg,src){
   log(src+"で"+Math.round(dmg)+"ダメージ。残HP "+Math.ceil(Math.max(0,G.php))+"。","bad");
   updateShootingHud();
   if(G.php<=0)startPlayerDeath();
+  return dmg>0;
 }
 function shootingLoop(){
   if(!G||G.kind!=="shooting")return;
@@ -3171,7 +3531,7 @@ function shootingLoop(){
   if(!G.over&&logic){
     G.roundT++;
     /* movement */
-    const speed=(2.6+G.player.spd/26)*(stage.slow||1)*(G.buffs.spdUp>0?1.3:1)*(G.buffs.spdDown>0?.72:1);
+    const speed=(2.6+G.player.spd/26)*(stage.slow||1)*(G.buffs.spdUp>0?1.3:1)*(G.buffs.spdDown>0?.72:1)*(G.buffs.bind>0?.42:1);
     if(keys["arrowleft"]||keys["a"])G.px-=speed;
     if(keys["arrowright"]||keys["d"])G.px+=speed;
     if(keys["arrowup"]||keys["w"])G.py-=speed;
@@ -3182,9 +3542,12 @@ function shootingLoop(){
     if(G.invulnT>0)G.invulnT--;
     if(G.specialT>0)G.specialT--;
     if(G.freezeT>0)G.freezeT--;
-    [G.buffs,G.bossDebuffs].forEach(map=>Object.keys(map).forEach(k=>{
-      if(map[k]>0){map[k]--;if(map[k]===0)fxFloater(k.endsWith("Up")?G.px:(G.boss?G.boss.x:240),(k.endsWith("Up")?G.py-84:(G.boss?G.boss.y-88:70)),STATUS_DEFS[k][0]+"終了","#c9d4de")}
-    }));
+    [[G.buffs,G.px,G.py-84],[G.bossDebuffs,G.boss?G.boss.x:240,G.boss?G.boss.y-88:70],
+     [G.bossBuffs,G.boss?G.boss.x:240,G.boss?G.boss.y-88:70]].forEach(([map,fx,fy])=>{
+      Object.keys(map).forEach(k=>{
+        if(map[k]>0){map[k]--;if(map[k]===0)fxFloater(fx,fy,STATUS_DEFS[k][0]+"終了","#c9d4de")}
+      });
+    });
     G.gauge=clamp(G.gauge+regenPerSec(G.player)/60*(G.buffs.regenUp>0?1.6:1)*(stage.magicCost<1?1.35:1)+(stage.enRegen?stage.enRegen/60:0),0,100);
     /* fire */
     G.fireT--;
@@ -3224,24 +3587,94 @@ function shootingLoop(){
     });
     /* boss */
     if(G.boss&&!G.dying){
-      const b=G.boss;
+      const b=G.boss,tier=bossTier();
       const slowed=G.bossDebuffs.spdDown>0||G.bossDebuffs.bind>0;
       b.t+=slowed?.45:1;
-      if(!frozen){
-        b.x=240+Math.sin(b.t*.016)*140;
-        b.y=104+Math.sin(b.t*.03)*26;
-        b.shootT-=slowed?.55:1;
-        if(b.shootT<=0){enemyShot(b.x,b.y+30,G.enemy.atk,G.enemy.shot);b.atkT=14;
-          b.shootT=(G.enemy.cheat?64:92)*(G.bossDebuffs.accDown>0?1.45:1)*(slowed?1.3:1)}
+      /* フェーズ移行: HP66% / 33%で弾幕・移動・特殊技が激しくなる */
+      if(!G.enemy.invulnerable){
+        const frac=b.hp/b.maxHp;
+        const newPhase=frac<=.33?3:frac<=.66?2:1;
+        if(newPhase>b.phase){
+          b.phase=newPhase;
+          fxBanner(newPhase===3?"最終局面":"ボス加速",G.enemy.name+(newPhase===3?"が本気を出した":"の動きが激しくなった"),"#ff4d6d",80);
+          fxShake(8,20);fxFlash("#ff4d6d",8);sfx("boss");
+          spawnParticles(b.x,b.y,44,"#ff4d6d",5.5,40,4);
+          spawnFx("burst",b.x,b.y,b.x,b.y,"#ff4d6d",1.7,44);
+          log("ボスが"+(newPhase===3?"最終局面に入った。弾幕と特殊技が激しくなる。":"加速した。"),"bad");
+          if(b.state==="normal")b.specialT=Math.min(b.specialT,200);
+          updateShootingHud();
+        }
       }
+      if(!frozen){
+        /* 移動: 速度ステータスとフェーズで振幅・速さが変わる。溜め中はほぼ止まる */
+        const amp=100+Math.min(58,G.enemy.spd*.58);
+        const freq=(.0105+G.enemy.spd*.000115)*[1,1,1.16,1.34][b.phase]
+          *(G.bossBuffs.spdUp>0?1.25:1);
+        let targetX=240+Math.sin(b.t*freq)*amp;
+        let lerpRate=.045+G.enemy.spd/1600;
+        if(G.enemy.spd>=78&&b.state==="normal"){
+          b.dashCd--;
+          if(b.dashCd<=0){b.dashT=20;b.dashX=clamp(G.px+rand(-110,110),76,404);
+            b.dashCd=irand(210,330)/(b.phase>=3?1.5:1);
+            spawnParticles(b.x,b.y,14,G.enemy.vis.accent,3.5,24,3)}
+        }
+        if(b.dashT>0){b.dashT--;targetX=b.dashX;lerpRate=.17;
+          if(G.frame%3===0)spawnParticles(b.x,b.y+16,3,G.enemy.vis.accent,1.6,18,3)}
+        if(b.state==="charge")lerpRate=.008;
+        else if(b.state==="recover")lerpRate*=.4;
+        if(slowed)lerpRate*=.5;
+        b.x+=(targetX-b.x)*lerpRate;
+        b.x=clamp(b.x,62,w-62);
+        const dive=b.phase>=3?Math.max(0,Math.sin(b.t*.008))*46:0;
+        b.y=104+Math.sin(b.t*.03)*24+dive;
+        /* 通常弾幕 */
+        if(b.state==="normal"){
+          b.shootT-=slowed?.55:1;
+          if(b.shootT<=0){
+            b.volleyN++;b.atkT=14;
+            const kind=fxKindFor(G.enemy,G.enemy.skills[0]);
+            const spdMul=[1,1,1.07,1.15][b.phase]*(G.bossBuffs.accUp>0?1.1:1);
+            enemyShot(b.x,b.y+30,G.enemy.atk,G.enemy.shot,
+              {boss:true,kind,dmgMul:bossAtkMul(),spdMul});
+            if(b.phase>=2&&b.volleyN%(b.phase>=3?3:4)===0){
+              enemyShot(b.x,b.y+30,G.enemy.atk*.82,b.phase>=3?"orbit":"spread",
+                {boss:true,kind,dmgMul:bossAtkMul(),spdMul});
+            }
+            const base=(tier==="cheat"||tier==="judge")?60:tier==="weak"?104:76;
+            const phaseMul=tier==="weak"?[1,1,.93,.86][b.phase]:[1,1,.86,.72][b.phase];
+            b.shootT=base*phaseMul*(G.bossDebuffs.accDown>0?1.45:1)*(slowed?1.3:1)
+              *(G.bossBuffs.accUp>0?.82:1);
+          }
+          /* 特殊技タイマー */
+          b.specialT-=G.bossDebuffs.bind>0?.35:slowed?.6:1;
+          if(b.specialT<=0)startBossCharge();
+        }else if(b.state==="charge"){
+          b.chargeT--;
+          if(G.frame%4===0)spawnParticles(b.x+rand(-56,56),b.y+rand(-40,52),2,"#ff7a9a",1.2,20,3.4);
+          if(b.chargeT<=0)executeBossSkill();
+        }else if(b.state==="recover"){
+          b.chargeT--;
+          if(b.chargeT<=0)b.state="normal";
+        }
+      }
+      if(frozen&&b.state==="charge"&&G.frame%2===0){
+        /* 凍結中もボスの溜めは半分の速さで進む（永久停止の防止） */
+        b.chargeT--;if(b.chargeT<=0)executeBossSkill();
+      }else if(frozen&&b.state==="normal"){
+        b.specialT-=.25;if(b.specialT<=0)startBossCharge();
+      }
+      /* 魔力回復↑のボスは少しずつ回復する（サラの書き換え等） */
+      if(G.bossBuffs.regenUp>0&&!G.enemy.invulnerable&&b.hp<b.maxHp)
+        b.hp=Math.min(b.maxHp,b.hp+b.maxHp*.00015);
       if(b.hurtT>0)b.hurtT--;if(b.atkT>0)b.atkT--;
-      if(Math.hypot(b.x-G.px,b.y-G.py)<b.r+18)damagePlayer(G.enemy.atk/2,"ボス接触");
+      if(Math.hypot(b.x-G.px,b.y-G.py)<b.r+18)damagePlayer(G.enemy.atk/2*bossAtkMul(),"ボス接触");
       if(b.hp<=0&&!G.enemy.invulnerable)startBossDeath();
       if(G.enemy.invulnerable&&G.roundT>60*45&&!G.over){
         fxBanner("生存撤退","ジャッジは倒せない。それが上限だ","#9fe8ff",110);sfx("clear");
         G.over=true;later(()=>{G.over=false;endShooting(false,true)},REDUCED_MOTION?400:1050);
       }
     }
+    if(G.bossHazards&&G.bossHazards.length)updateBossHazards();
     /* player bullets */
     G.bullets=G.bullets.filter(bl=>{
       bl.t++;
@@ -3262,12 +3695,16 @@ function shootingLoop(){
       }
       if(G.boss&&!G.dying&&Math.hypot(G.boss.x-bl.x,G.boss.y-bl.y)<G.boss.r+bl.r){
         if(G.enemy.invulnerable){if(G.frame%50===0){log("弾はジャッジを透過している。ダメージ0。","bad");fxFloater(G.boss.x,G.boss.y-76,"透過 0","#c9d4de")}return true}
-        const bd=bl.dmg*bossDamageMult();
-        G.boss.hp-=bd;G.boss.hurtT=6;G.gauge=clamp(G.gauge+1.3,0,100);
+        if(Math.random()<bossDodgeChance()){
+          if(G.frame%24===0)fxFloater(G.boss.x,G.boss.y-76,"回避！","#9fe8ff");
+          spawnParticles(bl.x,bl.y,4,"#9fe8ff",2.6,16,3);
+          return false;
+        }
+        const bd=damageBoss(bl.dmg);
+        G.gauge=clamp(G.gauge+1.3,0,100);
         if(bl.kind==="thread")G.bossDebuffs.bind=Math.max(G.bossDebuffs.bind,150);
         spawnParticles(bl.x,bl.y,6,bl.col,3.4,22,3);sfx("hit");
         if(G.frame%14===0)fxFloater(G.boss.x+rand(-30,30),G.boss.y-70,Math.round(bd*4),"#ffe9a8");
-        if(G.boss.hp<=0)startBossDeath();
         updateShootingHud();
         return false;
       }
@@ -3277,9 +3714,27 @@ function shootingLoop(){
     G.ebullets=G.ebullets.filter(bl=>{
       bl.t++;
       if(stage.curve)bl.vx+=Math.sin(bl.t*.07)*.045*stage.curve;
+      if(bl.homing){
+        const dx=G.px-bl.x,dy=G.py-bl.y,len=Math.hypot(dx,dy)||1;
+        bl.vx+=dx/len*bl.homing;bl.vy+=dy/len*bl.homing;
+        const sp=Math.hypot(bl.vx,bl.vy),max=4.1;
+        if(sp>max){bl.vx*=max/sp;bl.vy*=max/sp}
+      }
+      if(bl.wobble)bl.x+=Math.sin(bl.t*.3)*1.7;
       bl.x+=bl.vx;bl.y+=bl.vy;
       const offsetX=stage.id==="bh"?Math.sin(bl.t*.2)*7:0;
-      if(Math.hypot(bl.x+offsetX-G.px,bl.y-G.py)<17+bl.r){damagePlayer(bl.dmg,"被弾");return false}
+      if(Math.hypot(bl.x+offsetX-G.px,bl.y-G.py)<17+bl.r){
+        const landed=damagePlayer(bl.dmg,bl.kind==="thread"?"粘糸に絡まれた":"被弾");
+        if(landed){
+          if(bl.bind&&applyPlayerDebuff("bind",bl.bind))
+            fxFloater(G.px,G.py-84,"絡み！","#bfefff",true);
+          if(bl.slow)applyPlayerDebuff("spdDown",bl.slow);
+          if(bl.gaugeDrain){G.gauge=clamp(G.gauge-bl.gaugeDrain,0,100);
+            fxFloater(G.px,G.py-84,"魔力 -"+bl.gaugeDrain,"#c792ff")}
+          updateShootingHud();
+        }
+        return false;
+      }
       return bl.y<h+30&&bl.y>-40&&bl.x>-40&&bl.x<w+40;
     });
     if(G.php<=0&&!G.dyingPlayer)startPlayerDeath();
@@ -3303,16 +3758,35 @@ function shootingLoop(){
     const deathP=G.dying?clamp(G.deathT/132,0,1):0;
     ctx.save();
     if(G.dying){ctx.globalAlpha=1-deathP*.75;ctx.translate(b.x+offsetX,b.y+58+deathP*70);ctx.rotate(deathP*.85);ctx.translate(-(b.x+offsetX),-(b.y+58+deathP*70))}
-    drawSprite(ctx,G.enemy,b.x+offsetX,b.y+58+deathP*70,3.7*(1-deathP*.35),{frame:G.frame,flip:true,attack:b.atkT>0?1:0,hurt:(b.hurtT>0||G.dying)?.7:0});
+    drawSprite(ctx,G.enemy,b.x+offsetX,b.y+58+deathP*70,3.7*(1-deathP*.35),{frame:G.frame,flip:true,attack:(b.atkT>0||b.state==="charge")?1:0,hurt:(b.hurtT>0||G.dying)?.7:0});
     ctx.restore();
     if(G.bossDebuffs.bind>0&&!G.dying){ctx.strokeStyle="rgba(191,239,255,.95)";ctx.lineWidth=3.4;for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse(b.x,b.y-26+i*24,52,15,0,0,Math.PI*2);ctx.stroke()}}
+    if(G.bossShield>0&&!G.dying){ctx.strokeStyle="rgba(77,232,255,.8)";ctx.lineWidth=2.6;
+      ctx.beginPath();ctx.arc(b.x,b.y+8,66+Math.sin(G.frame*.18)*3,0,Math.PI*2);ctx.stroke()}
     const debN=Object.keys(G.bossDebuffs).filter(k=>G.bossDebuffs[k]>0).length;
-    if(debN&&!G.dying){ctx.fillStyle="#ff7a9a";ctx.font="bold 17px 'DotGothic16',sans-serif";ctx.textAlign="center";ctx.fillText("▼".repeat(Math.min(3,debN)),b.x,b.y-72+Math.sin(G.frame*.15)*3)}
+    const upN2=Object.keys(G.bossBuffs).filter(k=>G.bossBuffs[k]>0).length;
+    if(!G.dying&&(debN||upN2)){ctx.font="bold 17px 'DotGothic16',sans-serif";ctx.textAlign="center";
+      if(upN2){ctx.fillStyle="#5eff9a";ctx.fillText("▲".repeat(Math.min(3,upN2)),b.x-(debN?26:0),b.y-72+Math.sin(G.frame*.15)*3)}
+      if(debN){ctx.fillStyle="#ff7a9a";ctx.fillText("▼".repeat(Math.min(3,debN)),b.x+(upN2?26:0),b.y-72+Math.sin(G.frame*.15)*3)}}
+    /* 溜め予告: 収縮リング＋技名＋溜めバー */
+    if(b.state==="charge"&&!G.dying){
+      const p=1-clamp(b.chargeT/b.chargeDur,0,1);
+      ctx.strokeStyle="rgba(255,60,90,.9)";ctx.lineWidth=3.4;
+      ctx.beginPath();ctx.arc(b.x,b.y+8,96-38*p,0,Math.PI*2);ctx.stroke();
+      ctx.strokeStyle="rgba(255,210,63,.85)";ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(b.x,b.y+8,58,-Math.PI/2,-Math.PI/2+p*Math.PI*2);ctx.stroke();
+      ctx.fillStyle="#ff8fb3";ctx.font="bold 19px 'DotGothic16',sans-serif";ctx.textAlign="center";
+      ctx.fillText("⚠ "+G.enemy.skills[b.skillIdx][0],b.x,b.y-96+Math.sin(G.frame*.3)*2);
+    }
     ctx.fillStyle="rgba(0,0,0,.65)";ctx.fillRect(40,14,w-80,14);
-    ctx.fillStyle=G.enemy.invulnerable?"#8a97a5":"#ff4d6d";
+    ctx.fillStyle=G.enemy.invulnerable?"#8a97a5":b.phase>=3?"#ff2b4d":"#ff4d6d";
     ctx.fillRect(40,14,(w-80)*clamp(b.hp/b.maxHp,0,1),14);
+    if(G.bossShield>0){ctx.fillStyle="rgba(77,232,255,.85)";
+      ctx.fillRect(40+(w-80)*clamp(b.hp/b.maxHp,0,1),14,(w-80)*clamp(G.bossShield/b.maxHp,0,.2),14)}
+    if(!G.enemy.invulnerable){ctx.fillStyle="rgba(255,255,255,.75)";
+      [1/3,2/3].forEach(f=>ctx.fillRect(40+(w-80)*f-1,12,2,18))}
     ctx.fillStyle="#fff";ctx.font="13px 'DotGothic16',sans-serif";ctx.textAlign="center";
-    ctx.fillText(G.enemy.name+(G.enemy.invulnerable?"（ダメージ透過）":" HP "+Math.ceil(Math.max(0,b.hp))),w/2,25);
+    ctx.fillText(G.enemy.name+(G.enemy.invulnerable?"（ダメージ透過）":" HP "+Math.ceil(Math.max(0,b.hp))+(b.phase>=3?"・最終局面":b.phase===2?"・加速中":"")),w/2,25);
   }
   /* bullets */
   G.bullets.forEach(bl=>{
@@ -3376,7 +3850,60 @@ function shootingLoop(){
   G.ebullets.forEach(bl=>{
     const offsetX=stage.id==="bh"?Math.sin(bl.t*.2)*7:0;
     ctx.fillStyle=bl.col||"#ff4d6d";ctx.shadowColor=bl.col||"#ff4d6d";ctx.shadowBlur=REDUCED_MOTION?0:8;
-    if(bl.kind==="slash"){
+    if(bl.kind==="thread"){
+      ctx.save();ctx.translate(bl.x+offsetX,bl.y);ctx.rotate(Math.atan2(bl.vy,bl.vx)+Math.PI/2);
+      ctx.strokeStyle="rgba(191,239,255,.95)";ctx.lineWidth=3.2;ctx.beginPath();
+      ctx.moveTo(0,18);ctx.quadraticCurveTo(Math.sin(bl.t*.6)*10,0,0,-13);ctx.stroke();
+      ctx.fillStyle="#dff6ff";ctx.beginPath();ctx.arc(0,-14,6.5,0,Math.PI*2);ctx.fill();
+      ctx.restore();ctx.shadowBlur=0;
+    }else if(bl.kind==="star"){
+      ctx.save();ctx.translate(bl.x+offsetX,bl.y);
+      const fs=14+Math.sin(bl.t*.6)*2.5;
+      ctx.fillStyle="#ffd23f";ctx.beginPath();
+      ctx.moveTo(0,-fs);ctx.quadraticCurveTo(0,0,fs,0);ctx.quadraticCurveTo(0,0,0,fs);
+      ctx.quadraticCurveTo(0,0,-fs,0);ctx.quadraticCurveTo(0,0,0,-fs);ctx.fill();
+      ctx.fillStyle="#ffffff";ctx.beginPath();ctx.arc(0,0,3.2,0,Math.PI*2);ctx.fill();
+      ctx.restore();ctx.shadowBlur=0;
+    }else if(bl.kind==="crack"){
+      ctx.save();ctx.translate(bl.x+offsetX,bl.y);ctx.rotate(Math.atan2(bl.vy,bl.vx)+Math.PI/2);
+      ctx.strokeStyle="#ffffff";ctx.lineWidth=3;ctx.beginPath();
+      ctx.moveTo(0,-17);ctx.lineTo(6,-4);ctx.lineTo(-5,4);ctx.lineTo(4,16);
+      ctx.moveTo(6,-4);ctx.lineTo(15,-10);ctx.moveTo(-5,4);ctx.lineTo(-15,8);ctx.stroke();
+      ctx.restore();ctx.shadowBlur=0;
+    }else if(bl.kind==="heart"){
+      drawHeart(ctx,bl.x+offsetX,bl.y,11,"#ff8fb3");ctx.shadowBlur=0;
+    }else if(bl.kind==="book"){
+      ctx.save();ctx.translate(bl.x+offsetX,bl.y);ctx.rotate(bl.t*.2);
+      ctx.fillStyle="#f4ecd8";ctx.fillRect(-8,-11,16,22);
+      ctx.strokeStyle="#c9a227";ctx.strokeRect(-8,-11,16,22);
+      ctx.fillStyle="#ff4d6d";ctx.fillRect(-5,-6,10,2.4);ctx.fillRect(-5,0,10,2.4);
+      ctx.restore();ctx.shadowBlur=0;
+    }else if(bl.kind==="flame"){
+      ctx.save();ctx.translate(bl.x+offsetX,bl.y);ctx.rotate(Math.atan2(bl.vy,bl.vx)+Math.PI/2);
+      ctx.beginPath();ctx.moveTo(0,-16);ctx.quadraticCurveTo(9,2,0,11);ctx.quadraticCurveTo(-9,2,0,-16);ctx.fill();
+      ctx.fillStyle="#ffd23f";ctx.beginPath();ctx.arc(0,2,4,0,Math.PI*2);ctx.fill();
+      ctx.restore();ctx.shadowBlur=0;
+    }else if(bl.kind==="ice"){
+      ctx.save();ctx.translate(bl.x+offsetX,bl.y);ctx.rotate(Math.atan2(bl.vy,bl.vx)+Math.PI/2);
+      ctx.beginPath();ctx.moveTo(0,-17);ctx.lineTo(7,10);ctx.lineTo(-7,10);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#ffffff";ctx.beginPath();ctx.moveTo(0,-17);ctx.lineTo(3.4,4);ctx.lineTo(-3.4,4);ctx.closePath();ctx.fill();
+      ctx.restore();ctx.shadowBlur=0;
+    }else if(bl.kind==="bugs"){
+      ctx.save();ctx.translate(bl.x+offsetX,bl.y);
+      ctx.fillStyle="#2c2c34";ctx.beginPath();ctx.ellipse(0,0,6.5,8.5,0,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="rgba(255,255,255,.85)";
+      ctx.beginPath();ctx.ellipse(-8.5,-3,7.5,3.2,-.7+Math.sin(bl.t*.9)*.4,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.ellipse(8.5,-3,7.5,3.2,.7-Math.sin(bl.t*.9)*.4,0,Math.PI*2);ctx.fill();
+      ctx.restore();ctx.shadowBlur=0;
+    }else if(bl.kind==="lightning"){
+      ctx.save();ctx.translate(bl.x+offsetX,bl.y);ctx.rotate(Math.atan2(bl.vy,bl.vx)+Math.PI/2);
+      ctx.strokeStyle="#fff7c4";ctx.lineWidth=3.6;ctx.beginPath();
+      ctx.moveTo(3.4,-16);ctx.lineTo(-4.4,-2);ctx.lineTo(3.4,-2);ctx.lineTo(-3.4,15);ctx.stroke();
+      ctx.restore();ctx.shadowBlur=0;
+    }else if(bl.kind==="smoke"){
+      ctx.globalAlpha=.55;ctx.beginPath();ctx.arc(bl.x+offsetX,bl.y,11+Math.sin(bl.t*.3)*2.5,0,Math.PI*2);ctx.fill();
+      ctx.globalAlpha=1;ctx.shadowBlur=0;
+    }else if(bl.kind==="slash"||bl.kind==="claw"){
       ctx.save();ctx.translate(bl.x+offsetX,bl.y);ctx.rotate(Math.atan2(bl.vy,bl.vx)+Math.PI/2);
       ctx.globalAlpha=.45;ctx.fillStyle="#ff8fb3";
       ctx.beginPath();ctx.moveTo(-11,6);ctx.quadraticCurveTo(0,-12,11,6);
@@ -3390,6 +3917,7 @@ function shootingLoop(){
       ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(bl.x+offsetX,bl.y,2.4,0,Math.PI*2);ctx.fill();
     }
   });
+  if(G.bossHazards&&G.bossHazards.length)drawBossHazards(ctx,w,h);
   /* player */
   const blink=G.invulnT>0&&Math.floor(G.frame/4)%2===0&&!G.dyingPlayer;
   const pDeath=G.dyingPlayer?clamp(G.deathT/132,0,1):0;
@@ -3398,6 +3926,7 @@ function shootingLoop(){
   if(!blink)drawSprite(ctx,G.player,G.px,G.py+42+pDeath*56,2.7*(1-pDeath*.3),{frame:G.frame,attack:G.specialT>0?1:0,noBob:true,hurt:G.dyingPlayer?.7:0});
   ctx.restore();
   if(G.shield>0){ctx.strokeStyle="rgba(77,232,255,.75)";ctx.lineWidth=2;ctx.beginPath();ctx.arc(G.px,G.py,48,0,Math.PI*2);ctx.stroke()}
+  if(G.buffs.bind>0){ctx.strokeStyle="rgba(191,239,255,.95)";ctx.lineWidth=3;for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(G.px,G.py-18+i*20,38,12,0,0,Math.PI*2);ctx.stroke()}}
   const upN=Object.keys(G.buffs).filter(k=>k.endsWith("Up")&&G.buffs[k]>0).length;
   if(upN){ctx.fillStyle="#5eff9a";ctx.font="bold 16px 'DotGothic16',sans-serif";ctx.textAlign="center";ctx.fillText("▲".repeat(Math.min(3,upN)),G.px,G.py-58+Math.sin(G.frame*.15)*3)}
   ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(G.px,G.py,4,0,Math.PI*2);ctx.fill();
