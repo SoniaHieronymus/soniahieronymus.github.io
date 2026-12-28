@@ -16,6 +16,7 @@ mark{background:#39ff6a;color:#020604;padding:0 2px}
 </style></head><body>
 <h1>台詞検索</h1>
 <div class="row"><input id="q" placeholder="名前・台詞の言葉を入力" autocomplete="off"><button id="go">SEARCH</button></div>
+<label style="display:block;font-size:13px;color:#c9f5d6;margin-top:8px"><input type="checkbox" id="speakerOnly" style="accent-color:#39ff6a"> 発言者のみ（名前で検索したとき、そのキャラの台詞だけ）</label>
 <div id="status">読み込み中…</div>
 <div id="list"></div>
 <script>
@@ -25,14 +26,21 @@ function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 fetch('ticker.json').then(r=>r.json()).then(d=>{
   msgs=d.messages||[];
   status.textContent='本日の台詞プール '+msgs.length.toLocaleString()+'件から検索できます（全'+(d.pool||0).toLocaleString()+'件から日替わり抽出）';
-  const init=new URLSearchParams(location.search).get('q');
+  const params=new URLSearchParams(location.search);const init=params.get('q');if(params.get('mode')==='speaker')document.getElementById('speakerOnly').checked=true;
   if(init){q.value=init;run()}else{q.focus()}
 }).catch(()=>status.textContent='読み込みに失敗しました');
 function run(){
   const v=q.value.trim();list.innerHTML='';
   if(!v)return;
-  const hits=msgs.filter(m=>m.includes(v));
-  status.textContent='「'+v+'」の台詞 '+hits.length+'件（本日のプール内）';
+  const speakerOnly=document.getElementById('speakerOnly').checked;
+  const hits=msgs.filter(m=>{
+    if(!speakerOnly)return m.includes(v);
+    const mm=m.match(/^([^）「\n]{1,24})[）「]/);
+    if(!mm)return false;
+    const label=mm[1].trim();
+    return label===v||label.split(/[・=＝\s]/)[0]===v;
+  });
+  status.textContent='「'+v+'」'+(speakerOnly?'の発言':'を含む台詞')+' '+hits.length+'件（本日のプール内）';
   hits.slice(0,200).forEach(m=>{
     const div=document.createElement('div');div.className='line';
     div.innerHTML=esc(m).split(esc(v)).join('<mark>'+esc(v)+'</mark>');
@@ -41,5 +49,6 @@ function run(){
   if(hits.length>200){const d=document.createElement('div');d.className='line';d.textContent='…ほか '+(hits.length-200)+'件';list.appendChild(d)}
 }
 document.getElementById('go').onclick=run;
+document.getElementById('speakerOnly').onchange=run;
 q.addEventListener('keydown',e=>{if(e.key==='Enter')run()});
 </script></body></html>
