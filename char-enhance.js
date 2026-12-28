@@ -51,7 +51,6 @@
     panel.style.cssText='border:1px solid #39ff6a;background:rgba(2,10,5,.92);color:#eaffef;padding:14px 16px;margin:14px 0;font-family:"Zen Kaku Gothic New",sans-serif;border-radius:6px;box-shadow:0 0 14px rgba(57,255,106,.25)';
     panel.innerHTML=
       '<div style="font-family:monospace;font-size:12px;color:#6fc98a;letter-spacing:.18em">NOIZ PERSONNEL FILE ― '+fileNo+'</div>'+
-      '<div style="font-size:24px;font-weight:900;color:#39ff6a;margin:4px 0">'+esc(name)+'</div>'+
       (chips.length?'<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">'+chips.map(function(c){var q=c.replace('レート ','')===c?c:c.replace('レート ','')+'レート';return '<a href="https://soniahieronymus.github.io/search.html?q='+encodeURIComponent(q)+'" title="タグ検索" style="border:1px solid rgba(57,255,106,.6);color:#c9f5d6;font-size:12px;padding:3px 9px;border-radius:20px;text-decoration:none">'+esc(c)+'</a>'}).join('')+'</div>':'')+
       '<div id="ce-related" style="font-size:13px;color:#6fc98a">関連人物を検索中…</div>'+
       '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">'+
