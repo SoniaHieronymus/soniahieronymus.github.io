@@ -27,25 +27,29 @@ a{color:#39ff6a}
 <script>
 const params=new URLSearchParams(location.search);
 const jpName=params.get('name')||'';
-const first=params.get('first')||jpName.split(/[・=＝]/)[0];
-document.getElementById('title').textContent=(jpName||first)+' の関係図';
+const title=params.get('title')||jpName;
+const first=params.get('first')||title.split(/[・=＝]/)[0];
+document.getElementById('title').textContent=(title||first)+' の関係図';
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function count(hay,needle){return needle?hay.split(needle).length-1:0}
 if(!jpName&&!first){document.getElementById('status').innerHTML='人物ページの「関係図」ボタンから開いてください。 <a href="relations.html">主要人物の関係図一覧</a>';}
-else fetch('relations-data.json?v=2').then(r=>r.json()).catch(()=>null).then(data=>{
-  if(data&&(data[jpName]||data[first])){
-    const entry=data[jpName]||data[first];
-    const rel=entry.rel.map(r=>({e:{t:r.to,u:(data[r.to]||{}).url||''},n:r.score,label:r.label,first:r.first}));
+else fetch('relations-data.json?v=3').then(r=>r.json()).catch(()=>null).then(data=>{
+  const entry=data&&(data[jpName]||data[first]);
+  if(entry&&entry.rel&&entry.rel.length){
+    const rel=entry.rel.map(r=>({e:{t:r.title||r.to,u:(data[r.to]||{}).url||''},n:r.score,label:r.label,first:r.first,to:r.to}));
     render(rel,entry.url);return;
   }
-  return fetch('search-index.json?v=2').then(r=>r.json()).then(idx=>{
+  // データが空・無いキャラは検索索引の言及から組み立てる
+  return fetch('search-index.json?v=3').then(r=>r.json()).then(idx=>{
   const people=idx.filter(e=>e.u.includes('%E4%BA%BA%E7%89%A9'));
-  const center=people.find(e=>decodeURIComponent(e.u).includes('/'+jpName+'/')||decodeURIComponent(e.u).includes('/'+jpName+'-'));
+  const center=people.find(e=>e.t===title)||people.find(e=>decodeURIComponent(e.u).includes('/'+jpName+'/')||decodeURIComponent(e.u).includes('/'+jpName+'-'));
   const rel=people.filter(e=>e!==center&&e.x.length>0)
-    .map(e=>({e,n:count(e.x,jpName)*3+count(e.x,first),label:'',first:decodeURIComponent(e.u).split('/').filter(Boolean).pop().replace(/-\d+$/,'').split(/[・=＝]/)[0]}))
+    .map(e=>({e,n:count(e.x,title)*3+(first.length>=3?count(e.x,first):0),label:'',first:e.t.split(/[・=＝]/)[0],to:decodeURIComponent(e.u).split('/').filter(Boolean).pop().replace(/-\d+$/,'')}))
     .filter(r=>r.n>0).sort((a,b)=>b.n-a.n).slice(0,12);
   render(rel,center?center.u:'');
   });
+}).catch(()=>{
+  document.getElementById('status').innerHTML='読み込みに失敗しました。少し待って再読み込みしてください。 <a href="relations.html">主要人物の関係図一覧</a>';
 });
 function render(rel,centerUrl){
   const status=document.getElementById('status');
@@ -60,21 +64,21 @@ function render(rel,centerUrl){
   // related同士の言及（薄い破線）
   rel.forEach((r,i)=>rel.forEach((s,j)=>{
     if(j<=i)return;
-    const sFirst=decodeURIComponent(s.e.u).split('/').filter(Boolean).pop().replace(/-\d+$/,'').split(/[・=＝]/)[0];
+    const sFirst=s.first||'';
     if(sFirst.length>=2&&r.e.x&&r.e.x.includes(sFirst)){
       svg+='<line class="edge2" x1="'+pos[i].x+'" y1="'+pos[i].y+'" x2="'+pos[j].x+'" y2="'+pos[j].y+'"/>';
     }
   }));
-  const maxN=rel[0].n;
+  const maxN=Math.max(1,rel[0].n);
   rel.forEach((r,i)=>{
     svg+='<line class="edge" stroke-width="'+(1+3*r.n/maxN)+'" x1="'+cx+'" y1="'+cy+'" x2="'+pos[i].x+'" y2="'+pos[i].y+'"/>';
     if(r.label)svg+='<text x="'+((cx+pos[i].x)/2)+'" y="'+((cy+pos[i].y)/2)+'" fill="#6fc98a" font-size="12" font-weight="900" text-anchor="middle">'+esc(r.label)+'</text>';
   });
   rel.forEach((r,i)=>{
-    const slug=r.e.t;
-    const f=r.first||slug.split(/[・=＝]/)[0];
+    const slug=r.to||r.e.t;
+    const f=r.first||r.e.t.split(/[・=＝]/)[0];
     const rad=34+18*r.n/maxN;
-    svg+='<g class="node" onclick="location.href=\'relations-char.html?name='+encodeURIComponent(slug)+'&first='+encodeURIComponent(f)+'\'">'
+    svg+='<g class="node" onclick="location.href=\'relations-char.html?v=3&name='+encodeURIComponent(slug)+'&first='+encodeURIComponent(f)+'&title='+encodeURIComponent(r.e.t)+'\'">'
       +'<circle cx="'+pos[i].x+'" cy="'+pos[i].y+'" r="'+rad+'"/>'
       +'<text x="'+pos[i].x+'" y="'+(pos[i].y+5)+'">'+esc(f)+'</text></g>';
   });
