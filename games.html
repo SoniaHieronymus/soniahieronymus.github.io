@@ -312,6 +312,16 @@ body.playing .wrap{padding-top:6px}
       </div>
       <div>
         <div class="panel">
+          <h2>0. らくらくホムンクルスから取り込む</h2>
+          <p>らくらくホムンクルスの結果画面で「ミニゲーム用コードをコピー」して貼ると、名前・能力・性能・見た目の初期値が入る。プロフィール文／Discord用テキストの貼り付けでも取り込める。取り込み後に編集でき、パスワードで金庫へ保存すれば他のユーザーには見えない。サーバー保存はしない。</p>
+          <label for="homu-import-in">ミニゲーム用コード／プロフィール文</label>
+          <textarea id="homu-import-in" placeholder="HOMU1. で始まるミニゲーム用コード、またはホムンクルスのプロフィール文／Discord用テキストを貼る"></textarea>
+          <div class="row" style="margin-top:10px">
+            <button class="btn" id="btn-homu-import">取り込む</button>
+          </div>
+          <p class="error" id="homu-import-error"></p><p class="ok" id="homu-import-ok"></p>
+        </div>
+        <div class="panel">
           <h2>1. プロフィールと能力</h2>
           <label for="oc-name">名前</label>
           <input type="text" id="oc-name" maxlength="24" placeholder="例：霧島テスト">
@@ -332,6 +342,8 @@ body.playing .wrap{padding-top:6px}
           </div>
           <label for="oc-skillname">固有技の名前（空欄ならテンプレート名）</label>
           <input type="text" id="oc-skillname" maxlength="24" placeholder="例：霧裂き">
+          <label for="oc-desc">説明（任意。取り込み時は自動で入る。空欄なら自動生成）</label>
+          <textarea id="oc-desc" style="min-height:64px" placeholder="キャラの説明文"></textarea>
           <p class="small" id="oc-points"></p>
           <div id="oc-sliders"></div>
         </div>
@@ -1688,7 +1700,7 @@ function buildOcChar(){
     name,rate,group:"オリキャラ",kind:$("oc-kind").value,element:$("oc-element").value,
     hp:st.hp,en:st.en,atk:st.atk,spd:st.spd,def:st.def,shot:tpl.shot,
     vis:{tpl:ocTplId,hair:(OC_TPL_SPRITES.find(t=>t.id===ocTplId)||{}).hair,hairC:$("oc-hairc").value,eyeC:$("oc-eyec").value,cloth:$("oc-clothc").value,accent:$("oc-accentc").value,outfit:(OC_TPL_SPRITES.find(t=>t.id===ocTplId)||{}).outfit,gear:$("oc-gear").value,extra:$("oc-extra").value,skin:"#f2c9a4"},
-    desc:"オリキャラ。"+$("oc-kind").value+"／"+$("oc-element").value+"属性／"+rate+"レート。パスワード金庫の住人。",
+    desc:$("oc-desc").value.trim()||("オリキャラ。"+$("oc-kind").value+"／"+$("oc-element").value+"属性／"+rate+"レート。パスワード金庫の住人。"),
     skills,custom:true,cheat:rate==="SSSS"||rate==="X",weak:rate==="D"||rate==="C",regenTurn:clamp(Math.round(3+rateScore(rate)*5.5+st.en/48),1,60)
   };
 }
@@ -1715,6 +1727,213 @@ $("btn-creator-random").addEventListener("click",()=>{
   $("oc-gear").value=pick(["staff","katana","sword","spear","bow","gun","book","mirror","lamp","fan","bell","none"]);
   $("oc-extra").value=pick(["","","wings","fox","panda","gasmask","eyepatch","glasses","hood","hat"]);
   updateOcPoints();
+});
+/* ============ homunculus import (らくらくホムンクルス連携) ============
+   HOMU1.コード（base64url JSON）か、プロフィール文／Discord用テキストを
+   オリキャラ工房のフォームへ初期値として流し込む。取り込み後は全て編集でき、
+   保存は従来通りパスワード暗号化セーブコードのみ。サーバー保存はしない。 */
+const HOMU_ATTR_COLOR={"火":"#ff7a3c","水":"#3ca6ff","風":"#7fe0b0","土":"#c89a5a","雷":"#ffd23f","氷":"#bfe8ff","光":"#fff2b0","闇":"#9a6bff","霊":"#c0d8e8","熱":"#ff5a3c","肉":"#ff8aa0","音":"#7fd8d8","無":"#9aa0a8"};
+const HOMU_ATTR_TPL={"火":"flame","熱":"flame","水":"ice","氷":"ice","雷":"thunder","光":"heal","闇":"shadow","霊":"shadow","土":"barrier","肉":"drain","風":"slash","音":"slash","無":"slash"};
+function homuStr(v){return v==null?"":String(v).trim()}
+function homuHash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function parseHomuProfile(text){
+  const d={};
+  const fields=[
+    ["name",["名前"]],["epithet",["二つ名"]],["race",["種族"]],["age",["年齢層","年齢"]],
+    ["zone",["活動拠点","拠点"]],["org",["所属・立場","所属"]],
+    ["abilityName",["能力名"]],["abilityEffect",["能力の効果","効果"]],
+    ["rate",["NOIZレート目安","NOIZレート","レート目安","レート"]],
+    ["style",["得意分野"]],["weapon",["得意武器・魔導具","得意武器","武器・魔導具","武器"]],
+    ["look",["容姿","外見"]],["pers",["性格"]],["weak",["弱点・代償","弱点"]],["goal",["目的・動機","目的"]]
+  ];
+  text.split(/\r?\n/).forEach(raw=>{
+    const line=raw.trim().replace(/^[-・>]\s*/,"").replace(/\*\*/g,"").replace(/^【(.+?)】\s*/,"$1：").trim();
+    if(!line)return;
+    let m=line.match(/力の種類\s*[:：]\s*(.+?)\s*[／/]\s*属性\s*[:：]\s*(.+)$/);
+    if(m){d.power=m[1].trim();d.attr=m[2].trim();return}
+    m=line.match(/^力の種類\s*[:：]\s*(.+)$/);if(m){d.power=m[1].trim();return}
+    m=line.match(/^属性\s*[:：]\s*(.+)$/);if(m){d.attr=m[1].trim();return}
+    if(/^危険度/.test(line)){
+      m=line.match(/[（(]\s*(\d+)\s*\/\s*10\s*[）)]/)||line.match(/Lv\s*(\d+)/i);
+      if(m)d.danger=parseInt(m[1],10);
+      return;
+    }
+    if(/^成長性/.test(line)){
+      m=line.match(/[（(]\s*(\d+)\s*[）)]/)||line.match(/[:：]\s*(\d+)/);
+      if(m)d.growth=parseInt(m[1],10);
+      return;
+    }
+    for(const pair of fields){
+      const key=pair[0],labels=pair[1];
+      for(const label of labels){
+        if(line.startsWith(label)){
+          const rest=line.slice(label.length).match(/^\s*[:：]\s*(.*)$/);
+          if(rest){if(d[key]==null)d[key]=rest[1].trim();return}
+        }
+      }
+    }
+  });
+  return d;
+}
+function applyHomu(d){
+  const name=homuStr(d.name).replace(/（自由に変更可）\s*$/,"").trim().slice(0,24);
+  const power=homuStr(d.power),style=homuStr(d.style),org=homuStr(d.org),
+        race=homuStr(d.race),look=homuStr(d.look),weapon=homuStr(d.weapon),weak=homuStr(d.weak);
+  const rawAttr=homuStr(d.attr).replace(/属性$/,"");
+  const hash=homuHash(name);
+  $("oc-name").value=name;
+  /* 能力区分 */
+  let kind="術式（区分未公表）";
+  if(/無能力|一般人/.test(power))kind="能力なし";
+  else if(/魔法|魔術/.test(power))kind="魔術";
+  else if(/呪術/.test(power))kind="呪術";
+  else if(/異能力|異能/.test(power))kind="異能";
+  $("oc-kind").value=kind;
+  /* 属性（熱は選択肢にないので火へ。能力なしは無） */
+  let attr=kind==="能力なし"?"無":(rawAttr==="熱"?"火":rawAttr);
+  const elems=Array.from($("oc-element").options).map(o=>o.value);
+  if(elems.indexOf(attr)<0)attr=elems.find(e=>attr.indexOf(e)>=0)||"無";
+  $("oc-element").value=attr;
+  /* レート（最初の等級を取る。取れなければB） */
+  const rm=homuStr(d.rate).match(/SSSS|SSS|SS|S|A|B|C|D|X/);
+  const rate=rm?rm[0]:"B";
+  $("oc-rate").value=rate;
+  /* 固有技名（『』と（読み）を外す） */
+  let skill=homuStr(d.abilityName);
+  const inner=skill.match(/『([^』]+)』/);
+  if(inner)skill=inner[1];
+  skill=skill.replace(/[（(][^）)]*[）)]/g,"").trim().slice(0,24);
+  $("oc-skillname").value=skill;
+  /* 技テンプレート（style優先、なければ属性） */
+  let tpl;
+  if(/支援|治癒/.test(style))tpl="heal";
+  else if(/防御|結界/.test(style))tpl="barrier";
+  else if(/近接/.test(style))tpl="slash";
+  else if(/索敵|情報収集/.test(style))tpl="shadow";
+  else if(/交渉|口八丁/.test(style))tpl="shadow";
+  else if(/工作|罠/.test(style))tpl="barrier";
+  else if(/召喚|式神/.test(style))tpl="drain";
+  else tpl=HOMU_ATTR_TPL[rawAttr]||HOMU_ATTR_TPL[attr]||"slash";
+  $("oc-template").value=tpl;
+  /* スライダー初期配分（レート上限内。danger・style・weakで傾向付け） */
+  let danger=parseFloat(d.danger);if(!isFinite(danger))danger=5;danger=clamp(danger,0,10);
+  const budget=RATE_BUDGET[rate]||280;
+  let frac=clamp(0.7+danger*0.035,0.7,1);
+  if(kind==="能力なし"||rate==="D")frac=Math.min(frac,0.7);
+  const w={hp:0.24,en:0.18,atk:0.30,spd:0.16,def:0.12};
+  const mul=(k,f)=>{w[k]*=f};
+  if(/支援|治癒/.test(style)){mul("en",1.7);mul("hp",1.1);mul("def",1.1);mul("atk",0.6)}
+  else if(/防御|結界/.test(style)){mul("hp",1.5);mul("def",1.8);mul("atk",0.7);mul("spd",0.7)}
+  else if(/近接/.test(style)){mul("atk",1.5);mul("spd",1.4);mul("hp",1.1);mul("en",0.8)}
+  else if(/遠距離/.test(style)){mul("atk",1.4);mul("en",1.1);mul("spd",1.1);mul("hp",0.8);mul("def",0.8)}
+  else if(/索敵|情報収集/.test(style)){mul("spd",1.8);mul("en",1.2);mul("atk",0.8);mul("hp",0.85)}
+  else if(/交渉|口八丁/.test(style)){mul("spd",1.3);mul("en",1.3);mul("atk",0.6);mul("hp",0.85)}
+  else if(/工作|罠/.test(style)){mul("spd",1.3);mul("en",1.3);mul("def",1.1);mul("atk",0.8)}
+  else if(/召喚|式神/.test(style)){mul("en",1.8);mul("atk",1.1);mul("hp",0.85);mul("spd",0.85)}
+  if(/体が弱く|倒れる|病弱|虚弱/.test(weak))mul("hp",0.55);
+  if(/消費が激しく|燃費が悪|魔力消費/.test(weak))mul("en",0.55);
+  const spend=budget*frac/(w.hp+w.en+w.atk+w.spd+w.def);
+  const st={hp:spend*w.hp*4,en:spend*w.en*4,atk:spend*w.atk/2,spd:spend*w.spd,def:spend*w.def/2};
+  const mins={hp:60,en:60,atk:10,spd:20,def:0},maxs={hp:1600,en:900,atk:150,spd:98,def:65};
+  const costOf=s=>s.hp/4+s.en/4+s.atk*2+s.spd+s.def*2;
+  Object.keys(st).forEach(k=>st[k]=clamp(Math.round(st[k]),mins[k],maxs[k]));
+  let guard=0;
+  while(costOf(st)>budget&&guard++<60){
+    const f=budget/costOf(st);let changed=false;
+    Object.keys(st).forEach(k=>{const v=Math.max(mins[k],Math.floor(st[k]*f));if(v<st[k])changed=true;st[k]=v});
+    if(!changed)break;
+  }
+  ["hp","en","atk","spd","def"].forEach(k=>$("oc-"+k).value=st[k]);
+  /* 外見テンプレートと服装色（orgで選び、名前ハッシュで散らす） */
+  let pool,cloths;
+  if(/エルドレッド/.test(org)){pool=["oc-t01","oc-t13","oc-t17","oc-t23","oc-t30"];cloths=["#2a3242","#333a4a","#232a38"]}
+  else if(/アルトリーゼ/.test(org)){pool=["oc-t02","oc-t05","oc-t18","oc-t20","oc-t25","oc-t31","oc-t01","oc-t17"];cloths=["#3a2a44","#2e3448","#44304a"]}
+  else if(/騎士団/.test(org)){pool=["oc-t12","oc-t16","oc-t19","oc-t27"];cloths=["#3c4148","#343a44","#46404a"]}
+  else if(/NOIZ|民間企業|企業|会社/.test(org)){pool=["oc-t10","oc-t24","oc-t28","oc-t32"];cloths=["#22262e","#2a2e38","#1e242c"]}
+  else if(/牙狩り|裏社会|フリーランス/.test(org)){pool=["oc-t06","oc-t11","oc-t15"];cloths=["#2e2620","#262a30","#33261e"]}
+  else if(/魔術協会|陰陽師/.test(org)){pool=["oc-t03","oc-t08","oc-t21","oc-t26","oc-t04","oc-t07"];cloths=["#30263e","#2a3448","#3a2a34"]}
+  else if(/研究者|研究所|学者/.test(org)){pool=["oc-t10","oc-t24","oc-t28","oc-t32","oc-t06","oc-t11","oc-t15"];cloths=["#26303a","#2c343c","#243038"]}
+  else if(/一般住民|住民|一般人/.test(org)){pool=["oc-t17","oc-t10","oc-t24","oc-t15"];cloths=["#343a42","#3a3438","#2e383e"]}
+  else if(/生徒|学生|学園|学校/.test(org)){pool=["oc-t01","oc-t13","oc-t17","oc-t23","oc-t30","oc-t02","oc-t18"];cloths=["#2a3242","#333a4a","#2e2a3e"]}
+  else{pool=OC_TPL_SPRITES.map(t=>t.id);cloths=["#243447","#2c2c38","#332a30"]}
+  ocTplId=pool[hash%pool.length];
+  $("oc-clothc").value=cloths[hash%cloths.length];
+  /* 装備（weaponのキーワード、なければstyle） */
+  let gear=null;
+  if(/刀/.test(weapon))gear="katana";
+  else if(/剣/.test(weapon))gear="sword";
+  else if(/槍/.test(weapon))gear="spear";
+  else if(/弓/.test(weapon))gear="bow";
+  else if(/銃/.test(weapon))gear="gun";
+  else if(/本|書/.test(weapon))gear="book";
+  else if(/鏡/.test(weapon))gear="mirror";
+  else if(/ランプ|ランタン/.test(weapon))gear="lamp";
+  else if(/扇/.test(weapon))gear="fan";
+  else if(/鐘/.test(weapon))gear="bell";
+  else if(/杖/.test(weapon))gear="staff";
+  if(!gear){
+    if(/近接/.test(style))gear="sword";
+    else if(/遠距離/.test(style))gear="bow";
+    else if(/支援|治癒/.test(style))gear="staff";
+    else if(/防御|結界/.test(style))gear="mirror";
+    else if(/召喚|式神/.test(style))gear="lamp";
+    else gear="none";
+  }
+  $("oc-gear").value=gear;
+  /* 特徴（race。眼鏡は優先） */
+  let extra="";
+  if(/吸血鬼|悪魔|龍人/.test(race))extra="wings";
+  else if(/獣人/.test(race))extra="fox";
+  else if(/怪異/.test(race))extra="hood";
+  else if(/ドワーフ/.test(race))extra="hat";
+  if(/眼鏡|メガネ/.test(look))extra="glasses";
+  $("oc-extra").value=extra;
+  /* 色（髪は容姿の記述、瞳と差し色は属性色） */
+  const hairRules=[["赤みがかった","#a03a2e"],["青みがかった","#2a4a7a"],["明るい髪","#d8c690"],["茶髪","#6b4a2f"],["金髪","#e8c860"],["銀髪","#d8dce2"],["黒髪","#23202a"],["灰髪","#9aa0a8"],["赤毛","#b04a28"],["刈り込んだ","#3a3a3a"],["白髪","#eef0f4"],["青髪","#2a5a9a"],["緑髪","#3a7a4a"],["紫髪","#7a5aa0"],["桃色の髪","#e89ab8"],["ピンクの髪","#e89ab8"]];
+  const hairHit=hairRules.find(r=>look.indexOf(r[0])>=0);
+  const hairPalette=["#23202a","#6b4a2f","#3a3a3a","#d8c690","#9aa0a8","#a03a2e","#2a4a7a"];
+  $("oc-hairc").value=hairHit?hairHit[1]:hairPalette[hash%hairPalette.length];
+  const attrColor=HOMU_ATTR_COLOR[rawAttr]||HOMU_ATTR_COLOR[attr]||HOMU_ATTR_COLOR["無"];
+  $("oc-eyec").value=attrColor;
+  $("oc-accentc").value=attrColor;
+  /* 説明文 */
+  const sent=s=>s.endsWith("。")?s:s+"。";
+  const epithet=homuStr(d.epithet).replace(/^『/,"").replace(/』$/,"");
+  const abilityName=homuStr(d.abilityName),abilityEffect=homuStr(d.abilityEffect),goal=homuStr(d.goal);
+  const parts=[];
+  if(epithet)parts.push("二つ名『"+epithet+"』。");
+  if(org)parts.push(sent(org));
+  if(race)parts.push(sent(race));
+  if(abilityName&&abilityEffect)parts.push(sent(abilityName+"："+abilityEffect));
+  else if(abilityEffect)parts.push(sent(abilityEffect));
+  else if(abilityName)parts.push("能力"+abilityName+"。");
+  if(weak)parts.push(sent("弱点："+weak));
+  if(goal)parts.push(sent("目的："+goal));
+  parts.push("（らくらくホムンクルス出身）");
+  $("oc-desc").value=parts.join("").slice(0,800);
+}
+$("btn-homu-import").addEventListener("click",()=>{
+  const ok=$("homu-import-ok"),err=$("homu-import-error");
+  ok.textContent="";err.textContent="";
+  const raw=$("homu-import-in").value.trim();
+  if(!raw){err.textContent="コードかプロフィール文を貼ってほしい。";return}
+  try{
+    let d;
+    const m=raw.match(/HOMU1\.([A-Za-z0-9\-_]+)/);
+    if(m){
+      d=JSON.parse(new TextDecoder().decode(unb64url(m[1])));
+      if(!d||typeof d!=="object")throw new Error("コードの中身が読めなかった。");
+    }else{
+      d=parseHomuProfile(raw);
+    }
+    if(!homuStr(d.name))throw new Error("名前が読み取れなかった。HOMU1.コードか、「名前：」のあるプロフィール文を貼ってほしい。");
+    applyHomu(d);
+    buildOcTplGrid();
+    updateOcPoints();
+    ok.textContent="取り込んだ。見た目や性能を調整して、パスワードで金庫へ保存するか、そのまま使う。";
+  }catch(e){
+    err.textContent="取り込めなかった："+e.message;
+  }
 });
 /* crypto: PBKDF2 + AES-GCM. Password itself is never stored. */
 function b64url(buf){let s="";const b=new Uint8Array(buf);for(let i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
