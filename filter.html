@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>人物フィルター</title><style>
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap');
+*{box-sizing:border-box}body{margin:0;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;background:#020604;color:#eaffef;padding:20px}
+main{max-width:900px;margin:0 auto}
+h1{font-family:"DotGothic16",sans-serif;font-weight:400;font-size:30px;color:#39ff6a;text-shadow:0 0 8px rgba(57,255,106,.8)}
+label{font-size:13px;color:#9fd8ae;display:block;margin-top:10px}
+select,input{width:100%;padding:10px;background:#04140a;color:#eaffef;border:1px solid rgba(57,255,106,.6);font-family:inherit;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+#count{color:#39ff6a;margin:16px 0 8px;font-family:"DotGothic16",sans-serif}
+a.row{display:block;border:1px solid rgba(57,255,106,.4);background:rgba(0,18,7,.9);padding:10px 14px;margin:6px 0;color:#eaffef;text-decoration:none}
+a.row b{color:#39ff6a}
+a.row span{display:block;font-size:12px;color:#c9f5d6;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style></head><body><main>
+<h1>人物フィルター</h1>
+<div class="grid">
+<div><label>名前・キーワード</label><input id="q" placeholder="例: 寮長"></div>
+<div><label>レート</label><select id="rate"><option value="">すべて</option></select></div>
+<div><label>所属・組織</label><select id="org"><option value="">すべて</option></select></div>
+<div><label>特区・学校</label><select id="zone"><option value="">すべて</option></select></div>
+</div>
+<div id="count">読み込み中…</div><div id="list"></div>
+<script>
+const ORGS=['総合監督機関NOIZ','NOIZ','PGSZ','黄金の鍵','聖サザンクロス騎士団','麗会','武龍会','南海虎頭','エネルゲイア','NOAH','Olympus','魔術協会','MiNT','亡霊局','第6インター','劇団','ベンサムの朝'];
+const ZONES=['エルドレッド魔法学園','アルトリーゼ記念学校','私立十字架学院','華宮府','O-L-L','BH','NVS','TSP','NNG','NPVP','LS','DD','UJ','SAVE'];
+const RATES=['SSSSS','SSSS','SSS+','SSS','SS+','SS','S+','S','A+','A','B','C','D','X'];
+let people=[];
+function fill(id,vals){const s=document.getElementById(id);vals.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;s.appendChild(o)})}
+fill('rate',RATES);fill('org',ORGS);fill('zone',ZONES);
+function rateOf(x){const m=x.match(/(SSSSS|SSSS|SSS\+|SSS|SS\+|SS|S\+|S|A\+|A|B|C|D|X)レート/);return m?m[1]:''}
+function render(){
+  const q=document.getElementById('q').value.trim(),rate=document.getElementById('rate').value,org=document.getElementById('org').value,zone=document.getElementById('zone').value;
+  const hit=people.filter(p=>(!q||p.t.includes(q)||p.x.includes(q))&&(!rate||p.rate===rate)&&(!org||p.x.includes(org))&&(!zone||p.x.includes(zone)));
+  document.getElementById('count').textContent=hit.length+'名';
+  document.getElementById('list').innerHTML=hit.slice(0,200).map(p=>'<a class="row" target="_top" href="'+p.u+'"><b>'+p.t+'</b>'+(p.rate?'（'+p.rate+'レート）':'')+'<span>'+p.x.slice(0,90)+'</span></a>').join('')+(hit.length>200?'<p>先頭200名のみ表示。条件を絞ってください。</p>':'');
+}
+['q','rate','org','zone'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+fetch('search-index.json').then(r=>r.json()).then(idx=>{
+  people=idx.filter(e=>e.u.includes('%E4%BA%BA%E7%89%A9')&&e.x.trim().length>0).map(e=>({...e,rate:rateOf(e.x)}));
+  render();
+}).catch(()=>{document.getElementById('count').textContent='読み込みに失敗しました'});
+</script></main></body></html>
