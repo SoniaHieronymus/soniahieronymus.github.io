@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台詞検索 ― ヒエロニュムス図書館</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap');
+*{box-sizing:border-box}
+body{margin:0;font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-weight:900;background:#020604;color:#eaffef;padding:18px}
+h1{font-family:"DotGothic16",sans-serif;font-weight:400;font-size:28px;color:#39ff6a;text-shadow:0 0 8px rgba(57,255,106,.8);margin:0 0 12px;letter-spacing:.06em}
+.row{display:flex;gap:8px}
+input{flex:1;font-family:inherit;font-weight:900;font-size:16px;background:#020604;border:2px solid #39ff6a;color:#eaffef;padding:10px 14px;outline:none;min-width:0}
+input::placeholder{color:#5da873}
+button{font-family:"DotGothic16",sans-serif;font-size:16px;background:#39ff6a;color:#020604;border:2px solid #39ff6a;padding:10px 18px;cursor:pointer}
+#status{font-size:12px;color:#6fc98a;margin:10px 2px;line-height:1.7}
+.line{border-left:3px solid #39ff6a;background:rgba(0,18,7,.9);padding:10px 14px;margin:8px 0;font-size:15px;line-height:1.8;white-space:pre-wrap;word-break:break-word}
+mark{background:#39ff6a;color:#020604;padding:0 2px}
+</style></head><body>
+<h1>台詞検索</h1>
+<div class="row"><input id="q" placeholder="名前・台詞の言葉を入力" autocomplete="off"><button id="go">SEARCH</button></div>
+<div id="status">読み込み中…</div>
+<div id="list"></div>
+<script>
+let msgs=[];
+const q=document.getElementById('q'),list=document.getElementById('list'),status=document.getElementById('status');
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+fetch('ticker.json').then(r=>r.json()).then(d=>{
+  msgs=d.messages||[];
+  status.textContent='本日の台詞プール '+msgs.length.toLocaleString()+'件から検索できます（全'+(d.pool||0).toLocaleString()+'件から日替わり抽出）';
+  const init=new URLSearchParams(location.search).get('q');
+  if(init){q.value=init;run()}else{q.focus()}
+}).catch(()=>status.textContent='読み込みに失敗しました');
+function run(){
+  const v=q.value.trim();list.innerHTML='';
+  if(!v)return;
+  const hits=msgs.filter(m=>m.includes(v));
+  status.textContent='「'+v+'」の台詞 '+hits.length+'件（本日のプール内）';
+  hits.slice(0,200).forEach(m=>{
+    const div=document.createElement('div');div.className='line';
+    div.innerHTML=esc(m).split(esc(v)).join('<mark>'+esc(v)+'</mark>');
+    list.appendChild(div);
+  });
+  if(hits.length>200){const d=document.createElement('div');d.className='line';d.textContent='…ほか '+(hits.length-200)+'件';list.appendChild(d)}
+}
+document.getElementById('go').onclick=run;
+q.addEventListener('keydown',e=>{if(e.key==='Enter')run()});
+</script></body></html>
