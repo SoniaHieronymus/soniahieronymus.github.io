@@ -31,15 +31,23 @@ const first=params.get('first')||jpName.split(/[・=＝]/)[0];
 document.getElementById('title').textContent=(jpName||first)+' の関係図';
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function count(hay,needle){return needle?hay.split(needle).length-1:0}
-fetch('search-index.json').then(r=>r.json()).then(idx=>{
+Promise.all([fetch('relations-data.json').then(r=>r.json()).catch(()=>null),fetch('search-index.json').then(r=>r.json())]).then(([data,idx])=>{
+  if(data&&(data[jpName]||data[first])){
+    const entry=data[jpName]||data[first];
+    const rel=entry.rel.map(r=>({e:{t:r.to,u:(data[r.to]||{}).url||''},n:r.score,label:r.label,first:r.first}));
+    render(rel,entry.url);return;
+  }
   const people=idx.filter(e=>e.u.includes('%E4%BA%BA%E7%89%A9'));
   const center=people.find(e=>decodeURIComponent(e.u).includes('/'+jpName+'/')||decodeURIComponent(e.u).includes('/'+jpName+'-'));
   const rel=people.filter(e=>e!==center&&e.x.length>0)
-    .map(e=>({e,n:count(e.x,jpName)*3+count(e.x,first)}))
+    .map(e=>({e,n:count(e.x,jpName)*3+count(e.x,first),label:'',first:decodeURIComponent(e.u).split('/').filter(Boolean).pop().replace(/-\d+$/,'').split(/[・=＝]/)[0]}))
     .filter(r=>r.n>0).sort((a,b)=>b.n-a.n).slice(0,12);
+  render(rel,center?center.u:'');
+});
+function render(rel,centerUrl){
   const status=document.getElementById('status');
   if(!rel.length){status.textContent='言及のある人物ページが見つかりませんでした。';return}
-  status.innerHTML='人物ページでの言及回数から自動生成（関係の種類までは判定していません）。ノードを押すとその人物の関係図へ。'+(center?' <a href="'+center.u+'">公式ページ</a>':'');
+  status.innerHTML='HP言及と本編ログの共演から自動生成。ラベルは台詞キーワードからの推定です。ノードを押すとその人物の関係図へ。'+(centerUrl?' <a href="'+centerUrl+'">公式ページ</a>':'');
   const W=900,H=640,cx=W/2,cy=H/2,R=230;
   const pos=rel.map((r,i)=>{
     const a=(i/rel.length)*Math.PI*2-Math.PI/2;
@@ -57,10 +65,11 @@ fetch('search-index.json').then(r=>r.json()).then(idx=>{
   const maxN=rel[0].n;
   rel.forEach((r,i)=>{
     svg+='<line class="edge" stroke-width="'+(1+3*r.n/maxN)+'" x1="'+cx+'" y1="'+cy+'" x2="'+pos[i].x+'" y2="'+pos[i].y+'"/>';
+    if(r.label)svg+='<text x="'+((cx+pos[i].x)/2)+'" y="'+((cy+pos[i].y)/2)+'" fill="#6fc98a" font-size="12" font-weight="900" text-anchor="middle">'+esc(r.label)+'</text>';
   });
   rel.forEach((r,i)=>{
-    const slug=decodeURIComponent(r.e.u).split('/').filter(Boolean).pop().replace(/-\d+$/,'');
-    const f=slug.split(/[・=＝]/)[0];
+    const slug=r.e.t;
+    const f=r.first||slug.split(/[・=＝]/)[0];
     const rad=34+18*r.n/maxN;
     svg+='<g class="node" onclick="location.href=\'relations-char.html?name='+encodeURIComponent(slug)+'&first='+encodeURIComponent(f)+'\'">'
       +'<circle cx="'+pos[i].x+'" cy="'+pos[i].y+'" r="'+rad+'"/>'
@@ -70,8 +79,8 @@ fetch('search-index.json').then(r=>r.json()).then(idx=>{
   svg+='</svg>';
   document.getElementById('graph').innerHTML=svg;
   document.getElementById('list').innerHTML=rel.map(r=>{
-    const slug=decodeURIComponent(r.e.u).split('/').filter(Boolean).pop().replace(/-\d+$/,'');
-    return '<a href="'+r.e.u+'">'+esc(slug)+'</a>（言及 '+r.n+'）';
+    const name=r.e.u?'<a href="'+r.e.u+'">'+esc(r.e.t)+'</a>':esc(r.e.t);
+    return name+(r.label?'（'+esc(r.label)+'）':'');
   }).join(' ／ ');
 }).catch(()=>{document.getElementById('status').textContent='読み込みに失敗しました'});
 </script></body></html>
