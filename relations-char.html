@@ -31,18 +31,20 @@ const first=params.get('first')||jpName.split(/[・=＝]/)[0];
 document.getElementById('title').textContent=(jpName||first)+' の関係図';
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function count(hay,needle){return needle?hay.split(needle).length-1:0}
-Promise.all([fetch('relations-data.json').then(r=>r.json()).catch(()=>null),fetch('search-index.json').then(r=>r.json())]).then(([data,idx])=>{
+fetch('relations-data.json').then(r=>r.json()).catch(()=>null).then(data=>{
   if(data&&(data[jpName]||data[first])){
     const entry=data[jpName]||data[first];
     const rel=entry.rel.map(r=>({e:{t:r.to,u:(data[r.to]||{}).url||''},n:r.score,label:r.label,first:r.first}));
     render(rel,entry.url);return;
   }
+  return fetch('search-index.json').then(r=>r.json()).then(idx=>{
   const people=idx.filter(e=>e.u.includes('%E4%BA%BA%E7%89%A9'));
   const center=people.find(e=>decodeURIComponent(e.u).includes('/'+jpName+'/')||decodeURIComponent(e.u).includes('/'+jpName+'-'));
   const rel=people.filter(e=>e!==center&&e.x.length>0)
     .map(e=>({e,n:count(e.x,jpName)*3+count(e.x,first),label:'',first:decodeURIComponent(e.u).split('/').filter(Boolean).pop().replace(/-\d+$/,'').split(/[・=＝]/)[0]}))
     .filter(r=>r.n>0).sort((a,b)=>b.n-a.n).slice(0,12);
   render(rel,center?center.u:'');
+  });
 });
 function render(rel,centerUrl){
   const status=document.getElementById('status');
