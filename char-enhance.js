@@ -1,6 +1,26 @@
 /* 人物データページ一括装飾 ― NOIZ人物ファイル風パネルを全キャラページに注入する */
 (function(){
-  if(!decodeURIComponent(location.pathname).includes('人物データ'))return;
+  var path=decodeURIComponent(location.pathname);
+  var isIndex=/\/(人物データ|用語解説)\/?$/.test(path);
+  if(!isIndex&&!path.includes('人物データ'))return;
+  function indexBanner(){
+    var kind=path.includes('用語解説')?'用語解説':'人物データ';
+    var d=document.createElement('div');
+    d.style.cssText='border:1px solid rgba(57,255,106,.65);background:rgba(0,18,7,.92);color:#eaffef;padding:14px 16px;margin:14px 0;font-family:sans-serif;box-shadow:0 0 12px rgba(57,255,106,.25)';
+    var btn='display:inline-block;color:#39ff6a;border:1px solid #39ff6a;font-weight:900;font-size:13px;padding:7px 13px;text-decoration:none;border-radius:4px;margin:4px 6px 0 0';
+    d.innerHTML='<div style="font-size:11px;letter-spacing:.25em;color:#6fc98a">NOIZ ARCHIVE — '+kind+'</div>'
+      +'<div style="font-size:15px;margin-top:6px">'+(kind==='人物データ'?'レート・所属・特区で絞り込める人物フィルターがあります。':'用語は検索から引くのが早いです。')+'</div>'
+      +(kind==='人物データ'?'<a href="https://soniahieronymus.github.io/filter.html" style="'+btn+'">人物フィルター</a>':'')
+      +'<a href="https://soniahieronymus.github.io/search.html" style="'+btn+'">サイト内検索</a>'
+      +'<a href="https://soniahieronymus.github.io/random.html" style="'+btn+'">ランダムページ</a>'
+      +'<a href="https://soniahieronymus.github.io/guide.html" style="'+btn+'">はじめての検証特区</a>';
+    var h1=document.querySelector('h1');
+    if(h1&&h1.parentNode)h1.parentNode.insertBefore(d,h1.nextSibling);else document.body.insertBefore(d,document.body.firstChild);
+  }
+  if(isIndex){
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',indexBanner);else indexBanner();
+    return;
+  }
   var ORGS=['エルドレッド魔法学園','アルトリーゼ記念学校','総合監督機関NOIZ','NOIZ','黄金の鍵','武龍會','麗会','聖サザンクロス騎士団','第6インターナショナル','亡霊局','魔術協会','陰陽師協会','白星財団','八百万','ハイパーポール','劇団','PGSZ','MiNT','ギャツビー商会','南海虎頭','応龍會','幽玄協会','エネルゲイア','メセトラ'];
   function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
   function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
