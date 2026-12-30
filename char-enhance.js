@@ -79,6 +79,7 @@
     panel.innerHTML=
       '<div style="font-family:monospace;font-size:12px;color:#6fc98a;letter-spacing:.18em">NOIZ PERSONNEL FILE ― '+fileNo+'</div>'+
       (chips.length?'<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">'+chips.map(function(c){var q=c.replace('レート ','')===c?c:c.replace('レート ','')+'レート';return '<a href="https://soniahieronymus.github.io/search.html?q='+encodeURIComponent(q)+'" title="タグ検索" style="border:1px solid rgba(57,255,106,.6);color:#c9f5d6;font-size:12px;padding:3px 9px;border-radius:20px;text-decoration:none">'+esc(c)+'</a>'}).join('')+'</div>':'')+
+      '<div id="ce-latest" style="font-size:13px;color:#c9f5d6;margin:6px 0"></div>'+
       '<div id="ce-related" style="font-size:13px;color:#6fc98a">関連人物を検索中…</div>'+
       '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">'+
       '<a href="https://soniahieronymus.github.io/search.html?q='+encodeURIComponent(name)+'" style="color:#020604;background:#39ff6a;font-weight:900;font-size:13px;padding:7px 13px;text-decoration:none;border-radius:4px">言及を検索</a>'+
@@ -89,6 +90,10 @@
     if(header&&header.parentNode){header.parentNode.insertBefore(panel,header.nextSibling)}
     else if(h1&&h1.parentNode){h1.parentNode.insertBefore(panel,h1.nextSibling)}
     else{document.body.insertBefore(panel,document.body.firstChild)}
+    fetch('https://soniahieronymus.github.io/latest.json').then(function(r){return r.json()}).then(function(d){
+      var e=d[firstName]||d[name]; var el=document.getElementById('ce-latest');
+      if(e&&el)el.innerHTML='最新動向: <b>'+esc(e.ch)+'</b>（投稿日 '+esc(e.ts.slice(0,10))+'）<br><span style="color:#9fd8ae">'+esc(e.x)+'</span>';
+    }).catch(function(){});
     fetch('https://soniahieronymus.github.io/search-index.json').then(function(r){return r.json()}).then(function(idx){
       var rel=idx.filter(function(e){return e.t!==name&&e.u.includes('%E4%BA%BA%E7%89%A9')&&(e.x.includes(name)||(firstName.length>=3&&e.x.includes(firstName)))})
         .map(function(e){return{e:e,n:(e.x.split(name).length-1)*3+(firstName.length>=3?e.x.split(firstName).length-1:0)}})
