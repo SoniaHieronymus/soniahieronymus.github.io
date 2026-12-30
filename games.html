@@ -846,8 +846,9 @@ const SHIKIGAMI={
     {name:"サンソン1/6",shape:"head",col:"#d8c8e8",pow:.24,hpFrac:.26,fx:"flame"}]},
   solgunna:{mode:"copy",note:"触れた対象の生霊をコピーした式神（時間経過で霧散する）",list:[
     {name:"生霊コピー",shape:"doll",col:"#c792ff",pow:.38,hpFrac:.30,fx:"smoke",lifeTurns:4}]},
-  seimei:{mode:"single",note:"借用した術式で仮想霊を式神として降ろす",list:[
-    {name:"仮想霊",shape:"ghost",col:"#7fe0c3",pow:.30,hpFrac:.30,fx:"star"}]},
+  seimei:{mode:"pair",note:"借用した呪霊操術で呪霊とマコラ（八握剣異戒神将魔虚羅）を出す。マコラは受けた攻撃に適応する",list:[
+    {name:"呪霊",shape:"ghost",col:"#8a6cc8",pow:.26,hpFrac:.35,fx:"smoke"},
+    {name:"マコラ",shape:"mahoraga",col:"#e8e0d0",pow:.38,hpFrac:.55,fx:"slash",adapt:true}]},
   oniichi:{mode:"single",note:"陰陽師として式神を使う（奇行の記録あり）",list:[
     {name:"式神",shape:"bird",col:"#ff8a5c",pow:.30,hpFrac:.30,fx:"flame"}]}
 };
@@ -861,7 +862,7 @@ function makeFamiliars(ch){
   const d=shikigamiDef(ch);if(!d)return[];
   return d.list.map((f,i)=>({def:f,name:f.name,shape:f.shape,col:f.col,pow:f.pow,fx:f.fx,
     hp:Math.round(ch.hp*f.hpFrac),maxHp:Math.round(ch.hp*f.hpFrac),
-    alive:true,atkT:0,hurtT:0,idx:i,turnsLeft:f.lifeTurns||0,restTurns:0}));
+    alive:true,atkT:0,hurtT:0,idx:i,turnsLeft:f.lifeTurns||0,restTurns:0,adapt:0,canAdapt:!!f.adapt}));
 }
 /* 現在場に出ている式神。信は入れ替え式なので生存中の1体だけが前に出る。 */
 function activeFamiliars(f){
@@ -914,6 +915,19 @@ function drawFamiliar(ctx,fam,cx,cy,size,frame,flip){
     blob(0,0,7,7);ctx.fillStyle="rgba(255,255,255,.85)";blob(-2,-2,2.4,2.4);
     ctx.strokeStyle=fam.col;ctx.lineWidth=1.8*u;
     ctx.beginPath();ctx.ellipse(0,0,11*u,3.6*u,-.5,0,Math.PI*2);ctx.stroke();
+  }else if(fam.shape==="mahoraga"){
+    /* 頭上の法輪が適応のたびに回る */
+    ctx.save();ctx.translate(0,-14*u);ctx.rotate((fam.adapt||0)*.7+frame*.02);
+    ctx.strokeStyle="#c9a227";ctx.lineWidth=2.2*u;
+    ctx.beginPath();ctx.arc(0,0,6.5*u,0,Math.PI*2);ctx.stroke();
+    for(let i=0;i<8;i++){const a=i*Math.PI/4;
+      ctx.beginPath();ctx.arc(Math.cos(a)*6.5*u,Math.sin(a)*6.5*u,1.7*u,0,Math.PI*2);
+      ctx.fillStyle="#c9a227";ctx.fill()}
+    ctx.restore();
+    blob(0,2,8,8.5);
+    ctx.beginPath();ctx.moveTo(-8*u,4*u);ctx.quadraticCurveTo(-14*u,10*u,-11*u,13*u);
+    ctx.lineWidth=3*u;ctx.strokeStyle=fam.col;ctx.stroke();
+    ctx.fillStyle="#8a7a5c";blob(0,7,4.5,3.6);
   }else{ /* ghost */
     ctx.beginPath();ctx.moveTo(-7*u,9*u);ctx.lineTo(-7*u,-2*u);
     ctx.quadraticCurveTo(-7*u,-10*u,0,-10*u);ctx.quadraticCurveTo(7*u,-10*u,7*u,-2*u);
@@ -3483,8 +3497,14 @@ function applySkill(att,def,skillIdx,isPlayer){
   /* 式神の肩代わり: 本体への攻撃の一部を式神が受ける（倒され得る） */
   const defFams=activeFamiliars(def);
   if(defFams.length&&dmg>0&&Math.random()<.3){
-    const fam=pick(defFams);
-    const taken=Math.max(1,Math.round(dmg*.55));
+    const makora=defFams.find(f=>f.canAdapt);
+    const fam=(makora&&Math.random()<.7)?makora:pick(defFams);
+    let taken=Math.max(1,Math.round(dmg*.55));
+    if(fam.canAdapt){
+      taken=Math.max(1,Math.round(taken/(1+(fam.adapt||0)*.3)));
+      if((fam.adapt||0)<6){fam.adapt=(fam.adapt||0)+1;
+        log("マコラの法輪が回る。受けた攻撃へ適応した（適応"+fam.adapt+"）。同じ手は効きにくくなり、反撃も重くなる。","sys");}
+    }
     fam.hp-=taken;fam.hurtT=14;dmg=Math.max(1,dmg-taken);
     const fx2=def===G.p?184:296;
     fxFloater(fx2,dy-110,fam.name+" -"+taken,"#e0c2ff");
@@ -3570,7 +3590,7 @@ function familiarTurn(att,def,isPlayer){
       log(def.ch.name+"は式神『"+fam.name+"』の攻撃を回避した。");return;
     }
     spawnFx(fam.fx==="poison"?"debuff":fam.fx,ax,200,dx,228,fam.col,.85);
-    let dmg=fam.pow*att.ch.atk*rand(.9,1.12);
+    let dmg=fam.pow*att.ch.atk*rand(.9,1.12)*(fam.canAdapt?1+(fam.adapt||0)*.12:1);
     if(att.status.atkUp>0)dmg*=1.2;
     if(att.status.atkDown>0)dmg*=.75;
     dmg-=def.ch.def*.55;
@@ -4460,7 +4480,7 @@ function shootingLoop(){
           const pos=famPos(i,fams.length,G.px,G.py-6,52,G.frame);
           fam.atkT=10;
           G.bullets.push({x:pos[0],y:pos[1]-16,vx:0,vy:-9,
-            dmg:(G.player.atk/3.1)*fam.pow*1.15*(G.buffs.atkUp>0?1.4:1)*(G.buffs.atkDown>0?.7:1),
+            dmg:(G.player.atk/3.1)*fam.pow*1.15*(fam.canAdapt?1+Math.min(3,Math.floor(G.roundT/1200))*.1:1)*(G.buffs.atkUp>0?1.4:1)*(G.buffs.atkDown>0?.7:1),
             r:5,col:fam.col,kind:fam.fx==="poison"?"smoke":fam.fx,homing:G.player.shot==="homing",wave:false,
             t:0,dist:0,maxDist:rangePxFor(G.player),drain:false});
         });
@@ -4478,7 +4498,7 @@ function shootingLoop(){
           fam.atkT=10;
           const dx=G.px-pos[0],dy=G.py-pos[1],len=Math.hypot(dx,dy)||1;
           bossBullet(pos[0],pos[1]+14,dx/len*3.3,dy/len*3.3,
-            Math.max(3,G.enemy.atk/6.5)*fam.pow*2.2,fam.fx==="poison"?"smoke":fam.fx,{});
+            Math.max(3,G.enemy.atk/6.5)*fam.pow*2.2*(fam.canAdapt?1+(G.boss.phase-1)*.25:1),fam.fx==="poison"?"smoke":fam.fx,{});
         });
       }
     }
@@ -4746,6 +4766,7 @@ function shootingLoop(){
     if(G.bFams&&G.bFams.length&&!G.dying){
       const fams=shootingFams(G.bFams,G.bFamRotate);
       fams.forEach((fam,i)=>{
+        if(fam.canAdapt)fam.adapt=(b.phase-1)*2;
         const pos=famPos(i,fams.length,b.x+offsetX,b.y+6,78,G.frame);
         if(fam.atkT>0)fam.atkT--;
         drawFamiliar(ctx,fam,pos[0],pos[1]+(fam.atkT>0?6:0),40,G.frame+i*17,true);
@@ -4937,6 +4958,7 @@ function shootingLoop(){
   if(G.pFams&&G.pFams.length&&!G.dyingPlayer&&!blink){
     const fams=shootingFams(G.pFams,G.pFamRotate);
     fams.forEach((fam,i)=>{
+      if(fam.canAdapt)fam.adapt=Math.min(3,Math.floor(G.roundT/1200));
       const pos=famPos(i,fams.length,G.px,G.py-6,52,G.frame);
       if(fam.atkT>0)fam.atkT--;
       drawFamiliar(ctx,fam,pos[0],pos[1]-(fam.atkT>0?5:0),36,G.frame+i*17,false);
