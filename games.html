@@ -516,10 +516,16 @@ C("seimei","安倍晴明","SSSS","陰陽師","呪術","無",2600,999,125,72,65,"
  ["理御・借用投影",0,1.3,"dmg","借りた術式を投影する。出力は本来より落ちる。"],
  ["理御・摘出投影",70,2.6,"pierce","死体から摘出した術式は本来の性能で使える。"],
  ["領域展開『毘藍婆神威』",220,4.2,"multi","半径180km。結界で閉じない領域。"]],{cheat:true}),
-C("judge","ジャッジ","SSSS","エルドレッド魔法学園","術式（区分未公表）","月",1,900,95,38,10,"laser",V("bob","#f4f4f8","#e02040","#f2f2f6","#c0c8d8","robe","crutch"),"エルドレッド生徒会長。白い短めボブ・白肌・赤瞳。アホ毛のある白ボブ。薄紫がかった白いフード付きコートに袖を通し、インナーはハイネックの白ジャージと縞ネクタイ、ズボンも白。片手で杖（クラッチ）をつく。身体は最弱級でロフストランドクラッチなしでは歩行も難しい。だがあらゆる攻撃が透過し、魔力も素通りする。体力そのものは1。当たれば即死だが、そもそも当たらない。『ヴァーチャル・インサニティ』は術式名として伝わるが効果は不明。",[
- ["指先のレーザー",0,1.2,"pierce","観測された現象。細く、速く、貫く。"],
- ["衝撃波",45,2.0,"multi","周囲を薙ぎ払う。"],
- ["爆破",110,3.4,"burn","当たれば終わる火力。"]],{cheat:true,invulnerable:true,float:true}),
+C("judge","ジャッジ","SSSS","エルドレッド魔法学園","術式（区分未公表）","月",1,900,95,38,10,"laser",V("bob","#f4f4f8","#e02040","#f2f2f6","#c0c8d8","robe","crutch"),"エルドレッド生徒会長。白い短めボブ・白肌・赤瞳。アホ毛のある白ボブ。薄紫がかった白いフード付きコートに袖を通し、インナーはハイネックの白ジャージと縞ネクタイ、ズボンも白。片手で杖（クラッチ）をつく。身体は最弱級でロフストランドクラッチなしでは歩行も難しい。だがあらゆる攻撃が透過し、魔力も素通りする。体力そのものは1。当たれば即死だが、そもそも当たらない。浮遊し、音もなく消えて現れる。『ヴァーチャル・インサニティ』は術式名として伝わるが効果は不明。確認できた使用技は全部入れてある。",[
+ ["指先のレーザー",0,1.2,"pierce","指先から放たれた超高出力のレーザービーム。細く、速く、貫く。"],
+ ["衝撃波",45,2.0,"multi","周囲を薙ぎ払う衝撃波。"],
+ ["『有罪（ギルティ）』",160,4.0,"pierce","有罪宣告とともに、圧潰・レーザー・爆破を叩き込む裁き。"],
+ ["指鳴らし・圧潰",60,2.4,"control","指を鳴らすと、四方八方から襲い来る見えない力で相手をペシャンコに潰す。"],
+ ["爆破",110,3.4,"burn","相手の腕を膨れ上がらせて爆散させる。当たれば終わる火力。"],
+ ["地震・大地割れ",90,2.8,"multi","地震を起こして大地を割る。味方は浮かせて影響下から外す。"],
+ ["プロテクト解除",40,1.6,"pierce","軽く触れるだけで、相手のプロテクトを絹糸を解くように消す。"],
+ ["気絶",70,1.8,"control","一瞬で相手の意識を奪う。"],
+ ["『ヴァーチャル・インサニティ』",200,4.4,"multi","術式名として伝わるが効果・制約は不明。観測された現象の複合として再現する。"]],{cheat:true,invulnerable:true,float:true}),
 C("oniichi","鬼一法眼","SSSS","エルダーズ","呪術","風",950,850,118,84,50,"wave",V("messy","#c02020","#e02040","#2c1a1e","#c9a227","kimono","fan","wings"),"ハイネックのノースリーブに黒袖の現代的な装い。生得術式『天候操術』。六韜・三略 外典の諸技と領域展開『天憑綴音』を持ち、反転術式の使い手でもある。晴明に比肩する実力とされる。翼を持つ。",[
  ["天候操術・霹靂",0,1.3,"stun","天候そのものを武器にする。"],
  ["反転術式",80,0,"heal","負の呪力を掛け合わせ正の呪力を生む治癒技術。アウトプットはできない。"],
@@ -2961,7 +2967,7 @@ const SKILL_PROFILE_OVERRIDES={
   cannon:[{enemy:[["atkDown",2]]},{self:[["regenUp",3],["accUp",2]]},{enemy:[["bind",2],["evaDown",3]]}],
   hayes:[{self:[["accUp",2]]},{enemy:[["spdDown",3],["accDown",2]]},{self:[["atkUp",3],["regenUp",4],["accUp",3]]}],
   thomas:[{enemy:[["spdDown",2]],self:[["defUp",2]]},{enemy:[["defDown",2]]},{self:[["atkUp",4],["spdUp",2],["defUp",2],["defDown",2]]}],
-  judge:[{enemy:[["defDown",2]]},{enemy:[["evaDown",2]]},{enemy:[["defDown",3]]}],
+  judge:[{enemy:[["defDown",2]]},{enemy:[["evaDown",2]]},{enemy:[["defDown",4],["evaDown",3]]},{enemy:[["bind",2],["spdDown",3]]},{enemy:[["atkDown",3]]},{enemy:[["spdDown",3],["evaDown",2]]},{enemy:[["defDown",3]],dispel:true},{enemy:[["accDown",4],["spdDown",3]]},{enemy:[["defDown",4],["accDown",3],["evaDown",3]]}],
   shion:[{enemy:[["evaDown",2],["defDown",2]],self:[["regenUp",2]]},{self:[["regenUp",3],["defUp",2]]},{self:[["accUp",4],["evaUp",3],["atkUp",2]],enemy:[["evaDown",3],["defDown",3]]}],
   sara:[{self:[["atkUp",4],["defUp",4],["accUp",4],["evaUp",4],["spdUp",4],["regenUp",4]],dispelSelf:true},{enemy:[["atkDown",3],["defDown",3],["accDown",3],["evaDown",3],["spdDown",3]]},{self:[["atkUp",3],["defUp",3],["accUp",3],["evaUp",3],["spdUp",3],["regenUp",3]],enemy:[["defDown",4],["evaDown",3]],dispelSelf:true}]
 };
@@ -3041,7 +3047,7 @@ function runSpecialFor(ch){
     kenes:{name:"煙界",type:"invuln",cd:11,desc:"煙に消えて無敵になる"},
     spiritus:{name:"姿を消す",type:"invuln",cd:11,desc:"姿を消して無敵になる"},
     sonia:{name:"本の弾幕",type:"clear",cd:12,desc:"書架の本が前方の障害物を叩き落とす"},
-    judge:{name:"衝撃波",type:"clear",cd:12,desc:"周囲を薙ぎ払う（本体は元々透過する）"},
+    judge:{name:"『有罪（ギルティ）』",type:"judge",cd:11,desc:"使うたびに技が切り替わる（衝撃波→地震→指先のレーザー→爆破→圧潰→消失移動→有罪宣告）。本体は元々透過する"},
     mary:{name:"主人公補正",type:"invuln",cd:12,desc:"物語が味方し、しばらく無敵"},
     sharon:{name:"パンダの体当たり",type:"dash",cd:9,desc:"質量で突っ込む無敵ダッシュ"},
     sara:{name:"ボーン・ディス・ウェイ",type:"rewrite",cd:11,desc:"ステータスを書き換えて無敵ダッシュ＋周囲を鈍らせる（命令の上乗せ）"},
@@ -4589,7 +4595,7 @@ function bossRing(n,speed,kind,dmg,opts){
 }
 function bossSkillDelivery(skill,idx){
   const ch=G.enemy,kind=fxKindFor(ch,skill),eff=skill[3],ult=idx===2;
-  if(ch.id==="judge")return idx===0?"beam":idx===1?"ring":"blast";
+  if(ch.id==="judge")return ["beam","ring","beam","blast","blast","columns","fan","fan","ringfan"][idx]||"fan";
   if(eff==="heal")return "self";
   if(kind==="crack")return "columns";
   if(kind==="lightning")return "columns";
@@ -4608,7 +4614,7 @@ function bossNextSkillIdx(){
   const hpFrac=b.hp/b.maxHp;
   /* 回復技持ちは、減ってから回復を優先する（回数で逓減） */
   if(healIdx>=0&&hpFrac<.58&&b.healCount<3&&!ch.invulnerable)return healIdx;
-  const rotation=(ch.id==="sara"||ch.id==="judge")?[0,1,2]:[1,2];
+  const rotation=ch.id==="judge"?[0,3,1,5,4,6,7,2,8]:ch.id==="sara"?[0,1,2]:[1,2];
   let idx=rotation[b.rotI%rotation.length];b.rotI++;
   if(ch.skills[idx][3]==="heal"&&hpFrac>.85){idx=rotation[b.rotI%rotation.length];b.rotI++}
   return idx;
