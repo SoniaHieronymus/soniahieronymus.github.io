@@ -512,7 +512,7 @@ C("uno","二瀞うの","SSSS","その他","能力なし","肉",700,120,150,98,30
  ["鉈『無尽刀』",0,1.4,"dmg","重たい鉈の遠心力を利用した斬撃。能力の補助は一切ない。"],
  ["チェーンソー",25,2.6,"multi","遠心力で振り回すチェーンソーが、当たれば削り続ける。"],
  ["回避特化",40,0,"buff","関節を外し可動域の限界を超えて、攻撃をすれすれで躱す。回避が大きく上がる。"]],{cheat:true,evasion:.70}),
-C("seimei","安倍晴明","SSSS","陰陽師","呪術","無",2600,999,125,72,65,"orbit",V("long","#1c1c22","#a03040","#f2efe6","#2e8a4a","kimono","none","fox"),"長い黒髪に白い和装と市松模様、赤い耳飾り。史上最強の呪術師。術式は借用・摘出・投影の単一術式『理御』のみ。借り受け（出力は本来の半分程度）は「天星」、構築術式、赤血操術、無下限（蒼／赫、虚式は使えない）、シェイクスピアの仮想霊式神。摘出（本来性能）は「解」「捌」、呪霊操術、呪言、神蟠毒、未来視・狭間の道標（呪言と未来視は保有の明記のみで使用描写は未確認）。使用明言だが取得方法未確定の十種影法術（玉犬・混、万象、魔虚羅）と破戒拳も使う。狐の血を引き、たまに尻尾が出る。異能は持たない。呪力もHPも桁違い。",[
+C("seimei","安倍晴明","SSSS","陰陽師","呪術","無",2600,999,125,72,65,"orbit",V("long","#1c1c22","#a03040","#f2efe6","#2e8a4a","kimono","none","fox"),"長い黒髪に白い和装と市松模様、赤い耳飾り。史上最強の呪術師。術式は借用・摘出・投影の単一術式『理御』のみ。借り受け（出力は本来の半分程度）は「天星」、構築術式、赤血操術、無下限（蒼／赫、虚式は使えない）、シェイクスピアの仮想霊式神。摘出（本来性能）は「解」「捌」、呪霊操術、呪言、神蟠毒、未来視・狭間の道標（呪言と未来視は保有の明記のみで使用描写は未確認）。使用明言だが取得方法未確定の十種影法術（玉犬・混、万象、八握剣異戒神将魔虚羅）と破戒拳も使う。狐の血を引き、たまに尻尾が出る。異能は持たない。呪力もHPも桁違い。",[
  ["理御・借用投影",0,1.3,"dmg","借りた術式を投影する。出力は本来より落ちる。"],
  ["理御・摘出投影",70,2.6,"pierce","死体から摘出した術式は本来の性能で使える。"],
  ["領域展開『毘藍婆神威』",220,4.2,"multi","半径180km。結界で閉じない領域。"]],{cheat:true}),
@@ -949,9 +949,9 @@ const SHIKIGAMI={
     {name:"サンソン1/6",shape:"head",col:"#d8c8e8",pow:.24,hpFrac:.26,fx:"flame"}]},
   solgunna:{mode:"copy",note:"触れた対象の生霊をコピーした式神（時間経過で霧散する）",list:[
     {name:"生霊コピー",shape:"doll",col:"#c792ff",pow:.38,hpFrac:.30,fx:"smoke",lifeTurns:4}]},
-  seimei:{mode:"pair",note:"借用した呪霊操術で呪霊とマコラ（八握剣異戒神将魔虚羅）を出す。マコラは受けた攻撃に適応する",list:[
+  seimei:{mode:"pair",note:"借用した呪霊操術で呪霊と八握剣異戒神将魔虚羅を出す。八握剣異戒神将魔虚羅は受けた攻撃に適応する",list:[
     {name:"呪霊",shape:"cursed",col:"#66507a",pow:.26,hpFrac:.35,fx:"smoke"},
-    {name:"マコラ",shape:"mahoraga",col:"#e8e0d0",pow:.38,hpFrac:.55,fx:"slash",adapt:true}]},
+    {name:"八握剣異戒神将魔虚羅",shape:"mahoraga",col:"#e8e0d0",pow:.38,hpFrac:.55,fx:"slash",adapt:true}]},
   oniichi:{mode:"single",note:"陰陽師として式神を使う（奇行の記録あり）",list:[
     {name:"式神",shape:"bird",col:"#ff8a5c",pow:.30,hpFrac:.30,fx:"flame"}]}
 };
@@ -986,7 +986,7 @@ function activeFamiliars(f){
      シェイクスピアの生得術式（仮想霊式神）。出典: 情報整理室-出張所2025-07-29設定投稿ほか。
    摘出・明言: 「解」「捌」、呪霊操術、呪言（保有明記のみ）、神蟠毒（術式効果の破壊）、
      未来視・狭間の道標（保有明記のみ）。借り受けは出力が本来の半分程度、摘出は本来性能。
-   準確定（使用明言・取得方法未確定）: 十種影法術（玉犬・混、万象、魔虚羅のみ。他の式神は足さない）、破戒拳。
+   準確定（使用明言・取得方法未確定）: 十種影法術（玉犬・混、万象、八握剣異戒神将魔虚羅のみ。他の式神は足さない）、破戒拳。
    足さない: 六眼、鵺由来の不明術式、反転術式・黒閃・領域展延・結界術・陰陽術（汎用/自前系統）。
    領域展開『毘藍婆神威』は既存の技として扱う。 */
 const SEIMEI_TECHNIQUES=[
@@ -1048,7 +1048,7 @@ function drawFamiliar(ctx,fam,cx,cy,size,frame,flip){
   ctx.lineWidth=Math.max(2,size*.09);ctx.strokeStyle="#0a0f0c";ctx.fillStyle=fam.col;
   const u=size/20;
   const blob=(x,y,rx,ry)=>{ctx.beginPath();ctx.ellipse(x*u,y*u,rx*u,ry*u,0,0,Math.PI*2);ctx.fill();ctx.stroke()};
-  /* 晴明の随伴（マコラ／呪霊）用の部品描画。太い黒輪郭＋ベタ塗り＋1影で統一する */
+  /* 晴明の随伴（八握剣異戒神将魔虚羅／呪霊）用の部品描画。太い黒輪郭＋ベタ塗り＋1影で統一する */
   const poly=(pts,fill,lw)=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0]*u,p[1]*u):ctx.moveTo(p[0]*u,p[1]*u));
     ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(lw===0)return;ctx.strokeStyle="#0a0f0c";
     ctx.lineWidth=(lw||1.5)*u;ctx.lineJoin="round";ctx.stroke()};
@@ -3837,7 +3837,7 @@ function applySkill(att,def,skillIdx,isPlayer){
     if(fam.canAdapt){
       taken=Math.max(1,Math.round(taken/(1+(fam.adapt||0)*.3)));
       if((fam.adapt||0)<6){fam.adapt=(fam.adapt||0)+1;
-        log("マコラの法輪が回る。受けた攻撃へ適応した（適応"+fam.adapt+"）。同じ手は効きにくくなり、反撃も重くなる。","sys");}
+        log("八握剣異戒神将魔虚羅の法輪が回る。受けた攻撃へ適応した（適応"+fam.adapt+"）。同じ手は効きにくくなり、反撃も重くなる。","sys");}
     }
     fam.hp-=taken;fam.hurtT=14;dmg=Math.max(1,dmg-taken);
     const fx2=def===G.p?184:296;
