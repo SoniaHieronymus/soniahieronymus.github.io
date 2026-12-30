@@ -15,7 +15,7 @@ p{margin:8px 0}
 .filters button{background:transparent;color:#39ff6a;border:1px solid #39ff6a;font-weight:900;padding:7px 14px;border-radius:4px;cursor:pointer;margin-right:8px;font-family:inherit}
 .filters button.active{background:#39ff6a;color:#020604}
 p{line-break:strict;word-break:normal;overflow-wrap:break-word;text-align:justify;text-justify:inter-character}
-</style></head><body><main><h1>過去のストーリー要約</h1>
+</style><meta property="og:title" content="過去のストーリー要約"><meta property="og:description" content="Discordサーバー『#検証特区』公式サイト補助ページ。人物・用語・関係図・戦闘記録の検索と閲覧。"><meta property="og:image" content="https://soniahieronymus.github.io/og.png"><meta name="twitter:card" content="summary_large_image"></head><body><main><h1>過去のストーリー要約</h1>
 <p class="note">公式サイトと保存ログから確認できる範囲でまとめた要約です。材料の薄い編は短くなっています。</p>
 <div class="filters"><button data-f="all" class="active">すべて</button><button data-f="ongoing">進行中</button><button data-f="past">過去編</button></div>
 <script>document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');const f=b.dataset.f;document.querySelectorAll('section[data-status]').forEach(sec=>{sec.style.display=(f==='all'||sec.dataset.status===f)?'':'none'})});</script>
