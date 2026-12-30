@@ -19,14 +19,15 @@ mark{background:#39ff6a;color:#020604;padding:0 2px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
 .chip{font-family:"DotGothic16",sans-serif;font-size:13px;background:transparent;color:#39ff6a;border:1px solid rgba(57,255,106,.6);padding:5px 10px;cursor:pointer}
 .chip:hover{background:#39ff6a;color:#020604}
-</style></head><body>
+</style><meta property="og:title" content="検索 ― ヒエロニュムス図書館"><meta property="og:description" content="Discordサーバー『#検証特区』公式サイト補助ページ。人物・用語・関係図・戦闘記録の検索と閲覧。"><meta property="og:image" content="https://soniahieronymus.github.io/og.png"><meta name="twitter:card" content="summary_large_image"></head><body>
 <h1>検索</h1>
 <div class="row"><input id="q" placeholder="人物・組織・用語を入力" autocomplete="off"><button id="go">SEARCH</button></div>
 <div id="status">索引を読み込み中…</div>
-<div class="chips" id="chips"></div>
+<div class="chips" id="cats"></div><div class="chips" id="chips"></div>
 <div id="list"></div>
 <script>
-let idx=[];
+let idx=[],cat='all';
+[['all','すべて'],['人物データ','人物'],['用語解説','用語・組織'],['other','その他']].forEach(([v,l])=>{const b=document.createElement('button');b.className='chip';b.textContent=l;b.onclick=()=>{cat=v;run()};document.getElementById('cats').appendChild(b)});
 const q=document.getElementById('q'),list=document.getElementById('list'),status=document.getElementById('status');
 ['NOIZ','エルドレッド','華宮府','吸血鬼','黄金の鍵','五現神','魔導適性','寮長','劇団','検証特区'].forEach(w=>{const b=document.createElement('button');b.className='chip';b.textContent=w;b.onclick=()=>{q.value=w;run()};document.getElementById('chips').appendChild(b)});
 fetch('search-index.json').then(r=>r.json()).then(d=>{idx=d;status.textContent=d.length+'ページを検索できます';const init=new URLSearchParams(location.search).get('q');if(init){q.value=init;run()}else{q.focus()}}).catch(()=>status.textContent='索引の読み込みに失敗しました');
@@ -36,6 +37,10 @@ function run(){
   if(!terms.length){list.innerHTML='';return}
   const scored=[];
   for(const p of idx){
+    const du=decodeURIComponent(p.u);
+    if(cat==='人物データ'&&!du.includes('人物データ'))continue;
+    if(cat==='用語解説'&&!du.includes('用語解説'))continue;
+    if(cat==='other'&&(du.includes('人物データ')||du.includes('用語解説')))continue;
     let score=0,ok=true;
     for(const t of terms){
       const inT=p.t.includes(t),inX=p.x.includes(t);
