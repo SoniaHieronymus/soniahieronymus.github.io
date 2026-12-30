@@ -957,9 +957,8 @@ const SHIKIGAMI={
     {name:"生霊コピー",shape:"doll",col:"#c792ff",pow:.38,hpFrac:.30,fx:"smoke",lifeTurns:4}]},
   seimei:{mode:"pair",note:"借用した呪霊操術で呪霊と八握剣異戒神将魔虚羅を出す。八握剣異戒神将魔虚羅は受けた攻撃に適応する",list:[
     {name:"呪霊",shape:"cursed",col:"#66507a",pow:.26,hpFrac:.35,fx:"smoke"},
-    {name:"八握剣異戒神将魔虚羅",shape:"mahoraga",col:"#e8e0d0",pow:.38,hpFrac:.55,fx:"slash",adapt:true}]},
-  oniichi:{mode:"single",note:"陰陽師として式神を使う（奇行の記録あり）",list:[
-    {name:"式神",shape:"bird",col:"#ff8a5c",pow:.30,hpFrac:.30,fx:"flame"}]}
+    {name:"八握剣異戒神将魔虚羅",shape:"mahoraga",col:"#e8e0d0",pow:.38,hpFrac:.55,fx:"slash",adapt:true}]}
+  /* 鬼一法眼は対象外: 戦闘で式神を出した描写が公開資料になく、来歴の伝聞一文のみのため */
 };
 function shikigamiDef(ch){return ch?SHIKIGAMI[ch.id]||null:null}
 function shikigamiText(ch){
@@ -1040,11 +1039,13 @@ function drawFamiliar(ctx,fam,cx,cy,size,frame,flip){
     ctx.beginPath();ctx.ellipse(0,fh*.46,fw*.3,size*.14,0,0,Math.PI*2);ctx.fill();
     ctx.drawImage(famImg,-fw/2,-fh/2,fw,fh);
     if(fam.shape==="mahoraga"){
-      /* 法輪の回転演出: 適応のたびに回る金色の球を頭上に重ねる */
+      /* 法輪の回転演出: スプライト上部中央（高さ約17%）に縦向きに描かれた
+         八本スポーク法輪の中心の周りを、金色の球が円形に回る */
       const rot=(fam.adapt||0)*.7+frame*.02;
+      const wheelCx=0,wheelCy=-fh/2+fh*.17,wheelR=fh*.145;
       for(let i=0;i<8;i++){const a=rot+i*Math.PI/4;
-        const bx=Math.cos(a)*fw*.3,by=-fh*.47+Math.sin(a)*fh*.045;
-        ctx.beginPath();ctx.arc(bx,by,size*.055+Math.max(0,Math.sin(a))*size*.02,0,Math.PI*2);
+        const bx=wheelCx+Math.cos(a)*wheelR,by=wheelCy+Math.sin(a)*wheelR;
+        ctx.beginPath();ctx.arc(bx,by,size*.055,0,Math.PI*2);
         ctx.fillStyle="#d9b23a";ctx.fill();ctx.strokeStyle="#0a0f0c";ctx.lineWidth=1;ctx.stroke()}
     }
     ctx.restore();return;
@@ -1097,65 +1098,84 @@ function drawFamiliar(ctx,fam,cx,cy,size,frame,flip){
     ctx.strokeStyle=fam.col;ctx.lineWidth=1.8*u;
     ctx.beginPath();ctx.ellipse(0,0,11*u,3.6*u,-.5,0,Math.PI*2);ctx.stroke();
   }else if(fam.shape==="mahoraga"){
-    /* 八握剣異戒神将魔虚羅: 白い筋肉質の巨躯、横へ張る4枚の鰭状突起、目がなく
-       歯を剥き出しにした顔、頭上の金色の法輪、黒い鎖と黒袴、右腕の退魔の剣。
-       参考画像の要素を読み取って、ちび画風にデフォルメしたオリジナル描画。 */
-    const skin="#ece8df",shade="#b7b1a4",dark="#23232b";
-    /* 鰭状突起（左右2枚ずつ、大きく横へ張り出す） */
-    [-1,1].forEach(s=>{
-      poly([[s*1.8,-10.6],[s*7.5,-15],[s*15,-14.2],[s*9.6,-11],[s*13.2,-9.2],[s*5.4,-8]],skin,1.4);
-      poly([[s*2.6,-7.4],[s*10,-9.4],[s*15.6,-6.2],[s*9.2,-4.2],[s*12.4,-2.4],[s*4,-3.4]],shade,1.4);
-      line([[s*4.4,-10.2],[s*11.5,-12.6]],"#8f897c",.7);
-      line([[s*5,-6.2],[s*12,-6.4]],"#7d776b",.7);
+    /* 八握剣異戒神将魔虚羅（リデザイン版）: ずんぐりした約2頭身の白い巨躯、
+       大きな丸い頭、三日月状に反る太い象牙色の角2本、首回りの白い羽根の鬣、
+       目がなく縦長の裂け目に小さい四角い歯が並ぶ顔、頭上に縦に立つ
+       八本スポークの金色法輪、腹の渦巻き模様、縄帯の黒袴、
+       赤い房と環首の幅広い儀式用鉈剣。 */
+    const skin="#f2ede2",shade="#cfc8b8",ivory="#e6dcc2",dark="#23232b";
+    /* 首回りの白い羽根の鬣（頭の後ろ、左右へ扇状に） */
+    [-1,1].forEach(sg=>{
+      for(let i=0;i<4;i++){const y0=-5.2+i*1.9;
+        poly([[sg*4.6,y0],[sg*(11.6-i*.7),y0+1.1],[sg*10.2,y0+2.6],[sg*4.8,y0+2.2]],
+          i%2?shade:"#e9e4d6",1.1)}
     });
-    /* 脚と足首の輪（袴の下から覗く） */
-    limb([[-3,8.6],[-4.4,12]],2.7,skin);limb([[3,8.6],[4.4,12]],2.7,skin);
-    ctx.fillStyle=skin;blob(-4.9,13.1,2.1,1.1);blob(4.9,13.1,2.1,1.1);
-    line([[-6.2,11.2],[-3.2,11.2]],dark,1.1);line([[3.2,11.2],[6.2,11.2]],dark,1.1);
-    /* 黒い袴と帯 */
-    poly([[-5.2,3.4],[5.2,3.4],[7.6,10.4],[2.2,10.4],[0,6.4],[-2.2,10.4],[-7.6,10.4]],dark,1.6);
-    line([[-4.6,5.2],[-5.6,9.8]],"#4a4a56",.8);line([[4.6,5.2],[5.6,9.8]],"#4a4a56",.8);
-    poly([[-5.6,2.6],[5.6,2.6],[5.4,4.6],[-5.4,4.6]],"#6e675c",1.3);
-    poly([[-1.7,4.2],[1.7,4.2],[1.1,9.2],[0,10],[-1.1,9.2]],"#8a8274",1.2); /* 前垂れ */
-    /* 筋肉質の胴（広い肩・細い腰、右半分に1影） */
-    poly([[-8.6,-4.4],[-4.8,-5.8],[4.8,-5.8],[8.6,-4.4],[5.2,3.2],[-5.2,3.2]],skin,1.7);
-    poly([[1.2,-5.6],[4.8,-5.8],[8.6,-4.4],[5.2,3.2],[1.2,3.2]],shade,0);
-    line([[-4.8,-1.6],[0,-.6],[4.8,-1.6]],"#8f897c",.8);       /* 胸の境 */
-    line([[0,-.6],[0,2.8]],"#8f897c",.8);                        /* 腹筋の中心線 */
-    line([[-2.8,1.2],[2.8,1.2]],"#8f897c",.7);
-    /* 腕: 左は拳を下ろし、右は退魔の剣を下向きに持つ */
-    limb([[-7.4,-3.8],[-10.4,.4],[-9.6,6.2]],3.3,skin);
-    ctx.fillStyle=skin;blob(-9.6,7.2,1.85,1.85);
-    limb([[7.4,-3.8],[10.4,0],[9.6,5]],3.3,skin);
-    limb([[10.1,2],[9.7,4.4]],3.7,"#5c564c");                    /* 前腕の籠手 */
-    /* 退魔の剣（太い刃を下向きに） */
-    poly([[8,6.4],[10.8,5.2],[14.6,12.8],[12,13.8],[8.6,8.2]],"#3c414c",1.3);
-    line([[10.2,6],[13.2,12.6]],"#c8ccd4",1);
-    line([[7.6,5],[11,4]],"#17171d",1.4);                         /* 鍔 */
-    ctx.fillStyle=skin;blob(9.6,5.6,1.8,1.8);                     /* 柄を握る拳 */
-    /* 首〜胸の黒い鎖状装飾 */
-    for(let i=0;i<7;i++){const a=Math.PI*(.18+.64*i/6);
-      ctx.beginPath();ctx.arc(Math.cos(a)*5*u,(-3.6+Math.sin(a)*2.4)*u,.82*u,0,Math.PI*2);
-      ctx.strokeStyle=dark;ctx.lineWidth=.95*u;ctx.stroke()}
-    poly([[-.7,-.6],[.7,-.6],[0,1.1]],dark,.8);                  /* 鎖の垂れ */
-    /* 頭: 目はなく、歯の並んだ横長の裂け目が口 */
-    ctx.fillStyle=skin;blob(0,-7.4,4.3,4.9);
-    poly([[-2.2,-11.6],[0,-13.4],[2.2,-11.6],[1.2,-10],[-1.2,-10]],shade,1.1); /* 頭頂の稜 */
-    line([[-3.4,-8.6],[-1,-7.8]],"#6e675c",1);line([[3.4,-8.6],[1,-7.8]],"#6e675c",1); /* 眉の稜（目玉なし） */
-    line([[0,-7.8],[0,-6.2]],"#8f897c",.8);
-    poly([[-3.1,-5.4],[3.1,-5.4],[2.6,-3.6],[-2.6,-3.6]],"#17171d",1.1);        /* 口の裂け目 */
-    for(let i=0;i<5;i++){const x=-2.2+i*1.1;
-      poly([[x,-5.4],[x+.85,-5.4],[x+.42,-4.3]],"#f4f1e8",.45)}                 /* 剥き出しの歯 */
-    /* 頭上の法輪: 球の付いた金色の輪。適応（fam.adapt）のたびに回る現行演出を維持 */
-    const rot=(fam.adapt||0)*.7+frame*.02;
-    ctx.beginPath();ctx.ellipse(0,-15.6*u,8.2*u,2.9*u,0,0,Math.PI*2);
-    ctx.strokeStyle="#0a0f0c";ctx.lineWidth=3.3*u;ctx.stroke();
-    ctx.beginPath();ctx.ellipse(0,-15.6*u,8.2*u,2.9*u,0,0,Math.PI*2);
-    ctx.strokeStyle="#c9a227";ctx.lineWidth=1.9*u;ctx.stroke();
+    /* 三日月状に反る太い象牙色の角（左右） */
+    [-1,1].forEach(sg=>{
+      poly([[sg*5.4,-9.6],[sg*10.8,-12.4],[sg*13.4,-16.6],[sg*12.2,-10.2],
+            [sg*9.2,-7.4],[sg*5.8,-7.2]],ivory,1.5);
+      line([[sg*7.2,-9.4],[sg*10.6,-11.6]],"#b8ab8c",.8);
+      line([[sg*9.4,-8.2],[sg*11.8,-10.4]],"#b8ab8c",.8);
+      /* 角の付け根の節 */
+      poly([[sg*4.6,-9.8],[sg*7,-9.2],[sg*6.8,-6.8],[sg*4.8,-6.9]],"#d8cdb2",1.1);
+    });
+    /* 足（袴の下） */
+    ctx.fillStyle=skin;blob(-3.8,13.2,2.6,1.25);blob(3.8,13.2,2.6,1.25);
+    line([[-5,12.7],[-2.8,12.7]],"#c9a227",.9);line([[2.8,12.7],[5,12.7]],"#c9a227",.9);
+    /* 黒袴 */
+    poly([[-6,5.6],[6,5.6],[7.8,12.4],[2.4,12.4],[0,8.8],[-2.4,12.4],[-7.8,12.4]],dark,1.6);
+    line([[-4.8,7.4],[-5.8,11.8]],"#4a4a56",.8);line([[4.8,7.4],[5.8,11.8]],"#4a4a56",.8);
+    /* ずんぐりした胴（丸い腹、右半分に1影） */
+    ctx.fillStyle=skin;blob(0,2.2,6.4,5.2);
+    poly([[1.4,-2.6],[5.4,-.6],[6.2,3.4],[4.4,6.8],[1.4,7]],shade,0);
+    /* 腹の渦巻き模様 */
+    ctx.beginPath();
+    for(let a=0;a<=Math.PI*4.4;a+=.35){const r=.28+a*.34;
+      const x=Math.cos(a)*r,y=2.4+Math.sin(a)*r*.82;
+      a?ctx.lineTo(x*u,y*u):ctx.moveTo(x*u,y*u)}
+    ctx.strokeStyle="#6e675c";ctx.lineWidth=.75*u;ctx.lineCap="round";ctx.stroke();
+    /* 短い腕 */
+    limb([[-5.4,-.4],[-8.2,3],[-7.6,6.6]],3.2,skin);
+    ctx.fillStyle=skin;blob(-7.6,7.4,1.8,1.8);
+    limb([[5.4,-.4],[8.2,2.6],[8.6,5.8]],3.2,skin);
+    /* 幅広い儀式用鉈剣（環首・赤い房付き、右手で下向きに） */
+    poly([[8,7.2],[11.4,6.2],[13.6,12.6],[10.2,13.6],[7.8,9.6]],"#c8ccd4",1.4);
+    line([[9.6,7.2],[11.8,12.4]],"#8f96a2",.9);
+    line([[7.4,5.4],[9.8,6.6]],"#3c3428",1.7);                    /* 柄 */
+    ctx.beginPath();ctx.arc(7.2*u,4.9*u,1.25*u,0,Math.PI*2);      /* 環首 */
+    ctx.strokeStyle="#c9a227";ctx.lineWidth=1.1*u;ctx.stroke();
+    poly([[8.2,4.2],[10,4.6],[9.8,7.6],[9.2,6.2],[8.6,7.8]],"#b02030",1); /* 赤い房 */
+    ctx.fillStyle=skin;blob(8.6,6.4,1.75,1.75);                   /* 柄を握る手 */
+    /* 縄帯と結び目 */
+    line([[-6.2,5.9],[6.2,5.9]],"#0a0f0c",2.6);
+    line([[-6.2,5.9],[6.2,5.9]],"#d8cdb2",1.7);
+    for(let i=0;i<7;i++)line([[-5.4+i*1.8,5.1],[-4.6+i*1.8,6.7]],"#a99a7c",.65);
+    ctx.beginPath();ctx.ellipse(2.6*u,7.6*u,1.7*u,2.3*u,.5,0,Math.PI*2);
+    ctx.strokeStyle="#d8cdb2";ctx.lineWidth=1.5*u;ctx.stroke();
+    ctx.beginPath();ctx.ellipse(4.6*u,7.2*u,1.5*u,2*u,-.5,0,Math.PI*2);ctx.stroke();
+    line([[3.4,9.4],[3,11.4]],"#d8cdb2",1.3);line([[4.8,9],[5.4,10.8]],"#d8cdb2",1.3);
+    /* 大きな丸い頭: 目はなく、縦長の裂け目に小さい四角い歯 */
+    ctx.fillStyle=skin;blob(0,-6.4,7.2,6.2);
+    poly([[2.2,-12.2],[6.4,-9.4],[7,-4.4],[4.6,-.8],[2.2,-1.2]],shade,0);
+    poly([[-1.05,-9.6],[1.05,-9.6],[1.05,-3.4],[-1.05,-3.4]],"#17171d",1.1);
+    for(let r=0;r<5;r++)for(let c=0;c<2;c++){
+      const x=-.82+c*.88,y=-9.3+r*1.16;
+      poly([[x,y],[x+.74,y],[x+.74,y+.92],[x,y+.92]],"#f7f3e8",.35)}
+    ctx.fillStyle="#6e675c";
+    ctx.beginPath();ctx.arc(-3.6*u,-4.6*u,.34*u,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(3.6*u,-4.6*u,.34*u,0,Math.PI*2);ctx.fill();
+    /* 頭上に縦に立つ八本スポークの金色法輪。適応のたびに球が円形に回る */
+    const rot=(fam.adapt||0)*.7+frame*.02,wheelCy=-16.8,wheelR=4.3;
+    ctx.beginPath();ctx.arc(0,wheelCy*u,wheelR*u,0,Math.PI*2);
+    ctx.strokeStyle="#0a0f0c";ctx.lineWidth=2.5*u;ctx.stroke();
+    ctx.beginPath();ctx.arc(0,wheelCy*u,wheelR*u,0,Math.PI*2);
+    ctx.strokeStyle="#c9a227";ctx.lineWidth=1.5*u;ctx.stroke();
     for(let i=0;i<8;i++){const a=rot+i*Math.PI/4;
-      const bx=Math.cos(a)*8.2,by=-15.6+Math.sin(a)*2.9,br=1.15+Math.max(0,Math.sin(a))*.55;
-      ctx.beginPath();ctx.arc(bx*u,by*u,br*u,0,Math.PI*2);
-      ctx.fillStyle="#d9b23a";ctx.fill();ctx.strokeStyle="#0a0f0c";ctx.lineWidth=.8*u;ctx.stroke()}
+      line([[0,wheelCy],[Math.cos(a)*wheelR,wheelCy+Math.sin(a)*wheelR]],"#c9a227",.95)}
+    ctx.fillStyle="#d9b23a";blob(0,wheelCy,1.15,1.15);
+    for(let i=0;i<8;i++){const a=rot+i*Math.PI/4;
+      ctx.beginPath();ctx.arc(Math.cos(a)*wheelR*u,(wheelCy+Math.sin(a)*wheelR)*u,1.02*u,0,Math.PI*2);
+      ctx.fillStyle="#d9b23a";ctx.fill();ctx.strokeStyle="#0a0f0c";ctx.lineWidth=.75*u;ctx.stroke()}
   }else if(fam.shape==="cursed"){
     /* 晴明の呪霊: 人体を異形に歪めたグロテスクな人型。傾いた頭、左右非対称で
        長すぎる腕、ねじれた胴、体表の余分な目と口、指の多い手。
@@ -3047,7 +3067,7 @@ function runSpecialFor(ch){
     kenes:{name:"煙界",type:"invuln",cd:11,desc:"煙に消えて無敵になる"},
     spiritus:{name:"姿を消す",type:"invuln",cd:11,desc:"姿を消して無敵になる"},
     sonia:{name:"本の弾幕",type:"clear",cd:12,desc:"書架の本が前方の障害物を叩き落とす"},
-    judge:{name:"『有罪（ギルティ）』",type:"judge",cd:11,desc:"使うたびに技が切り替わる（衝撃波→地震→指先のレーザー→爆破→圧潰→消失移動→有罪宣告）。本体は元々透過する"},
+    judge:{name:"『有罪（ギルティ）』",type:"judge",cd:11,desc:"使うたびに技が切り替わる（指先のレーザー→衝撃波→指鳴らし・圧潰→爆破→地震・大地割れ→プロテクト解除→気絶→『有罪（ギルティ）』→『ヴァーチャル・インサニティ』）。本体は元々透過する"},
     mary:{name:"主人公補正",type:"invuln",cd:12,desc:"物語が味方し、しばらく無敵"},
     sharon:{name:"パンダの体当たり",type:"dash",cd:9,desc:"質量で突っ込む無敵ダッシュ"},
     sara:{name:"ボーン・ディス・ウェイ",type:"rewrite",cd:11,desc:"ステータスを書き換えて無敵ダッシュ＋周囲を鈍らせる（命令の上乗せ）"},
@@ -6340,8 +6360,8 @@ function runSpecialUse(){
     log("生命力を感知した。周囲の動きが鈍り、前方が開けた。","good");sfx("buff");
   }else if(sp.type==="judge"){
     /* ジャッジ: 使うたびに技が切り替わる。消失移動で障害物を透過して抜ける */
-    const names=["衝撃波","地震・大地割れ","指先のレーザー","爆破","指鳴らし・圧潰","消失移動","『有罪（ギルティ）』"];
-    const tech=names[(G.judgeRunI=(G.judgeRunI||0)+1)-1]||names[0];
+    const names=JUDGE_SPECIAL_CYCLE.map(i=>G.player.skills[i][0]); /* 確認できた9技全部 */
+    const tech=names[((G.judgeRunI=(G.judgeRunI||0)+1)-1)%names.length];
     sp.name=names[(G.judgeRunI)%names.length];
     fxFloater(G.px+30,G.py-124,tech,"#ff7a9a",true);
     spawnSkillFx(G.player,G.player.skills[0],G.px,G.py-40,G.px+260,G.py-50,1.6);
