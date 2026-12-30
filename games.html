@@ -3865,9 +3865,9 @@ function makeFighter(ch,carryHp,reviveLeft){
 function fighterHud(f,label,right){
   const pct=clamp(f.hp/f.maxHp*100,0,100),epct=clamp(f.en/f.maxEn*100,0,100);
   const st=statusChips(f.status);
-  const regenTxt=f.regenLabel?("（"+f.regenLabel+"）"):(f.ch&&f.maxEn>1?("（毎ターン+"+regenPerTurn(f.ch)+(f.status&&f.status.regenUp>0?"→"+Math.round(regenPerTurn(f.ch)*1.5):"")+")"):"");
+  const regenTxt=f.regenLabel?("（"+esc(f.regenLabel)+"）"):(f.ch&&f.maxEn>1?("（毎ターン+"+regenPerTurn(f.ch)+(f.status&&f.status.regenUp>0?"→"+Math.round(regenPerTurn(f.ch)*1.5):"")+")"):"");
   const reviveTxt=(f.ch&&f.ch.reviveOnce&&f.reviveLeft!=null)?("　蘇生："+(f.reviveLeft>0?"残り1回":"使用済み")):"";
-  const hpRegenTxt=f.hpRegenLabel?("　HP自動回復："+f.hpRegenLabel):"";
+  const hpRegenTxt=f.hpRegenLabel?("　HP自動回復："+esc(f.hpRegenLabel)):"";
   const famList=(f.familiars&&f.familiars.length)?visibleFamiliars(f):[];
   const famTxt=famList.length?("　"+famKind(f.ch)+"："+famList.map(x=>x.alive?(x.name+" HP"+Math.max(0,Math.ceil(x.hp))+"/"+x.maxHp):(x.name+" 復活まで"+(x.reviveSecT>0?Math.ceil(x.reviveSecT/60)+"秒":(x.reviveT||0)+"ターン"))).join("・")):"";
   const swarmTxt=f.curseFull?("　呪霊の群れ："+(f.swarmCount||0)+"体（個体HPあり・撃ち落とせる／補充される）"):"";
