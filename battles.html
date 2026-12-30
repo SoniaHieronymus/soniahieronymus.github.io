@@ -83,7 +83,8 @@ const zones=[...new Set(DATA.battles.map(b=>b.zone).filter(Boolean))].sort();
 const zEl=document.getElementById("zone");
 zones.forEach(z=>{const o=document.createElement("option");o.value=z;o.textContent=z;zEl.appendChild(o);});
 function show(v){["b","s","m"].forEach(k=>{document.getElementById("view-"+k).style.display=k===v?"":"none";
- document.getElementById("tab-"+k).classList.toggle("on",k===v);});window.scrollTo(0,0);}
+ document.getElementById("tab-"+k).classList.toggle("on",k===v);});
+ if(v==="s")renderS();if(v==="m")renderM();if(v==="b")renderB();window.scrollTo(0,0);}
 function pickName(n){document.getElementById("q").value=n;show("b");renderB();}
 function battleCard(b){
  const names=b.participants.map(p=>`<button class="name${b.winners.includes(p.name)?" w":""}" onclick="pickName(this.textContent)">${esc(p.name)}</button>`).join("");
