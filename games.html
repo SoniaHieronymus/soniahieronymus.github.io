@@ -137,6 +137,8 @@ label{font-size:12px;color:var(--dim);display:block;margin:10px 0 5px;letter-spa
 .hud{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:10px 0;font-size:13px}
 .hud .who b{color:var(--green2);display:block;font-size:14px}
 .hud .who.right{text-align:right}
+.hud .who.menace b{color:#ff8fa5;font-size:16px;text-shadow:0 0 12px rgba(255,77,109,.65)}
+.hud .who.menace .bar.hp{height:16px;border-color:#ff4d6d;box-shadow:0 0 14px rgba(255,77,109,.45)}
 .hud .vs{font-family:"DotGothic16","Hiragino Maru Gothic ProN","Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif;color:var(--amber);font-size:20px}
 .hptext{color:var(--dim);font-size:12px;display:block;line-height:1.6}
 .controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
@@ -510,7 +512,7 @@ C("uno","二瀞うの","SSSS","その他","能力なし","肉",700,120,150,98,30
  ["鉈『無尽刀』",0,1.4,"dmg","重たい鉈の遠心力を利用した斬撃。能力の補助は一切ない。"],
  ["チェーンソー",25,2.6,"multi","遠心力で振り回すチェーンソーが、当たれば削り続ける。"],
  ["回避特化",40,0,"buff","関節を外し可動域の限界を超えて、攻撃をすれすれで躱す。回避が大きく上がる。"]],{cheat:true,evasion:.70}),
-C("seimei","安倍晴明","SSSS","陰陽師","呪術","無",2600,999,125,72,65,"orbit",V("long","#1c1c22","#a03040","#f2efe6","#2e8a4a","kimono","none","fox"),"長い黒髪に白い和装と市松模様、赤い耳飾り。史上最強の呪術師。術式は借用・摘出・投影の単一術式『理御』のみ。狐の血を引き、たまに尻尾が出る。異能は持たない。呪力もHPも桁違い。",[
+C("seimei","安倍晴明","SSSS","陰陽師","呪術","無",2600,999,125,72,65,"orbit",V("long","#1c1c22","#a03040","#f2efe6","#2e8a4a","kimono","none","fox"),"長い黒髪に白い和装と市松模様、赤い耳飾り。史上最強の呪術師。術式は借用・摘出・投影の単一術式『理御』のみ。借り受け（出力は本来の半分程度）は「天星」、構築術式、赤血操術、無下限（蒼／赫、虚式は使えない）、シェイクスピアの仮想霊式神。摘出（本来性能）は「解」「捌」、呪霊操術、呪言、神蟠毒、未来視・狭間の道標（呪言と未来視は保有の明記のみで使用描写は未確認）。使用明言だが取得方法未確定の十種影法術（玉犬・混、万象、魔虚羅）と破戒拳も使う。狐の血を引き、たまに尻尾が出る。異能は持たない。呪力もHPも桁違い。",[
  ["理御・借用投影",0,1.3,"dmg","借りた術式を投影する。出力は本来より落ちる。"],
  ["理御・摘出投影",70,2.6,"pierce","死体から摘出した術式は本来の性能で使える。"],
  ["領域展開『毘藍婆神威』",220,4.2,"multi","半径180km。結界で閉じない領域。"]],{cheat:true}),
@@ -847,7 +849,7 @@ const SHIKIGAMI={
   solgunna:{mode:"copy",note:"触れた対象の生霊をコピーした式神（時間経過で霧散する）",list:[
     {name:"生霊コピー",shape:"doll",col:"#c792ff",pow:.38,hpFrac:.30,fx:"smoke",lifeTurns:4}]},
   seimei:{mode:"pair",note:"借用した呪霊操術で呪霊とマコラ（八握剣異戒神将魔虚羅）を出す。マコラは受けた攻撃に適応する",list:[
-    {name:"呪霊",shape:"ghost",col:"#8a6cc8",pow:.26,hpFrac:.35,fx:"smoke"},
+    {name:"呪霊",shape:"cursed",col:"#66507a",pow:.26,hpFrac:.35,fx:"smoke"},
     {name:"マコラ",shape:"mahoraga",col:"#e8e0d0",pow:.38,hpFrac:.55,fx:"slash",adapt:true}]},
   oniichi:{mode:"single",note:"陰陽師として式神を使う（奇行の記録あり）",list:[
     {name:"式神",shape:"bird",col:"#ff8a5c",pow:.30,hpFrac:.30,fx:"flame"}]}
@@ -876,6 +878,45 @@ function activeFamiliars(f){
   }
   return alive;
 }
+/* 晴明が『理御』で使う術式（公開資料のみの洗い出し、日付は投稿日）。
+   借り受け・明言: 「天星」（重力操作、応用「星崩」「黒衝星」）、構築術式（物体構築）、
+     赤血操術（穿血・超新星、借り受け/摘出は両論）、無下限（蒼／赫、「虚式」は使えない）、
+     シェイクスピアの生得術式（仮想霊式神）。出典: 情報整理室-出張所2025-07-29設定投稿ほか。
+   摘出・明言: 「解」「捌」、呪霊操術、呪言（保有明記のみ）、神蟠毒（術式効果の破壊）、
+     未来視・狭間の道標（保有明記のみ）。借り受けは出力が本来の半分程度、摘出は本来性能。
+   準確定（使用明言・取得方法未確定）: 十種影法術（玉犬・混、万象、魔虚羅のみ。他の式神は足さない）、破戒拳。
+   足さない: 六眼、鵺由来の不明術式、反転術式・黒閃・領域展延・結界術・陰陽術（汎用/自前系統）。
+   領域展開『毘藍婆神威』は既存の技として扱う。 */
+const SEIMEI_TECHNIQUES=[
+  /* 借り受け・明言（出力は本来の半分程度、縛り適用後） */
+  {id:"tensei",name:"「天星」",sub:"借り受け・重力操作（出力半分程度）",kind:"star"},
+  {id:"hoshikuzushi",name:"「天星」応用『星崩』",sub:"借り受け・重力操作の応用",kind:"star"},
+  {id:"kuroshosei",name:"「天星」極ノ番『黒衝星』",sub:"借り受け・重力操作の極ノ番",kind:"smoke"},
+  {id:"kozo",name:"構築術式",sub:"借り受け・物体構築（出力半分程度）",kind:"thread"},
+  {id:"senketsu",name:"赤血操術『穿血』",sub:"借り受け（摘出との両論）・血の操作",kind:"flame"},
+  {id:"supernova",name:"赤血操術『超新星』",sub:"借り受け（摘出との両論）・血の爆発",kind:"flame"},
+  {id:"ao",name:"無下限・術式順転『蒼』",sub:"借り受け・引き寄せる（虚式は使えない）",kind:"smoke"},
+  {id:"aka",name:"無下限・術式反転『赫』",sub:"借り受け・弾き飛ばす（虚式は使えない）",kind:"flame"},
+  {id:"virtual",name:"仮想霊式神",sub:"シェイクスピアの生得術式・借り受け",kind:"smoke"},
+  /* 摘出・明言（本来性能） */
+  {id:"kai",name:"「解」",sub:"摘出・対象を選ぶ斬撃（本来性能）",kind:"slash"},
+  {id:"hachi",name:"「捌」",sub:"摘出・触れた対象への無数の斬撃（本来性能）",kind:"slash"},
+  {id:"uzumaki",name:"呪霊操術極ノ番『うずまき』",sub:"摘出・呪霊操術（本来性能）",kind:"smoke"},
+  {id:"curse",name:"呪霊操術",sub:"摘出・呪霊の使役（本来性能）",kind:"smoke"},
+  {id:"jugon",name:"呪言",sub:"摘出・保有の明記のみ（控えめな拘束）",kind:"smoke"},
+  {id:"kamuno",name:"神蟠毒（かむのとけあみ）",sub:"摘出・術式効果の破壊（本来性能）",kind:"thread"},
+  {id:"mirai",name:"未来視・狭間の道標",sub:"摘出・保有の明記のみ（控えめな補正）",kind:"light"},
+  /* 使用は明言だが取得方法が確定しない準確定枠 */
+  {id:"gyokuken",name:"十種影法術『玉犬・混』",sub:"使用明言・取得方法未確定",kind:"smoke"},
+  {id:"bansho",name:"十種影法術『万象』",sub:"使用明言・取得方法未確定",kind:"lightning"},
+  {id:"hakai",name:"破戒拳",sub:"使用明言・遅れて来る衝撃",kind:"flame"},
+  {id:"domain",name:"領域展開『毘藍婆神威』",sub:"摘出した術式を搭載して必中",kind:"light"}
+];
+function seimeiTech(id){return SEIMEI_TECHNIQUES.find(t=>t.id===id)}
+/* ボス晴明の特殊技ローテーション: 借用・摘出術式を全部回し、うずまきは2回入れる */
+const SEIMEI_BOSS_CYCLE=["virtual","uzumaki","kai","ao","senketsu","gyokuken","jugon","hachi","tensei","kamuno","uzumaki","aka","supernova","bansho","kozo","mirai","hakai","hoshikuzushi","kuroshosei","domain"];
+/* 呪霊の色: カラフルだが暗めでくすんでいる（紫・青緑・辛子色・暗赤・青・苔色） */
+const CURSE_COLS=["#66507a","#3f6f6a","#9a7b35","#7a3a3a","#4a5d7a","#6d7355"];
 function drawFamiliar(ctx,fam,cx,cy,size,frame,flip){
   const bob=Math.sin(frame*.14+fam.idx*1.7)*size*.08;
   ctx.save();ctx.translate(cx,cy+bob);if(flip)ctx.scale(-1,1);
@@ -883,6 +924,16 @@ function drawFamiliar(ctx,fam,cx,cy,size,frame,flip){
   ctx.lineWidth=Math.max(2,size*.09);ctx.strokeStyle="#0a0f0c";ctx.fillStyle=fam.col;
   const u=size/20;
   const blob=(x,y,rx,ry)=>{ctx.beginPath();ctx.ellipse(x*u,y*u,rx*u,ry*u,0,0,Math.PI*2);ctx.fill();ctx.stroke()};
+  /* 晴明の随伴（マコラ／呪霊）用の部品描画。太い黒輪郭＋ベタ塗り＋1影で統一する */
+  const poly=(pts,fill,lw)=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0]*u,p[1]*u):ctx.moveTo(p[0]*u,p[1]*u));
+    ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(lw===0)return;ctx.strokeStyle="#0a0f0c";
+    ctx.lineWidth=(lw||1.5)*u;ctx.lineJoin="round";ctx.stroke()};
+  const limb=(pts,width,fill)=>{ctx.lineCap="round";ctx.lineJoin="round";
+    [width+1.7,width].forEach((wd,i)=>{ctx.beginPath();
+      pts.forEach((p,j)=>j?ctx.lineTo(p[0]*u,p[1]*u):ctx.moveTo(p[0]*u,p[1]*u));
+      ctx.strokeStyle=i?fill:"#0a0f0c";ctx.lineWidth=wd*u;ctx.stroke()})};
+  const line=(pts,col,lw)=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0]*u,p[1]*u):ctx.moveTo(p[0]*u,p[1]*u));
+    ctx.strokeStyle=col;ctx.lineWidth=(lw||.8)*u;ctx.lineCap="round";ctx.stroke()};
   if(fam.shape==="fox"){
     ctx.beginPath();ctx.moveTo(-7*u,-4*u);ctx.lineTo(-9*u,-13*u);ctx.lineTo(-2*u,-8*u);ctx.closePath();ctx.fill();ctx.stroke();
     ctx.beginPath();ctx.moveTo(7*u,-4*u);ctx.lineTo(9*u,-13*u);ctx.lineTo(2*u,-8*u);ctx.closePath();ctx.fill();ctx.stroke();
@@ -916,25 +967,124 @@ function drawFamiliar(ctx,fam,cx,cy,size,frame,flip){
     ctx.strokeStyle=fam.col;ctx.lineWidth=1.8*u;
     ctx.beginPath();ctx.ellipse(0,0,11*u,3.6*u,-.5,0,Math.PI*2);ctx.stroke();
   }else if(fam.shape==="mahoraga"){
-    /* 頭上の法輪が適応のたびに回る */
-    ctx.save();ctx.translate(0,-14*u);ctx.rotate((fam.adapt||0)*.7+frame*.02);
-    ctx.strokeStyle="#c9a227";ctx.lineWidth=2.2*u;
-    ctx.beginPath();ctx.arc(0,0,6.5*u,0,Math.PI*2);ctx.stroke();
-    for(let i=0;i<8;i++){const a=i*Math.PI/4;
-      ctx.beginPath();ctx.arc(Math.cos(a)*6.5*u,Math.sin(a)*6.5*u,1.7*u,0,Math.PI*2);
-      ctx.fillStyle="#c9a227";ctx.fill()}
+    /* 八握剣異戒神将魔虚羅: 白い筋肉質の巨躯、横へ張る4枚の鰭状突起、目がなく
+       歯を剥き出しにした顔、頭上の金色の法輪、黒い鎖と黒袴、右腕の退魔の剣。
+       参考画像の要素を読み取って、ちび画風にデフォルメしたオリジナル描画。 */
+    const skin="#ece8df",shade="#b7b1a4",dark="#23232b";
+    /* 鰭状突起（左右2枚ずつ、大きく横へ張り出す） */
+    [-1,1].forEach(s=>{
+      poly([[s*1.8,-10.6],[s*7.5,-15],[s*15,-14.2],[s*9.6,-11],[s*13.2,-9.2],[s*5.4,-8]],skin,1.4);
+      poly([[s*2.6,-7.4],[s*10,-9.4],[s*15.6,-6.2],[s*9.2,-4.2],[s*12.4,-2.4],[s*4,-3.4]],shade,1.4);
+      line([[s*4.4,-10.2],[s*11.5,-12.6]],"#8f897c",.7);
+      line([[s*5,-6.2],[s*12,-6.4]],"#7d776b",.7);
+    });
+    /* 脚と足首の輪（袴の下から覗く） */
+    limb([[-3,8.6],[-4.4,12]],2.7,skin);limb([[3,8.6],[4.4,12]],2.7,skin);
+    ctx.fillStyle=skin;blob(-4.9,13.1,2.1,1.1);blob(4.9,13.1,2.1,1.1);
+    line([[-6.2,11.2],[-3.2,11.2]],dark,1.1);line([[3.2,11.2],[6.2,11.2]],dark,1.1);
+    /* 黒い袴と帯 */
+    poly([[-5.2,3.4],[5.2,3.4],[7.6,10.4],[2.2,10.4],[0,6.4],[-2.2,10.4],[-7.6,10.4]],dark,1.6);
+    line([[-4.6,5.2],[-5.6,9.8]],"#4a4a56",.8);line([[4.6,5.2],[5.6,9.8]],"#4a4a56",.8);
+    poly([[-5.6,2.6],[5.6,2.6],[5.4,4.6],[-5.4,4.6]],"#6e675c",1.3);
+    poly([[-1.7,4.2],[1.7,4.2],[1.1,9.2],[0,10],[-1.1,9.2]],"#8a8274",1.2); /* 前垂れ */
+    /* 筋肉質の胴（広い肩・細い腰、右半分に1影） */
+    poly([[-8.6,-4.4],[-4.8,-5.8],[4.8,-5.8],[8.6,-4.4],[5.2,3.2],[-5.2,3.2]],skin,1.7);
+    poly([[1.2,-5.6],[4.8,-5.8],[8.6,-4.4],[5.2,3.2],[1.2,3.2]],shade,0);
+    line([[-4.8,-1.6],[0,-.6],[4.8,-1.6]],"#8f897c",.8);       /* 胸の境 */
+    line([[0,-.6],[0,2.8]],"#8f897c",.8);                        /* 腹筋の中心線 */
+    line([[-2.8,1.2],[2.8,1.2]],"#8f897c",.7);
+    /* 腕: 左は拳を下ろし、右は退魔の剣を下向きに持つ */
+    limb([[-7.4,-3.8],[-10.4,.4],[-9.6,6.2]],3.3,skin);
+    ctx.fillStyle=skin;blob(-9.6,7.2,1.85,1.85);
+    limb([[7.4,-3.8],[10.4,0],[9.6,5]],3.3,skin);
+    limb([[10.1,2],[9.7,4.4]],3.7,"#5c564c");                    /* 前腕の籠手 */
+    /* 退魔の剣（太い刃を下向きに） */
+    poly([[8,6.4],[10.8,5.2],[14.6,12.8],[12,13.8],[8.6,8.2]],"#3c414c",1.3);
+    line([[10.2,6],[13.2,12.6]],"#c8ccd4",1);
+    line([[7.6,5],[11,4]],"#17171d",1.4);                         /* 鍔 */
+    ctx.fillStyle=skin;blob(9.6,5.6,1.8,1.8);                     /* 柄を握る拳 */
+    /* 首〜胸の黒い鎖状装飾 */
+    for(let i=0;i<7;i++){const a=Math.PI*(.18+.64*i/6);
+      ctx.beginPath();ctx.arc(Math.cos(a)*5*u,(-3.6+Math.sin(a)*2.4)*u,.82*u,0,Math.PI*2);
+      ctx.strokeStyle=dark;ctx.lineWidth=.95*u;ctx.stroke()}
+    poly([[-.7,-.6],[.7,-.6],[0,1.1]],dark,.8);                  /* 鎖の垂れ */
+    /* 頭: 目はなく、歯の並んだ横長の裂け目が口 */
+    ctx.fillStyle=skin;blob(0,-7.4,4.3,4.9);
+    poly([[-2.2,-11.6],[0,-13.4],[2.2,-11.6],[1.2,-10],[-1.2,-10]],shade,1.1); /* 頭頂の稜 */
+    line([[-3.4,-8.6],[-1,-7.8]],"#6e675c",1);line([[3.4,-8.6],[1,-7.8]],"#6e675c",1); /* 眉の稜（目玉なし） */
+    line([[0,-7.8],[0,-6.2]],"#8f897c",.8);
+    poly([[-3.1,-5.4],[3.1,-5.4],[2.6,-3.6],[-2.6,-3.6]],"#17171d",1.1);        /* 口の裂け目 */
+    for(let i=0;i<5;i++){const x=-2.2+i*1.1;
+      poly([[x,-5.4],[x+.85,-5.4],[x+.42,-4.3]],"#f4f1e8",.45)}                 /* 剥き出しの歯 */
+    /* 頭上の法輪: 球の付いた金色の輪。適応（fam.adapt）のたびに回る現行演出を維持 */
+    const rot=(fam.adapt||0)*.7+frame*.02;
+    ctx.beginPath();ctx.ellipse(0,-15.6*u,8.2*u,2.9*u,0,0,Math.PI*2);
+    ctx.strokeStyle="#0a0f0c";ctx.lineWidth=3.3*u;ctx.stroke();
+    ctx.beginPath();ctx.ellipse(0,-15.6*u,8.2*u,2.9*u,0,0,Math.PI*2);
+    ctx.strokeStyle="#c9a227";ctx.lineWidth=1.9*u;ctx.stroke();
+    for(let i=0;i<8;i++){const a=rot+i*Math.PI/4;
+      const bx=Math.cos(a)*8.2,by=-15.6+Math.sin(a)*2.9,br=1.15+Math.max(0,Math.sin(a))*.55;
+      ctx.beginPath();ctx.arc(bx*u,by*u,br*u,0,Math.PI*2);
+      ctx.fillStyle="#d9b23a";ctx.fill();ctx.strokeStyle="#0a0f0c";ctx.lineWidth=.8*u;ctx.stroke()}
+  }else if(fam.shape==="cursed"){
+    /* 晴明の呪霊: 人体を異形に歪めたグロテスクな人型。傾いた頭、左右非対称で
+       長すぎる腕、ねじれた胴、体表の余分な目と口、指の多い手。
+       色はくすんだ紫・青緑・辛子色・暗赤の暗めの多色パッチワーク。 */
+    const pur="#66507a",teal="#3f6f6a",mus="#9a7b35",red="#7a3a3a",blu="#4a5d7a",grn="#6d7355";
+    /* 脚: 左は長く曲がり、右は短くねじれる */
+    limb([[-2.4,6],[-6.4,9.6],[-5.4,13.6]],2.7,teal);
+    limb([[2.6,6],[6.8,8.2],[7.6,11.4]],2.6,red);
+    poly([[-7.6,13.2],[-3.4,13.2],[-3.8,14.8],[-7.8,14.6]],pur,1.1);   /* 左足 */
+    poly([[6,10.8],[9.6,11.8],[9.2,13.4],[6.2,12.8]],mus,1.1);          /* 右足（横向き） */
+    /* 長すぎる左腕（指の多い手が膝下まで届く） */
+    limb([[-3.8,-3.6],[-10.6,.8],[-12.6,8.6]],2.8,pur);
+    limb([[-10.6,.8],[-12.6,8.6]],2.8,blu);
+    ctx.fillStyle=mus;blob(-12.8,9.6,1.6,1.8);
+    [[-14.6,12.6],[-13.6,13.4],[-12.4,13.6],[-11.2,13.2],[-10.4,12.2],[-14.8,10.8]]
+      .forEach(p=>line([[-12.8,10.4],p],"#0a0f0c",1.15));
+    /* 短く折れ曲がって上へ伸びる右腕 */
+    limb([[3.8,-3.8],[9.8,-1.2],[8.2,-8.2]],2.7,grn);
+    limb([[9.8,-1.2],[8.2,-8.2]],2.7,red);
+    ctx.fillStyle=teal;blob(8,-9.2,1.55,1.7);
+    [[6,-12.2],[7.4,-12.8],[8.8,-12.6],[10,-11.8],[5.2,-10.8]]
+      .forEach(p=>line([[8,-9.8],p],"#0a0f0c",1.1));
+    /* ねじれた胴: 段ごとにずれた多色パッチワーク＋縫い目 */
+    poly([[-4.6,-5.2],[3.4,-5.8],[4.8,-1.4],[-3.6,-.6]],pur,1.5);
+    poly([[-3.6,-.6],[4.8,-1.4],[3.2,3],[-4.8,3.6]],teal,1.5);
+    poly([[-4.8,3.6],[3.2,3],[4.4,7.2],[-3.4,7.6]],mus,1.5);
+    poly([[.4,3.2],[3.2,3],[4.4,7.2],[1,7.4]],red,1.1);
+    line([[-3.4,-.9],[4.4,-1.7]],"#0a0f0c",.7);line([[-4.4,3.3],[3,2.7]],"#0a0f0c",.7);
+    /* 胴の余分な目と、腹の口 */
+    ctx.fillStyle="#cfc4a8";blob(1.8,-3.2,1.7,1.3);
+    ctx.fillStyle="#0a0f0c";ctx.beginPath();ctx.arc(1.8*u,-3.2*u,.62*u,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#cfc4a8";blob(-8.6,3.4,1.3,1.6);                    /* 左腕の目 */
+    ctx.fillStyle="#0a0f0c";ctx.beginPath();ctx.arc(-8.6*u,3.4*u,.55*u,0,Math.PI*2);ctx.fill();
+    poly([[-2.6,4.6],[1.2,4.2],[.8,6.4],[-2.2,6.6]],"#17171d",1);      /* 腹の口 */
+    for(let i=0;i<3;i++){const x=-2.1+i*1.15;
+      poly([[x,4.55],[x+.8,4.45],[x+.4,5.5]],"#cfc4a8",.4)}
+    /* 傾いた頭: 大きな目ひとつと小さい目、裂けた口 */
+    ctx.save();ctx.translate(-1.6*u,-9.4*u);ctx.rotate(-.42);
+    ctx.fillStyle=grn;ctx.beginPath();ctx.ellipse(0,0,4.4*u,5.2*u,0,0,Math.PI*2);
+    ctx.fill();ctx.strokeStyle="#0a0f0c";ctx.lineWidth=1.6*u;ctx.stroke();
+    poly([[-4.4,-1.4],[-1,-5],[.6,-1.2],[-1.6,1.6],[-4.2,1.2]],pur,1);  /* 頭の斑 */
+    ctx.fillStyle="#cfc4a8";ctx.beginPath();ctx.ellipse(-1.2*u,-1.6*u,1.9*u,2.3*u,0,0,Math.PI*2);
+    ctx.fill();ctx.strokeStyle="#0a0f0c";ctx.lineWidth=.9*u;ctx.stroke();
+    ctx.fillStyle="#7a1f1f";ctx.beginPath();ctx.arc(-1.2*u,-1.4*u,.85*u,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#0a0f0c";ctx.beginPath();ctx.arc(-1.2*u,-1.4*u,.4*u,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#cfc4a8";ctx.beginPath();ctx.ellipse(2.6*u,-3*u,1*u,1.2*u,0,0,Math.PI*2);
+    ctx.fill();ctx.stroke();
+    ctx.fillStyle="#0a0f0c";ctx.beginPath();ctx.arc(2.6*u,-3*u,.42*u,0,Math.PI*2);ctx.fill();
+    poly([[-2.8,2.2],[2.4,1.6],[1.8,4],[-2.2,4.2]],"#17171d",1);        /* 裂けた口 */
+    for(let i=0;i<4;i++){const x=-2.2+i*1.25;
+      poly([[x,2.1],[x+.9,2],[x+.45,3.2]],"#cfc4a8",.4)}
     ctx.restore();
-    blob(0,2,8,8.5);
-    ctx.beginPath();ctx.moveTo(-8*u,4*u);ctx.quadraticCurveTo(-14*u,10*u,-11*u,13*u);
-    ctx.lineWidth=3*u;ctx.strokeStyle=fam.col;ctx.stroke();
-    ctx.fillStyle="#8a7a5c";blob(0,7,4.5,3.6);
   }else{ /* ghost */
     ctx.beginPath();ctx.moveTo(-7*u,9*u);ctx.lineTo(-7*u,-2*u);
     ctx.quadraticCurveTo(-7*u,-10*u,0,-10*u);ctx.quadraticCurveTo(7*u,-10*u,7*u,-2*u);
     ctx.lineTo(7*u,9*u);ctx.lineTo(3.5*u,5.5*u);ctx.lineTo(0,9*u);ctx.lineTo(-3.5*u,5.5*u);
     ctx.closePath();ctx.fill();ctx.stroke();
   }
-  if(fam.shape!=="eye"){
+  if(fam.shape!=="eye"&&fam.shape!=="mahoraga"&&fam.shape!=="cursed"){
     ctx.fillStyle="#0a0f0c";
     ctx.beginPath();ctx.arc(-2.8*u,-1*u,1.15*u,0,Math.PI*2);ctx.fill();
     ctx.beginPath();ctx.arc(2.8*u,-1*u,1.15*u,0,Math.PI*2);ctx.fill();
@@ -3248,7 +3398,7 @@ function fighterHud(f,label,right){
   const regenTxt=f.regenLabel?("（"+f.regenLabel+"）"):(f.ch&&f.maxEn>1?("（毎ターン+"+regenPerTurn(f.ch)+(f.status&&f.status.regenUp>0?"→"+Math.round(regenPerTurn(f.ch)*1.5):"")+")"):"");
   const reviveTxt=(f.ch&&f.ch.reviveOnce&&f.reviveLeft!=null)?("　蘇生："+(f.reviveLeft>0?"残り1回":"使用済み")):"";
   const famTxt=(f.familiars&&f.familiars.length)?("　式神："+activeFamiliars(f).map(x=>x.name+" HP"+Math.max(0,Math.ceil(x.hp))).join("・")+(activeFamiliars(f).length?"":"（不在）")):"";
-  return '<div class="who'+(right?" right":"")+'"><b>'+esc(f.ch.name)+'</b><span class="hptext">'+label+" HP "+Math.ceil(Math.max(0,f.hp))+" / "+f.maxHp+reviveTxt+famTxt+"　魔力 "+Math.floor(f.en)+" / "+f.maxEn+regenTxt+'</span>'+(st?'<span class="hptext">'+st+"</span>":"")+'<div class="bar hp"><i style="width:'+pct+'%"></i></div><div class="bar en"><i style="width:'+epct+'%"></i></div></div>';
+  return '<div class="who'+(right?" right":"")+((right&&menaceLevel(f.ch)>=.35)?" menace":"")+'"><b>'+esc(f.ch.name)+'</b><span class="hptext">'+label+" HP "+Math.ceil(Math.max(0,f.hp))+" / "+f.maxHp+reviveTxt+famTxt+"　魔力 "+Math.floor(f.en)+" / "+f.maxEn+regenTxt+'</span>'+(st?'<span class="hptext">'+st+"</span>":"")+'<div class="bar hp"><i style="width:'+pct+'%"></i></div><div class="bar en"><i style="width:'+epct+'%"></i></div></div>';
 }
 function updateTurnHud(){
   $("game-hud").innerHTML=fighterHud(G.p,"自キャラ",false)+'<div class="vs">VS</div>'+fighterHud(G.e,"敵",true);
@@ -3272,7 +3422,7 @@ function tryTurnRevive(f,isPlayer){
 function startTurn(mode,player){
   canvas.width=480;canvas.height=360;canvas.className="wide";
   $("touch-pad").classList.add("hidden");
-  $("game-help").innerHTML=(passiveText(player)?esc(passiveText(player))+" ":"")+"技を選んで戦う。技ごとにバフ／デバフ（攻撃・防御・命中・回避・速度・魔力回復の上下、絡みなど）が付き、残りターンは名前の下に表示される。魔力（資源）は毎ターン自動回復する。回復幅はキャラごとに違う（"+esc(player.name)+"は毎ターン+"+regenPerTurn(player)+"）。防御・集中でさらに回復。連戦では残HPだけを引き継ぎ、魔力は各戦闘の開始時に全回復する。ジャッジ相手はダメージが通らないので、撤退も立派な判断。";
+  $("game-help").innerHTML=(passiveText(player)?esc(passiveText(player))+" ":"")+"技を選んで戦う。技ごとにバフ／デバフ（攻撃・防御・命中・回避・速度・魔力回復の上下、絡みなど）が付き、残りターンは名前の下に表示される。魔力（資源）は毎ターン自動回復する。回復幅はキャラごとに違う（"+esc(player.name)+"は毎ターン+"+regenPerTurn(player)+"）。防御・集中でさらに回復。連戦では残HPだけを引き継ぎ、魔力は各戦闘の開始時に全回復する。ジャッジ相手はダメージが通らないので、撤退も立派な判断。晴明が敵でHP25%以下になると呪霊操術全開となり、呪霊の群れが毎ターン追加攻撃してくる（防御・結界・回復で凌げる）。";
   const road=mode==="road-turn";
   G={kind:"turn",mode,road,player,stage:chosenStage(),round:0,ladder:road?roadLadder(8):null,
      carryHp:null,frame:0,paused:false,busy:false,over:false,turn:1,timers:[],
@@ -3291,7 +3441,12 @@ function nextTurnBattle(){
   stageInfoText(G.stage,G.road?("連戦 "+(G.round+1)+" / "+G.ladder.length+"戦目・残HP引き継ぎ中・魔力は全回復済み"):"");
   log("―― "+G.player.name+" VS "+enemy.name+"（"+enemy.rate+"）／ "+G.stage.name+" ――","sys");
   if(enemy.invulnerable)log("警告：ジャッジには通常の物理・魔術・呪術・異能がすべて透過する。ダメージは通らない。","bad");
-  if(enemy.id==="seimei")log("警告：晴明は呪力もHPも桁違いに多い。短期決戦は望めない。","bad");
+  if(enemy.id==="seimei")log("警告：晴明は呪力もHPも桁違いに多い。短期決戦は望めない。HP25%以下で呪霊操術を全開にし、呪霊の群れが追加攻撃してくる。","bad");
+  if(menaceLevel(enemy)>=.35){
+    fxBanner(enemy.name,enemy.rate+(enemy.cheat?"・チート格":"")+"――格が違う","#ff2b4d",110);
+    fxShake(6+Math.round(menaceLevel(enemy)*6),18);fxFlash("#3a0a24",8);sfx("boss");
+    log("画面の空気が重い。"+enemy.name+"（"+enemy.rate+"）は格が違う。","bad");
+  }
   if(G.player.hpRegenTurnFrac)log(G.player.name+"は常に若返っている。毎ターン最大HPの2％（"+hpRegenTurnAmt(G.player,G.p.maxHp)+"）自動回復し、『蘇生』が"+(G.p.reviveLeft?"残っている。":"もう残っていない。"),"sys");
   if(enemy.hpRegenTurnFrac)log("警告："+enemy.name+"は常に若返っている。毎ターン最大HPの2％（"+hpRegenTurnAmt(enemy,G.e.maxHp)+"）自動回復し、倒しても『蘇生』で一度だけHP半分で戻る。","bad");
   if(G.stage.reveal)log("図書館の検索：相手の技は「"+enemy.skills.map(s=>s[0]).join("」「")+"」。","sys");
@@ -3330,6 +3485,16 @@ function turnLoop(){
   const off=fxOffset();ctx.save();ctx.translate(off[0],off[1]);
   drawStageBg(ctx,w,h,G.stage,G.frame);
   ctx.fillStyle="rgba(0,0,0,.35)";ctx.fillRect(0,h-64,w,64);
+  drawMenaceVignette(ctx,w,h,menaceLevel(G.enemy),G.e.curseFull?3:(G.e.hp<=G.e.maxHp*.5?2:1),G.frame);
+  if(G.e.hp>0)drawMenaceAura(ctx,w-120,h-150,menaceLevel(G.enemy),
+    G.e.curseFull?3:(G.e.hp<=G.e.maxHp*.5?2:1),G.frame,"#ff4d6d");
+  /* 呪霊操術全開: フィールドを呪霊の群れが埋めつくす（敵側の晴明のみ） */
+  if(G.enemy.id==="seimei"&&G.e.curseFull&&G.e.hp>0){
+    [[292,92],[356,64],[424,96],[314,152],[438,160],[262,196]].forEach((pos,i)=>{
+      drawFamiliar(ctx,{shape:"cursed",col:CURSE_COLS[i%CURSE_COLS.length],idx:i,alive:true},
+        pos[0],pos[1],34,G.frame+i*11,true);
+    });
+  }
   const pAtk=G.p.atkT>0?1:0,eAtk=G.e.atkT>0?1:0;
   if(G.p.atkT>0)G.p.atkT--;if(G.e.atkT>0)G.e.atkT--;
   if(G.p.hurtT>0)G.p.hurtT--;if(G.e.hurtT>0)G.e.hurtT--;
@@ -3617,6 +3782,207 @@ function familiarTurn(att,def,isPlayer){
         log("式神『"+fam.name+"』は時間経過で霧散した。","sys")}}
   });
 }
+/* 晴明（敵側のみ）: HP25%以下で呪霊操術全開。群れが毎ターン追加攻撃する。
+   自機が晴明の場合の挙動は変えない。 */
+function checkSeimeiCurseFullTurn(){
+  if(!G||G.kind!=="turn"||!G.e||G.enemy.id!=="seimei"||G.e.hp<=0||G.e.curseFull)return false;
+  if(G.e.hp>G.e.maxHp*.25)return false;
+  G.e.curseFull=true;
+  fxBanner("呪霊操術全開","フィールドを呪霊が埋めつくす","#b08ac8",105);
+  log("⚠ 晴明が呪霊操術を全開にした！ 呪霊の群れが毎ターン追加攻撃してくる。防御・結界・回復で凌ごう。","bad");
+  fxShake(8,20);fxFlash("#66507a",8);sfx("boss");
+  return true;
+}
+function seimeiCurseSwarmTurn(){
+  if(!G.e.curseFull||G.e.hp<=0||G.p.hp<=0)return;
+  if(G.p.ch.invulnerable){log("呪霊の群れもジャッジを透過した。ダメージ0。","good");return}
+  const hits=G.road?3:4;let total=0,landed=0;
+  spawnFx("smoke",310,170,120,228,"#66507a",1.3,54);
+  for(let i=0;i<hits&&G.p.hp>0;i++){
+    let eva=clamp((G.p.ch.evasion||0)+(G.p.status.evaUp>0?.18:0)-(G.p.status.evaDown>0?.16:0),0,.92);
+    if(eva>0&&Math.random()<eva)continue;
+    let dmg=G.e.ch.atk*.18*rand(.85,1.1);
+    if(G.e.status.atkUp>0)dmg*=1.2;
+    if(G.e.status.atkDown>0)dmg*=.75;
+    dmg-=G.p.ch.def*.4;
+    if(G.p.status.defUp>0)dmg*=.65;
+    if(G.p.status.defDown>0)dmg*=1.25;
+    if(G.p.guard)dmg*=.5;
+    if(G.stage.cover)dmg*=G.stage.cover;
+    dmg=Math.max(1,Math.round(dmg));
+    if(G.p.status.shield>0){
+      const absorbed=Math.min(G.p.status.shield,dmg);
+      G.p.status.shield-=absorbed;dmg-=absorbed;
+      if(absorbed>0)log("結界が呪霊の群れの攻撃を"+absorbed+"防いだ。");
+    }
+    if(dmg>0){G.p.hp-=dmg;total+=dmg;landed++}
+  }
+  G.p.hurtT=Math.max(G.p.hurtT,12);
+  CURSE_COLS.forEach((c,i)=>spawnParticles(120+rand(-44,44),228+rand(-52,20),7,c,3.6,34,4));
+  fxFloater(120,150,"呪霊の群れ "+total,"#b08ac8",true);
+  log("呪霊の群れの追加攻撃！ "+landed+"体が取り付き、"+G.p.ch.name+"に合計"+total+"ダメージ。","bad");
+}
+/* 晴明（ターン制）: 『理御』の借用・摘出術式を全部使う。
+   敵側は毎ターンの行動そのものがローテーションになり、自機側は控えめな追撃になる。 */
+function seimeiTurnDamage(att,def,power,isPlayer,opts){
+  opts=opts||{};
+  const dx=isPlayer?360:120;
+  if(def.ch.invulnerable){
+    fxFloater(dx,158,"透過 0","#c9d4de");
+    log("攻撃は"+def.ch.name+"を透過した。ダメージ0。","bad");
+    return 0;
+  }
+  let eva=clamp((def.ch.evasion||0)+(def.status.evaUp>0?.18:0)-(def.status.evaDown>0?.16:0),0,.92);
+  if(eva>0&&Math.random()<eva&&!opts.sure){
+    fxFloater(dx,158,"回避！","#9fe8ff");
+    log(def.ch.name+"は回避した。","bad");
+    return 0;
+  }
+  let dmg=power*att.ch.atk*rand(.9,1.12);
+  if(att.status.atkUp>0)dmg*=1.3;
+  if(att.status.atkDown>0)dmg*=.72;
+  if(!opts.pierce){
+    let defFactor=1;
+    if(def.status.defDown>0)defFactor*=.45;
+    if(def.status.defUp>0)defFactor*=1.6;
+    dmg-=def.ch.def*defFactor*1.05;
+  }
+  if(def.guard)dmg*=.5;
+  if(G.stage.cover&&def===G.p)dmg*=G.stage.cover;
+  dmg=Math.max(1,Math.round(dmg));
+  if(def.status.shield>0){
+    const absorbed=Math.min(def.status.shield,dmg);
+    def.status.shield-=absorbed;dmg-=absorbed;
+    if(absorbed>0)log("結界が"+absorbed+"ダメージを防いだ。");
+  }
+  if(dmg>0){
+    def.hp-=dmg;def.hurtT=14;
+    fxFloater(dx,150,dmg,isPlayer?"#b6ffd2":"#ff9db0",dmg>220);
+    log(def.ch.name+"に"+dmg+"ダメージ。",isPlayer?"good":"bad");
+  }
+  return dmg;
+}
+function seimeiTechniqueTurn(att,def,isPlayer,tech,scale){
+  const ax=isPlayer?120:360,dx=isPlayer?360:120;
+  att.atkT=16;
+  log(att.ch.name+"の"+tech.name+"！（"+tech.sub+"）",isPlayer?"good":"bad");
+  spawnFx(tech.kind==="flame"?"flame":tech.kind==="star"?"star":tech.kind==="thread"?"thread":"slash",
+    ax,210,dx,228,tech.id==="senketsu"?"#a01828":tech.id==="tensei"?"#ffd23f":"#b08ac8",1.1*scale,54);
+  if(tech.id==="kai"){
+    seimeiTurnDamage(att,def,1.65*scale,isPlayer,{pierce:true});
+  }else if(tech.id==="hachi"){
+    const hits=irand(2,3);log(hits+"連撃！");
+    seimeiTurnDamage(att,def,1.05*scale*hits,isPlayer,{});
+  }else if(tech.id==="senketsu"){
+    seimeiTurnDamage(att,def,1.95*scale,isPlayer,{pierce:true});
+  }else if(tech.id==="jugon"){
+    /* 呪言は保有の明記のみのため控えめな拘束に留める */
+    fxFloater(dx,132,"「動くな」","#b08ac8",true);
+    if(!def.ch.invulnerable){
+      const t=applyStatusList(def,[["spdDown",2],["accDown",2]]);
+      log(def.ch.name+"に"+t+"。",isPlayer?"good":"bad");
+    }
+    seimeiTurnDamage(att,def,.55*scale,isPlayer,{sure:true});
+  }else if(tech.id==="tensei"){
+    seimeiTurnDamage(att,def,1.5*scale,isPlayer,{});
+    if(!def.ch.invulnerable&&def.hp>0){
+      const t=applyStatusList(def,[["accDown",2]]);
+      log(def.ch.name+"に"+t+"。",isPlayer?"good":"bad");
+    }
+  }else if(tech.id==="kozo"){
+    att.status.shield+=Math.round(att.maxHp*.1*scale);
+    log(att.ch.name+"は構築術式で装甲を構築した。結界+"+Math.round(att.maxHp*.1*scale)+"。",isPlayer?"good":"bad");
+    seimeiTurnDamage(att,def,.95*scale,isPlayer,{});
+    if(!def.ch.invulnerable&&def.hp>0&&Math.random()<.55){
+      const t=applyStatusList(def,[["bind",1]]);
+      log("構築した鉄糸が絡んだ。"+def.ch.name+"に"+t+"。",isPlayer?"good":"bad");
+    }
+  }else if(tech.id==="virtual"){
+    log("仮想霊が式神として降り、追撃する。",isPlayer?"good":"bad");
+    seimeiTurnDamage(att,def,1.25*scale,isPlayer,{});
+  }else if(tech.id==="domain"){
+    fxBanner("毘藍婆神威","領域展開『毘藍婆神威』","#b08ac8",80);
+    fxShake(8,20);fxFlash("#66507a",8);
+    seimeiTurnDamage(att,def,3.1*scale,isPlayer,{sure:true});
+    if(!def.ch.invulnerable&&def.hp>0){
+      const t=applyStatusList(def,[["atkDown",3],["accDown",3],["spdDown",3]]);
+      log("領域に搭載された術式が必中する。"+def.ch.name+"に"+t+"。",isPlayer?"good":"bad");
+    }
+  }else if(tech.id==="curse"){
+    seimeiTurnDamage(att,def,1.3*scale,isPlayer,{});
+  }else if(tech.id==="ao"){
+    /* 無下限『蒼』: 引き寄せて速度を奪う（借り受け・出力半分程度を威力に反映） */
+    seimeiTurnDamage(att,def,1.15*scale,isPlayer,{});
+    if(!def.ch.invulnerable&&def.hp>0){
+      const t=applyStatusList(def,[["spdDown",2]]);
+      log("『蒼』に引き寄せられた。"+def.ch.name+"に"+t+"。",isPlayer?"good":"bad");
+    }
+  }else if(tech.id==="aka"){
+    seimeiTurnDamage(att,def,1.45*scale,isPlayer,{pierce:true});
+    if(!def.ch.invulnerable&&def.hp>0){
+      const t=applyStatusList(def,[["defDown",2]]);
+      log("『赫』に弾き飛ばされた。"+def.ch.name+"に"+t+"。",isPlayer?"good":"bad");
+    }
+  }else if(tech.id==="kamuno"){
+    /* 神蟠毒: 噛んだ箇所から術式効果を破壊する */
+    if(!def.ch.invulnerable){
+      const n=dispelBuffs(def);
+      log("神蟠毒が術式効果を破壊した。"+def.ch.name+"の強化・結界を解除（"+n+"件）。",isPlayer?"good":"bad");
+      def.status.poison=Math.max(def.status.poison,2);
+    }
+    seimeiTurnDamage(att,def,.9*scale,isPlayer,{});
+  }else if(tech.id==="mirai"){
+    /* 未来視・狭間の道標: 保有の明記のみのため控えめな補正に留める */
+    const t=applyStatusList(att,[["accUp",2],["evaUp",2]]);
+    log(att.ch.name+"は未来視・狭間の道標を保有する。"+t+"。",isPlayer?"good":"bad");
+  }else if(tech.id==="gyokuken"){
+    log("玉犬・混が影から飛びかかる。",isPlayer?"good":"bad");
+    seimeiTurnDamage(att,def,1.35*scale,isPlayer,{});
+  }else if(tech.id==="bansho"){
+    seimeiTurnDamage(att,def,1.55*scale,isPlayer,{});
+    if(!def.ch.invulnerable&&def.hp>0&&Math.random()<.4){
+      def.status.stun=1;log(def.ch.name+"は感電して麻痺した。",isPlayer?"good":"bad");
+    }
+  }else if(tech.id==="hakai"){
+    log("遅れて来る衝撃が粉砕する。",isPlayer?"good":"bad");
+    seimeiTurnDamage(att,def,1.8*scale,isPlayer,{});
+    if(!def.ch.invulnerable&&def.hp>0){
+      const t=applyStatusList(def,[["defDown",2]]);
+      log(def.ch.name+"に"+t+"。",isPlayer?"good":"bad");
+    }
+  }else if(tech.id==="hoshikuzushi"){
+    log("重力で押し潰す。",isPlayer?"good":"bad");
+    seimeiTurnDamage(att,def,1.7*scale,isPlayer,{});
+    if(!def.ch.invulnerable&&def.hp>0){
+      const t=applyStatusList(def,[["spdDown",2]]);
+      log(def.ch.name+"に"+t+"。",isPlayer?"good":"bad");
+    }
+  }else if(tech.id==="kuroshosei"){
+    log("黒い重力子が衝突する。",isPlayer?"good":"bad");
+    seimeiTurnDamage(att,def,2.1*scale,isPlayer,{pierce:true});
+  }else if(tech.id==="supernova"){
+    log("血が爆発する。",isPlayer?"good":"bad");
+    seimeiTurnDamage(att,def,1.75*scale,isPlayer,{});
+    if(!def.ch.invulnerable&&def.hp>0&&Math.random()<.6){
+      def.status.burn=2;log(def.ch.name+"は燃えている。",isPlayer?"good":"bad");
+    }
+  }
+}
+const SEIMEI_TURN_CYCLE=["kai","ao","senketsu","gyokuken","jugon","hachi","tensei","kamuno","aka","supernova","bansho","kozo","mirai","hakai","hoshikuzushi","kuroshosei","virtual","domain"];
+function seimeiEnemyTechnique(){
+  const tech=seimeiTech(SEIMEI_TURN_CYCLE[(G.e.techIdx||0)%SEIMEI_TURN_CYCLE.length]);
+  G.e.techIdx=(G.e.techIdx||0)+1;
+  seimeiTechniqueTurn(G.e,G.p,false,tech,G.road?.88:1);
+}
+function seimeiBorrowedFollowUp(){
+  /* 自機晴明: 借用・摘出術式の控えめな追撃（領域は特殊技枠のまま） */
+  if(G.player.id!=="seimei"||G.p.hp<=0||G.e.hp<=0)return;
+  const cycle=["kai","ao","senketsu","gyokuken","jugon","hachi","tensei","kamuno","aka",
+    "supernova","bansho","kozo","mirai","hakai","hoshikuzushi","kuroshosei","virtual","curse"];
+  const tech=seimeiTech(cycle[(G.p.techIdx||0)%cycle.length]);
+  G.p.techIdx=(G.p.techIdx||0)+1;
+  seimeiTechniqueTurn(G.p,G.e,true,tech,.34);
+}
 function playerTurn(skillIdx){
   if(!G||G.busy||G.over||G.paused)return;
   G.busy=true;renderTurnControls();
@@ -3627,18 +3993,23 @@ function playerTurn(skillIdx){
   }else{
     applySkill(G.p,G.e,skillIdx,true);
     if(G.e.hp>0)familiarTurn(G.p,G.e,true);
+    if(G.e.hp>0)seimeiBorrowedFollowUp();
+    checkSeimeiCurseFullTurn();
   }
   updateTurnHud();
   if(checkTurnEnd())return;
   later(()=>{
     if(!G||G.over)return;
+    checkSeimeiCurseFullTurn();
     G.e.guard=false;
     if(G.e.status.freeze>0||G.e.status.stun>0){
       log(G.enemy.name+"は動けない。","good");
       G.e.status.freeze=0;G.e.status.stun=0;
     }else{
-      applySkill(G.e,G.p,aiChoose(),false);
+      if(G.enemy.id==="seimei")seimeiEnemyTechnique();
+      else applySkill(G.e,G.p,aiChoose(),false);
       if(G.p.hp>0)familiarTurn(G.e,G.p,false);
+      if(G.p.hp>0)seimeiCurseSwarmTurn();
     }
     updateTurnHud();
     if(checkTurnEnd())return;
@@ -3740,7 +4111,7 @@ function endTurnBattle(won,retreated){
 /* ============ shooting ============ */
 function startShooting(mode,player){
   canvas.width=480;canvas.height=640;canvas.className="";
-  $("game-help").innerHTML="射程制限："+esc(player.name)+"は"+esc(rangeText(player))+"、ボスは"+esc(rangeText(charById(state.enemyId)))+"（連戦では相手ごとに変わる）。近接・短射程は近づかないと弾が届かず、弾は射程の端で消える（画面の点線が自機の射程の目安）。ボスの通常弾にも同じ制限がかかるが、短射程のボスは間合いを詰めてきて、予告付き特殊技は射程外にも届く。"+(passiveText(player)?esc(passiveText(player)):"")+"操作：ドラッグ／<span class='kbd'>←↑↓→</span>・<span class='kbd'>WASD</span>で移動、弾は自動。特殊技はボタンか<span class='kbd'>Space</span>で、技ごとにバフ（自分）／デバフ（ボス・敵波）が数秒付く。ボスも予告（⚠と技名の溜め）付きで自分の特殊技を使い、バフ・デバフ・回復・結界も張ってくる。通常ボスの溜めは特殊技で中断できるが、チート格の溜めは止まらない。ボスの圧（HP・弾幕・弾速・移動・特殊技の頻度）はレートと格付けに比例し、弱い相手は弱いまま、強い相手ほど設定通りに強い。凍結も格付けが高いボスほど早く振りほどく。HPが減るとボスの弾幕と移動は激しくなり、フェーズ移行時には隙間のある環状弾幕を放つ。残り秒数は名前の下に表示される。魔力ゲージは時間で自動回復する（"+esc(player.name)+"は毎秒+"+regenPerSec(player)+"、命中・撃破でも少し増える）。回復幅はキャラごとに違う。連戦では残HPだけを引き継ぎ、魔力ゲージは各戦闘の開始時に初期値へ戻る。ジャッジ相手は弾が透過する。";
+  $("game-help").innerHTML="射程制限："+esc(player.name)+"は"+esc(rangeText(player))+"、ボスは"+esc(rangeText(charById(state.enemyId)))+"（連戦では相手ごとに変わる）。近接・短射程は近づかないと弾が届かず、弾は射程の端で消える（画面の点線が自機の射程の目安）。ボスの通常弾にも同じ制限がかかるが、短射程のボスは間合いを詰めてきて、予告付き特殊技は射程外にも届く。"+(passiveText(player)?esc(passiveText(player)):"")+"操作：ドラッグ／<span class='kbd'>←↑↓→</span>・<span class='kbd'>WASD</span>で移動、弾は自動。特殊技はボタンか<span class='kbd'>Space</span>で、技ごとにバフ（自分）／デバフ（ボス・敵波）が数秒付く。ボスも予告（⚠と技名の溜め）付きで自分の特殊技を使い、バフ・デバフ・回復・結界も張ってくる。通常ボスの溜めは特殊技で中断できるが、チート格の溜めは止まらない。ボスの圧（HP・弾幕・弾速・移動・特殊技の頻度）はレートと格付けに比例し、弱い相手は弱いまま、強い相手ほど設定通りに強い。凍結も格付けが高いボスほど早く振りほどく。HPが減るとボスの弾幕と移動は激しくなり、フェーズ移行時には隙間のある環状弾幕を放つ。晴明がボスのときは『理御』の借用・摘出術式（天星/星崩/黒衝星・構築術式・赤血操術の穿血/超新星・無下限の蒼/赫・仮想霊式神・「解」「捌」・呪霊操術うずまき・呪言・神蟠毒・未来視・十種影法術の玉犬・混/万象・破戒拳・領域展開）を全部ローテーションで使い、HP25%以下で呪霊操術全開となり呪霊の群れが湧く（出現予告あり・撃って消せる）。強敵は格付け比例でオーラや登場演出が重くなるが、当たり判定は変わらない。残り秒数は名前の下に表示される。魔力ゲージは時間で自動回復する（"+esc(player.name)+"は毎秒+"+regenPerSec(player)+"、命中・撃破でも少し増える）。回復幅はキャラごとに違う。連戦では残HPだけを引き継ぎ、魔力ゲージは各戦闘の開始時に初期値へ戻る。ジャッジ相手は弾が透過する。";
   const road=mode==="road-shooting";
   G={kind:"shooting",mode,road,player,stage:chosenStage(),round:0,ladder:road?roadLadder(6):null,
      carryHp:null,frame:0,paused:false,over:false,timers:[],score:0,
@@ -3774,14 +4145,16 @@ function nextShootingRound(){
   G.buffs={atkUp:0,defUp:0,accUp:0,evaUp:0,spdUp:0,regenUp:0,atkDown:0,defDown:0,accDown:0,evaDown:0,spdDown:0,bind:0};
   G.bossDebuffs={atkDown:0,defDown:0,accDown:0,evaDown:0,spdDown:0,bind:0};
   G.bossBuffs={atkUp:0,defUp:0,accUp:0,evaUp:0,spdUp:0,regenUp:0};G.bossShield=0;G.bossHazards=[];
+  G.curseSwarm=[];G.curseSpawnT=0;
   G.dying=false;G.dyingPlayer=false;G.deathT=0;G.drainHealThisSec=0;G.drainHealWindowT=0;G.bossDrainThisSec=0;initFx();
   /* 式神（随伴機）: 自機側は最初から、ボス側はボス出現時に付く */
   G.pFams=makeFamiliars(G.player);G.pFamT=20;G.pFamRotate=0;
+  G.seimeiBorrowT=240;G.seimeiBorrowIdx=0;
   G.bFams=[];G.bFamT=90;G.bFamRotate=0;
   stageInfoText(G.stage,G.road?("連戦 "+(G.round+1)+" / "+G.ladder.length+"戦目・残HP引き継ぎ中・魔力ゲージは初期値"):"ボス："+enemy.name);
   log("―― 出撃："+G.player.name+" ／ ボス "+enemy.name+"（"+enemy.rate+"）／ "+G.stage.name+" ――","sys");
   if(enemy.invulnerable)log("警告：ジャッジには弾が透過する。45秒生存すれば撤退判定になる。","bad");
-  if(enemy.id==="seimei")log("警告：晴明のHPは桁違い。特殊技を温存して削り切れ。","bad");
+  if(enemy.id==="seimei")log("警告：晴明のHPは桁違い。特殊技を温存して削り切れ。定期的に呪霊操術極ノ番『うずまき』（予告の帯から横へ逃げろ）を撃ち、HP25%以下で呪霊操術全開となり呪霊の群れが湧く。","bad");
   log("射程：自機 "+rangeText(G.player)+"／ボス "+rangeText(enemy)+"。"+(rangePxFor(G.player)<=275?"近づかないと弾が届かない。前に出て撃とう。":""),"sys");
   if(G.player.hpRegenSecFrac)log(G.player.name+"は常に若返っている。毎秒最大HPの0.4％（約"+hpRegenSecAmt(G.player,G.pmax).toFixed(1)+"）自動回復し、『蘇生』が"+(G.playerReviveLeft?"残っている（撃墜から一度だけHP半分で復帰）。":"もう残っていない。"),"sys");
   if(enemy.hpRegenSecFrac)log("警告："+enemy.name+"は常に若返っている。ボスとして毎秒自動回復し、倒しても『蘇生』で一度だけHP半分で戻る。","bad");
@@ -3812,6 +4185,67 @@ function bossGradeScore(ch){
 function bossGradeF(){ /* 0=未公表の中堅／weak、1=SSSSS */
   if(G.enemy.weak)return 0;
   return clamp((bossGradeScore(G.enemy)-1.7)/3.3,0,1);
+}
+/* 強敵の絶望感は格付け比例。weakと中堅（未公表）は付けず、チート格・SSSSSで最大級。
+   視認性は損なわない: 暗転は画面端だけ、弾の当たり判定は変えない。 */
+function menaceLevel(ch){
+  if(!ch||ch.weak)return 0;
+  let m=clamp((bossGradeScore(ch)-1.7)/3.3,0,1);
+  if(ch.cheat)m=Math.max(m,.72);
+  if(String(ch.rate).includes("SSSSS"))m=1;
+  return m;
+}
+function drawMenaceVignette(ctx,w,h,menace,phase,frame){
+  if(menace<.3)return;
+  const a=(.1+.3*menace)*(phase>=3?1.25:phase===2?1.1:1);
+  const g=ctx.createRadialGradient(w/2,h/2,Math.min(w,h)*.34,w/2,h/2,Math.max(w,h)*.72);
+  g.addColorStop(0,"rgba(10,0,8,0)");
+  g.addColorStop(1,"rgba(10,0,8,"+clamp(a,0,.5)+")");
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  if(menace>=.55){ /* 背景のひび: 格付けとフェーズで増える */
+    ctx.save();
+    ctx.strokeStyle="rgba(255,120,150,"+(.1+.16*menace)+")";ctx.lineWidth=1.4;
+    const n=Math.round(3+menace*5+(phase-1)*2);
+    for(let i=0;i<n;i++){
+      const seed=i*137.5,side=i%4;
+      let x=side===0?(seed%w):side===1?w:side===2?(seed%w):0;
+      let y=side===0?0:side===1?(seed%h):side===2?h:(seed%h);
+      ctx.beginPath();ctx.moveTo(x,y);
+      for(let j=0;j<4;j++){
+        x+=(w/2-x)*.09+Math.sin(seed+j*2.3)*22;
+        y+=(h/2-y)*.09+Math.cos(seed+j*1.9)*22;
+        ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+}
+function drawMenaceAura(ctx,x,y,menace,phase,frame,col){
+  if(menace<.3)return;
+  const pulse=1+Math.sin(frame*.09)*.06;
+  const r=(62+58*menace+(phase-1)*16)*pulse;
+  ctx.save();
+  const g=ctx.createRadialGradient(x,y,r*.18,x,y,r);
+  g.addColorStop(0,"rgba(255,60,90,"+(.16+.2*menace)+")");
+  g.addColorStop(.72,"rgba(140,40,120,"+(.08+.12*menace)+")");
+  g.addColorStop(1,"rgba(80,0,60,0)");
+  ctx.fillStyle=g;
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  /* 回転する破片状のオーラ */
+  ctx.fillStyle=col||"#ff4d6d";
+  const shards=Math.round(6+menace*8+(phase-1)*3);
+  for(let i=0;i<shards;i++){
+    const a=frame*.014*(phase>=3?1.7:1)+i*Math.PI*2/shards;
+    const rr=r*(.78+.14*Math.sin(frame*.11+i*2.1));
+    const sx=x+Math.cos(a)*rr,sy=y+Math.sin(a)*rr*.92;
+    ctx.save();ctx.translate(sx,sy);ctx.rotate(a+Math.PI/2);
+    ctx.globalAlpha=.25+.45*menace;
+    const sz=5+9*menace;
+    ctx.beginPath();ctx.moveTo(0,-sz);ctx.lineTo(sz*.42,sz*.6);ctx.lineTo(-sz*.42,sz*.6);
+    ctx.closePath();ctx.fill();ctx.restore();
+  }
+  ctx.restore();
 }
 function bossDamageMult(){
   let m=100/(100+(G.enemy.def||0)*.7); /* 防御ステータスもボスの硬さに効く */
@@ -3877,12 +4311,18 @@ function spawnBoss(){
     phase:1,volleyN:0,state:"normal",specialT:firstSpecial,chargeT:0,chargeDur:60,
     skillIdx:1,rotI:0,healCount:0,interrupts:0,dashT:0,dashCd:irand(200,320),dashX:240,
     reviveLeft:(G.enemy.reviveOnce&&!G.bossReviveUsedIds[G.enemy.id])?1:0,
-    diveT:0,diveCd:irand(300,460)};
+    diveT:0,diveCd:irand(300,460),specialCount:0,uzumaki:false,skillName:"",curseFull:false,
+    menace:menaceLevel(G.enemy),introT:menaceLevel(G.enemy)>=.35?125:0};
+  G.curseSwarm=[];G.curseSpawnT=0;
   G.bossBuffs={atkUp:0,defUp:0,accUp:0,evaUp:0,spdUp:0,regenUp:0};G.bossShield=0;G.bossHazards=[];
   G.bFams=makeFamiliars(G.enemy);G.bFamT=100;G.bFamRotate=0;
   if(G.bFams.length)log(G.enemy.name+"は式神を出した（"+G.bFams.map(f=>f.name).join("・")+"）。一対多だ。","bad");
-  fxBanner("WARNING",G.enemy.name+"（"+G.enemy.rate+"）出現","#ff4d6d",95);
-  fxShake(7,18);fxFlash("#ff4d6d",7);sfx("boss");
+  const menace=G.boss.menace;
+  /* 強敵は登場オーバーレイ（名前・格付けの大表示）がバナーを兼ねる */
+  if(menace<.35)fxBanner("WARNING",G.enemy.name+"（"+G.enemy.rate+"）出現","#ff4d6d",95);
+  fxShake(7+Math.round(menace*7),18+Math.round(menace*14));
+  fxFlash(menace>=.35?"#3a0a24":"#ff4d6d",7+Math.round(menace*6));sfx("boss");
+  if(menace>=.35)log("画面の空気が重い。"+G.enemy.name+"（"+G.enemy.rate+"）は格が違う。","bad");
   spawnFx("burst",240,110,240,110,"#ff4d6d",1.6);
   log("ボス "+G.enemy.name+" 出現。HP "+hp+"（"+rangeText(G.enemy)+"）。通常敵とは格が違う。予告付きで特殊技を使ってくる。"+(rangePxFor(G.enemy)<=275?"短射程のため、間合いを詰めてくる。":""),"bad");
 }
@@ -3924,7 +4364,7 @@ function enemyShot(x,y,atk,pattern,opts){
   const kind=opts.kind||(pattern==="slash"?"slash":"");
   const col=opts.boss?fxColorFor(G.enemy,fxKindFor(G.enemy,G.enemy.skills[0])):"#ff4d6d";
   const maxDist=opts.rangePx!=null?opts.rangePx:(opts.boss?rangePxFor(G.enemy):(opts.ch?rangePxFor(opts.ch):390));
-  const mk=(vx,vy)=>G.ebullets.push({x,y,vx:vx*sm,vy:vy*sm,dmg,r:EBULLET_R[kind]||6,t:0,kind,col,
+  const mk=(vx,vy)=>G.ebullets.push({x,y,vx:vx*sm,vy:vy*sm,dmg,r:EBULLET_R[kind]||6,t:0,kind,col,menace:opts.boss?menaceLevel(G.enemy):0,
     bind:opts.boss&&kind==="thread"?85:0,dist:0,maxDist,
     drainBoss:!!(opts.boss&&G.enemy.skills[0][3]==="drain")});
   if(pattern==="spread"||pattern==="burst"){for(let a=-.45;a<=.45;a+=.225){const s=3.4;mk(Math.sin(a)*s+dx/len*1.2,Math.cos(a)*s)}}
@@ -3951,7 +4391,7 @@ function bossBullet(x,y,vx,vy,dmg,kind,opts){
   /* 予告付き特殊技の弾は通常射程の外にも届く（短射程ボスの補い）。
      通常弾幕は enemyShot 側でキャラの射程に制限される。 */
   const maxDist=opts.rangePx!=null?opts.rangePx:Math.max(rangePxFor(G.enemy),640);
-  G.ebullets.push({x,y,vx,vy,dmg:dmg*bossAtkMul(),r:opts.r||EBULLET_R[kind]||6,t:0,kind,
+  G.ebullets.push({x,y,vx,vy,dmg:dmg*bossAtkMul(),r:opts.r||EBULLET_R[kind]||6,t:0,kind,menace:menaceLevel(G.enemy),
     col:fxColorFor(G.enemy,kind),bind:opts.bind||0,slow:opts.slow||0,
     gaugeDrain:opts.gaugeDrain||0,homing:opts.homing||0,wobble:opts.wobble||0,
     dist:0,maxDist,drainBoss:G.enemy.skills[0][3]==="drain"});
@@ -4005,29 +4445,54 @@ function startBossCharge(){
   const b=G.boss,ch=G.enemy,tier=bossTier();
   const idx=bossNextSkillIdx(),skill=ch.skills[idx];
   b.skillIdx=idx;b.state="charge";b.atkT=20;
+  /* 晴明ボス（敵側のみ）: 『理御』の借用・摘出術式を全部ローテーションで使う。
+     うずまきは1周に2回入り、溜めと照準の帯で予告して横に逃げれば当たらない。 */
+  b.specialCount=(b.specialCount||0)+1;
+  b.technique=ch.id==="seimei"
+    ?seimeiTech(SEIMEI_BOSS_CYCLE[(b.specialCount-1)%SEIMEI_BOSS_CYCLE.length]):null;
+  b.uzumaki=!!(b.technique&&b.technique.id==="uzumaki");
+  b.skillName=b.technique?b.technique.name:skill[0];
+  if(b.technique&&b.technique.id==="domain")b.skillIdx=2;
   const ult=idx===2;
   /* 予告の溜めは維持する。格付けが高いほど僅かに短いが、回避の余地は残す */
-  b.chargeDur=Math.max(42,(ult?74:60)+(tier==="weak"?16:-Math.round(((tier==="cheat"||tier==="judge")?8:2)+6*bossGradeF()))
+  b.chargeDur=b.technique?({uzumaki:G.road?98:88,senketsu:66,jugon:58,virtual:64,domain:78,
+      kuroshosei:82,hoshikuzushi:72,supernova:70,hakai:64,mirai:52}[b.technique.id]||64)
+      +((G.bossDebuffs.bind>0||G.bossDebuffs.spdDown>0)?18:0)
+    :Math.max(42,(ult?74:60)+(tier==="weak"?16:-Math.round(((tier==="cheat"||tier==="judge")?8:2)+6*bossGradeF()))
     +((G.bossDebuffs.bind>0||G.bossDebuffs.spdDown>0)?18:0));
   b.chargeT=b.chargeDur;
-  const delivery=bossSkillDelivery(skill,idx);
+  const delivery=b.technique
+    ?({uzumaki:"uzumaki",senketsu:"beam",kuroshosei:"beam",kai:"columns",bansho:"columns",
+       hakai:"blast",hoshikuzushi:"blast",supernova:"blast",hachi:"fan",tensei:"ringfan",
+       kozo:"thread",jugon:"jugon",virtual:"virtual",ao:"ao",aka:"aka",kamuno:"kamuno",
+       mirai:"mirai",gyokuken:"gyokuken",domain:"ringfan"}[b.technique.id]||"fan")
+    :bossSkillDelivery(skill,idx);
   b.delivery=delivery;
   /* 予告ハザード: 発動位置を溜め開始時点で固定するので、見て避けられる */
-  if(delivery==="beam"){
+  if(delivery==="beam"||delivery==="uzumaki"){
     const ang=Math.atan2(G.py-(b.y+16),G.px-b.x)+(G.bossDebuffs.accDown>0?rand(-.14,.14):0);
-    G.bossHazards.push({type:"beam",state:"warn",x:b.x,y:b.y+16,ang,width:(ult?36:27)+(tier==="weak"?0:Math.round(6*bossGradeF())),t:0,
-      dmg:ch.atk*(ult?.55:.44),kind:fxKindFor(ch,skill)});
+    const techId=b.technique?b.technique.id:"";
+    G.bossHazards.push({type:"beam",state:"warn",x:b.x,y:b.y+16,ang,
+      width:delivery==="uzumaki"?(G.road?50:56):techId==="senketsu"?18:techId==="kuroshosei"?(G.road?32:38):(ult?36:27)+(tier==="weak"?0:Math.round(6*bossGradeF())),t:0,
+      dmg:delivery==="uzumaki"?ch.atk*(G.road?.68:.82):techId==="senketsu"?ch.atk*(G.road?.62:.78)
+        :techId==="kuroshosei"?ch.atk*(G.road?.6:.74):ch.atk*(ult?.55:.44),
+      kind:techId==="senketsu"?"flame":techId==="kuroshosei"?"smoke":fxKindFor(ch,skill),
+      uzumaki:delivery==="uzumaki",tech:techId});
   }else if(delivery==="blast"){
-    G.bossHazards.push({type:"blast",state:"warn",x:G.px,y:G.py,r:(ult?108:90)+(tier==="weak"?0:Math.round(14*bossGradeF())),t:0,
-      dmg:ch.atk*(ult?.56:.44),kind:fxKindFor(ch,skill)});
+    const techId=b.technique?b.technique.id:"";
+    G.bossHazards.push({type:"blast",state:"warn",x:G.px,y:G.py,
+      r:techId==="hakai"?82:techId==="hoshikuzushi"?100:techId==="supernova"?94:(ult?108:90)+(tier==="weak"?0:Math.round(14*bossGradeF())),t:0,
+      dmg:techId?ch.atk*(G.road?.4:.5):ch.atk*(ult?.56:.44),
+      kind:b.technique?b.technique.kind:fxKindFor(ch,skill),tech:techId});
   }else if(delivery==="columns"){
     const n=tier==="weak"?(ult?5:4):ult?(bossGradeF()>=.45?6:5):((tier==="cheat"||tier==="judge")?5:4),xs=[G.px];
     for(let i=1;i<n;i++)xs.push(clamp(G.px+(i%2?1:-1)*rand(85,190)*Math.ceil(i/2),36,444));
-    G.bossHazards.push({type:"columns",state:"warn",xs,t:0,dmg:ch.atk*(ult?.5:.4),
-      kind:fxKindFor(ch,skill),ult});
+    G.bossHazards.push({type:"columns",state:"warn",xs,t:0,
+      dmg:b.technique?ch.atk*(G.road?.36:.44):ch.atk*(ult?.5:.4),
+      kind:b.technique?b.technique.kind:fxKindFor(ch,skill),ult,tech:b.technique?b.technique.id:""});
   }
-  log("⚠ ボスが「"+skill[0]+"」を溜めている！","bad");
-  fxFloater(b.x,b.y-96,"⚠ "+skill[0],"#ff7a9a",true);
+  log("⚠ ボスが「"+b.skillName+"」を溜めている！"+(b.uzumaki?"照準の帯から横へ逃げろ。":b.technique?"（"+b.technique.sub+"）":""),"bad");
+  fxFloater(b.x,b.y-96,"⚠ "+b.skillName,"#ff7a9a",true);
   sfx("boss");
 }
 function applyPlayerDebuff(key,frames){
@@ -4041,6 +4506,154 @@ function executeBossSkill(){
   const idx=b.skillIdx,skill=ch.skills[idx],ult=idx===2;
   const kind=fxKindFor(ch,skill),profile=skillProfile(ch,idx);
   const gf=bossGradeF();
+  if(b.uzumaki){
+    /* 呪霊を渦巻き状に束ねた極太ビーム。照準は溜め開始時点で固定済み */
+    b.state="recover";b.chargeT=42;b.atkT=26;
+    fxBanner("うずまき","呪霊操術極ノ番『うずまき』","#b08ac8",64);
+    log("呪霊操術極ノ番『うずまき』！ 呪霊の渦が極太ビームになって放たれた。","bad");
+    G.bossHazards.forEach(hz=>{
+      if(hz.state==="warn"&&hz.uzumaki){hz.state="active";hz.t=0;hz.life=38}
+    });
+    CURSE_COLS.forEach(c=>spawnParticles(b.x,b.y+16,16,c,5.5,40,4.5));
+    fxShake(10,24);fxFlash("#66507a",8);sfx("special");
+    b.specialT=Math.round((G.road?440:370)*(b.phase>=3?.82:b.phase===2?.92:1));
+    updateShootingHud();
+    return;
+  }
+  if(b.technique&&b.technique.id!=="domain"){
+    /* 晴明ボスの借用・摘出術式。全部に溜め予告があり、回避・対抗の余地を残す */
+    const tech=b.technique;
+    b.state="recover";b.chargeT=36;b.atkT=22;
+    fxBanner(tech.name,tech.sub,"#b08ac8",58);
+    log("晴明の"+tech.name+"！（"+tech.sub+"）","bad");
+    const dmg=ch.atk*(G.road?.32:.38)*(b.phase>=3?1.15:b.phase===2?1.06:1);
+    if(tech.id==="kai"){
+      /* 「解」: 予告柱の位置に斬撃が落ちる */
+      G.bossHazards.forEach(hz=>{
+        if(hz.state!=="warn"||hz.type!=="columns")return;
+        hz.state="active";hz.t=0;hz.life=10;
+        hz.xs.forEach(x=>bossBullet(x,-24,0,5.6,hz.dmg,"slash",{r:9}));
+      });
+      spawnFx("slash",b.x,b.y+10,G.px,G.py,"#ffffff",1.3,54);sfx("special");
+    }else if(tech.id==="senketsu"){
+      /* 赤血操術『穿血』: 圧縮した血の細い高速ビーム（照準は固定済み） */
+      G.bossHazards.forEach(hz=>{
+        if(hz.state==="warn"&&hz.tech==="senketsu"){hz.state="active";hz.t=0;hz.life=22}
+      });
+      spawnParticles(b.x,b.y+16,26,"#a01828",5,34,4);sfx("special");
+    }else if(tech.id==="jugon"){
+      /* 呪言: 言葉で動きを縛る。小ダメージ＋速度・命中低下（結界で軽減可） */
+      fxFloater(G.px,G.py-92,"「動くな」","#b08ac8",true);
+      spawnFx("smoke",b.x,b.y+10,G.px,G.py,"#66507a",1.2,54);
+      if(!G.player.invulnerable){
+        applyPlayerDebuff("spdDown",210);applyPlayerDebuff("accDown",180);
+        G.gauge=clamp(G.gauge-12,0,100);
+        damagePlayer(ch.atk*.16*bossAtkMul(),"呪言");
+      }else log("呪言はジャッジを透過した。","good");
+      sfx("debuff");
+    }else if(tech.id==="hachi"){
+      /* 「捌」: 斬撃の扇と環 */
+      bossFan(11,4.6,.95,"slash",dmg,{});
+      bossRing(10,2.7,"slash",dmg*.75,{});
+      spawnFx("slash",b.x,b.y+10,G.px,G.py,"#ffffff",1.45,58);sfx("special");
+    }else if(tech.id==="tensei"){
+      /* 「天星」: 星の弾幕が緩く追う */
+      bossRing(16,2.55,"star",dmg*.85,{homing:.018});
+      bossFan(3,3.9,.45,"star",dmg,{homing:.022});
+      spawnParticles(b.x,b.y,30,"#ffd23f",4.5,38,4);sfx("special");
+    }else if(tech.id==="kozo"){
+      /* 構築術式: 鉄糸を構築して絡め、構築した装甲で結界を張る */
+      const add=Math.round(b.maxHp*.04);
+      G.bossShield=Math.min(Math.round(b.maxHp*.16),G.bossShield+add);
+      log("構築術式で装甲を構築した。ボスに結界"+add+"。","bad");
+      bossFan(8,3.6,.9,"thread",dmg*.7,{bind:150,slow:200});
+      spawnFx("thread",b.x,b.y+10,G.px,G.py,"#c8ccd4",1.1,60);sfx("special");
+    }else if(tech.id==="virtual"){
+      /* 仮想霊式神: 物を媒介に仮想霊を2体降ろす（撃って消せる・寿命あり） */
+      spawnCurseSpirit(0,{virtual:true});
+      spawnCurseSpirit(26,{virtual:true});
+      spawnParticles(b.x,b.y+10,30,"#cfd8e6",4,38,4);sfx("special");
+    }
+    else if(tech.id==="ao"){
+      /* 無下限『蒼』: 重力で引き寄せ、青い玉が追う（虚式は使えない） */
+      if(!G.player.invulnerable){
+        G.px+=(b.x-G.px)*.16;G.py+=(b.y+150-G.py)*.1;
+        applyPlayerDebuff("spdDown",130);
+        log("『蒼』に引き寄せられた。","bad");
+      }
+      bossFan(6,3.4,.8,"smoke",dmg*.85,{homing:.045});
+      G.ebullets.slice(-6).forEach(bl=>bl.col="#3a6fd8");
+      spawnParticles(b.x,b.y+16,30,"#3a6fd8",5,38,4.5);sfx("special");
+    }else if(tech.id==="aka"){
+      /* 無下限『赫』: 弾き飛ばす赤い衝撃 */
+      if(!G.player.invulnerable){
+        G.py=clamp(G.py+54,180,596);
+        G.px=clamp(G.px+(G.px<b.x?-44:44),30,450);
+        log("『赫』に弾き飛ばされた。","bad");
+      }
+      bossRing(14,3.1,"flame",dmg*.9,{});
+      G.ebullets.slice(-14).forEach(bl=>bl.col="#c82838");
+      spawnParticles(b.x,b.y+16,34,"#c82838",6,38,4.5);fxShake(7,16);sfx("special");
+    }else if(tech.id==="kamuno"){
+      /* 神蟠毒: 蛇が噛んだ箇所から術式効果を破壊する（強化・結界を解除） */
+      spawnFx("thread",b.x,b.y+10,G.px,G.py,"#6d9a4a",1.25,60);
+      if(!G.player.invulnerable){
+        let n=0;
+        Object.keys(G.buffs).forEach(k=>{if(k.endsWith("Up")&&G.buffs[k]>0){G.buffs[k]=0;n++}});
+        if(G.shield>0){G.shield=0;n++}
+        log("神蟠毒が術式効果を破壊した。自機の強化・結界を解除（"+n+"件）。","bad");
+        applyPlayerDebuff("defDown",240);
+        damagePlayer(ch.atk*.2*bossAtkMul(),"神蟠毒");
+      }else log("神蟠毒はジャッジを透過した。","good");
+      bossFan(5,3.6,.7,"thread",dmg*.65,{bind:110});
+      sfx("debuff");
+    }else if(tech.id==="mirai"){
+      /* 未来視・狭間の道標: 保有の明記のみのため控えめな命中・回避補正に留める */
+      G.bossBuffs.accUp=Math.max(G.bossBuffs.accUp,300);
+      G.bossBuffs.evaUp=Math.max(G.bossBuffs.evaUp,300);
+      fxFloater(b.x,b.y-84,"未来視・狭間の道標","#cfd8e6",true);
+      log("晴明が未来視・狭間の道標を保有する。命中と回避が少し上がった。","bad");
+      spawnParticles(b.x,b.y,22,"#cfd8e6",3.4,36,3.5);sfx("buff");
+    }else if(tech.id==="gyokuken"){
+      /* 十種影法術『玉犬・混』: 影の犬を1体出す（撃って消せる） */
+      spawnCurseSpirit(0,{wolf:true});
+      spawnParticles(b.x,b.y+20,26,"#3a3a44",4,36,4);sfx("special");
+    }else if(tech.id==="bansho"){
+      /* 十種影法術『万象』: 予告柱に雷が落ちる */
+      G.bossHazards.forEach(hz=>{
+        if(hz.state!=="warn"||hz.type!=="columns")return;
+        hz.state="active";hz.t=0;hz.life=10;
+        hz.xs.forEach(x=>G.bossHazards.push({type:"column",state:"active",x,
+          width:36,t:0,life:20,dmg:hz.dmg,kind:"lightning"}));
+      });
+      sfx("special");
+    }else if(tech.id==="hakai"||tech.id==="hoshikuzushi"||tech.id==="supernova"){
+      /* 破戒拳（遅れて来る衝撃）／星崩（重力で潰す）／超新星（血の爆発）:
+         いずれも予告円から逃げれば当たらない */
+      G.bossHazards.forEach(hz=>{
+        if(hz.state!=="warn"||hz.type!=="blast")return;
+        hz.state="active";hz.t=0;hz.life=26;
+        const col=tech.id==="supernova"?"#a01828":tech.id==="hoshikuzushi"?"#2a2a3a":"#ffb03a";
+        spawnParticles(hz.x,hz.y,50,col,6.5,42,5);
+        spawnFx("burst",hz.x,hz.y,hz.x,hz.y,col,1.8,42);
+        fxShake(8,18);sfx("explosion");
+        if(Math.hypot(G.px-hz.x,G.py-hz.y)<hz.r)
+          damagePlayer(hz.dmg*bossAtkMul(),tech.name);
+        if(tech.id==="hoshikuzushi"&&!G.player.invulnerable){
+          G.px+=(hz.x-G.px)*.22;G.py+=(hz.y-G.py)*.22;
+        }
+      });
+    }else if(tech.id==="kuroshosei"){
+      /* 「天星」極ノ番『黒衝星』: 黒い重力子の太いビーム（照準は固定済み） */
+      G.bossHazards.forEach(hz=>{
+        if(hz.state==="warn"&&hz.tech==="kuroshosei"){hz.state="active";hz.t=0;hz.life=30}
+      });
+      spawnParticles(b.x,b.y+16,36,"#2a2a3a",5.5,40,5);fxShake(8,18);sfx("special");
+    }
+    b.specialT=Math.round((G.road?410:340)*(b.phase>=3?.82:b.phase===2?.92:1));
+    updateShootingHud();
+    return;
+  }
   const tierN=tier==="weak"?.72:tier==="cheat"?1.28+.22*gf:tier==="judge"?1.1+.15*gf:1.06+.18*gf;
   const dmg=ch.atk*(.3+skill[2]*.075)*(tier==="weak"?.85:1.05+.15*gf);
   b.state="recover";b.chargeT=36;b.atkT=22;
@@ -4186,7 +4799,7 @@ function updateBossHazards(){
         const along=px*dx+py*dy,perp=Math.abs(px*dy-py*dx);
         if(along>0&&perp<hz.width/2+12){
           hz.hitDone=true;
-          damagePlayer(hz.dmg*bossAtkMul(),"ボスのビーム");
+          damagePlayer(hz.dmg*bossAtkMul(),hz.uzumaki?"呪霊操術極ノ番『うずまき』":hz.tech==="senketsu"?"赤血操術『穿血』":hz.tech==="kuroshosei"?"「天星」極ノ番『黒衝星』":"ボスのビーム");
         }
       }
       if(hz.type==="column"&&!hz.hitDone&&Math.abs(G.px-hz.x)<hz.width/2+10&&G.py>70){
@@ -4207,7 +4820,29 @@ function drawBossHazards(ctx,w,h){
       const pulse=.55+.45*Math.sin(G.frame*.5);
       ctx.strokeStyle="rgba(255,60,90,"+(.55*pulse+.3)+")";ctx.fillStyle="rgba(255,60,90,.13)";
       ctx.lineWidth=2.4;ctx.setLineDash([8,7]);
-      if(hz.type==="beam"){
+      if(hz.type==="beam"&&hz.uzumaki){
+        /* うずまき予告: 危険範囲そのものを帯で示す。帯の外へ横に逃げれば当たらない */
+        const dx=Math.cos(hz.ang),dy=Math.sin(hz.ang),px=-dy,py=dx,L=920,hw=hz.width/2;
+        ctx.setLineDash([]);
+        ctx.fillStyle="rgba(102,80,122,"+(.3+.14*pulse)+")";
+        ctx.beginPath();
+        ctx.moveTo(hz.x+px*hw,hz.y+py*hw);ctx.lineTo(hz.x+dx*L+px*hw,hz.y+dy*L+py*hw);
+        ctx.lineTo(hz.x+dx*L-px*hw,hz.y+dy*L-py*hw);ctx.lineTo(hz.x-px*hw,hz.y-py*hw);
+        ctx.closePath();ctx.fill();
+        ctx.strokeStyle="rgba(255,60,90,"+(.65*pulse+.3)+")";ctx.lineWidth=2.6;ctx.setLineDash([10,7]);
+        [-1,1].forEach(sd=>{ctx.beginPath();
+          ctx.moveTo(hz.x+px*hw*sd,hz.y+py*hw*sd);
+          ctx.lineTo(hz.x+dx*L+px*hw*sd,hz.y+dy*L+py*hw*sd);ctx.stroke()});
+        ctx.setLineDash([4,9]);ctx.strokeStyle="rgba(255,210,63,.85)";ctx.lineWidth=2;
+        ctx.beginPath();ctx.moveTo(hz.x,hz.y);ctx.lineTo(hz.x+dx*L,hz.y+dy*L);ctx.stroke();
+        ctx.setLineDash([]);
+        /* 呪霊が渦巻き状に集まってくる */
+        for(let i=0;i<4;i++){const a=G.frame*.09+i*Math.PI/2,r=30+10*Math.sin(G.frame*.14+i);
+          drawFamiliar(ctx,{shape:"cursed",col:CURSE_COLS[i%CURSE_COLS.length],idx:i,alive:true},
+            hz.x+Math.cos(a)*r,hz.y+Math.sin(a)*r*.72,30,G.frame+i*9,false)}
+        ctx.fillStyle="#ff8fb3";ctx.font="bold 24px 'DotGothic16',sans-serif";ctx.textAlign="center";
+        ctx.fillText("⚠",hz.x+px*(hw+20),hz.y+py*(hw+20));
+      }else if(hz.type==="beam"){
         ctx.beginPath();ctx.moveTo(hz.x,hz.y);
         ctx.lineTo(hz.x+Math.cos(hz.ang)*920,hz.y+Math.sin(hz.ang)*920);ctx.stroke();
         ctx.setLineDash([]);
@@ -4232,6 +4867,30 @@ function drawBossHazards(ctx,w,h){
           ctx.setLineDash([8,7]);ctx.fillStyle="rgba(255,60,90,.13)";
         });
       }
+    }else if(hz.type==="beam"&&hz.uzumaki){
+      /* うずまき発射: 暗くくすんだ多色の渦が束ねられ、呪霊の姿が混じる極太ビーム */
+      const fade=1-hz.t/(hz.life||38);
+      ctx.globalAlpha=clamp(fade,0,1);ctx.lineCap="round";
+      const dx=Math.cos(hz.ang),dy=Math.sin(hz.ang),px=-dy,py=dx,L=920;
+      ctx.shadowColor="#66507a";ctx.shadowBlur=REDUCED_MOTION?0:16;
+      for(let k=-2;k<=2;k++){
+        ctx.strokeStyle=CURSE_COLS[k+2];ctx.lineWidth=hz.width*(k===0?.5:.34);
+        ctx.beginPath();
+        for(let d=0;d<=L;d+=42){
+          const off=Math.sin(d*.024-G.frame*.6+k*1.25)*hz.width*.3+k*hz.width*.15;
+          const x=hz.x+dx*d+px*off,y=hz.y+dy*d+py*off;
+          d===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+      }
+      ctx.shadowBlur=0;
+      ctx.strokeStyle="rgba(23,23,29,.85)";ctx.lineWidth=hz.width*.14;
+      ctx.beginPath();ctx.moveTo(hz.x,hz.y);ctx.lineTo(hz.x+dx*L,hz.y+dy*L);ctx.stroke();
+      [110,240,380,530,690].forEach((d,i)=>{
+        const off=Math.sin(d*.024-G.frame*.6+i)*hz.width*.34;
+        drawFamiliar(ctx,{shape:"cursed",col:CURSE_COLS[i%CURSE_COLS.length],idx:i,alive:true},
+          hz.x+dx*d+px*off,hz.y+dy*d+py*off,34,G.frame+i*7,dx<0);
+      });
     }else if(hz.type==="beam"){
       const fade=1-hz.t/(hz.life||26);
       ctx.globalAlpha=clamp(fade,0,1);
@@ -4259,6 +4918,122 @@ function drawBossHazards(ctx,w,h){
       ctx.beginPath();ctx.arc(hz.x,hz.y,hz.r*(0.4+0.75*p),0,Math.PI*2);ctx.stroke();
     }
     ctx.restore();
+  });
+}
+
+/* 晴明ボス（敵側のみ）: HP25%以下で呪霊操術全開。フィールドを呪霊の群れが埋めつくす。
+   出現予告・同時数の上限・撃って消せる・寿命で、回避不能にはしない。連戦では抑える。 */
+function curseSwarmCap(){return G.road?7:9}
+function spawnCurseSpirit(delay,opts){
+  opts=opts||{};
+  if(!G.curseSwarm)G.curseSwarm=[];
+  if(G.curseSwarm.length>=curseSwarmCap()+((opts.virtual||opts.wolf)?2:0))return;
+  let x=240,y=100,tries=0;
+  do{
+    const side=irand(0,2);
+    if(side===0){x=rand(48,432);y=rand(58,150)}
+    else{x=side===1?48:432;y=rand(120,430)}
+    tries++;
+  }while(Math.hypot(x-G.px,y-G.py)<175&&tries<14);
+  const hp=opts.virtual?60:opts.wolf?85:(G.road?80:95);
+  G.curseSwarm.push({x,y,vx:0,vy:0,hp,maxHp:hp,r:19,t:rand(0,100),
+    warnT:58+(delay||0),shootT:irand(160,250),life:(opts.virtual||opts.wolf)?60*10:60*14,
+    idx:irand(0,5),col:opts.virtual?"#cfd8e6":opts.wolf?"#4a4a56":pick(CURSE_COLS),touchCd:0,
+    virtual:!!opts.virtual,wolf:!!opts.wolf,dmgMul:opts.virtual?.6:opts.wolf?.8:1});
+}
+function activateCurseFullShooting(){
+  const b=G.boss;
+  if(!b||b.curseFull||b.hp<=0)return;
+  b.curseFull=true;G.curseSpawnT=80;
+  fxBanner("呪霊操術全開","フィールドを呪霊が埋めつくす","#b08ac8",105);
+  log("⚠ 晴明が呪霊操術を全開にした！ 呪霊の群れが湧いてくる。出現予告の輪から離れ、撃って消そう。","bad");
+  fxShake(9,22);fxFlash("#66507a",9);sfx("boss");
+  for(let i=0;i<5;i++)spawnCurseSpirit(i*24);
+  updateShootingHud();
+}
+function updateCurseSwarm(){
+  if(!G.curseSwarm)G.curseSwarm=[];
+  const b=G.boss;
+  if(b&&b.curseFull&&!G.dying&&G.freezeT<=0){
+    G.curseSpawnT--;
+    if(G.curseSpawnT<=0){
+      spawnCurseSpirit(0);
+      G.curseSpawnT=Math.round((G.road?140:108)*(G.bossDebuffs.bind>0?1.5:1));
+    }
+  }
+  G.curseSwarm=G.curseSwarm.filter(e=>{
+    e.t++;
+    if(e.hp<=0){
+      G.score+=150;G.gauge=clamp(G.gauge+5,0,100);
+      spawnParticles(e.x,e.y,24,e.col,4.5,36,4);
+      spawnFx("burst",e.x,e.y,e.x,e.y,e.col,.8,30);
+      fxFloater(e.x,e.y-28,"+150","#b08ac8");sfx("hit");
+      return false;
+    }
+    if(e.warnT>0){e.warnT--;return true}
+    e.life--;
+    if(e.life<=0){spawnParticles(e.x,e.y,14,e.col,2.6,28,3.5);return false}
+    if(G.freezeT>0||G.dying||G.dyingPlayer)return true;
+    const dx=G.px-e.x,dy=G.py-e.y,len=Math.hypot(dx,dy)||1;
+    const sp=G.road?.92:1.05;
+    e.vx+=(dx/len*sp-e.vx)*.025;
+    e.vy+=(dy/len*sp-e.vy)*.025;
+    const wob=Math.sin(e.t*.06+e.idx*1.7)*.4;
+    e.x=clamp(e.x+e.vx-dy/len*wob,30,450);
+    e.y=clamp(e.y+e.vy+dx/len*wob,44,600);
+    /* 群れ同士は重ならず、隙間を残して漂う */
+    G.curseSwarm.forEach(o=>{
+      if(o===e||o.warnT>0)return;
+      const sx=e.x-o.x,sy=e.y-o.y,sd=Math.hypot(sx,sy);
+      if(sd>0&&sd<46){e.x=clamp(e.x+sx/sd*.9,30,450);e.y=clamp(e.y+sy/sd*.9,44,600)}
+    });
+    if(e.touchCd>0)e.touchCd--;
+    e.shootT-=G.bossDebuffs.bind>0?.5:1;
+    if(e.shootT<=0&&len<440){
+      e.shootT=Math.round(irand(195,275)*(G.road?1.2:1));
+      bossBullet(e.x,e.y+10,dx/len*2.35,dy/len*2.35,
+        G.enemy.atk*(G.road?.1:.13)*(e.dmgMul||1),"smoke",{r:8});
+      const bl=G.ebullets[G.ebullets.length-1];
+      if(bl)bl.col=e.col;
+    }
+    if(len<e.r+18&&e.touchCd<=0){
+      e.touchCd=75;
+      damagePlayer(G.enemy.atk*(G.road?.13:.16)*(e.dmgMul||1)*bossAtkMul(),
+        e.virtual?"仮想霊に触れた":e.wolf?"玉犬・混に噛まれた":"呪霊の群れに触れた");
+      e.vx-=dx/len*2.4;e.vy-=dy/len*2.4;
+      e.x=clamp(e.x-dx/len*30,30,450);e.y=clamp(e.y-dy/len*30,44,600);
+    }
+    return true;
+  });
+}
+function drawCurseSwarm(ctx){
+  (G.curseSwarm||[]).forEach(e=>{
+    if(e.hp<=0)return;
+    if(e.warnT>0){
+      const pulse=.55+.45*Math.sin(G.frame*.45+e.idx);
+      ctx.save();ctx.globalAlpha=.4;
+      drawFamiliar(ctx,{shape:e.virtual?"ghost":e.wolf?"fox":"cursed",col:e.col,idx:e.idx,alive:true},e.x,e.y,36,Math.floor(e.t),false);
+      ctx.restore();
+      ctx.save();
+      ctx.strokeStyle="rgba(176,138,200,"+(.55*pulse+.35)+")";ctx.lineWidth=2.6;
+      ctx.setLineDash([7,6]);
+      ctx.beginPath();ctx.arc(e.x,e.y,27+5*pulse,0,Math.PI*2);ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle="#b08ac8";ctx.font="bold 18px 'DotGothic16',sans-serif";ctx.textAlign="center";
+      ctx.fillText("⚠",e.x,e.y-36);
+      ctx.restore();
+      return;
+    }
+    drawFamiliar(ctx,{shape:e.virtual?"ghost":e.wolf?"fox":"cursed",col:e.col,idx:e.idx,alive:true},
+      e.x,e.y,38,Math.floor(e.t),e.vx<0);
+    if(e.virtual||e.wolf){
+      ctx.fillStyle=e.wolf?"#c8ccd4":"#cfd8e6";ctx.font="11px 'DotGothic16',sans-serif";ctx.textAlign="center";
+      ctx.fillText(e.wolf?"玉犬・混":"仮想霊",e.x,e.y+30);
+    }
+    if(e.hp<e.maxHp){
+      ctx.fillStyle="rgba(0,0,0,.6)";ctx.fillRect(e.x-18,e.y-30,36,4);
+      ctx.fillStyle="#b08ac8";ctx.fillRect(e.x-18,e.y-30,36*clamp(e.hp/e.maxHp,0,1),4);
+    }
   });
 }
 
@@ -4316,6 +5091,7 @@ function useSpecial(){
   fxFlash(fxColorFor(G.player,kind),9);
   G.hitstop=Math.max(G.hitstop||0,REDUCED_MOTION?0:6);
   G.enemies.forEach(e=>{e.hp-=dmg;spawnParticles(e.x,e.y,12,fxColorFor(G.player,kind),4.5,32,4)});
+  (G.curseSwarm||[]).forEach(e=>{if(e.warnT<=0){e.hp-=dmg;spawnParticles(e.x,e.y,12,e.col,4.5,32,4)}});
   /* enemy bullets turn into sparkles instead of vanishing */
   G.ebullets.forEach(b=>spawnParticles(b.x,b.y,2,"#ffd23f",2,20,3));
   G.ebullets=[];
@@ -4349,7 +5125,7 @@ function tryBossRevive(){
 function startBossDeath(){
   if(!G||G.dying||G.over)return;
   if(tryBossRevive())return;
-  G.dying=true;G.deathT=0;G.ebullets=[];G.bossHazards=[];
+  G.dying=true;G.deathT=0;G.ebullets=[];G.bossHazards=[];G.curseSwarm=[];
   fxBanner("撃破！",G.enemy.name+"を倒した","#ffd23f",150);
   fxShake(13,34);fxFlash("#ffffff",13);sfx("explosion");
   if(G.boss){
@@ -4425,6 +5201,7 @@ function shootingLoop(){
   const fo=fxOffset();
   ctx.save();ctx.translate(shakeX+fo[0],fo[1]);
   drawStageBg(ctx,w,h,stage,G.frame);
+  if(G.boss&&!G.dying)drawMenaceVignette(ctx,w,h,G.boss.menace||0,G.boss.phase,G.frame);
   /* hitstop + death slow-motion: logic pauses, FX keep moving */
   let logic=true;
   if(G.hitstop>0){G.hitstop--;logic=false}
@@ -4486,6 +5263,58 @@ function shootingLoop(){
         });
       }
     }
+    /* 自機晴明: 『理御』の借用・摘出術式を控えめにローテーションで撃つ */
+    if(G.player.id==="seimei"&&!G.dyingPlayer){
+      G.seimeiBorrowT--;
+      if(G.seimeiBorrowT<=0){
+        G.seimeiBorrowT=300;
+        const cycle=["kai","ao","senketsu","gyokuken","jugon","hachi","tensei","kamuno","aka",
+          "supernova","bansho","kozo","mirai","hakai","hoshikuzushi","kuroshosei","virtual","curse"];
+        const tech=seimeiTech(cycle[G.seimeiBorrowIdx%cycle.length]);
+        G.seimeiBorrowIdx++;
+        fxFloater(G.px,G.py-78,tech.name,"#b08ac8");
+        const dmg=(G.player.atk/3.1)*1.25*(G.buffs.atkUp>0?1.4:1)*(G.buffs.atkDown>0?.7:1);
+        const mk=(vx,kind,col,homing)=>G.bullets.push({x:G.px,y:G.py-38,vx,vy:-9.5,dmg,r:6,
+          col,kind,homing:!!homing,wave:false,t:0,dist:0,maxDist:rangePxFor(G.player),drain:false});
+        if(tech.id==="kai")mk(0,"slash","#ffffff");
+        else if(tech.id==="hachi"){mk(-2.2,"slash","#ffffff");mk(0,"slash","#ffffff");mk(2.2,"slash","#ffffff")}
+        else if(tech.id==="senketsu")mk(0,"flame","#a01828");
+        else if(tech.id==="tensei")mk(0,"star","#ffd23f",true);
+        else if(tech.id==="kozo")mk(0,"thread","#c8ccd4");
+        else if(tech.id==="virtual")mk(0,"smoke","#cfd8e6",true);
+        else if(tech.id==="curse")mk(0,"smoke","#66507a",true);
+        else if(tech.id==="ao")mk(0,"smoke","#3a6fd8",true);
+        else if(tech.id==="aka")mk(0,"flame","#c82838");
+        else if(tech.id==="kamuno"){
+          mk(0,"thread","#6d9a4a");
+          if(G.boss&&!G.enemy.invulnerable){
+            let n=0;
+            Object.keys(G.bossBuffs).forEach(k=>{if(G.bossBuffs[k]>0){G.bossBuffs[k]=0;n++}});
+            if(G.bossShield>0){G.bossShield=0;n++}
+            if(n)log("神蟠毒がボスの術式効果を破壊した（"+n+"件解除）。","good");
+          }
+        }
+        else if(tech.id==="mirai"){
+          G.buffs.accUp=Math.max(G.buffs.accUp,300);
+          G.buffs.evaUp=Math.max(G.buffs.evaUp,300);
+          log("未来視・狭間の道標を保有する。命中と回避が少し上がった。","good");
+        }
+        else if(tech.id==="gyokuken")mk(0,"smoke","#4a4a56",true);
+        else if(tech.id==="bansho")mk(0,"lightning","#ffd23f");
+        else if(tech.id==="hakai")mk(0,"flame","#ffb03a");
+        else if(tech.id==="hoshikuzushi")mk(0,"star","#8a7ab8",true);
+        else if(tech.id==="kuroshosei")mk(0,"smoke","#2a2a3a",true);
+        else if(tech.id==="supernova")mk(0,"flame","#a01828");
+        else if(tech.id==="jugon"){
+          fxFloater(G.px,G.py-104,"「動くな」","#b08ac8",true);
+          if(G.boss&&!G.enemy.invulnerable){
+            G.bossDebuffs.accDown=Math.max(G.bossDebuffs.accDown,180);
+            G.bossDebuffs.spdDown=Math.max(G.bossDebuffs.spdDown,180);
+            log("呪言「動くな」。ボスの命中と速度が下がった。","good");
+          }
+        }
+      }
+    }
     /* 式神の追加射撃（ボス）: 格付け比例の枠内で控えめに */
     if(G.boss&&G.bFams&&G.bFams.length&&!G.dying&&G.freezeT<=0&&G.boss.state==="normal"){
       if(G.frame%300===0&&shikigamiDef(G.enemy)&&shikigamiDef(G.enemy).mode==="rotate")G.bFamRotate++;
@@ -4538,17 +5367,19 @@ function shootingLoop(){
     /* boss */
     if(G.boss&&!G.dying){
       const b=G.boss,tier=bossTier();
+      if(b.introT>0)b.introT--;
       const slowed=G.bossDebuffs.spdDown>0||G.bossDebuffs.bind>0;
       b.t+=slowed?.45:1;
       /* フェーズ移行: HP66% / 33%で弾幕・移動・特殊技が激しくなる */
       if(!G.enemy.invulnerable){
         const frac=b.hp/b.maxHp;
+        if(G.enemy.id==="seimei"&&frac<=.25)activateCurseFullShooting();
         const newPhase=frac<=.33?3:frac<=.66?2:1;
         if(newPhase>b.phase){
           b.phase=newPhase;
           fxBanner(newPhase===3?"最終局面":"ボス加速",G.enemy.name+(newPhase===3?"が本気を出した":"の動きが激しくなった"),"#ff4d6d",80);
           fxShake(8,20);fxFlash("#ff4d6d",8);sfx("boss");
-          spawnParticles(b.x,b.y,44,"#ff4d6d",5.5,40,4);
+          spawnParticles(b.x,b.y,44+Math.round((b.menace||0)*50),newPhase===3?"#ff2b4d":"#ff4d6d",5.5+(b.menace||0)*2,44,4.5);
           spawnFx("burst",b.x,b.y,b.x,b.y,"#ff4d6d",1.7,44);
           log("ボスが"+(newPhase===3?"最終局面に入った。弾幕と特殊技が激しくなる。":"加速した。"),"bad");
           if(b.state==="normal")b.specialT=Math.min(b.specialT,tier==="weak"?200:newPhase===3?130-40*bossGradeF():170);
@@ -4655,6 +5486,7 @@ function shootingLoop(){
       }
     }
     if(G.bossHazards&&G.bossHazards.length)updateBossHazards();
+    updateCurseSwarm();
     /* player bullets */
     G.bullets=G.bullets.filter(bl=>{
       bl.t++;
@@ -4681,6 +5513,13 @@ function shootingLoop(){
           if(bl.kind==="thread")e.bindT=Math.max(e.bindT||0,170);
           spawnParticles(bl.x,bl.y,5,bl.col,3,20,3);sfx("hit");
           return false}
+      }
+      for(const e of (G.curseSwarm||[])){
+        if(e.warnT<=0&&e.hp>0&&Math.hypot(e.x-bl.x,e.y-bl.y)<e.r+bl.r){
+          e.hp-=bl.dmg;G.gauge=clamp(G.gauge+.8,0,100);
+          spawnParticles(bl.x,bl.y,5,e.col,3,20,3);sfx("hit");
+          return false;
+        }
       }
       if(G.boss&&!G.dying&&Math.hypot(G.boss.x-bl.x,G.boss.y-bl.y)<G.boss.r+bl.r){
         if(G.enemy.invulnerable){if(G.frame%50===0){log("弾はジャッジを透過している。ダメージ0。","bad");fxFloater(G.boss.x,G.boss.y-76,"透過 0","#c9d4de")}return true}
@@ -4755,10 +5594,12 @@ function shootingLoop(){
     ctx.fillStyle="rgba(0,0,0,.6)";ctx.fillRect(e.x-22,e.y-34,44,5);
     ctx.fillStyle="#ff4d6d";ctx.fillRect(e.x-22,e.y-34,44*clamp(e.hp/e.maxHp,0,1),5);
   });
+  drawCurseSwarm(ctx);
   if(G.boss){
     const b=G.boss;
     const offsetX=stage.id==="bh"?Math.sin(G.frame*.08)*10:0;
     const deathP=G.dying?clamp(G.deathT/132,0,1):0;
+    if(!G.dying)drawMenaceAura(ctx,b.x+offsetX,b.y+8,b.menace||0,b.phase,G.frame,"#ff4d6d");
     ctx.save();
     if(G.dying){ctx.globalAlpha=1-deathP*.75;ctx.translate(b.x+offsetX,b.y+58+deathP*70);ctx.rotate(deathP*.85);ctx.translate(-(b.x+offsetX),-(b.y+58+deathP*70))}
     drawSprite(ctx,G.enemy,b.x+offsetX,b.y+58+deathP*70,3.7*(1-deathP*.35),{frame:G.frame,flip:true,attack:(b.atkT>0||b.state==="charge")?1:0,hurt:(b.hurtT>0||G.dying)?.7:0});
@@ -4790,17 +5631,24 @@ function shootingLoop(){
       ctx.strokeStyle="rgba(255,210,63,.85)";ctx.lineWidth=2;
       ctx.beginPath();ctx.arc(b.x,b.y+8,58,-Math.PI/2,-Math.PI/2+p*Math.PI*2);ctx.stroke();
       ctx.fillStyle="#ff8fb3";ctx.font="bold 19px 'DotGothic16',sans-serif";ctx.textAlign="center";
-      ctx.fillText("⚠ "+G.enemy.skills[b.skillIdx][0],b.x,b.y-96+Math.sin(G.frame*.3)*2);
+      ctx.fillText("⚠ "+(b.skillName||G.enemy.skills[b.skillIdx][0]),b.x,b.y-96+Math.sin(G.frame*.3)*2);
     }
-    ctx.fillStyle="rgba(0,0,0,.65)";ctx.fillRect(40,14,w-80,14);
+    const barH=14+Math.round((b.menace||0)*10);
+    ctx.fillStyle="rgba(0,0,0,.72)";ctx.fillRect(38,12,w-76,barH+4);
+    if((b.menace||0)>=.35){ctx.strokeStyle="rgba(255,43,77,.9)";ctx.lineWidth=2;
+      ctx.strokeRect(38,12,w-76,barH+4)}
     ctx.fillStyle=G.enemy.invulnerable?"#8a97a5":b.phase>=3?"#ff2b4d":"#ff4d6d";
-    ctx.fillRect(40,14,(w-80)*clamp(b.hp/b.maxHp,0,1),14);
+    ctx.fillRect(40,14,(w-80)*clamp(b.hp/b.maxHp,0,1),barH);
     if(G.bossShield>0){ctx.fillStyle="rgba(77,232,255,.85)";
-      ctx.fillRect(40+(w-80)*clamp(b.hp/b.maxHp,0,1),14,(w-80)*clamp(G.bossShield/b.maxHp,0,.2),14)}
-    if(!G.enemy.invulnerable){ctx.fillStyle="rgba(255,255,255,.75)";
-      [1/3,2/3].forEach(f=>ctx.fillRect(40+(w-80)*f-1,12,2,18))}
-    ctx.fillStyle="#fff";ctx.font="13px 'DotGothic16',sans-serif";ctx.textAlign="center";
-    ctx.fillText(G.enemy.name+(G.enemy.invulnerable?"（ダメージ透過）":" HP "+Math.ceil(Math.max(0,b.hp))+(b.phase>=3?"・最終局面":b.phase===2?"・加速中":"")),w/2,25);
+      ctx.fillRect(40+(w-80)*clamp(b.hp/b.maxHp,0,1),14,(w-80)*clamp(G.bossShield/b.maxHp,0,.2),barH)}
+    if(!G.enemy.invulnerable){ctx.fillStyle="rgba(255,255,255,.8)";
+      [1/3,2/3].forEach(f=>ctx.fillRect(40+(w-80)*f-1,12,2,barH+4));
+      if(G.enemy.id==="seimei"){ctx.fillStyle="#b08ac8";
+        ctx.fillRect(40+(w-80)*.25-1,12,3,barH+4)}}
+    ctx.fillStyle="#fff";ctx.font=(13+Math.round((b.menace||0)*3))+"px 'DotGothic16',sans-serif";ctx.textAlign="center";
+    ctx.shadowColor="rgba(0,0,0,.9)";ctx.shadowBlur=4;
+    ctx.fillText(G.enemy.name+"（"+G.enemy.rate+"）"+(G.enemy.invulnerable?"（ダメージ透過）":" HP "+Math.ceil(Math.max(0,b.hp))+(b.curseFull?"・呪霊操術全開":b.phase>=3?"・最終局面":b.phase===2?"・加速中":"")),w/2,14+barH-3);
+    ctx.shadowBlur=0;
   }
   /* bullets */
   G.bullets.forEach(bl=>{
@@ -4864,6 +5712,16 @@ function shootingLoop(){
   });
   G.ebullets.forEach(bl=>{
     const offsetX=stage.id==="bh"?Math.sin(bl.t*.2)*7:0;
+    if((bl.menace||0)>=.35){ /* 強敵の弾は大きく重く見せる（当たり判定は不変） */
+      ctx.save();
+      ctx.strokeStyle=bl.col||"#ff4d6d";ctx.globalAlpha=.34;ctx.lineCap="round";
+      ctx.lineWidth=bl.r*(1.1+bl.menace);
+      ctx.beginPath();ctx.moveTo(bl.x+offsetX-bl.vx*4.2,bl.y-bl.vy*4.2);
+      ctx.lineTo(bl.x+offsetX,bl.y);ctx.stroke();
+      ctx.globalAlpha=.16;ctx.fillStyle=bl.col||"#ff4d6d";
+      ctx.beginPath();ctx.arc(bl.x+offsetX,bl.y,bl.r*(1.7+bl.menace),0,Math.PI*2);ctx.fill();
+      ctx.restore();
+    }
     ctx.save();
     if(bl.maxDist<9000)ctx.globalAlpha=clamp((bl.maxDist-bl.dist)/80,.22,1);
     ctx.fillStyle=bl.col||"#ff4d6d";ctx.shadowColor=bl.col||"#ff4d6d";ctx.shadowBlur=REDUCED_MOTION?0:8;
@@ -4936,6 +5794,24 @@ function shootingLoop(){
     ctx.restore();
   });
   if(G.bossHazards&&G.bossHazards.length)drawBossHazards(ctx,w,h);
+  if(G.boss&&G.boss.introT>0&&!G.dying){
+    const b=G.boss,p=b.introT/125;
+    ctx.save();
+    ctx.globalAlpha=clamp(p*1.6,0,1);
+    const g=ctx.createRadialGradient(w/2,h/2,120,w/2,h/2,430);
+    g.addColorStop(0,"rgba(8,0,10,0)");
+    g.addColorStop(1,"rgba(8,0,10,"+(.28+.3*(b.menace||0))+")");
+    ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    ctx.textAlign="center";
+    ctx.fillStyle="#ff2b4d";ctx.font="bold 21px 'DotGothic16',sans-serif";
+    ctx.shadowColor="rgba(0,0,0,.95)";ctx.shadowBlur=8;
+    ctx.fillText("⚠ "+G.enemy.rate+(G.enemy.cheat?"・チート格":""),w/2,196);
+    ctx.fillStyle="#fff";ctx.font="bold "+(34+Math.round((b.menace||0)*14))+"px 'DotGothic16',sans-serif";
+    ctx.fillText(G.enemy.name,w/2,240);
+    ctx.fillStyle="#ff8fa5";ctx.font="bold 17px 'DotGothic16',sans-serif";
+    ctx.fillText((b.menace||0)>=.72?"――格が違う":"強敵接近",w/2,272);
+    ctx.restore();
+  }
   /* 自機の射程の目安（点線より上には通常弾が届かない） */
   if(!G.dyingPlayer&&rangePxFor(G.player)<9000){
     const ry=G.py-38-rangePxFor(G.player);
