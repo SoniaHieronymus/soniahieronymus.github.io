@@ -2,7 +2,32 @@
 (function(){
   var path=decodeURIComponent(location.pathname);
   var isIndex=/\/(人物データ|用語解説)\/?$/.test(path);
-  if(!isIndex&&!path.includes('人物データ'))return;
+  /* 全ページ共通: ナビにツール一覧を追加、検索窓に閉じるボタンを付ける */
+  function globalNav(){
+    var nav=document.querySelector('.jtpl-navigation ul, nav ul');
+    if(nav&&!nav.querySelector('a[href*="tools.html"]')){
+      var li=document.createElement('li');
+      var sample=nav.querySelector('li');
+      if(sample)li.className=sample.className;
+      var a=document.createElement('a');
+      a.href='https://soniahieronymus.github.io/tools.html';
+      a.textContent='ツール一覧';
+      var sa=nav.querySelector('a');
+      if(sa)a.className=sa.className;
+      li.appendChild(a); nav.appendChild(li);
+    }
+    var boxes=document.querySelectorAll('div[style*="position:fixed"],div[style*="position: fixed"]');
+    boxes.forEach(function(b){
+      if(b.querySelector('input')&&!b.querySelector('.ce-close')){
+        var c=document.createElement('button');
+        c.className='ce-close'; c.textContent='×';
+        c.style.cssText='position:absolute;top:-10px;right:-6px;background:#39ff6a;color:#020604;border:none;border-radius:50%;width:22px;height:22px;font-weight:900;cursor:pointer;line-height:1';
+        c.onclick=function(){b.style.display='none'};
+        b.style.position='fixed'; b.appendChild(c);
+      }
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',globalNav);else globalNav();
   function indexBanner(){
     var kind=path.includes('用語解説')?'用語解説':'人物データ';
     var d=document.createElement('div');
@@ -27,6 +52,7 @@
   function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
   function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function run(){
+    if(!isIndex&&!path.includes('人物データ'))return;
     var h1=document.querySelector('h1');
     var name=(h1?h1.textContent:document.title).trim().replace(/\s+/g,' ');
     if(name.includes('お探しのページ'))return;
