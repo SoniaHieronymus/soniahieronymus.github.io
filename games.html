@@ -552,10 +552,10 @@ C("shigure","姫桐時雨","SSSS","姫桐家","呪術","水",900,880,115,76,48,"
  ["ウォーターカッター",0,1.3,"dmg","水の性質を持つ呪力を規格外の精度で飛ばす。物理的破壊力も有する。自動迎撃の円は常時展開中。"],
  ["特級呪具『御手杵』・抜刀",65,2.6,"freeze","鞘から抜くと雪が降る天下三槍の大身槍。原子レベルの呪力制御を要し、使いこなせるのは時雨だけ。雪と氷で相手の動きを鈍らせる。"],
  ["特級呪具『御手杵』・全開",170,3.8,"freeze","御手杵を全開にする。雪・氷の生成は術式効果のほんの一部に過ぎないと判明しているが、本来の効果は伏せられている。"]],{cheat:true}),
-C("owen","オーウェン","SSSS級","エルドレッド関係者","魔術","無",820,760,108,80,44,"wave",V("long","#c02a20","#a03030","#f0f0f2","#22222a","coat","megaphone","glasses"),"赤い長髪を低く結び、丸眼鏡に白いコート。嘘の魔法を使う。SSSS級。嘘が現実を上書きする。",[
- ["嘘の魔法",0,1.3,"dmg","「当たった」という嘘を真実にする。"],
- ["嘘の上塗り",60,2.2,"debuff","相手の前提を崩し、弱体化させる。"],
- ["大嘘",160,3.8,"control","世界の側が嘘に合わせる。"]],{cheat:true}),
+C("owen","オーウェン","SSSS級","エルドレッド関係者","魔術（嘘の魔法・究極魔法の疑い）","未公表",820,760,108,80,44,"wave",V("long","#c02a20","#a03030","#f0f0f2","#22222a","coat","megaphone","glasses"),"赤い長髪を低く結び、丸眼鏡に白いコート。SSSS級。属性は未公表で、土属性ではないことが明言されている。嘘の魔法は異能化した魔術＝究極魔法の疑いがあるが確定ではないため、区分は断定しない。核は、嘘を相手に「有り得る」と信じ込ませれば現実になり、一度刻まれた嘘は真実として確定して、バレても戻らないこと。逆に疑い続ける相手には成立せず無能力に等しく、異能には効かない。他者能力の再現も創った範囲までしか使えない部分再現に留まる。",[
+ ["嘘の魔法「当たった」",0,1.3,"dmg","「当たった」という嘘を、相手が「有り得る」と信じれば真実にする。疑い続ける相手や異能には効きにくい。"],
+ ["未来予知（サキヨミ）",55,0,"buff","八つの大嘘の1つ。先を読み、回避と命中を上げる。次の攻撃は先読みで当たりやすくなる。"],
+ ["八つの大嘘（ライアー・エイト）",0,2.6,"control","世界単位の嘘。残弾は残り3つで使うたび減る。効果は確定＝解除不可の弱体として刻まれる。発動に時間がかかり隙ができるが、超位魔法のため魔力消費はない。"]],{cheat:true}),
 C("sarnia","サーニア・ドゥギエドゥム","SSSS","元五現神","術式（区分未公表）","霊",3000,1080,132,76,72,"orbit",V("long","#8e6cc8","#ff8fb3","#2a2140","#c792ff","dress","lamp"),"【元五現神】かつて五現神だったが、レオ・ザ・ゴールドに大敗して現在はSSSSへ下方修正されている。現役五現神と同列ではないが、晴明・鬼一・うの同格組と同等〜やや上の格を持つ。無から人形を生成して複数を同時操作し、被弾・観測した相手の特性を学習して人形へ付与する。原子レベルで分解・再構成して部位破壊を無効化し、全身から斬撃を放って魔力・呪力を奪う。呪物鎧とスーパーアーマーで破壊に耐えるが、大火力を受けると怯み・吹っ飛ぶ弱点がある。意識転送による復活、人形化拘束、ダメージ分散／魔力集約、特性合成も使う。",[
  ["人形術",0,1.5,"multi","複数の人形が同時に代わりに殴る。"],
  ["コスモグラフィア",70,2.7,"dmg","星図を描き、運命ごと撃つ。"],
@@ -780,11 +780,10 @@ C("tatara","タタラ","SSSS","SAVE『四灾』（故人）","異能","無",860,
  ["釈魂刀・強制貫通連撃",180,3.9,"multi","領域展延＋『ジ・イレイサー』で否定した状態から、『釈魂刀』で硬度無視に魂ごと斬り裂く連撃。防御・結界・回避・自動迎撃・式神の肩代わりを貫通して全段が必ず当たる。ジャッジだけは透過して当たらない。"],
  ["蒼炎血（治癒）",70,0,"heal","血液が外気に触れると青い炎に変わり、触れた傷を治癒する。熱はなく燃やさない。失われた眼や脚は再生できない。"],
  ["ジ・イレイサー＋領域展延",80,0,"buff","世界で唯一の反異能力『ジ・イレイサー』と『領域展延』で、相手の異能と術師系技能を封印して物理戦闘に強制的に持ち込む。"]],{cheat:true,scale:.9,evasion:.22}),
-C("hozuki","鬼楽鬼灯","SS〜SSS","私立十字架学院","魔術","闇",540,820,88,68,40,"wave",V("long","#141418","#0a0a0c","#1a1a22","#2a2a34","uniform","umbrella"),"鬼楽鬼灯（きら・ほおずき）。SS〜SSSレート。私立十字架学院高等部1年生で、二級魔法士だが実力は一級上位相当。元・黄金の鍵社員で敵前逃亡し、現在は学院生徒。魔術・闇属性／特質系／日本魔法で、異能・呪術ではない。射程・長。黒髪パッツンロング（ぱっつん前髪で下ろしたロングで、ポニーテールではない）にジト目で半開き・気怠げ、色白、学ラン＋プリーツスカート、漆黒のパゴダ傘（黒傘）が武器。魔力総量・出力はオーウェンにも匹敵し、全身から魔力を湯気のように立ち昇らせ、大抵の攻撃は魔力で受けるだけでほぼ無傷。ただし魔力操作が苦手で出力を絞れず常に蛇口全開のため消費が激しく、魔力回復は遅めで総量で持つ。スロースターターで楽に終わらせようとし、怒ると本気を出す。『模倣』は他者術式の模倣ではなく『メルヒェン』で創り出した虚構であり、距離を操るのはハッタリのため、どちらも技にはしていない。公式HPに人物ページ自体が無く画像も無いため、容姿は設定投稿・実ログ地の文とRgray指定が根拠。瞳は黒（Rgray指定）。身長数値は描写が無く未確認要素。",[
- ["黒傘・風の斬撃",0,1.3,"dmg","閉じた漆黒のパゴダ傘を剣・槍・レイピアのように構え、風の斬撃を遠距離へ放つ。"],
- ["開傘・三重フィルター",60,1.5,"drain","黒傘を開き、土の魔力吸収強化と面状『簡易領域』で術式を中和し、魔力を吸収しながら物理攻撃も防ぐ三重フィルター。結界を張り、相手の魔力をドレインする。"],
- ["喇叭傘・荷電粒子砲",170,3.6,"pierce","黒傘を裏返した喇叭傘から放つ荷電粒子砲。威力は『アイシクル・コフィン』に匹敵する貫通の大技。"],
- ["『メルヒェン』",90,0,"heal","ユニーク魔法。因果律に干渉し、傷や自分の弱体を「あったことを無かったことにする」帳消しで回復＋浄化する。消費魔力は対象依存で手順と時間が必要。自分か触れた相手のみが対象で、帳消ししたものは復活できず、術式焼き切れ中は焼き切れ自体を消せない。蘇生は不可。"]],{}),
+C("hozuki","鬼楽鬼灯","SS〜SSS","私立十字架学院","魔術","闇",540,820,88,68,40,"wave",V("long","#141418","#0a0a0c","#1a1a22","#2a2a34","uniform","umbrella"),"鬼楽鬼灯（きら・ほおずき）。SS〜SSSレート。私立十字架学院高等部1年生で、二級魔法士だが実力は一級上位相当。元・黄金の鍵社員で敵前逃亡し、現在は学院生徒。魔術・闇属性／特質系／日本魔法で、異能・呪術ではない。射程・長。黒髪パッツンロング（ぱっつん前髪で下ろしたロングで、ポニーテールではない）にジト目で半開き・気怠げ、色白、学ラン＋プリーツスカート、漆黒のパゴダ傘（黒傘）が武器。傘は土・風・雷の三属性で、三属性の共存自体が『メルヒェン』の応用。ユニーク魔法『メルヒェン』は因果律に干渉し、傷・距離・過程・後隙・結界・扉・回避行動・術式効果などを「あったことを無かったことにする」。対象は自分自身か触れた相手のみで、消費は対象依存で燃費が悪く、手順と時間が必要で中断され得る。帳消ししたものは復活できず、焼き切れ自体は消せない。自身の死を条件に予約発動し、蘇生と同時に肉体を丸一日分リセットできる（味方蘇生ではない）。因果律へ書き込んだ外付けストックを事前に用意でき、消費して距離・過程・後隙・結界などの帳消しを行う（ストック数・補充は未公表のため、有限の蓄積として表示する）。魔力総量・出力はオーウェンにも匹敵し、全身から魔力を湯気のように立ち昇らせ、大抵の攻撃は魔力で受けるだけでほぼ無傷だが、弱点付与・必中・概念攻撃は通る。魔力操作が苦手で出力を絞れず常に蛇口全開のため消費が激しく、魔力回復は遅めで総量で持つ。スロースターターで序盤は手加減し、被弾・経過で「腹立ってきた」と本気化して攻撃が跳ね上がり後隙が消える。『模倣』は他者術式の模倣ではなく『メルヒェン』で創り出した虚構であり、相手の技を自由にコピーする能力ではない。公式HPに人物ページ自体が無く画像も無いため、容姿は設定投稿・実ログ地の文とRgray指定が根拠。瞳は黒（Rgray指定）。身長数値は描写が無く未確認要素。",[
+ ["黒傘・風の斬撃（閉傘）",0,1.15,"multi","閉じた漆黒のパゴダ傘を槍のように構え、風を纏う連撃と風の斬撃を遠距離へ放つ。傘は土・風・雷の三属性。"],
+ ["開傘・三重フィルター",60,0,"buff","傘を開く三重フィルター。術式効果の中和・魔力吸収・物理攻撃防御の三つを同時に行う。吸収した魔力は吸収ゲージに溜まり、次の荷電粒子砲を強化する（MP回復になるかは未確認）。"],
+ ["喇叭傘・荷電粒子砲",170,3.6,"pierce","黒傘を裏返した喇叭傘から放つ荷電粒子砲。威力は『アイシクル・コフィン』に匹敵する。吸収ゲージが溜まっているほど強くなる。"]],{}),
 C("geronimo","ジェロニモ","未公表","所属未公表","呪術","無",880,860,110,72,52,"homing",V("long","#f4f4f8","#f4f4f8","#f4f4f6","#e8e8ee","robe","book"),"ジェロニモ。レート未公表、所属組織未公表。聖書を持つ聖職者「神罰の地上代行者」で、武器は聖書とバヨネット。幻影＋オーウェンと戦い、斬首され決着した故人級の強敵。呪術・無で、魔術・異能ではない。射程・長。性能はオーウェンSSSS級と同格帯。白神父服に白髪（編み込みあり）、袖を通さず肩に掛ける白肩掛けコート、肌も目も何もかも白い中性的な美青年で、聖書と浮遊する頁を連れる。実ログ地の文は「黒いカソックの上から白いコート」だが、Rgray指定で白神父服にしている。正体はオーウェンの推測（天草四郎時貞）止まりで未確定であり、確定扱いはしない。呪力は莫大だが有限で、術式焼き切れが弱点。殺しはせず無力化が方針で、剣術自体は幻影より数枚下とされる。公式HPに人物ページ自体が無く画像も無いため、容姿は設定投稿・実ログ地の文とRgray指定が根拠。身長・年齢は描写が無く未確認要素。",[
  ["聖書の頁・バヨネット",0,1.35,"multi","聖書の頁をバヨネットに変化させて飛ばす連撃。武器は聖書とバヨネット。"],
  ["風化",65,2.1,"debuff","術式・名称未公表。千年単位の時間操作で触れたものを一瞬で風化させ塵にする。防御などを崩す。相手から触れられるだけでも発動し得て、フルオートとマニュアルの切替がある。"],
@@ -896,7 +895,7 @@ const HP_REGEN_DEFS={
   heine:{turn:.005,sec:.001,source:"スロット・オブ・ヘヴンへル（大当たり時の再生魔法）",note:"大当たりが前提のため回復率は低め。"},
   bianca:{turn:.03,sec:.006,source:"ユーカリプタス手術（高速再生）",note:"再生しすぎると意識が曖昧になる負担がある。"},
   tatara:{turn:.025,sec:.005,source:"蒼炎血（治癒）",note:"失われた眼や脚は再生できない。"},
-  hozuki:{turn:.012,sec:.0024,source:"『メルヒェン』（帳消し）",note:"手順と時間が必要なため回復率は控えめ。蘇生は不可。"},
+  /* 鬼灯『メルヒェン』は能動的な帳消しで消費と手順があるため、自動回復にはしない */
   geronimo:{turn:.03,sec:.006,source:"復元（高速復元）",note:"反転術式ではない。"}
 };
 function fmtHpRegenPct(frac,factor){
@@ -975,9 +974,10 @@ function hpRegenRunLabel(ch){
 }
 function passiveText(ch){
   ensureHpRegen(ch);
-  if(!ch||!ch.hpRegenTurnFrac)return "";
-  return "パッシブ『HP自動回復（"+ch.hpRegenSource+"）』：ターン制は毎ターン最大HPの"+fmtHpRegenPct(ch.hpRegenTurnFrac)+"％、シューティングは毎秒最大HPの"+fmtHpRegenPct(ch.hpRegenSecFrac)+"％、ラン／図書館は"+hpRegenIntervalSec(ch)+"秒ごとにHP1回復する。敵／ボス時は"+hpRegenFactorLabel(true,false,ch)+"、連戦ボス時は"+hpRegenFactorLabel(true,true,ch)+"に抑えられる。"+(ch.hpRegenNote||"")
-    +(ch.reviveOnce?"パッシブ『"+reviveName(ch)+"』：HPが尽きても一度だけHP"+Math.round(reviveFrac(ch)*100)+"%で復帰する（連戦では1回だけ。シューティングは撃墜から、ランは致命傷から復帰）。":"");
+  if(!ch)return "";
+  const reviveTxt=ch.reviveOnce?("パッシブ『"+reviveName(ch)+"』：HPが尽きても戦闘中1回だけHP"+Math.round(reviveFrac(ch)*100)+"%で復帰する（連戦では1回だけ。シューティングは撃墜から、ランは致命傷から復帰）。"+(ch.id==="hozuki"?"自身の死を条件に予約発動し、蘇生と同時に肉体を丸一日分リセットする。味方蘇生ではない。":"")):"";
+  if(!ch.hpRegenTurnFrac)return reviveTxt;
+  return "パッシブ『HP自動回復（"+ch.hpRegenSource+"）』：ターン制は毎ターン最大HPの"+fmtHpRegenPct(ch.hpRegenTurnFrac)+"％、シューティングは毎秒最大HPの"+fmtHpRegenPct(ch.hpRegenSecFrac)+"％、ラン／図書館は"+hpRegenIntervalSec(ch)+"秒ごとにHP1回復する。敵／ボス時は"+hpRegenFactorLabel(true,false,ch)+"、連戦ボス時は"+hpRegenFactorLabel(true,true,ch)+"に抑えられる。"+(ch.hpRegenNote||"")+reviveTxt;
 }
 /* ============ 姫桐時雨: 自動迎撃の常時展開（2026-12-30 Rgray指示） ============
    設定: 簡易領域を展開し、領域内に侵入した者をフルオートのウォーターカッターで迎撃。
@@ -1323,7 +1323,27 @@ const TAG_PROFILE={
   godLearn:{self:[["accUp",3],["evaUp",2],["regenUp",2]]},
   godReconstruct:{self:[["defUp",3],["regenUp",2]],dispelSelf:true},
   godDrainSlash:{self:[["regenUp",2]],enemy:[["atkDown",3],["defDown",2]]},
-  godArmor:{self:[["defUp",4]]}
+  godArmor:{self:[["defUp",4]]},
+  /* オーウェン（嘘の魔法） */
+  owenMappo:{enemy:[["defDown",2],["evaDown",2]]},
+  owenDoom:{self:[],enemy:[]},
+  owenKali:{self:[],enemy:[]},
+  owenHeal:{self:[["regenUp",2]],enemy:[]},
+  owenNettexi:{enemy:[["accDown",3],["atkDown",2]]},
+  owenDies:{enemy:[["atkDown",2],["spdDown",2]]},
+  owenTrail:{enemy:[["accDown",4],["bind",2],["spdDown",2],["evaDown",2]]},
+  owenGaia:{enemy:[["bind",2],["spdDown",3]]},
+  owenHeim:{enemy:[["spdDown",3],["evaDown",2]]},
+  owenHell:{enemy:[["defDown",3]]},
+  owenSoul:{enemy:[["defDown",3],["evaDown",2],["atkDown",2]]},
+  /* 鬼灯（メルヒェン） */
+  hozMaerchenHeal:{self:[["defUp",2]],enemy:[],dispelSelf:true},
+  hozDist:{enemy:[["evaDown",2]]},
+  hozProcess:{enemy:[["defDown",3],["evaDown",2]]},
+  hozNoGap:{self:[["atkUp",3],["spdUp",3],["evaUp",2]],enemy:[]},
+  hozEraseDef:{enemy:[["defDown",3],["evaDown",2]],dispel:true},
+  hozTri:{enemy:[["defDown",2],["evaDown",2]]},
+  hozFake:{enemy:[["accDown",2]]}
 };
 const EXTRA_MOVES={
   yu:[["躑躅川流剣術奥義『絶対領域』",95,2.9,"multi","躑躅川流剣術の奥義。領域内へ入ったものを自動迎撃し、尋常でない速度と量の多段斬撃で斬り払う。一番弟子・白金幻影の使用描写が根拠で、こちらは本家上位版。量の型。","godDomain"],
@@ -1357,11 +1377,24 @@ const EXTRA_MOVES={
   shigure:[["チェンソー纏い",60,2.0,"multi","ウォーターカッターを纏って接触と相殺を行う。自動迎撃の円は常時展開中。","counter"],
         ["六眼・看破",55,0,"buff","特異体質『六眼』で相手の動きと呪力の流れを看破する。命中と回避が上がる。","teleport"],
         ["御手杵・降雪妨害",70,2.0,"freeze","御手杵を抜くと雪が降る。降雪で相手の動きと視界を妨げる。","slow"]],
-  owen:[["末法",75,1.9,"poison","回復不能の継続傷を与える。傷はしばらく自動回復しない。","antiregen"],
-        ["破滅の日",80,1.6,"reflect","受けた破滅を反射する結界。","counter"],
-        ["再生の刻",110,0,"heal","嘘で時間を巻き戻し、傷をなかったことにする。一度だけ大きく戻る。","rewind"],
-        ["終末への扇動／怒りの日",85,2.2,"multi","拡声器で範囲へ扇動と怒りを撒く。","blind"],
-        ["ライアー・エイト未来予知",60,0,"buff","未来予知で相手の次を先読みする。回避と命中が上がる。","teleport"]],
+  owen:[["末法",75,1.9,"poison","数え歌で5つまで刻む、決して塞がらない確定事象の傷。回復不能の継続傷だが、その傷では死ねない（HPは1未満にならない）。次回対戦の予約サインでもある。","owenMappo"],
+        ["破滅の日（ドゥームズデイ）",80,0,"buff","反射結界ではない。受けた傷が相手にも現れる共有・転写。自分も傷を負う相打ち型で、3ターンの間、受けたダメージの一部が相手にも刻まれる。","owenDoom"],
+        ["再生の刻（カリ・ユガ）",90,0,"buff","回復技ではない。限定的な空間の回帰で、場の状態（バフ・デバフ・結界・状態異常）を戻す。HPは戻らない。確定した嘘と末法は戻らない。","owenKali"],
+        ["超回復（リバウンド）／連鎖回帰（チェーン・ヒール）",110,0,"heal","嘘で傷を塞ぐ回復。連鎖して随伴も立て直す。繰り返すほど戻りは小さい。末法の傷は塞がらない。","owenHeal"],
+        ["終末への扇動（ネッテキシ）",70,1.8,"multi","拡声器型魔導具で扇動の声を撒く。相手の狙いと攻撃が崩れる。","owenNettexi"],
+        ["怒りの日（ディエス・イレ）",120,2.4,"burn","領域的な演奏ホールを展開し、内部から焼く継続熱ダメージ。ホール内では相手の回復・自動回復・式神が封じられる。","owenDies"],
+        ["処刑人の妙技・煩悶のトレイル",85,2.0,"control","黒い本・断罪人のその1「煩悶のトレイル」。感覚剥奪で命中・探知を落とし、拘束する。","owenTrail"],
+        ["全網羅・地（レマザード・ガイア）",80,2.2,"dmg","非適性属性である地を、嘘で創った範囲まで使う全網羅。足場ごと縛る。","owenGaia"],
+        ["全網羅・氷（レマザード・ヘイム）",80,2.2,"freeze","非適性属性である氷を、嘘で創った範囲まで使う全網羅。凍らせて動きを鈍らせる。","owenHeim"],
+        ["ヘル・ブラック",95,2.6,"multi","黒炎剣の多段斬撃。黒い炎が燃え移る。","owenHell"],
+        ["魂に干渉する魔法",100,2.3,"pierce","両手のひらで触れた魂を変形させる。近づいて触れるほど深く入り、防御と魔力を崩す。","owenSoul"]],
+  hozuki:[["『メルヒェン』帳消し回復",140,0,"heal","因果律に干渉し、自分の傷と弱体を「あったことを無かったことにする」帳消し回復。自動回復ではなく、消費は対象依存で燃費が悪く、手順と時間が必要で中断され得る。帳消ししたものは復活できず、焼き切れ自体は消せない。","hozMaerchenHeal"],
+        ["距離帳消し（ストック消費）",40,2.2,"pierce","外付けストックを1つ消費し、距離を帳消しして瞬間接近する。必中化に寄るが、回避不能ではない。ストックが無いと通常の踏み込みになる。","hozDist"],
+        ["過程帳消し・即時喇叭傘（ストック消費）",90,3.0,"pierce","外付けストックを1つ消費し、喇叭傘への過程を帳消しして荷電粒子砲を即時放つ。吸収ゲージが乗る。","hozProcess"],
+        ["後隙帳消し・無隙連撃（ストック消費）",70,2.4,"multi","外付けストックを1つ消費し、後隙を帳消しした無隙の連撃。攻撃・速度・回避が上がる。","hozNoGap"],
+        ["結界・防御帳消し（ストック消費）",60,1.8,"debuff","外付けストックを1つ消費し、相手の結界・防御・強化を「あったことを無かったことにする」。","hozEraseDef"],
+        ["傘・三属性共存（土・風・雷）",85,2.3,"multi","土・風・雷の三属性を傘に共存させる『メルヒェン』の応用。属性ごとに付く弱体が変わる。","hozTri"],
+        ["『模倣（虚構）』",50,1.6,"dmg","相手の技を模倣したように見せる虚構。実際は『メルヒェン』で創り出した見せかけで、相手の技を自由にコピーする能力ではない。実体は風の斬撃。","hozFake"]],
   sarnia:[["人形化拘束",75,1.8,"control","相手を人形化して拘束する。","bind"],
         ["ダメージ分散／魔力集約",70,1.6,"drain","人形へダメージを分散し、魔力を集約して吸う。結界も張る。","shield"],
         ["特性合成",80,0,"buff","特性を合成して自分の性能を引き上げる。","buffAll"],
@@ -1503,13 +1536,15 @@ const EXTRA_PASSIVES={
   hermann:{name:"サンソン携行数",text:"パッシブ『サンソン携行数』：生首式神『サンソン1/6』の携行数は性能変化の段階で増えて最大6体になる。"},
   crack:{name:"使い魔",text:"使い魔フリーズ／ブリーズが随伴する。罅へ消して取り出し、罅を開いて攻撃を無効化する。"},
   cannon:{name:"ヤントン",text:"使い魔ヤントン（デフォルメされたトンボ）が随伴し、かまいたちのように高速で斬りつける。倒れても再生して戻る。"},
-  hozuki:{name:"魔力の湯気・スロースターター",text:"パッシブ『魔力の湯気』：全身から魔力を湯気のように立ち昇らせ、大抵の攻撃は魔力で受けるだけでほぼ無傷。ただし出力を絞れず常に蛇口全開で消費が激しく、魔力回復は遅め。スロースターターで楽に終わらせようとし、怒ると本気を出す。『模倣』は『メルヒェン』で創り出した虚構で、距離を操るのはハッタリのため技にはしていない。"},
+  owen:{name:"嘘の魔法・信じ込み",text:"パッシブ『嘘の魔法』：嘘を相手に「有り得る」と信じ込ませれば現実になり、一度刻まれた嘘は真実として確定してバレても戻らない。疑い続ける相手には成立せず無能力に等しく、異能には効かない。創った範囲までしか使えない部分再現に留まる。『八つの大嘘（ライアー・エイト）』は残弾3つで、確定＝解除不可の弱体を刻む。末法は塞がらないがその傷では死ねない。"},
+  hozuki:{name:"魔力の湯気・スロースターター・外付けストック",text:"パッシブ『魔力の湯気』：全身から魔力を湯気のように立ち昇らせ、大抵の攻撃はほぼ無傷だが、弱点付与・必中・概念攻撃は通る。出力を絞れず常に蛇口全開で消費が激しく、魔力回復は遅め。スロースターターで序盤は手加減し、被弾・経過で「腹立ってきた」と本気化して攻撃が跳ね上がり後隙が消える。『メルヒェン』は傷・距離・過程・後隙・結界・扉・回避行動・術式効果などを帳消しにするが、自分か触れた相手のみ対象で、消費は対象依存で燃費が悪く、手順と時間が必要で中断され得る。帳消ししたものは復活できず、焼き切れ自体は消せない。外付けストックは有限の蓄積（開始3つ、時間をかけて書き込み補充）で、距離・過程・後隙・結界の帳消しに消費する。自身の死を条件に予約発動し、蘇生と同時に肉体を丸一日分リセットできる（戦闘中1回だけ、味方蘇生ではない）。『模倣』は虚構で、相手の技を自由にコピーする能力ではない。"},
   geronimo:{name:"風化・復元",text:"パッシブ『風化』：千年単位の時間操作で触れたものを一瞬で風化させ塵にする。相手から触れられるだけでも発動し得て、フルオートとマニュアルの切替がある。『復元』は反転術式ではない高速復元で、服まで元通りになる。領域展開『千年王国（ミレニアム）』の後は術式焼き切れが回避できないが、回復は僅か7秒。殺しはせず無力化が方針で、剣術自体は幻影より数枚下。"},
   kougetsu:{name:"ハシュマル",text:"随伴ハシュマルが戦う。鬼神化は段階で蓄積し、血を浴びるほど怒号が重くなる。"}
 };
 /* 復活系パッシブの名前と復帰割合（紫苑の『蘇生』は既存のまま半分） */
 const REVIVE_DEFS={shion:{name:"蘇生",frac:.5},sarnia:{name:"意識転送",frac:.28},
-  sonia:{name:"不老不死",frac:.4},bianca:{name:"遺言回し",frac:.35}};
+  sonia:{name:"不老不死",frac:.4},bianca:{name:"遺言回し",frac:.35},
+  hozuki:{name:"『メルヒェン』死亡予約リセット",frac:.55}};
 function reviveName(ch){const d=ch&&REVIVE_DEFS[ch.id];return d?d.name:"蘇生"}
 function reviveFrac(ch){const d=ch&&REVIVE_DEFS[ch.id];return d?d.frac:.5}
 function extraSkillIdxs(ch){
@@ -1547,6 +1582,20 @@ function extraUseInc(holder,key){
   holder.extraUses[key]=(holder.extraUses[key]||0)+1;
   return holder.extraUses[key];
 }
+/* ============ オーウェン／鬼灯 共通ヘルパー ============ */
+function isLiarEight(skill){return !!skill&&skill[0].includes("八つの大嘘")}
+function isParticleCannon(skill){return !!skill&&(skill[0].includes("荷電粒子砲")||skill[0].includes("即時喇叭傘"))}
+function isStockSkill(skill){return !!skill&&["hozDist","hozProcess","hozNoGap","hozEraseDef"].includes(skill[5])}
+function isLieSkill(ch,skill){return !!ch&&ch.id==="owen"&&!!skill}
+function opponentIsAbility(ch){return !!ch&&String(ch.kind).includes("異能")}
+const LIAR_FIXED_KEYS=["atkDown","defDown","accDown","evaDown","spdDown"];
+function liarFixedActive(f){return !!(f&&f.liarFixed)}
+function restoreLiarFixedTurn(f){
+  if(!f||!f.liarFixed)return;
+  LIAR_FIXED_KEYS.forEach(k=>{f.status[k]=Math.max(f.status[k]||0,99)});
+}
+function hozukiStageMul(stage){return [.72,.95,1.18,1.32][clamp(stage||0,0,3)]}
+function owenBeliefMul(stage){return [.88,1,1.12,1.22][clamp(stage||0,0,3)]}
 /* 五現神・元五現神: 随伴への付与（能力付与・王の血・学習・生成）共通処理。
    王の血と能力付与は随伴だけを強化し、本人への自己バフにはしない。 */
 function famBuffMul(fam){
@@ -1691,6 +1740,98 @@ function extraTagTurn(att,def,s,isPlayer,dmg){
     att.armorTurns=3;
     fxFloater(ax,118,"呪物鎧・スーパーアーマー","#c792ff",true);
     log(att.ch.name+"は呪物鎧とスーパーアーマーを纏った。破壊に耐えるが、大火力で怯む弱点は残る。",isPlayer?"good":"bad");
+  }
+  /* --- オーウェン（ターン制） --- */
+  if(tag==="owenMappo"&&dmg>0&&!judgeThrough(att.ch,def.ch)){
+    def.mappoStacks=Math.min(5,(def.mappoStacks||0)+1);
+    def.noRegenTurns=Math.max(def.noRegenTurns||0,99);
+    fxFloater(dx,118,"末法 "+def.mappoStacks+"/5","#ff5a4a",true);
+    log("末法が刻まれた（"+def.mappoStacks+"/5）。決して塞がらない確定事象の傷だが、その傷では死ねない。回復も自動回復も効かない。",isPlayer?"good":"bad");
+  }
+  if(tag==="owenDoom"){
+    att.doomTurns=3;
+    fxFloater(ax,118,"破滅の日・共有","#ff5a4a",true);
+    log(att.ch.name+"の『破滅の日（ドゥームズデイ）』。反射結界ではなく、受けた傷が相手にも現れる共有・転写（3ターン）。自分も傷を負う相打ち型。",isPlayer?"good":"bad");
+  }
+  if(tag==="owenKali"){
+    [att,def].forEach(f=>{
+      ["atkUp","defUp","accUp","evaUp","spdUp","regenUp","atkDown","defDown","accDown","evaDown","spdDown","bind","burn","poison","freeze","stun"].forEach(k=>{f.status[k]=0});
+      f.status.shield=0;
+      if(f.noRegenTurns>0&&!(f.mappoStacks>0))f.noRegenTurns=0;
+      f.doomTurns=0;f.diesTurns=0;f.filterTurns=0;f.famSealTurns=0;
+      restoreLiarFixedTurn(f); /* 確定した嘘は戻らない */
+    });
+    spawnFx("burst",240,228,240,228,"#ff8a7a",1.6,52);
+    fxFloater(240,118,"再生の刻・場の回帰","#ffb03a",true);
+    log("『再生の刻（カリ・ユガ）』。限定的な空間の回帰で場の状態（バフ・デバフ・結界・状態異常）が戻った。HPは戻らない。確定した嘘と末法は戻らない。","sys");
+  }
+  if(tag==="owenHeal"){
+    let healed=0;
+    (att.familiars||[]).forEach(fam=>{
+      if(fam.alive&&fam.hp<fam.maxHp){const h=Math.round(fam.maxHp*.45);fam.hp=Math.min(fam.maxHp,fam.hp+h);healed+=h}
+      else if(!fam.alive)fam.reviveT=Math.min(fam.reviveT||3,1);
+    });
+    log(att.ch.name+"の連鎖回帰が随伴へ連鎖した"+(healed?"（随伴合計+"+healed+"）":"")+"。",isPlayer?"good":"bad");
+  }
+  if(tag==="owenNettexi"&&!judgeThrough(att.ch,def.ch)){
+    const taken=Math.min(def.en,50);def.en-=taken;
+    fxFloater(dx,118,"終末への扇動","#ffb03a",true);
+    log("拡声器型魔導具『終末への扇動（ネッテキシ）』の声が"+def.ch.name+"を扇動した（魔力-"+taken+"）。",isPlayer?"good":"bad");
+  }
+  if(tag==="owenDies"&&!judgeThrough(att.ch,def.ch)){
+    def.diesTurns=4;def.famSealTurns=4;
+    def.noRegenTurns=Math.max(def.noRegenTurns||0,4);
+    fxFloater(dx,118,"怒りの日・演奏ホール","#ff7a3c",true);
+    log("『怒りの日（ディエス・イレ）』の演奏ホールが展開した。"+def.ch.name+"は内部から焼かれ、回復・自動回復・式神が封じられる（4ターン）。",isPlayer?"good":"bad");
+  }
+  if(tag==="owenTrail"&&dmg>0&&!judgeThrough(att.ch,def.ch)){
+    fxFloater(dx,118,"煩悶のトレイル・感覚剥奪","#c792ff",true);
+    log("処刑人の妙技、その1「煩悶のトレイル」。"+def.ch.name+"の感覚が剥奪され、命中・探知が落ちて拘束された。",isPlayer?"good":"bad");
+  }
+  if((tag==="owenGaia"||tag==="owenHeim")&&dmg>0){
+    log(tag==="owenGaia"?"全網羅・地（レマザード・ガイア）。非適性属性を創った範囲まで使った。":"全網羅・氷（レマザード・ヘイム）。非適性属性を創った範囲まで使った。","sys");
+  }
+  if(tag==="owenHell"&&dmg>0&&!judgeThrough(att.ch,def.ch)&&def.hp>0){
+    def.status.burn=Math.max(def.status.burn,3);
+    log("ヘル・ブラックの黒炎が"+def.ch.name+"に燃え移った。",isPlayer?"good":"bad");
+  }
+  if(tag==="owenSoul"&&!judgeThrough(att.ch,def.ch)){
+    const taken=Math.min(def.en,70);def.en-=taken;
+    fxFloater(dx,118,"魂の変形","#b8a8ff",true);
+    log(att.ch.name+"は両手のひらで触れた"+def.ch.name+"の魂を変形させた（魔力-"+taken+"）。",isPlayer?"good":"bad");
+  }
+  /* --- 鬼灯（ターン制） --- */
+  if(tag==="hozMaerchenHeal"){
+    log(att.ch.name+"は『メルヒェン』で傷を帳消しにした。自動回復ではなく、手順と消費を伴う能動的な帳消し。帳消ししたものは復活できず、焼き切れ自体は消せない。",isPlayer?"good":"bad");
+  }
+  if(tag==="hozDist"||tag==="hozProcess"||tag==="hozNoGap"||tag==="hozEraseDef"){
+    const label=tag==="hozDist"?"距離帳消し":tag==="hozProcess"?"過程帳消し":tag==="hozNoGap"?"後隙帳消し":"結界・防御帳消し";
+    if(att.stockUsed){
+      fxFloater(ax,118,label+"・ストック残り"+(att.stock||0),"#8fe3c8",true);
+      log(att.ch.name+"は外付けストックを消費して"+label+"を行った（ストック残り"+(att.stock||0)+"）。",isPlayer?"good":"bad");
+      att.stockUsed=false;
+    }else{
+      log(att.ch.name+"はストックが無く、"+label+"は成立しなかった。通常の踏み込みに留まる。","sys");
+    }
+    if(tag==="hozEraseDef"&&!judgeThrough(att.ch,def.ch)){
+      def.status.shield=0;
+      log(def.ch.name+"の結界・防御は「あったことを無かったこと」にされた。",isPlayer?"good":"bad");
+    }
+    if(tag==="hozNoGap"){
+      att.tsOff=(Math.random()<.5?-1:1)*34;att.tsT=42;
+      log(att.ch.name+"は後隙を帳消しし、無隙で位置を変えた。",isPlayer?"good":"bad");
+    }
+  }
+  if(tag==="hozTri"&&dmg>0&&!judgeThrough(att.ch,def.ch)&&def.hp>0){
+    const roll=pick([["土","bind"],["風","evaDown"],["雷","stun"]]);
+    if(roll[1]==="stun")def.status.stun=Math.max(def.status.stun,1);
+    else def.status[roll[1]]=Math.max(def.status[roll[1]],2);
+    log("傘の三属性共存（土・風・雷）。"+roll[0]+"属性が"+def.ch.name+"に残った。",isPlayer?"good":"bad");
+  }
+  if(tag==="hozFake"){
+    const fakeName=def.ch.skills&&def.ch.skills[2]?def.ch.skills[2][0]:"相手の技";
+    fxFloater(ax,118,"模倣（虚構）","#c9d4de",true);
+    log(att.ch.name+"は「"+fakeName+"」を模倣したように見せたが、これは『メルヒェン』で創り出した虚構。相手の技をコピーしたわけではなく、実体は風の斬撃。","sys");
   }
   if(att.ch.id==="claudia"&&tag==="teleport"){
     const heal=Math.round(att.maxHp*.12);att.hp=clamp(att.hp+heal,0,att.maxHp);
@@ -1853,6 +1994,115 @@ function extraTagShoot(side,s){
     if(isP){G.armorP=540;log("呪物鎧・スーパーアーマーを纏った。大火力で怯む弱点は残る。","good")}
     else{G.armorB=540;log("ボスが呪物鎧・スーパーアーマーを纏った。大火力で怯ませれば崩れる。","bad")}
   }
+  /* --- オーウェン（シューティング） --- */
+  if(tag==="owenMappo"){
+    if(isP&&G.boss&&!judgeThrough(G.player,G.enemy)){
+      G.mappoB=Math.min(5,(G.mappoB||0)+1);G.noRegenB=Math.max(G.noRegenB||0,99999);
+      fxFloater(G.boss.x,G.boss.y-96,"末法 "+G.mappoB+"/5","#ff5a4a",true);
+      log("末法が刻まれた（"+G.mappoB+"/5）。塞がらない継続傷だが、その傷では死なない。","good");
+    }else if(!isP&&!judgeThrough(G.enemy,G.player)){
+      G.mappoP=Math.min(5,(G.mappoP||0)+1);G.noRegenP=Math.max(G.noRegenP||0,99999);
+      fxFloater(G.px,G.py-92,"末法 "+G.mappoP+"/5","#ff5a4a",true);
+      log("末法が刻まれた（"+G.mappoP+"/5）。塞がらない継続傷だが、その傷では死なない。","bad");
+    }
+  }
+  if(tag==="owenDoom"){
+    if(isP){G.doomP=720;fxFloater(G.px,G.py-92,"破滅の日・共有","#ff5a4a",true);
+      log("『破滅の日（ドゥームズデイ）』。受けた傷がボスにも現れる共有・転写（12秒）。自分も傷を負う相打ち型。","good")}
+    else{G.doomB=720;if(G.boss)fxFloater(G.boss.x,G.boss.y-96,"破滅の日・共有","#ff5a4a",true);
+      log("ボスの『破滅の日（ドゥームズデイ）』。ボスが受けた傷がこちらにも現れる（12秒）。","bad")}
+  }
+  if(tag==="owenKali"){
+    Object.keys(G.buffs).forEach(k=>{if(!G.liarFixedP||LIAR_FIXED_KEYS.indexOf(k)<0)G.buffs[k]=0});
+    Object.keys(G.bossDebuffs).forEach(k=>{if(!G.liarFixedB||LIAR_FIXED_KEYS.indexOf(k)<0)G.bossDebuffs[k]=0});
+    Object.keys(G.bossBuffs).forEach(k=>G.bossBuffs[k]=0);
+    G.shield=0;G.bossShield=0;G.bossHazards=[];G.ebullets=[];
+    if(!(G.mappoP>0))G.noRegenP=0;
+    if(!(G.mappoB>0))G.noRegenB=0;
+    G.doomP=0;G.doomB=0;G.diesP=0;G.diesB=0;G.filterP=0;G.filterB=0;
+    spawnFx("burst",240,320,240,320,"#ff8a7a",2,56);
+    fxFloater(240,300,"再生の刻・場の回帰","#ffb03a",true);
+    log("『再生の刻（カリ・ユガ）』。場の状態（バフ・デバフ・結界・予告）が戻った。HPは戻らない。確定した嘘と末法は戻らない。","sys");
+    updateShootingHud();
+  }
+  if(tag==="owenHeal"){
+    const list=isP?G.pFams:G.bFams;let healed=0;
+    (list||[]).forEach(fam=>{
+      if(fam.alive&&fam.hp<fam.maxHp){const h=Math.round(fam.maxHp*.45);fam.hp=Math.min(fam.maxHp,fam.hp+h);healed+=h}
+      else if(!fam.alive)fam.reviveSecT=Math.min(fam.reviveSecT||600,60);
+    });
+    log("連鎖回帰が随伴へ連鎖した"+(healed?"（随伴合計+"+Math.round(healed)+"）":"")+"。",isP?"good":"bad");
+  }
+  if(tag==="owenNettexi"){
+    if(isP){log("拡声器型魔導具『終末への扇動（ネッテキシ）』の声がボスを扇動した。","good")}
+    else if(!judgeThrough(G.enemy,G.player)){G.gauge=clamp(G.gauge-30,0,100);
+      fxFloater(G.px,G.py-92,"扇動・ゲージ -30","#ffb03a",true);
+      log("拡声器の扇動で狙いが崩れた（ゲージ-30）。","bad")}
+  }
+  if(tag==="owenDies"){
+    if(isP){G.diesP=720;fxFloater(G.px,G.py-92,"怒りの日・演奏ホール","#ff7a3c",true);
+      log("『怒りの日（ディエス・イレ）』の演奏ホール展開。ホール内のボスは内部から焼かれ、回復・自動回復・式神が封じられる。","good")}
+    else{G.diesB=720;if(G.boss)fxFloater(G.boss.x,G.boss.y-96,"怒りの日・演奏ホール","#ff7a3c",true);
+      log("ボスの『怒りの日（ディエス・イレ）』。ホール内では内部から焼かれ、回復・自動回復・式神が封じられる。ホールから出ろ。","bad")}
+  }
+  if(tag==="owenTrail"){
+    log("処刑人の妙技「煩悶のトレイル」。感覚剥奪で命中・探知が落ち、拘束された。",isP?"good":"bad");
+  }
+  if(tag==="owenHell"){
+    if(isP&&G.boss&&!judgeThrough(G.player,G.enemy)){G.bossDebuffs.defDown=Math.max(G.bossDebuffs.defDown,360);
+      log("ヘル・ブラックの黒炎がボスに燃え移った。","good")}
+    else if(!isP&&!judgeThrough(G.enemy,G.player)){applyPlayerDebuff("defDown",360);
+      log("ヘル・ブラックの黒炎が燃え移った。","bad")}
+  }
+  if(tag==="owenSoul"){
+    if(isP){G.gauge=clamp(G.gauge+20,0,100);log("触れた魂を変形させ、魔力を崩した（ゲージ+20）。","good")}
+    else if(!judgeThrough(G.enemy,G.player)){G.gauge=clamp(G.gauge-35,0,100);
+      fxFloater(G.px,G.py-92,"魂の変形・ゲージ -35","#b8a8ff",true);
+      log("両手のひらで触れられ、魂を変形させられた（ゲージ-35）。","bad")}
+  }
+  /* --- 鬼灯（シューティング） --- */
+  if(tag==="hozMaerchenHeal"){
+    log((isP?G.player.name:G.enemy.name)+"は『メルヒェン』で傷を帳消しにした。自動回復ではなく、手順と消費を伴う能動的な帳消し。",isP?"good":"bad");
+  }
+  if(tag==="hozDist"||tag==="hozProcess"||tag==="hozNoGap"||tag==="hozEraseDef"){
+    const label=tag==="hozDist"?"距離帳消し":tag==="hozProcess"?"過程帳消し":tag==="hozNoGap"?"後隙帳消し":"結界・防御帳消し";
+    const stockLeft=isP?G.stockP:G.stockB;
+    log((isP?G.player.name:G.enemy.name)+"は外付けストックを消費して"+label+"を行った（ストック残り"+(stockLeft||0)+"）。",isP?"good":"bad");
+    if(tag==="hozDist"){
+      if(isP&&G.boss){spawnParticles(G.px,G.py,26,"#8fe3c8",4.5,30,3.8);
+        G.px=clamp(G.boss.x+rand(-40,40),36,444);G.py=clamp(G.boss.y+190,220,596);
+        G.invulnT=Math.max(G.invulnT,50);
+        fxFloater(G.px,G.py-84,"距離帳消し・瞬間接近","#8fe3c8",true)}
+      else if(G.boss){spawnParticles(G.boss.x,G.boss.y,30,"#8fe3c8",4.5,32,4);
+        G.boss.x=clamp(G.px+rand(-50,50),76,404);G.boss.dashX=G.boss.x;
+        fxFloater(G.boss.x,G.boss.y-92,"距離帳消し・瞬間接近","#ff9db0",true);
+        bossFan(5,4.4,.55,"wind",G.enemy.atk*.34,{homing:.03})}
+    }
+    if(tag==="hozNoGap"){
+      if(isP){G.invulnT=Math.max(G.invulnT,70);fxFloater(G.px,G.py-84,"後隙帳消し・無隙","#8fe3c8",true)}
+      else if(G.boss){bossFan(7,4.5,.8,"wind",G.enemy.atk*.3,{});
+        fxFloater(G.boss.x,G.boss.y-92,"後隙帳消し・無隙連撃","#ff9db0",true)}
+    }
+    if(tag==="hozEraseDef"){
+      if(isP&&G.boss){G.bossShield=0;Object.keys(G.bossBuffs).forEach(k=>G.bossBuffs[k]=0);
+        log("ボスの結界・防御・強化は「あったことを無かったこと」にされた。","good")}
+      else if(!judgeThrough(G.enemy,G.player)){G.shield=0;
+        Object.keys(G.buffs).forEach(k=>{if(k.endsWith("Up"))G.buffs[k]=0});
+        log("結界・防御・強化は「あったことを無かったこと」にされた。","bad")}
+    }
+  }
+  if(tag==="hozTri"){
+    const roll=pick([["土","bind"],["風","evaDown"],["雷","spdDown"]]);
+    if(isP&&G.boss&&!judgeThrough(G.player,G.enemy)){G.bossDebuffs[roll[1]]=Math.max(G.bossDebuffs[roll[1]],300);
+      log("傘の三属性共存（土・風・雷）。"+roll[0]+"属性がボスに残った。","good")}
+    else if(!isP&&!judgeThrough(G.enemy,G.player)){applyPlayerDebuff(roll[1],300);
+      log("傘の三属性共存（土・風・雷）。"+roll[0]+"属性が残った。","bad")}
+  }
+  if(tag==="hozFake"){
+    const fakeName=(isP?G.enemy:G.player).skills[2][0];
+    log((isP?G.player.name:G.enemy.name)+"は「"+fakeName+"」を模倣したように見せたが、これは虚構。実体は風の斬撃。","sys");
+    fxFloater(isP?G.px:(G.boss?G.boss.x:240),(isP?G.py:(G.boss?G.boss.y:120))-92,"模倣（虚構）","#c9d4de",true);
+  }
   if(!isP&&G.enemy.id==="claudia"&&tag==="teleport"&&G.boss){
     const heal=Math.round(G.boss.maxHp*.03);G.boss.hp=Math.min(G.boss.maxHp,G.boss.hp+heal);
     log(G.enemy.name+"は安全空間で立て直し、HPを"+heal+"回復した。","bad");
@@ -1951,7 +2201,15 @@ const EVOLVE_DEFS={
   solgunna:{label:"生霊コピー",stages:["コピー1体","コピー持続","コピー2体","式神の群れ"],
     hits:[0,4,9,15],hp:[1,.7,.45,.25],turns:[0,4,7,10],secs:[0,25,50,80],
     unlock:["","生霊コピーが長く持続し、霧散しても早く戻る。","生霊コピーが2体になった。","『ハンド・ミー・ダウンズ』の式神の群れになる。"],
-    desc:"ヒット・残HP・経過で生霊コピーの持続が伸び、2体になり、最後は式神の群れになる。コピーにはHPがあり、倒れると一定時間後に復活する。"}
+    desc:"ヒット・残HP・経過で生霊コピーの持続が伸び、2体になり、最後は式神の群れになる。コピーにはHPがあり、倒れると一定時間後に復活する。"},
+  owen:{label:"嘘の信じ込み",stages:["疑われている","有り得ると思われ始めた","嘘が刻まれた","確定した嘘"],
+    hits:[0,3,7,12],hp:null,turns:[0,4,7,11],secs:[0,25,50,80],
+    unlock:["","相手が「有り得る」と思い始めた。嘘が通りやすくなる。","嘘が刻まれた。バレても戻らない。","嘘が真実として確定した。疑いでは崩れない。"],
+    desc:"当てるほど相手が「有り得る」と信じ込み、嘘の魔法が重くなる。疑い続ける相手には序盤は成立しにくく、異能には効かない。刻まれた嘘は確定して解除できない。"},
+  hozuki:{label:"スロースターター",stages:["手加減","本気になりかけ","腹立ってきた","本気・後隙なし"],
+    hits:[0,99,99,99],hp:[1,.85,.65,.4],turns:[0,3,5,8],secs:[0,18,35,55],
+    unlock:["","手加減をやめ始めた。","「腹立ってきた」。攻撃が跳ね上がり、後隙が消えていく。","本気。後隙が消え、無隙で攻め続ける。"],
+    desc:"序盤は手加減で弱いが、被弾（残HP低下）・経過で「腹立ってきた」と本気化し、攻撃が跳ね上がって後隙が消える。魔力の湯気で大抵の攻撃はほぼ無傷だが、弱点付与・必中・概念攻撃は通る。"}
 };
 function evolveDef(ch){return ch?EVOLVE_DEFS[ch.id]||null:null}
 function newEvolve(){return{hits:0,stage:0,stack:0}}
@@ -1969,6 +2227,8 @@ function evolveStageCalc(ch,evo,hpFrac,elapsed,isTurn){
 function evolveStageName(ch,stage){const d=evolveDef(ch);return d?d.stages[clamp(stage,0,3)]:""}
 function evolveHudText(ch,evo){
   const d=evolveDef(ch);if(!d||!evo)return "";
+  if(ch.id==="owen")return "　性能変化：嘘の信じ込み 段階"+evo.stage+"『"+d.stages[evo.stage]+"』";
+  if(ch.id==="hozuki")return "　性能変化：スロースターター 段階"+evo.stage+"『"+d.stages[evo.stage]+"』（攻撃×"+hozukiStageMul(evo.stage)+"）";
   if(ch.id==="bianca")return "　性能変化：弾丸付与・蓄積 "+evo.stack+"/12（火力+"+(evo.stack*6)+"%）段階"+evo.stage+"『"+d.stages[evo.stage]+"』";
   if(ch.id==="tatara")return "　性能変化：否定の段階"+evo.stage+"『"+d.stages[evo.stage]+"』（強制貫通連撃"+(3+evo.stage)+"段・ヒット"+evo.hits+"）";
   return "　性能変化："+d.label+" 段階"+evo.stage+"『"+d.stages[evo.stage]+"』（ヒット"+evo.hits+"）";
@@ -1988,6 +2248,8 @@ function evolveDmgMul(ch,evo,skillIdx){
   if(ch.id==="hermann")return skillIdx===2?1+st*.09:1+st*.03;
   if(ch.id==="solgunna")return skillIdx===2?1+st*.09:1+st*.02;
   if(ch.id==="geronimo")return 1+st*.06;
+  if(ch.id==="owen")return owenBeliefMul(st);
+  if(ch.id==="hozuki")return hozukiStageMul(st);
   return 1;
 }
 function judgeUnlockedIdx(stage){
@@ -2018,6 +2280,7 @@ function skillDisplayName(ch,skill,idx,evo){
 }
 function announceEvolve(ch,evo,isPlayerSide,x,y){
   const d=evolveDef(ch);if(!d)return;
+  if(ch.id==="hozuki"&&evo.stage>=2)fxBanner("腹立ってきた",ch.name+"・本気化",isPlayerSide?"#5eff9a":"#ff7a9a",80);
   log("性能変化："+ch.name+"は段階"+evo.stage+"『"+d.stages[evo.stage]+"』になった。"+(d.unlock[evo.stage]||""),isPlayerSide?"good":"bad");
   fxBanner(d.stages[evo.stage],ch.name+"・性能変化 段階"+evo.stage,isPlayerSide?"#5eff9a":"#ff7a9a",72);
   if(x!=null)fxFloater(x,y-96,"段階"+evo.stage+"『"+d.stages[evo.stage]+"』",isPlayerSide?"#5eff9a":"#ff9db0",true);
@@ -3159,7 +3422,7 @@ function openSpriteZoom(i){
   const img=$("sprite-zoom-img");
   img.src=SPRITE_DATA[c.id]||"";img.alt=c.name+"のドット絵（拡大）";
   $("sprite-zoom-name").textContent=c.name;
-  $("sprite-zoom-meta").innerHTML="レート <b>"+esc(c.rate)+"</b>／"+esc(c.group)+"<br>"+esc(c.kind)+"・"+esc(c.element)+"属性／"+esc(rangeText(c));
+  $("sprite-zoom-meta").innerHTML="レート <b>"+esc(c.rate)+"</b>／"+esc(c.group)+"<br>"+esc(c.kind)+"・"+(c.element==="未公表"?"属性未公表":esc(c.element)+"属性")+"／"+esc(rangeText(c));
   $("sprite-zoom").classList.remove("hidden");
   $("sprite-zoom-close").focus();
 }
@@ -4015,7 +4278,7 @@ function statusChips(status){
   if(!status)return "";
   return Object.keys(STATUS_DEFS).filter(k=>status[k]>0).map(k=>{
     const d=STATUS_DEFS[k];
-    const v=k==="shield"?Math.ceil(status[k]):Math.ceil(status[k]);
+    const v=status[k]>=99?"確定":Math.ceil(status[k]);
     return '<span class="st '+d[1]+'">'+d[0]+v+'</span>';
   }).join("");
 }
@@ -4033,7 +4296,7 @@ const SKILL_PROFILE_OVERRIDES={
   seimei:[{self:[["accUp",2]]},{enemy:[["defDown",3]]},{enemy:[["atkDown",3],["accDown",3],["spdDown",3]]}],
   oniichi:[{enemy:[["accDown",2],["spdDown",2]]},{self:[["defUp",2],["regenUp",2]]},{enemy:[["evaDown",4],["accDown",3]]}],
   shigure:[{self:[["evaUp",2],["defUp",2]]},{enemy:[["spdDown",3],["evaDown",2]]},{enemy:[["spdDown",3],["evaDown",3],["defDown",2]],self:[["defUp",2]]}],
-  owen:[{enemy:[["accDown",2]]},{enemy:[["atkDown",3],["accDown",3],["defDown",2]]},{enemy:[["atkDown",4],["accDown",4]]}],
+  owen:[{enemy:[["accDown",2]]},{self:[["accUp",3],["evaUp",3],["spdUp",2]]},{enemy:[["atkDown",4],["accDown",4],["defDown",3],["evaDown",3]]}],
   sarnia:[{enemy:[["evaDown",2]]},{enemy:[["accDown",3]]},{enemy:[["atkDown",3],["spdDown",3]]}],
   yuri:[{self:[["defUp",2]]},{self:[["evaUp",3],["accUp",2]]},{self:[["defUp",4],["evaUp",2]]}],
   rouran:[{enemy:[["defDown",2]]},{self:[["atkUp",3],["spdUp",3],["evaUp",2]]},{enemy:[["spdDown",4],["evaDown",3]]}],
@@ -4078,7 +4341,7 @@ const SKILL_PROFILE_OVERRIDES={
   shion:[{enemy:[["evaDown",2],["defDown",2]],self:[["regenUp",2]]},{self:[["regenUp",3],["defUp",2]]},{self:[["accUp",4],["evaUp",3],["atkUp",2]],enemy:[["evaDown",3],["defDown",3]]}],
   sara:[{self:[["atkUp",4],["defUp",4],["accUp",4],["evaUp",4],["spdUp",4],["regenUp",4]],dispelSelf:true},{enemy:[["atkDown",3],["defDown",3],["accDown",3],["evaDown",3],["spdDown",3]]},{self:[["atkUp",3],["defUp",3],["accUp",3],["evaUp",3],["spdUp",3],["regenUp",3]],enemy:[["defDown",4],["evaDown",3]],dispelSelf:true}],
   tatara:[{enemy:[["defDown",2]]},{enemy:[["defDown",2],["evaDown",2]]},{enemy:[["defDown",3],["evaDown",3]]}],
-  hozuki:[{enemy:[["defDown",2]]},{self:[["defUp",3]],enemy:[["atkDown",2]]},{enemy:[["defDown",3],["evaDown",2]]},{self:[["regenUp",2],["defUp",2]],dispelSelf:true}],
+  hozuki:[{enemy:[["defDown",2],["evaDown",2]]},{self:[["defUp",3],["evaUp",2]]},{enemy:[["defDown",3],["evaDown",2]]}],
   geronimo:[{enemy:[["evaDown",2]]},{enemy:[["defDown",3],["spdDown",2],["atkDown",2]]},{enemy:[["defDown",3],["spdDown",3],["evaDown",2]]},{self:[["regenUp",3],["defUp",2]]}]
 };
 function skillProfile(ch,idx){
@@ -4129,10 +4392,20 @@ const FX_KIND_OVERRIDES={beatrice:"thread",genei:"slash",yu:"slash",rouran:"slas
   haoyu:"pins",believe:"bugs",cannon:"bugs",kafka:"vines",ilya:"vines",eredi:"vines",shiine:"vines",shion:"spirit",
   beret:"ice",chris:"sound",kougetsu:"slash",seimei:"light",spiritus:"smoke",amy:"laser",kazuma:"lightning",sara:"star",shin:"spirit",douman:"dark",heine:"lightning",toa:"slash",gee:"slash",bianca:"flame",tatara:"slash",hozuki:"wind",geronimo:"book"};
 const ELEM_FX={"火":"flame","熱":"flame","氷":"ice","水":"water","雷":"lightning","風":"wind","土":"vines","木":"vines",
-  "光":"light","闇":"dark","霊":"spirit","音":"sound","肉":"claw","月":"moon","無":"burst"};
+  "光":"light","闇":"dark","霊":"spirit","音":"sound","肉":"claw","月":"moon","無":"burst","未公表":"dark"};
 const ELEM_COL={"火":"#ff7a3c","熱":"#ff9a5c","氷":"#9fe8ff","水":"#4da8e8","雷":"#ffd23f","風":"#8fe3c8","土":"#c9a86a",
-  "木":"#5ec86e","光":"#fff3a8","闇":"#c792ff","霊":"#b8a8ff","音":"#ffe9a8","肉":"#ff8fb3","月":"#e8ecff","無":"#b6ffd2"};
+  "木":"#5ec86e","光":"#fff3a8","闇":"#c792ff","霊":"#b8a8ff","音":"#ffe9a8","肉":"#ff8fb3","月":"#e8ecff","無":"#b6ffd2","未公表":"#ff5a4a"};
 function fxKindFor(ch,skill){
+  if(skill){
+    if(skill[0].includes("レマザード・ガイア"))return "vines";
+    if(skill[0].includes("レマザード・ヘイム"))return "ice";
+    if(skill[0].includes("ヘル・ブラック")||skill[0].includes("ディエス・イレ"))return "flame";
+    if(skill[0].includes("ネッテキシ"))return "sound";
+    if(skill[0].includes("魂に干渉"))return "spirit";
+    if(skill[0].includes("三属性共存")||skill[0].includes("荷電粒子砲")||skill[0].includes("即時喇叭傘"))return "lightning";
+    if(skill[0].includes("三重フィルター")||skill[0].includes("距離帳消し")||skill[0].includes("模倣（虚構）"))return "wind";
+    if(skill[0].includes("メルヒェン"))return "spirit";
+  }
   if(ch.id==="shigure"&&skill&&skill[0].includes("御手杵"))return "ice"; /* 鞘から抜くと雪が降る */
   if(FX_KIND_OVERRIDES[ch.id])return FX_KIND_OVERRIDES[ch.id];
   if(skill&&skill[3]==="heal")return "heal";
@@ -4176,7 +4449,8 @@ function runSpecialFor(ch){
     kougetsu:{name:"鬼神化",type:"dash",cd:10,desc:"鬼神化して無敵ダッシュする"},
     shigure:{name:"特級呪具『御手杵』・抜刀",type:"clear",cd:12,desc:"御手杵を抜くと雪が降る。雪と氷で前方の障害物を薙ぎ払う（自動迎撃の円は常時展開）"},
     bianca:{name:"テクノクロス飛行",type:"glide",cd:11,desc:"機関銃のロケットエンジンで上に乗って飛行する（危険）"},
-    hozuki:{name:"『メルヒェン』帳消しダッシュ",type:"maerchen",cd:12,desc:"障害・落下を「なかったこと」にして短時間無敵ダッシュする（傘飛行の描写は無いので使わない）"},
+    owen:{name:"八つの大嘘（ライアー・エイト）",type:"owenLie",cd:13,desc:"「障害は当たっていない」という嘘を確定させる。残弾は残り3つで使うたび減り、無くなると通常の嘘の魔法になる。拡声器の怒りの日ホールで周囲も鈍る"},
+    hozuki:{name:"『メルヒェン』距離帳消し",type:"maerchen",cd:11,desc:"外付けストックを1つ消費し、距離を帳消しして短距離テレポートする。ストックは有限（開始3つ、時間をかけて書き込み補充）で、常時無敵ではない。傘飛行はしない。死亡予約リセットが1回だけある"},
     geronimo:{name:"塵化・復元ワープ",type:"dustwarp",cd:12,desc:"自身を塵にして前方で復元するワープ＋短時間無敵（事前に切り離した腎臓から復元した実ログが根拠。落下からの復帰はしない）"},
     tatara:{name:"釈魂刀・強制貫通連撃",type:"tataraPierce",cd:10,desc:"無意識の縮地で踏み込み、領域展延＋『ジ・イレイサー』で否定した状態から『釈魂刀』の連撃で前方の障害物を硬度・結界・迎撃ごと貫通して斬り払い、短く無敵。蒼い炎は血液"},
     beatrice2:null
@@ -4677,6 +4951,8 @@ function makeFighter(ch,carryHp,reviveLeft){
     familiars:makeFamiliars(ch),famRotate:0,
     evo:newEvolve(),swarmCount:0,extraUses:{},noRegenTurns:0,tsCd:0,tsOff:0,tsT:0,charge:0,
     soulSealTurns:0,domainTurns:0,shuraTurns:0,armorTurns:0,learnStack:0,
+    liarLeft:3,liarFixed:false,mappoStacks:0,doomTurns:0,diesTurns:0,famSealTurns:0,sakiyomi:0,
+    stock:3,stockUsed:false,stockRefillT:0,absorbGauge:0,filterTurns:0,lastTaken:0,steamHits:0,
     reviveLeft:reviveLeft!=null?reviveLeft:(ch.reviveOnce?1:0)};
 }
 function fighterHud(f,label,right){
@@ -4692,11 +4968,16 @@ function fighterHud(f,label,right){
     +(f.armorTurns>0?"　呪物鎧"+f.armorTurns:"")
     +(f.learnStack>0?"　学習"+f.learnStack+"/5":"");
   const hpRegenTxt=f.hpRegenLabel?("　HP自動回復："+esc(f.hpRegenLabel)):"";
+  const ohTxt=(f.ch&&f.ch.id==="owen"?("　八つの大嘘：残り"+(f.liarLeft!=null?f.liarLeft:3)+"つ"+(f.sakiyomi>0?"／サキヨミ":"")+(f.doomTurns>0?"／破滅の日・共有"+f.doomTurns:"")+(f.liarFixed?"／確定した嘘":"")+(f.mappoStacks>0?"／末法"+f.mappoStacks+"/5":"")+(f.diesTurns>0?"／怒りの日ホール"+f.diesTurns:"")):"")
+    +(f.ch&&f.ch.id==="hozuki"?("　外付けストック："+(f.stock!=null?f.stock:3)+"／吸収ゲージ"+Math.round(f.absorbGauge||0)+(f.filterTurns>0?"／三重フィルター"+f.filterTurns:"")+(f.mappoStacks>0?"／末法"+f.mappoStacks+"/5":"")+(f.diesTurns>0?"／怒りの日ホール"+f.diesTurns:"")):"")
+    +(f.ch&&f.ch.id!=="owen"&&f.ch.id!=="hozuki"&&f.mappoStacks>0?("　末法"+f.mappoStacks+"/5"):"")
+    +(f.ch&&f.ch.id!=="owen"&&f.ch.id!=="hozuki"&&f.diesTurns>0?("　怒りの日ホール"+f.diesTurns):"")
+    +(f.ch&&f.ch.id!=="owen"&&f.liarFixed?("　確定した嘘（解除不可）"):"");
   const famList=(f.familiars&&f.familiars.length)?visibleFamiliars(f):[];
   const famTxt=famList.length?("　"+famKind(f.ch)+"："+famList.map(x=>x.alive?(x.name+" HP"+Math.max(0,Math.ceil(x.hp))+"/"+x.maxHp):(x.name+" 復活まで"+(x.reviveSecT>0?Math.ceil(x.reviveSecT/60)+"秒":(x.reviveT||0)+"ターン"))).join("・")):"";
   const swarmTxt=f.curseFull?("　呪霊の群れ："+(f.swarmCount||0)+"体（個体HPあり・撃ち落とせる／補充される）"):"";
   const evoTxt=f.evoText!=null?f.evoText:evolveHudText(f.ch,f.evo);
-  return '<div class="who'+(right?" right":"")+((right&&menaceLevel(f.ch)>=.35)?" menace":"")+'"><b>'+esc(godTitle(f.ch)?"【"+godTitle(f.ch)+"】":"")+esc(f.ch.name)+'</b><span class="hptext">'+label+esc(godTxt)+" HP "+Math.ceil(Math.max(0,f.hp))+" / "+f.maxHp+reviveTxt+noRegenTxt+hpRegenTxt+famTxt+swarmTxt+evoTxt+"　魔力 "+Math.floor(f.en)+" / "+f.maxEn+regenTxt+'</span>'+(st?'<span class="hptext">'+st+"</span>":"")+'<div class="bar hp"><i style="width:'+pct+'%"></i></div><div class="bar en"><i style="width:'+epct+'%"></i></div></div>';
+  return '<div class="who'+(right?" right":"")+((right&&menaceLevel(f.ch)>=.35)?" menace":"")+'"><b>'+esc(godTitle(f.ch)?"【"+godTitle(f.ch)+"】":"")+esc(f.ch.name)+'</b><span class="hptext">'+label+esc(godTxt)+" HP "+Math.ceil(Math.max(0,f.hp))+" / "+f.maxHp+reviveTxt+noRegenTxt+hpRegenTxt+esc(ohTxt)+famTxt+swarmTxt+evoTxt+"　魔力 "+Math.floor(f.en)+" / "+f.maxEn+regenTxt+'</span>'+(st?'<span class="hptext">'+st+"</span>":"")+'<div class="bar hp"><i style="width:'+pct+'%"></i></div><div class="bar en"><i style="width:'+epct+'%"></i></div></div>';
 }
 function updateTurnHud(){
   $("game-hud").innerHTML=fighterHud(G.p,"自キャラ",false)+'<div class="vs">VS</div>'+fighterHud(G.e,"敵",true);
@@ -4733,7 +5014,7 @@ function tryTurnRevive(f,isPlayer){
 function startTurn(mode,player){
   canvas.width=480;canvas.height=360;canvas.className="wide";
   $("touch-pad").classList.add("hidden");
-  $("game-help").innerHTML=(passiveText(player)?esc(passiveText(player))+" ":"")+(interceptText(player)?esc(interceptText(player))+" ":"")+"技を選んで戦う。技ごとにバフ／デバフ（攻撃・防御・命中・回避・速度・魔力回復の上下、絡みなど）が付き、残りターンは名前の下に表示される。魔力（資源）は毎ターン自動回復する。回復幅はキャラごとに違う（"+esc(player.name)+"は毎ターン+"+regenPerTurn(player)+"）。防御・集中でさらに回復。敵はボスとして格付け比例にHP・防御・攻撃・技の回転が強く、HP66%／33%で加速・最終局面に入る（弱い相手は弱いまま、連戦は通常より抑えた係数）。回復技持ちは敵側もHP自動回復する（敵側は抑えられ、五現神・元五現神はHPプールが大きい分さらに抑えられる）。連戦では残HPだけを引き継ぎ、魔力は各戦闘の開始時に全回復する。ジャッジ相手はダメージが通らないので、撤退も立派な判断（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。晴明が敵でHP25%以下になると呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくして毎ターン群れが追加攻撃してくる（個体にもHPがあり倒せるが補充される。防御・結界・回復で凌げる）。手数の多いキャラ（鬼一・晴明・ジャッジ・タタラ・ビアンカ・信・ヘルマン・ソルグンナ・ジェロニモ）は残HP・ヒット数・経過ターンで性能変化し、段階がHUDに表示される。式神（ビアンカのふらり火も含む）にはHPがあり、倒れると一定ターン後に復活する。設定上の手数は照合済みで、追加技も自機・敵の両方が使う。楼蘭は時間停止で急にダメージが減ったり位置が変わったりする。";
+  $("game-help").innerHTML=(passiveText(player)?esc(passiveText(player))+" ":"")+(interceptText(player)?esc(interceptText(player))+" ":"")+"技を選んで戦う。技ごとにバフ／デバフ（攻撃・防御・命中・回避・速度・魔力回復の上下、絡みなど）が付き、残りターンは名前の下に表示される。魔力（資源）は毎ターン自動回復する。回復幅はキャラごとに違う（"+esc(player.name)+"は毎ターン+"+regenPerTurn(player)+"）。防御・集中でさらに回復。敵はボスとして格付け比例にHP・防御・攻撃・技の回転が強く、HP66%／33%で加速・最終局面に入る（弱い相手は弱いまま、連戦は通常より抑えた係数）。回復技持ちは敵側もHP自動回復する（敵側は抑えられ、五現神・元五現神はHPプールが大きい分さらに抑えられる）。連戦では残HPだけを引き継ぎ、魔力は各戦闘の開始時に全回復する。ジャッジ相手はダメージが通らないので、撤退も立派な判断（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。晴明が敵でHP25%以下になると呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくして毎ターン群れが追加攻撃してくる（個体にもHPがあり倒せるが補充される。防御・結界・回復で凌げる）。手数の多いキャラ（鬼一・晴明・ジャッジ・タタラ・ビアンカ・信・ヘルマン・ソルグンナ・ジェロニモ）は残HP・ヒット数・経過ターンで性能変化し、段階がHUDに表示される。オーウェンは嘘の信じ込み、鬼灯はスロースターターで性能変化する。式神（ビアンカのふらり火も含む）にはHPがあり、倒れると一定ターン後に復活する。設定上の手数は照合済みで、追加技も自機・敵の両方が使う。楼蘭は時間停止で急にダメージが減ったり位置が変わったりする。";
   const road=mode==="road-turn";
   G={kind:"turn",mode,road,player,stage:chosenStage(),round:0,ladder:road?roadLadder(8):null,
      carryHp:null,frame:0,paused:false,busy:false,over:false,turn:1,timers:[],
@@ -4807,11 +5088,15 @@ function renderTurnControls(){
   const box=$("game-controls");box.innerHTML="";
   if(G.over||G.busy)return;
   G.player.skills.forEach((s,i)=>{
-    const cost=Math.round(s[1]*(G.player.kind==="魔術"?G.stage.magicCost:1));
+    const cost=Math.round(s[1]*(G.player.kind.includes("魔術")?G.stage.magicCost:1));
     const b=document.createElement("button");b.className="btn";
     const locked=(G.player.id==="judge"&&judgeUnlockedIdx(G.p.evo?G.p.evo.stage:0).indexOf(i)<0)
-      ||(G.player.id==="nom"&&s[3]==="heal"&&extraUsesOf(G.p,"nomHeal")>0);
-    b.innerHTML=esc(skillDisplayName(G.player,s,i,G.p.evo))+"<small>消費"+cost+"／威力"+s[2]+"　"+esc(s[4])+(locked?(G.player.id==="nom"&&s[3]==="heal"?"　（七心却は再使用できない）":"　（性能変化の段階が進むと解放）"):"")+(profileText(G.player,i)?"　["+esc(profileText(G.player,i))+"]":"")+"</small>";
+      ||(G.player.id==="nom"&&s[3]==="heal"&&extraUsesOf(G.p,"nomHeal")>0)
+      ||(isLiarEight(s)&&(G.p.liarLeft||0)<=0);
+    const ohSuffix=isLiarEight(s)?"　（残弾：残り"+(G.p.liarLeft||0)+"つ・魔力消費なし・発動に時間がかかる）"
+      :isStockSkill(s)?"　（外付けストック："+(G.p.stock||0)+"）"
+      :(G.player.id==="hozuki"&&isParticleCannon(s)?"　（吸収ゲージ"+Math.round(G.p.absorbGauge||0)+"）":"");
+    b.innerHTML=esc(skillDisplayName(G.player,s,i,G.p.evo))+"<small>消費"+cost+"／威力"+s[2]+"　"+esc(s[4])+esc(ohSuffix)+(locked?(isLiarEight(s)?"　（残弾なし）":G.player.id==="nom"&&s[3]==="heal"?"　（七心却は再使用できない）":"　（性能変化の段階が進むと解放）"):"")+(profileText(G.player,i)?"　["+esc(profileText(G.player,i))+"]":"")+"</small>";
     b.disabled=G.p.en<cost||locked;
     b.addEventListener("click",e=>{e.currentTarget.blur();playerTurn(i)});
     box.appendChild(b);
@@ -4932,17 +5217,25 @@ function applySkill(att,def,skillIdx,isPlayer){
     return;
   }
   const s=att.ch.skills[skillIdx];
-  const cost=Math.round(s[1]*(att.ch.kind==="魔術"?stage.magicCost:1));
+  const cost=Math.round(s[1]*(att.ch.kind.includes("魔術")?stage.magicCost:1));
   att.en=Math.max(0,att.en-cost);att.atkT=16;
   const effect=s[3],profile=skillProfile(att.ch,skillIdx);
   log(att.ch.name+"の「"+skillDisplayName(att.ch,s,skillIdx,att.evo)+"」！");
   const applyProfile=(hit)=>{
     const bits=[];
     if(profile.self.length){const t=applyStatusList(att,profile.self);bits.push(att.ch.name+"に"+t);spawnFx("buff",ax,ay,ax,ay,"#5eff9a",.8);fxFloater(ax,ay-78,t,"#a8ffc4")}
-    if(hit&&profile.enemy.length&&!judgeThrough(att.ch,def.ch)){const t=applyStatusList(def,profile.enemy);bits.push(def.ch.name+"に"+t);spawnFx("debuff",dx,dy,dx,dy,"#c792ff",.8);fxFloater(dx,dy-78,t,"#e0c2ff")}
-    if(hit&&profile.dispel&&!judgeThrough(att.ch,def.ch)){const n=dispelBuffs(def);if(n)bits.push(def.ch.name+"の強化・結界を解除（"+n+"件）")}
+    if(hit&&profile.enemy.length&&!judgeThrough(att.ch,def.ch)){
+      if(def.filterTurns>0&&!isLiarEight(s)){
+        def.absorbGauge=Math.min(100,(def.absorbGauge||0)+18);
+        bits.push(def.ch.name+"の三重フィルターが術式効果を中和し、魔力を吸収した（吸収ゲージ"+Math.round(def.absorbGauge)+"）");
+        spawnFx("buff",dx,dy,dx,dy,"#8fe3c8",.9);fxFloater(dx,dy-78,"三重フィルター中和","#8fe3c8");
+      }else if(att.ch.id==="owen"&&opponentIsAbility(def.ch)){
+        bits.push("嘘は異能には効かなかった");
+      }else{const t=applyStatusList(def,profile.enemy);bits.push(def.ch.name+"に"+t);spawnFx("debuff",dx,dy,dx,dy,"#c792ff",.8);fxFloater(dx,dy-78,t,"#e0c2ff")}
+    }
+    if(hit&&profile.dispel&&!judgeThrough(att.ch,def.ch)){const n=dispelBuffs(def);if(n)bits.push(def.ch.name+"の強化・結界を解除（"+n+"件）");restoreLiarFixedTurn(def)}
     if(profile.dispelSelf){
-      let n=0;["atkDown","defDown","accDown","evaDown","spdDown","bind","burn","poison"].forEach(k=>{if(att.status[k]>0){att.status[k]=0;n++}});
+      let n=0;["atkDown","defDown","accDown","evaDown","spdDown","bind","burn","poison"].forEach(k=>{if(att.status[k]>0&&!(att.liarFixed&&LIAR_FIXED_KEYS.includes(k))){att.status[k]=0;n++}});
       if(n)bits.push(att.ch.name+"の弱体・状態異常を浄化（"+n+"件）");
     }
     if(bits.length)log("　"+bits.join("／")+"。",isPlayer?"good":"bad");
@@ -4951,6 +5244,12 @@ function applySkill(att,def,skillIdx,isPlayer){
   };
   /* non-damage effects first */
   if(effect==="heal"&&s[2]===0){
+    if(att.diesTurns>0){ /* 怒りの日ホール: 回復封じ */
+      spawnSkillFx(att.ch,s,ax,ay,ax,ay,1.1);
+      fxFloater(ax,ay-64,"怒りの日・回復封じ","#ff7a3c",true);
+      log("『怒りの日（ディエス・イレ）』の演奏ホール内では回復が封じられている。"+att.ch.name+"の回復技は効かなかった。",isPlayer?"bad":"good");
+      applyProfile(false);extraTagTurn(att,def,s,isPlayer,0);return;
+    }
     if(att.soulSealTurns>0){ /* 王の魂斬り: 回復技も効かない */
       spawnSkillFx(att.ch,s,ax,ay,ax,ay,1.1);
       fxFloater(ax,ay-64,"魂斬り・回復封じ","#ffd23f",true);
@@ -4969,6 +5268,22 @@ function applySkill(att,def,skillIdx,isPlayer){
       amt=Math.round(att.maxHp*(isPlayer?(used===0?.28:used===1?.14:.07):(used===0?.18:used===1?.09:used===2?.03:.01)));
       log(att.ch.name+"は原子レベルで分解・再構成した（意識転送とは別系統）。","sys");
     }
+    if(s[5]==="owenHeal"){
+      const used=extraUsesOf(att,s[0]);
+      amt=Math.round(att.maxHp*(isPlayer?(used===0?.34:used===1?.18:.09):(used===0?.18:used===1?.09:.04)));
+      log(att.ch.name+"は超回復（リバウンド）／連鎖回帰（チェーン・ヒール）で傷を塞いだ。","sys");
+    }
+    if(s[5]==="hozMaerchenHeal"){
+      const used=extraUsesOf(att,s[0]);
+      amt=Math.round(att.maxHp*(isPlayer?(used===0?.36:used===1?.2:.1):(used===0?.2:used===1?.1:.05)));
+      /* 手順と時間が必要で中断され得る: 直前に大ダメージを受けていると帳消しが乱れる */
+      if((att.lastTaken||0)>=att.maxHp*.18&&Math.random()<.45){
+        amt=Math.round(amt*.4);
+        fxFloater(ax,ay-96,"帳消し中断","#ff9db0",true);
+        log("『メルヒェン』の手順が乱れ、帳消しが一部中断された。回復は小さい。","sys");
+      }
+      att.lastTaken=0;
+    }
     if(att.ch.id==="nom"&&!s[5]){
       if(extraUsesOf(att,"nomHeal")>0){log("『七心却』は再使用できない。戻した時間はもう戻らない。","bad");applyProfile(false);return}
       extraUseInc(att,"nomHeal");
@@ -4981,6 +5296,9 @@ function applySkill(att,def,skillIdx,isPlayer){
     }
     /* 敵ボスの回復は、増えたHPプールで倒せなくならないよう少し抑える */
     if(!isPlayer&&!att.ch.weak&&!att.ch.invulnerable)amt=Math.round(amt*(G.road?.86:.8));
+    const healCap=att.maxHp-Math.round(att.maxHp*.04*(att.mappoStacks||0)); /* 末法の傷は塞がらない */
+    if(att.mappoStacks>0&&att.hp+amt>healCap)log("末法の傷は塞がらない。回復はそこまで届かない。","sys");
+    amt=Math.max(0,Math.min(amt,healCap-att.hp));
     att.hp=clamp(att.hp+amt,0,att.maxHp);
     spawnSkillFx(att.ch,s,ax,ay,ax,ay,1.1);
     fxFloater(ax,ay-64,"+"+amt,"#5eff9a",true);
@@ -4989,8 +5307,18 @@ function applySkill(att,def,skillIdx,isPlayer){
   }
   if(effect==="buff"&&s[2]===0){
     spawnSkillFx(att.ch,s,ax,ay,ax,ay,1.15);
-    if(/結界|守/.test(s[4]))att.status.shield+=Math.round(att.maxHp*.15);
-    log(att.ch.name+"は強化された。","good");
+    if(/結界|守/.test(s[4])&&att.ch.id!=="hozuki")att.status.shield+=Math.round(att.maxHp*.15);
+    if(att.ch.id==="owen"&&s[0].includes("サキヨミ")){
+      att.sakiyomi=2;
+      fxFloater(ax,ay-96,"未来予知（サキヨミ）","#ffb03a",true);
+      log(att.ch.name+"は未来予知（サキヨミ）で先を読んだ。次の攻撃は先読みで当たりやすく、相手の攻撃も躱しやすい。八つの大嘘の1つ。",isPlayer?"good":"bad");
+    }else if(att.ch.id==="hozuki"&&s[0].includes("三重フィルター")){
+      att.filterTurns=3;
+      const stolen=Math.min(def.en,40);def.en-=stolen;
+      att.absorbGauge=Math.min(100,(att.absorbGauge||0)+stolen*.6);
+      fxFloater(ax,ay-96,"三重フィルター","#8fe3c8",true);
+      log(att.ch.name+"は開傘・三重フィルターを展開した。術式効果の中和・魔力吸収・物理攻撃防御の三つ（3ターン、吸収ゲージ"+Math.round(att.absorbGauge)+"）。",isPlayer?"good":"bad");
+    }else log(att.ch.name+"は強化された。","good");
     if(att.ch.id==="thomas"&&s[0].includes("氷の砦")){
       att.status.burn=Math.max(att.status.burn,2);
       log("心臓を凍らせるリミッター解除の代償が"+att.ch.name+"を蝕む。","sys");
@@ -5019,6 +5347,32 @@ function applySkill(att,def,skillIdx,isPlayer){
   const sureHit=/領域展開|領域『/.test(s[0])||s[5]==="sure"||s[0].includes("領域【");
   const pierceAll=tataraPierce(att.ch,s);
   const forcedHit=sureHit||pierceAll;
+  /* オーウェン『八つの大嘘』: 残弾3つ、魔力消費なし、発動に時間がかかり隙ができる */
+  let liarUsed=false;
+  if(isLiarEight(s)){
+    if((att.liarLeft||0)<=0){
+      log("『八つの大嘘（ライアー・エイト）』はもう残っていない。残弾0。","bad");
+      return;
+    }
+    att.liarLeft--;liarUsed=true;
+    att.status.evaDown=Math.max(att.status.evaDown,1);
+    att.status.accDown=Math.max(att.status.accDown,1);
+    fxBanner("八つの大嘘","ライアー・エイト・残り"+att.liarLeft+"つ","#ff5a4a",80);
+    log("世界単位の嘘が刻まれる。発動に時間がかかり隙ができた（回避↓・命中↓）。魔力消費はない。残弾は残り"+att.liarLeft+"つ。","sys");
+  }
+  /* 鬼灯 外付けストック消費 */
+  att.stockUsed=false;
+  if(isStockSkill(s)){
+    if((att.stock||0)>0){att.stock--;att.stockUsed=true}
+    else log(att.ch.name+"の外付けストックはもう無い。帳消しは成立しない。","sys");
+  }
+  /* 吸収ゲージで荷電粒子砲を強化 */
+  let absorbMul=1;
+  if(att.ch.id==="hozuki"&&isParticleCannon(s)&&(att.absorbGauge||0)>0){
+    absorbMul=1+Math.min(100,att.absorbGauge)/100*.8;
+    log("三重フィルターの吸収ゲージ"+Math.round(att.absorbGauge)+"が荷電粒子砲に乗った（威力×"+absorbMul.toFixed(2)+"）。","sys");
+    att.absorbGauge=0;
+  }
   if(sureHit)log(s[0]+"！ "+(/領域/.test(s[0])?"領域内では必中する。":"絶対不可避。")+"回避できない。","sys");
   if(pierceAll)log("領域展延＋『ジ・イレイサー』で否定し、『釈魂刀』の連撃が硬度無視で魂ごと斬り裂く。防御・結界・回避・自動迎撃・式神の肩代わりを貫通する。","sys");
   /* accuracy: 命中↑↓ and 絡み matter */
@@ -5027,7 +5381,17 @@ function applySkill(att,def,skillIdx,isPlayer){
   if(att.status.accDown>0)acc*=.78;
   if(att.status.bind>0)acc*=.85;
   if(def.status.spdUp>0)acc*=.94;
+  if(att.sakiyomi>0)acc*=1.7; /* サキヨミ先読み命中 */
+  if(def.sakiyomi>0)acc*=.72; /* サキヨミ先読み回避 */
+  if(s[5]==="hozDist"&&att.stockUsed)acc*=1.8; /* 距離帳消し・必中化に寄る */
+  if(att.ch.id==="owen"&&opponentIsAbility(def.ch))acc*=.8;
   if(Math.random()>acc){
+    /* オーウェン核: 外れても「当たった」という嘘が信じられれば命中扱いになる */
+    if(att.ch.id==="owen"&&!judgeThrough(att.ch,def.ch)&&!opponentIsAbility(def.ch)
+       &&Math.random()<.22+(att.evo?att.evo.stage:0)*.07){
+      fxFloater(dx,dy-100,"「当たった」","#ff8a7a",true);
+      log("外れたはずだが、「当たった」という嘘が「有り得る」と信じられ、現実になった。",isPlayer?"good":"bad");
+    }else{
     spawnSkillFx(att.ch,s,ax,ay,dx+dir*36,dy-92,.9);
     fxFloater(dx,dy-84,"MISS","#c9d4de",true);
     if(def.ch.id==="rouran"&&def.tsCd<=0){
@@ -5036,6 +5400,7 @@ function applySkill(att,def,skillIdx,isPlayer){
       log("時間停止！ "+def.ch.name+"はいつの間にか位置を変えていた。止めた時間の中で動いた結果だ。",def===G.p?"good":"bad");
     }
     log("しかし外れた。"+(stage.fog?"霧のせいだ。":"")+(att.status.accDown>0?"命中↓が響いている。":""),"bad");return;
+    }
   }
   /* evasion: base + 回避↑↓・速度↑↓・絡み */
   let eva=(def.ch.evasion||0);
@@ -5044,8 +5409,11 @@ function applySkill(att,def,skillIdx,isPlayer){
   if(def.status.evaDown>0)eva-=.16;
   if(def.status.spdDown>0)eva-=.06;
   if(def.status.bind>0)eva-=.14;
+  if(att.sakiyomi>0)eva*=.4;
+  if(s[5]==="hozDist"&&att.stockUsed)eva*=.3;
   eva=clamp(eva,0,.92);
-  if(eva>0&&Math.random()<eva&&!att.ch.unavoidable&&!forcedHit){
+  if(eva>0&&Math.random()<eva&&!att.ch.unavoidable&&!forcedHit
+     &&!(att.ch.id==="owen"&&!judgeThrough(att.ch,def.ch)&&!opponentIsAbility(def.ch)&&Math.random()<.18+(att.evo?att.evo.stage:0)*.06)){
     spawnSkillFx(att.ch,s,ax,ay,dx,dy,.95);
     fxFloater(dx,dy-84,"回避！","#9fe8ff",true);
     if(def.ch.id==="rouran"&&def.tsCd<=0){
@@ -5073,7 +5441,17 @@ function applySkill(att,def,skillIdx,isPlayer){
     spawnParticles(dx,dy,30,"#9fe8ff",5,36,4);
   }
   let power=s[2];
-  let dmg=power*att.ch.atk*rand(.9,1.12)*evolveDmgMul(att.ch,att.evo,skillIdx)*(att.atkMul||1);
+  let dmg=power*att.ch.atk*rand(.9,1.12)*evolveDmgMul(att.ch,att.evo,skillIdx)*(att.atkMul||1)*absorbMul;
+  if(isStockSkill(s)&&!att.stockUsed)dmg*=.55; /* ストックなしの帳消しは成立しない */
+  if(att.ch.id==="owen"&&opponentIsAbility(def.ch)){
+    dmg*=.45;
+    log("嘘の魔法は異能には効かない。"+def.ch.name+"にはほとんど通らない。","sys");
+  }else if(att.ch.id==="owen"&&(def.ch.cheat||(def.ch.evasion||0)>=.3)&&(att.evo?att.evo.stage:0)<2&&Math.random()<.25){
+    dmg*=.5;
+    fxFloater(dx,dy-110,"疑い続けている","#c9d4de",true);
+    log(def.ch.name+"は疑い続けている。嘘は成立せず、効果が半減した。","sys");
+  }
+  if(att.sakiyomi>0){att.sakiyomi=0;log("サキヨミの先読みが攻撃に乗った。","sys")}
   if(s[5]==="stack")dmg*=1+Math.min(extraUsesOf(att,s[0]),5)*.09;
   if(s[5]==="random")dmg*=rand(.75,1.45);
   if(s[5]==="selfharm"&&extraUsesOf(att,s[0])>0)dmg*=.55;
@@ -5086,7 +5464,7 @@ function applySkill(att,def,skillIdx,isPlayer){
   if(att.shuraTurns>0)dmg*=1.18; /* 穢相修羅: 質の型 */
   if(att.learnStack>0)dmg*=1+Math.min(att.learnStack,5)*.03; /* サーニアの学習・適応 */
   if(stage.elem&&att.ch.element===stage.elem)dmg*=1.25;
-  if(stage.magicBoost&&att.ch.kind==="魔術")dmg*=stage.magicBoost;
+  if(stage.magicBoost&&att.ch.kind.includes("魔術"))dmg*=stage.magicBoost;
   if(effect!=="pierce"&&!pierceAll){
     let defFactor=def.defMul||1;
     if(def.status.defDown>0)defFactor*=.42;
@@ -5202,6 +5580,23 @@ function applySkill(att,def,skillIdx,isPlayer){
     log("時間停止！ "+def.ch.name+"はいつの間にか位置を変え、ダメージが"+cut+"減っていた。止めた時間の中で動いた結果で、瞬間移動ではない。",def===G.p?"good":"bad");
     sfx("buff");
   }
+  /* 鬼灯 魔力の湯気＋三重フィルター: 大抵はほぼ無傷だが弱点付与・必中・概念は通る */
+  if(def.ch.id==="hozuki"&&dmg>0&&!pierceAll){
+    const concept=att.ch.id==="king"||forcedHit||s[3]==="pierce"&&att.ch.cheat;
+    const weakPoint=def.status.defDown>0&&def.status.defDown<99;
+    if(!concept&&!weakPoint){
+      let mul=.62;
+      if(def.filterTurns>0)mul*=.7;
+      const cut=Math.max(1,Math.round(dmg*(1-mul)));
+      dmg=Math.max(1,dmg-cut);
+      def.absorbGauge=Math.min(100,(def.absorbGauge||0)+cut*.12);
+      spawnParticles(dx,dy-30,18,"#cfe8ff",3.4,30,3.6);
+      fxFloater(dx,dy-118,(def.filterTurns>0?"三重フィルター＋魔力の湯気 -":"魔力の湯気 -")+cut,"#8fe3c8");
+      log(def.ch.name+"は魔力の湯気"+(def.filterTurns>0?"と三重フィルター":"")+"で受け、ほぼ無傷（"+cut+"軽減、吸収ゲージ"+Math.round(def.absorbGauge)+"）。",def===G.p?"good":"bad");
+    }else{
+      log((concept?"必中・概念攻撃は魔力の湯気を通り抜けた。":"弱点付与で魔力の湯気が崩れた。")+def.ch.name+"に通る。",def===G.p?"bad":"good");
+    }
+  }
   /* 式神の肩代わり: 本体への攻撃の一部を式神が受ける（倒され得る） */
   const defFams=activeFamiliars(def);
   if(defFams.length&&dmg>0&&!pierceAll&&Math.random()<.3){
@@ -5224,7 +5619,18 @@ function applySkill(att,def,skillIdx,isPlayer){
       log(famLabel(fam)+"は倒れた。"+rt+"ターン後にHP70%で復活する。",def===G.p?"bad":"good");
     }
   }
-  def.hp-=dmg;def.hurtT=16;def.recoilT=12;
+  def.hp-=dmg;def.hurtT=16;def.recoilT=12;def.lastTaken=dmg;
+  if(liarUsed&&dmg>0&&!judgeThrough(att.ch,def.ch)&&!opponentIsAbility(def.ch)){
+    def.liarFixed=true;restoreLiarFixedTurn(def);
+    fxFloater(dx,dy-132,"確定した嘘・解除不可","#ff5a4a",true);
+    log("『八つの大嘘』の弱体は真実として確定した。バレても戻らず、解除もできない。残弾は残り"+att.liarLeft+"つ。",isPlayer?"good":"bad");
+  }
+  if(def.doomTurns>0&&dmg>0&&!judgeThrough(def.ch,att.ch)&&att.hp>1){
+    const shared=Math.min(att.hp-1,Math.max(1,Math.round(dmg*.45)));
+    if(shared>0){att.hp-=shared;att.hurtT=Math.max(att.hurtT,12);
+      fxFloater(ax,ay-110,"破滅の日・共有 -"+shared,"#ff5a4a",true);
+      log("『破滅の日（ドゥームズデイ）』の共有・転写。"+def.ch.name+"の傷が"+att.ch.name+"にも現れた（"+shared+"ダメージ）。相打ち型。",def===G.p?"good":"bad");}
+  }
   const bigDmg=dmg>=Math.max(200,def.maxHp*.12);
   fxFloater(dx,dy-64,(crit?"会心 ":pierceAll?"貫通 ":"")+dmg,
     crit?"#ffd23f":pierceAll?"#9fe8ff":bigDmg?"#ffb03a":(isPlayer?"#b6ffd2":"#ff9db0"),
@@ -5307,6 +5713,17 @@ function checkTurnBossPhase(){
 }
 function statusTick(f){
   let dead=false;
+  if(f.mappoStacks>0&&f.hp>1){
+    const d=Math.max(2,Math.round(f.maxHp*.016*f.mappoStacks));
+    const applied=Math.min(d,f.hp-1); /* 末法の傷では死ねない */
+    f.hp-=applied;
+    log(f.ch.name+"の末法（"+f.mappoStacks+"/5）が塞がらず"+applied+"ダメージ。ただしその傷では死ねない。","bad");
+  }
+  if(f.diesTurns>0&&f.hp>0){
+    const d=Math.max(2,Math.round(f.maxHp*.035));
+    f.hp-=d;
+    log(f.ch.name+"は『怒りの日（ディエス・イレ）』の演奏ホールで内部から焼かれ"+d+"ダメージ。回復・自動回復・式神は封じられている。","bad");
+  }
   if(f.status.burn>0){const d=Math.max(2,Math.round(f.maxHp*.04));f.hp-=d;f.status.burn--;log(f.ch.name+"は燃焼で"+d+"ダメージ。","bad")}
   if(f.status.poison>0){const d=Math.max(2,Math.round(f.maxHp*.035));f.hp-=d;f.status.poison--;log(f.ch.name+"は毒で"+d+"ダメージ。","bad")}
   const expired=[];
@@ -5314,6 +5731,7 @@ function statusTick(f){
     if(f.status[k]>0){
       /* イリヤの状態停滞: 自分の弱体の進行が停滞する */
       if(f.ch.id==="ilya"&&k.endsWith("Down")&&Math.random()<.5)return;
+      if(f.liarFixed&&LIAR_FIXED_KEYS.includes(k)){f.status[k]=99;return} /* 確定した嘘は切れない */
       f.status[k]--;if(f.status[k]===0)expired.push(STATUS_DEFS[k][0])}
   });
   if(expired.length)log(f.ch.name+"の"+expired.join("・")+"が切れた。","sys");
@@ -5322,14 +5740,16 @@ function statusTick(f){
 }
 function aiChoose(){
   const e=G.e;
-  let affordable=e.ch.skills.map((s,i)=>i).filter(i=>e.en>=Math.round(e.ch.skills[i][1]*(e.ch.kind==="魔術"?G.stage.magicCost:1)));
+  let affordable=e.ch.skills.map((s,i)=>i).filter(i=>e.en>=Math.round(e.ch.skills[i][1]*(e.ch.kind.includes("魔術")?G.stage.magicCost:1)));
   if(e.ch.id==="judge"){const un=judgeUnlockedIdx(e.evo?e.evo.stage:0);affordable=affordable.filter(i=>un.indexOf(i)>=0)}
   if(e.ch.id==="nom"&&extraUsesOf(e,"nomHeal")>0)affordable=affordable.filter(i=>e.ch.skills[i][3]!=="heal"||e.ch.skills[i][5]);
+  if(e.ch.id==="owen"&&(e.liarLeft||0)<=0)affordable=affordable.filter(i=>!isLiarEight(e.ch.skills[i]));
+  if(e.diesTurns>0)affordable=affordable.filter(i=>e.ch.skills[i][3]!=="heal");
   if(!affordable.length)return -1;
   /* ボスの技回転: 格付け比例で特殊技・バフ・回復・弱体を積極的に使う。weakは現行のまま */
   const gf=bossGradeFFor(e.ch),bossy=!e.ch.weak&&!e.ch.invulnerable;
   const healIdx=affordable.find(i=>e.ch.skills[i][3]==="heal"&&e.ch.skills[i][2]===0);
-  if(healIdx!=null&&e.soulSealTurns<=0&&e.hp<e.maxHp*(bossy?.42:.35)&&Math.random()<(bossy?.88:.8))return healIdx;
+  if(healIdx!=null&&e.soulSealTurns<=0&&!(e.diesTurns>0)&&e.hp<e.maxHp*(bossy?.42:.35)&&Math.random()<(bossy?.88:.8))return healIdx;
   const buffIdx=affordable.find(i=>e.ch.skills[i][3]==="buff"&&e.ch.skills[i][2]===0);
   if(buffIdx!=null&&e.status.atkUp<=0&&G.turn<=(bossy?4:3)&&Math.random()<(bossy?.7+.15*gf:.55))return buffIdx;
   const debIdx=affordable.find(i=>e.ch.skills[i][3]==="debuff"&&e.ch.skills[i][2]===0);
@@ -5345,6 +5765,10 @@ function aiChoose(){
     if(e.ch.id==="judge"&&st>=3&&(i===2||i===8))w*=2.2;
     if(godTier(e.ch))w*=1.25; /* 五現神・元五現神は手数の回転も最上位 */
     if(e.ch.skills[i][5]==="godWill"&&extraUsesOf(e,e.ch.skills[i][0])>=2)w*=.25;
+    if(isLiarEight(e.ch.skills[i]))w*=1.8; /* 世界単位の嘘は残弾があるうちに刻む */
+    if(isStockSkill(e.ch.skills[i]))w*=(e.stock||0)>0?1.5:.15;
+    if(e.ch.id==="hozuki"&&isParticleCannon(e.ch.skills[i])&&(e.absorbGauge||0)>=40)w*=1.8;
+    if(e.ch.skills[i][5]==="owenDies"||e.ch.skills[i][5]==="owenMappo")w*=1.5;
     return w;
   });
   let r=Math.random()*weights.reduce((a,b)=>a+b,0);
@@ -5360,6 +5784,10 @@ function later(fn,ms){
    火力は本体の攻撃力の pow 倍で、本体との合計が格付けを大きく超えない範囲。 */
 function familiarTurn(att,def,isPlayer){
   if(!att||att.hp<=0||def.hp<=0)return;
+  if(att.famSealTurns>0||att.diesTurns>0){
+    log(att.ch.name+"の式神は『怒りの日』の演奏ホールで封じられている。",isPlayer?"bad":"good");
+    return;
+  }
   /* 霧散中の式神（ソルグンナの生霊コピー）の再召喚カウント */
   if(att.familiars)att.familiars.forEach(fam=>{
     if(fam.alive&&fam.restTurns>0){fam.restTurns--;
@@ -5388,6 +5816,8 @@ function familiarTurn(att,def,isPlayer){
       *(att.ch.id==="bianca"?1+Math.min(att.evo?att.evo.stack||0:0,12)*.03:1);
     if(att.status.atkUp>0)dmg*=1.2;
     if(att.status.atkDown>0)dmg*=.75;
+    if(def.ch.id==="hozuki"){const cut=dmg*.72;dmg-=cut;def.absorbGauge=Math.min(100,(def.absorbGauge||0)+cut*.12);
+      log("鬼灯は魔力の湯気で"+famLabel(fam)+"の攻撃をほぼ受け流した。","good");}
     dmg-=def.ch.def*.55*(def.defMul||1);
     if(def.guard)dmg*=.5;
     dmg=Math.max(1,Math.round(dmg));
@@ -5676,7 +6106,7 @@ function playerTurn(skillIdx){
     [[G.p,120,true],[G.e,360,false]].forEach(pair=>{
       const f=pair[0];
       if(f.tsCd>0)f.tsCd--;
-      const amt=f.noRegenTurns>0?0:hpRegenTurnAmt(f.ch,f.maxHp,hpRegenFactor(!pair[2],G.road,f.ch));
+      const amt=(f.noRegenTurns>0||f.diesTurns>0||f.mappoStacks>0)?0:hpRegenTurnAmt(f.ch,f.maxHp,hpRegenFactor(!pair[2],G.road,f.ch));
       if(f.noRegenTurns>0){f.noRegenTurns--;
         if(f.ch.hpRegenTurnFrac)log(f.ch.name+"の傷は再生できない。HP自動回復が止まっている（残り"+f.noRegenTurns+"ターン）。","sys")}
       if(amt>0&&f.hp>0&&f.hp<f.maxHp){
@@ -5727,6 +6157,16 @@ function playerTurn(skillIdx){
       if(f.domainTurns>0)f.domainTurns--;
       if(f.shuraTurns>0)f.shuraTurns--;
       if(f.armorTurns>0)f.armorTurns--;
+      if(f.doomTurns>0)f.doomTurns--;
+      if(f.diesTurns>0)f.diesTurns--;
+      if(f.famSealTurns>0)f.famSealTurns--;
+      if(f.filterTurns>0)f.filterTurns--;
+      if(f.sakiyomi>0)f.sakiyomi--;
+      if(f.ch.id==="hozuki"&&(f.stock||0)<3){
+        f.stockRefillT=(f.stockRefillT||0)+1;
+        if(f.stockRefillT>=5){f.stockRefillT=0;f.stock=Math.min(3,(f.stock||0)+1);
+          log(f.ch.name+"は時間をかけて因果律へストックを書き込んだ（ストック"+f.stock+"）。",f===G.p?"good":"bad")}
+      }
       (f.familiars||[]).forEach(fam=>{
         if(fam.buffT>0)fam.buffT--;
         if(fam.grantT>0)fam.grantT--;
@@ -5815,7 +6255,7 @@ function endTurnBattle(won,retreated){
 /* ============ shooting ============ */
 function startShooting(mode,player){
   canvas.width=480;canvas.height=640;canvas.className="";
-  $("game-help").innerHTML="射程制限："+esc(player.name)+"は"+esc(rangeText(player))+"、ボスは"+esc(rangeText(charById(state.enemyId)))+"（連戦では相手ごとに変わる）。近接・短射程は近づかないと弾が届かず、弾は射程の端で消える（画面の点線が自機の射程の目安）。ボスの通常弾にも同じ制限がかかるが、短射程のボスは間合いを詰めてきて、予告付き特殊技は射程外にも届く。"+(passiveText(player)?esc(passiveText(player)):"")+(interceptText(player)?esc(interceptText(player)):"")+"操作：ドラッグ／<span class='kbd'>←↑↓→</span>・<span class='kbd'>WASD</span>で移動、弾は自動。特殊技はボタンか<span class='kbd'>Space</span>で、技ごとにバフ（自分）／デバフ（ボス・敵波）が数秒付く。ボスも予告（⚠と技名の溜め）付きで自分の特殊技を使い、バフ・デバフ・回復・結界も張ってくる。通常ボスの溜めは特殊技で中断できるが、チート格の溜めは止まらない。ボスの圧（HP・防御・弾幕の密度と弾速・移動・特殊技の頻度）はレートと格付けに比例して強く、弱い相手は弱いまま、強い相手ほど設定通りに強い。連戦のボスは残HP引き継ぎのため通常ボスより抑えた係数で出る。当たったダメージは数字で表示され、大ダメージではヒットストップと画面揺れが入る。凍結も格付けが高いボスほど早く振りほどく。HPが減るとボスの弾幕と移動は激しくなり、フェーズ移行時には隙間のある環状弾幕を放つ。晴明がボスのときは『理御』の借用・摘出術式（天星/星崩/黒衝星・構築術式・赤血操術の穿血/超新星・無下限の蒼/赫・仮想霊式神・「解」「捌」・呪霊操術うずまき・呪言・神蟠毒・未来視・十種影法術の玉犬・混/万象・破戒拳・領域展開）を性能変化の段階で解放しながらローテーションで使い、HP25%以下で呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくす（出現予告あり・撃って道を開けられる）。強敵は格付け比例でオーラや登場演出が重くなるが、当たり判定は変わらない。残り秒数は名前の下に表示される。魔力ゲージは時間で自動回復する（"+esc(player.name)+"は毎秒+"+regenPerSec(player)+"、命中・撃破でも少し増える）。回復幅はキャラごとに違う。回復技持ちはボス側もHP自動回復する（ボス側は抑えられ、五現神・元五現神はHPプールが大きい分さらに抑えられる）。連戦では残HPだけを引き継ぎ、戦闘間では全快せず、魔力ゲージは各戦闘の開始時に初期値へ戻る。ジャッジ相手は弾が透過する（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。手数の多いキャラ（鬼一・晴明・ジャッジ・タタラ・ビアンカ・信・ヘルマン・ソルグンナ・ジェロニモ）は残HP・ヒット数・経過時間で性能変化し、段階・蓄積がHUDに表示される。式神（ビアンカのふらり火も含む）にはHPがあり撃ち落とせ、倒れると影と残り秒数を出して一定時間後に復活する。呪霊の群れの個体もHPを持ち撃ち落とせる（全開中は補充）。設定上の手数は照合済みで、追加技は自機の特殊技ローテーションとボスの予告付き特殊技の両方に入る。楼蘭は時間停止で急に位置が変わり、受けたダメージの一部が減っている。";
+  $("game-help").innerHTML="射程制限："+esc(player.name)+"は"+esc(rangeText(player))+"、ボスは"+esc(rangeText(charById(state.enemyId)))+"（連戦では相手ごとに変わる）。近接・短射程は近づかないと弾が届かず、弾は射程の端で消える（画面の点線が自機の射程の目安）。ボスの通常弾にも同じ制限がかかるが、短射程のボスは間合いを詰めてきて、予告付き特殊技は射程外にも届く。"+(passiveText(player)?esc(passiveText(player)):"")+(interceptText(player)?esc(interceptText(player)):"")+"操作：ドラッグ／<span class='kbd'>←↑↓→</span>・<span class='kbd'>WASD</span>で移動、弾は自動。特殊技はボタンか<span class='kbd'>Space</span>で、技ごとにバフ（自分）／デバフ（ボス・敵波）が数秒付く。ボスも予告（⚠と技名の溜め）付きで自分の特殊技を使い、バフ・デバフ・回復・結界も張ってくる。通常ボスの溜めは特殊技で中断できるが、チート格の溜めは止まらない。ボスの圧（HP・防御・弾幕の密度と弾速・移動・特殊技の頻度）はレートと格付けに比例して強く、弱い相手は弱いまま、強い相手ほど設定通りに強い。連戦のボスは残HP引き継ぎのため通常ボスより抑えた係数で出る。当たったダメージは数字で表示され、大ダメージではヒットストップと画面揺れが入る。凍結も格付けが高いボスほど早く振りほどく。HPが減るとボスの弾幕と移動は激しくなり、フェーズ移行時には隙間のある環状弾幕を放つ。晴明がボスのときは『理御』の借用・摘出術式（天星/星崩/黒衝星・構築術式・赤血操術の穿血/超新星・無下限の蒼/赫・仮想霊式神・「解」「捌」・呪霊操術うずまき・呪言・神蟠毒・未来視・十種影法術の玉犬・混/万象・破戒拳・領域展開）を性能変化の段階で解放しながらローテーションで使い、HP25%以下で呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくす（出現予告あり・撃って道を開けられる）。強敵は格付け比例でオーラや登場演出が重くなるが、当たり判定は変わらない。残り秒数は名前の下に表示される。魔力ゲージは時間で自動回復する（"+esc(player.name)+"は毎秒+"+regenPerSec(player)+"、命中・撃破でも少し増える）。回復幅はキャラごとに違う。回復技持ちはボス側もHP自動回復する（ボス側は抑えられ、五現神・元五現神はHPプールが大きい分さらに抑えられる）。連戦では残HPだけを引き継ぎ、戦闘間では全快せず、魔力ゲージは各戦闘の開始時に初期値へ戻る。ジャッジ相手は弾が透過する（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。手数の多いキャラ（鬼一・晴明・ジャッジ・タタラ・ビアンカ・信・ヘルマン・ソルグンナ・ジェロニモ）は残HP・ヒット数・経過時間で性能変化し、段階・蓄積がHUDに表示される。オーウェンは嘘の信じ込み（外れた弾も「当たった」嘘で命中扱いになることがあり、八つの大嘘は残り3つ）、鬼灯はスロースターターと外付けストック・三重フィルター・死亡予約リセットで戦う。式神（ビアンカのふらり火も含む）にはHPがあり撃ち落とせ、倒れると影と残り秒数を出して一定時間後に復活する。呪霊の群れの個体もHPを持ち撃ち落とせる（全開中は補充）。設定上の手数は照合済みで、追加技は自機の特殊技ローテーションとボスの予告付き特殊技の両方に入る。楼蘭は時間停止で急に位置が変わり、受けたダメージの一部が減っている。";
   const road=mode==="road-shooting";
   G={kind:"shooting",mode,road,player,stage:chosenStage(),round:0,ladder:road?roadLadder(6):null,
      carryHp:null,frame:0,paused:false,over:false,timers:[],score:0,
@@ -5855,6 +6295,10 @@ function nextShootingRound(){
   G.noRegenP=0;G.noRegenB=0;G.extraUses={};G.specialCycleI=0;G.tsP=420;G.tsMarkP=null;G.chargeP=0;initFx();
   G.soulSealP=0;G.soulSealB=0;G.domainP=0;G.domainB=0;G.shuraP=0;G.shuraB=0;
   G.armorP=0;G.armorB=0;G.learnP=0;G.learnB=0;G.pollutionT=0;
+  G.liarP=3;G.liarB=3;G.liarFixedP=false;G.liarFixedB=false;G.mappoP=0;G.mappoB=0;
+  G.doomP=0;G.doomB=0;G.diesP=0;G.diesB=0;G.diesTickP=0;G.diesTickB=0;G.mappoTickP=0;G.mappoTickB=0;
+  G.stockP=3;G.stockB=3;G.stockRefillP=0;G.stockRefillB=0;G.absorbP=0;G.absorbB=0;
+  G.filterP=0;G.filterB=0;G.sakiyomiP=0;G.sakiyomiB=0;G.doomGuard=false;
   G.yuInterceptT=0;G.bYuInterceptT=0;
   G.pEvo=newEvolve();G.bEvo=newEvolve();
   /* 式神（随伴機）: 自機側は最初から、ボス側はボス出現時に付く。HPがあり撃ち落とせる */
@@ -6143,6 +6587,18 @@ function damageBoss(amount,opts){
     const absorbed=Math.min(G.bossShield,dmg);G.bossShield-=absorbed;dmg-=absorbed;
     if(absorbed>1&&G.frame%20===0)fxFloater(G.boss.x,G.boss.y-92,"結界 -"+Math.round(absorbed),"#9fe8ff");
   }
+  /* 鬼灯ボス 魔力の湯気＋三重フィルター */
+  if(G.enemy.id==="hozuki"&&!(opts&&opts.pierce)&&!(opts&&opts.sure)&&dmg>0){
+    const concept=G.player.id==="king";
+    const weakPoint=G.bossDebuffs.defDown>0&&!G.liarFixedB;
+    if(!concept&&!weakPoint){
+      let mul=.68;if(G.filterB>0)mul*=.72;
+      const cut=dmg*(1-mul);dmg-=cut;
+      G.absorbB=Math.min(100,(G.absorbB||0)+cut*.02);
+      if(G.frame%45===0)fxFloater(G.boss.x,G.boss.y-92,(G.filterB>0?"三重フィルター＋湯気":"魔力の湯気"),"#8fe3c8");
+    }
+  }
+  if(G.player.id==="owen"&&opponentIsAbility(G.enemy)&&dmg>0)dmg*=.5;
   G.boss.hp-=dmg;G.boss.hurtT=Math.max(G.boss.hurtT,10);
   /* 当たった感触: ダメージ数字（実ダメージの累積表示）・のけぞり・粒子・
      ヒットストップ（上限とクールダウン付きで連打でも固まらない）・画面揺れ（格付け比例）。
@@ -6185,6 +6641,15 @@ function damageBoss(amount,opts){
     if(G.learnB>0)fxFloater(G.boss.x,G.boss.y-84,"学習・適応 "+G.learnB+"/5","#c792ff");
   }
   if(G.enemy.id==="kazuma"&&dmg>0)G.boss.charge=Math.min(5,(G.boss.charge||0)+1);
+  /* 破滅の日・共有: ボスが受けた傷が自機にも現れる（再帰防止） */
+  if(G.doomB>0&&dmg>0&&!G.doomGuard&&G.php>1&&!judgeThrough(G.enemy,G.player)){
+    G.doomGuard=true;
+    const shared=Math.min(G.php-1,Math.max(1,Math.round(dmg*.3)));
+    G.php-=shared;fxFloater(G.px,G.py-84,"破滅の日・共有 -"+shared,"#ff5a4a",true);
+    if(G.frame%120<3)log("『破滅の日』の共有・転写。ボスの傷がこちらにも現れた。","bad");
+    G.doomGuard=false;
+    if(G.php<=0)startPlayerDeath();
+  }
   refreshEvolveShoot("b",false);
   if(G.boss.hp<=0)startBossDeath();
   return dmg;
@@ -6194,13 +6659,21 @@ function updateShootingHud(){
     ?fighterHud({ch:G.enemy,hp:G.boss.hp,maxHp:G.boss.maxHp,en:0,maxEn:1,reviveLeft:G.boss.reviveLeft,familiars:G.bFams,famRotate:G.bFamRotate,evo:G.bEvo,curseFull:G.boss.curseFull,swarmCount:(G.curseSwarm||[]).filter(e=>!e.virtual&&!e.wolf).length,regenLabel:rangeText(G.enemy)+(G.enemy.hpRegenSecFrac?"／HP自動回復 "+hpRegenSecLabel(G.enemy,G.boss.maxHp,true,G.road):"")
       +(G.soulSealB>0?"／魂斬り封じ"+Math.ceil(G.soulSealB/60)+"秒":"")
       +(G.domainB>0?"／絶対領域":"")+(G.shuraB>0?"／穢相修羅":"")
-      +(G.armorB>0?"／呪物鎧":"")+(G.learnB>0?"／学習"+G.learnB+"/5":""),status:shootStatusObj(Object.assign({},G.bossDebuffs,G.bossBuffs),G.bossShield)},G.dying?"ボス・撃破中":"ボス",true)
+      +(G.armorB>0?"／呪物鎧":"")+(G.learnB>0?"／学習"+G.learnB+"/5":"")
+      +(G.enemy.id==="owen"?"／八つの大嘘：残り"+(G.liarB||0)+"つ":"")
+      +(G.enemy.id==="hozuki"?"／外付けストック："+(G.stockB||0)+"・吸収ゲージ"+Math.round(G.absorbB||0)+(G.filterB>0?"・三重フィルター":""):"")
+      +(G.mappoB>0?"／末法"+G.mappoB+"/5":"")+(G.diesB>0?"／怒りの日ホール":"")+(G.doomB>0?"／破滅の日・共有":"")+(G.liarFixedB?"／確定した嘘":"")
+      ,status:shootStatusObj(Object.assign({},G.bossDebuffs,G.bossBuffs),G.bossShield)},G.dying?"ボス・撃破中":"ボス",true)
     :'<div class="who right"><b>'+esc(G.enemy.name)+'</b><span class="hptext">ボス接近中… 波 '+(G.wave)+"/3／"+esc(rangeText(G.enemy))+"</span></div>";
   $("game-hud").innerHTML=
     fighterHud({ch:G.player,hp:G.php,maxHp:G.pmax,en:G.gauge,maxEn:100,reviveLeft:G.playerReviveLeft,familiars:G.pFams,famRotate:G.pFamRotate,evo:G.pEvo,regenLabel:rangeText(G.player)+"／毎秒+"+regenPerSec(G.player)+(G.buffs&&G.buffs.regenUp>0?"→"+Math.round(regenPerSec(G.player)*15)/10:"") +(G.player.hpRegenSecFrac?"／HP自動回復 "+hpRegenSecLabel(G.player,G.pmax,false,G.road):"")
       +(G.soulSealP>0?"／魂斬り封じ"+Math.ceil(G.soulSealP/60)+"秒":"")
       +(G.domainP>0?"／絶対領域":"")+(G.shuraP>0?"／穢相修羅":"")
-      +(G.armorP>0?"／呪物鎧":"")+(G.learnP>0?"／学習"+G.learnP+"/5":""),status:shootStatusObj(G.buffs,G.shield)},"自機・魔力ゲージ",false)+
+      +(G.armorP>0?"／呪物鎧":"")+(G.learnP>0?"／学習"+G.learnP+"/5":"")
+      +(G.player.id==="owen"?"／八つの大嘘：残り"+(G.liarP||0)+"つ":"")
+      +(G.player.id==="hozuki"?"／外付けストック："+(G.stockP||0)+"・吸収ゲージ"+Math.round(G.absorbP||0)+(G.filterP>0?"・三重フィルター":""):"")
+      +(G.mappoP>0?"／末法"+G.mappoP+"/5":"")+(G.diesP>0?"／怒りの日ホール":"")+(G.doomP>0?"／破滅の日・共有":"")+(G.liarFixedP?"／確定した嘘":"")
+      ,status:shootStatusObj(G.buffs,G.shield)},"自機・魔力ゲージ",false)+
     '<div class="vs">VS</div>'+bossHtml;
   const sp=$("btn-special");
   if(sp){sp.disabled=G.gauge<100||G.over||G.dying;const healSk=G.player.skills.find(sk=>sk[3]==="heal"&&!sk[5]);
@@ -6463,7 +6936,9 @@ function bossSkillDelivery(skill,idx){
    追加技も自機が使える形にして、手数を自機・敵で揃える。 */
 function playerSpecialCycle(){
   if(G.player.id==="judge")return judgeCycleFor(G.pEvo?G.pEvo.stage:0);
-  return [2].concat(extraSkillIdxs(G.player));
+  let cycle=[2].concat(extraSkillIdxs(G.player));
+  if(G.player.id==="owen"&&(G.liarP||0)<=0)cycle=cycle.filter(i=>!isLiarEight(G.player.skills[i]));
+  return cycle.length?cycle:[0];
 }
 function playerSpecialIdx(peek){
   const cycle=playerSpecialCycle();
@@ -6481,7 +6956,7 @@ function bossNextSkillIdx(){
   const healSkip=(ch.id==="oniichi"&&st>=3&&b.rotI%2===0)||(ch.id==="tatara"&&st>=2&&b.rotI%2===0)
     ||(ch.id==="nom"&&extraUsesOf(b,"nomHeal")>0)
     ||(ch.id==="geronimo"&&st>=3&&b.rotI%2===0);
-  if(healIdx>=0&&hpFrac<.58&&b.healCount<3&&!ch.invulnerable&&!healSkip&&!(G.soulSealB>0))return healIdx;
+  if(healIdx>=0&&hpFrac<.58&&b.healCount<3&&!ch.invulnerable&&!healSkip&&!(G.soulSealB>0)&&!(G.diesP>0))return healIdx;
   /* 追加技もボスのローテーションに入れる（予告付き）。通常技と特殊技の間に挟む */
   const extras=extraSkillIdxs(ch);
   const withExtras=base=>{
@@ -6497,7 +6972,9 @@ function bossNextSkillIdx(){
     :ch.id==="geronimo"&&st>=2?withExtras([2,1,2])
     :withExtras([1,2]);
   let idx=rotation[b.rotI%rotation.length];b.rotI++;
-  if(ch.skills[idx][3]==="heal"&&(hpFrac>.85||G.soulSealB>0)){idx=rotation[b.rotI%rotation.length];b.rotI++}
+  if(ch.skills[idx][3]==="heal"&&(hpFrac>.85||G.soulSealB>0||G.diesP>0)){idx=rotation[b.rotI%rotation.length];b.rotI++}
+  if(isLiarEight(ch.skills[idx])&&(G.liarB||0)<=0){idx=rotation[b.rotI%rotation.length];b.rotI++}
+  if(isStockSkill(ch.skills[idx])&&(G.stockB||0)<=0&&Math.random()<.8){idx=rotation[b.rotI%rotation.length];b.rotI++}
   /* 【意志の消去】は回数制限付き。2回使ったら他の手数へ回す */
   if(ch.skills[idx][5]==="godWill"&&extraUsesOf(b,"b:"+ch.skills[idx][0])>=2){
     idx=rotation[b.rotI%rotation.length];b.rotI++;
@@ -6524,7 +7001,10 @@ function startBossCharge(){
       +((G.bossDebuffs.bind>0||G.bossDebuffs.spdDown>0)?18:0)
     :Math.max(42,Math.round(((ult?74:60)+(tier==="weak"?16:-Math.round(((tier==="cheat"||tier==="judge")?8:2)+6*bossGradeF())))
     *(godTier(ch)>=2?.88:godTier(ch)===1?.94:1))
-    +((G.bossDebuffs.bind>0||G.bossDebuffs.spdDown>0)?18:0));
+    +((G.bossDebuffs.bind>0||G.bossDebuffs.spdDown>0)?18:0))
+    +(isLiarEight(skill)?55:0) /* 八つの大嘘は発動に時間がかかる（予告が長い） */
+    +(skill[5]==="hozMaerchenHeal"?35:0) /* 帳消し回復は手順と時間が必要で中断され得る */
+    +(skill[5]==="hozProcess"&&((G.stockB||0)>0)?-28:0); /* 過程帳消しは即時 */
   b.chargeT=b.chargeDur;
   const delivery=b.technique
     ?({uzumaki:"uzumaki",senketsu:"beam",kuroshosei:"beam",kai:"columns",bansho:"columns",
@@ -6562,6 +7042,11 @@ function startBossCharge(){
 }
 function applyPlayerDebuff(key,frames,attCh){
   if(judgeThrough(attCh===undefined?G.enemy:attCh,G.player))return false; /* ジャッジ自機にはデバフも透過する（ジャッジ同士は通る） */
+  if(G.player.id==="hozuki"&&G.filterP>0&&!(attCh&&attCh.id==="owen"&&G.liarFixedP)){
+    G.absorbP=Math.min(100,(G.absorbP||0)+10);
+    if(G.frame%90<2)fxFloater(G.px,G.py-92,"三重フィルター中和","#8fe3c8");
+    return false;
+  }
   if(G.buffs[key]==null)return false;
   G.buffs[key]=Math.max(G.buffs[key],Math.round(frames));
   return true;
@@ -6738,7 +7223,37 @@ function executeBossSkill(){
   }
   const tierN=(tier==="weak"?.72:tier==="cheat"?1.45+.25*gf:tier==="judge"?1.25+.18*gf:1.22+.22*gf)
     *(godTier(ch)>=2?1.22:godTier(ch)===1?1.1:1);
-  const dmg=ch.atk*(.3+skill[2]*.075)*(tier==="weak"?.85:1.05+.15*gf);
+  let dmg=ch.atk*(.3+skill[2]*.075)*(tier==="weak"?.85:1.05+.15*gf);
+  /* オーウェン／鬼灯 ボス側の資源消費 */
+  if(isLiarEight(skill)){
+    if((G.liarB||0)<=0){log("『八つの大嘘』はもう残っていない。","good")}
+    else{G.liarB--;
+      if(!judgeThrough(G.enemy,G.player)&&!opponentIsAbility(G.player)){
+        G.liarFixedP=true;
+        LIAR_FIXED_KEYS.forEach(k=>{if(G.buffs[k]!=null)G.buffs[k]=Math.max(G.buffs[k],99999)});
+        fxFloater(G.px,G.py-100,"確定した嘘・解除不可","#ff5a4a",true);
+        log("世界単位の嘘が真実として確定した。弱体は解除できない。残弾は残り"+G.liarB+"つ。魔力消費はないが、発動に時間がかかった。","bad");
+      }else log("嘘は異能／透過には効かなかった。残弾は残り"+G.liarB+"つ。","good");
+    }
+  }
+  if(isStockSkill(skill)){
+    if((G.stockB||0)>0)G.stockB--;else dmg*=.55;
+  }
+  if(ch.id==="hozuki"&&isParticleCannon(skill)&&(G.absorbB||0)>0){
+    dmg*=1+Math.min(100,G.absorbB)/100*.8;
+    log("三重フィルターの吸収ゲージ"+Math.round(G.absorbB)+"が荷電粒子砲に乗った。","bad");
+    G.absorbB=0;
+  }
+  if(ch.id==="owen"&&skill[0].includes("サキヨミ")){
+    G.sakiyomiB=600;G.bossBuffs.accUp=Math.max(G.bossBuffs.accUp,600);G.bossBuffs.evaUp=Math.max(G.bossBuffs.evaUp,600);
+    fxFloater(b.x,b.y-96,"未来予知（サキヨミ）","#ffb03a",true);
+    log("ボスは未来予知（サキヨミ）で先を読んだ。命中と回避が上がる。八つの大嘘の1つ。","bad");
+  }
+  if(ch.id==="hozuki"&&skill[0].includes("三重フィルター")){
+    G.filterB=600;G.absorbB=Math.min(100,(G.absorbB||0)+25);
+    fxFloater(b.x,b.y-96,"三重フィルター","#8fe3c8",true);
+    log("ボスは開傘・三重フィルターを展開した。術式効果の中和・魔力吸収・物理攻撃防御（吸収ゲージ"+Math.round(G.absorbB)+"）。","bad");
+  }
   b.state="recover";b.chargeT=36;b.atkT=22;
   fxBanner(skill[0],(godTitle(ch)?"【"+godTitle(ch)+"】":"")+ch.name+"の特殊技","#ff7a9a",godTier(ch)?72:56);
   if(godTier(ch))godSkillFx(ch,skill,b.x,b.y+16,G.px,G.py);
@@ -6754,14 +7269,19 @@ function executeBossSkill(){
     }
   });
   if(profile.dispelSelf){
-    const had=Object.keys(G.bossDebuffs).some(k=>G.bossDebuffs[k]>0);
-    Object.keys(G.bossDebuffs).forEach(k=>G.bossDebuffs[k]=0);
-    if(had)bits.push("ボスが自分の弱体を書き換えて消した");
+    const had=Object.keys(G.bossDebuffs).some(k=>G.bossDebuffs[k]>0&&!(G.liarFixedB&&LIAR_FIXED_KEYS.includes(k)));
+    Object.keys(G.bossDebuffs).forEach(k=>{if(!(G.liarFixedB&&LIAR_FIXED_KEYS.includes(k)))G.bossDebuffs[k]=0});
+    if(had)bits.push("ボスが自分の弱体を消した"+(G.liarFixedB?"（確定した嘘は消えない）":""));
   }
   /* 相手へのデバフ（ヘイル・トゥ・ザ・シーフの命令、粘糸の絡み等） */
   if(profile.enemy.length){
     if(judgeThrough(G.enemy,G.player))log("デバフはジャッジを透過した。","good");
-    else profile.enemy.forEach(x=>{
+    else if(G.player.id==="hozuki"&&G.filterP>0&&!isLiarEight(skill)){
+      G.absorbP=Math.min(100,(G.absorbP||0)+18);
+      bits.push("自機の三重フィルターが術式効果を中和し魔力を吸収した");
+    }else if(ch.id==="owen"&&opponentIsAbility(G.player)){
+      bits.push("嘘は異能には効かなかった");
+    }else profile.enemy.forEach(x=>{
       if(applyPlayerDebuff(x[0],Math.min(600,x[1]*120*(tier==="weak"?.8:1))))
         bits.push("自機に"+STATUS_DEFS[x[0]][0]+Math.round(x[1]*2)+"秒");
     });
@@ -6792,6 +7312,16 @@ function executeBossSkill(){
       frac=used===0?.1:used===1?.04:.015;
       log(ch.name+"は原子レベルで分解・再構成した（意識転送とは別系統）。","bad");
     }
+    if(skill[5]==="owenHeal"){
+      const used=extraUsesOf(b,"b:"+skill[0]);
+      frac=used===0?.14:used===1?.07:.03;
+      log(ch.name+"は超回復（リバウンド）／連鎖回帰で傷を塞いだ。","bad");
+    }
+    if(skill[5]==="hozMaerchenHeal"){
+      const used=extraUsesOf(b,"b:"+skill[0]);
+      frac=used===0?.15:used===1?.08:.04;
+      log(ch.name+"は『メルヒェン』で傷を帳消しにした。手順と消費を伴う能動的な帳消しで、自動回復ではない。","bad");
+    }
     if(ch.id==="nom"&&!skill[5]){
       extraUseInc(b,"nomHeal");
       G.bossDebuffs.evaDown=Math.max(G.bossDebuffs.evaDown,360);
@@ -6804,9 +7334,14 @@ function executeBossSkill(){
     if(G.soulSealB>0){ /* 王の魂斬り: 回復技も効かない */
       fxFloater(b.x,b.y-84,"魂斬り・回復封じ","#ffd23f",true);
       log("魂斬りの封じで"+ch.name+"の回復技は効かなかった。","good");
+    }else if(G.diesP>0){
+      fxFloater(b.x,b.y-84,"怒りの日・回復封じ","#ff7a3c",true);
+      log("『怒りの日』の演奏ホール内で回復が封じられている。"+ch.name+"の回復技は効かなかった。","good");
     }else{
-      const heal=Math.round(b.maxHp*frac);b.healCount++;
+      const healCap=b.maxHp-Math.round(b.maxHp*.04*(G.mappoB||0));
+      const heal=Math.max(0,Math.min(Math.round(b.maxHp*frac),healCap-b.hp));b.healCount++;
       b.hp=Math.min(b.maxHp,b.hp+heal);
+      if(G.mappoB>0)log("末法の傷は塞がらない。回復はそこまで届かない。","good");
       fxFloater(b.x,b.y-84,"+"+heal,"#5eff9a",true);
       spawnFx("heal",b.x,b.y,b.x,b.y,"#5eff9a",1.2);
       log(ch.name+"がHPを"+heal+"回復した。","bad");sfx("heal");
@@ -7303,21 +7838,58 @@ function useSpecial(){
   if(s[5]==="selfharm"&&extraUsesOf(G,"p:"+s[0])>0)dmg*=.55;
   if(G.buffs.atkUp>0)dmg*=1.35;
   if(G.buffs.atkDown>0)dmg*=.7;
+  if(s[5]==="owenSoul"&&G.boss&&Math.hypot(G.boss.x-G.px,G.boss.y-G.py)<300){dmg*=1.35;log("両手のひらが届く距離で魂に触れた。深く入った。","good")}
   const healSkill=G.player.skills.find(sk=>sk[3]==="heal"&&!sk[5]);
+  /* オーウェン／鬼灯 自機側の資源消費 */
+  if(isLiarEight(s)){
+    if((G.liarP||0)<=0)log("『八つの大嘘』はもう残っていない。","bad");
+    else{G.liarP--;
+      if(G.boss&&!judgeThrough(G.player,G.enemy)&&!opponentIsAbility(G.enemy)){
+        G.liarFixedB=true;
+        LIAR_FIXED_KEYS.forEach(k=>{if(G.bossDebuffs[k]!=null)G.bossDebuffs[k]=Math.max(G.bossDebuffs[k],99999)});
+        fxFloater(G.boss.x,G.boss.y-100,"確定した嘘・解除不可","#ff5a4a",true);
+        log("世界単位の嘘が真実として確定した。ボスの弱体は解除できない。残弾は残り"+G.liarP+"つ。魔力消費はないが、発動に時間がかかった。","good");
+      }else log("嘘は異能／透過には効かなかった。残弾は残り"+G.liarP+"つ。","bad");
+      G.invulnT=Math.max(G.invulnT,10); /* 隙はあるが即死級にはしない */
+    }
+  }
+  if(isStockSkill(s)){
+    if((G.stockP||0)>0)G.stockP--;else{dmg*=.55;log("外付けストックが無く、帳消しは成立しない。","bad")}
+  }
+  if(G.player.id==="hozuki"&&isParticleCannon(s)&&(G.absorbP||0)>0){
+    dmg*=1+Math.min(100,G.absorbP)/100*.8;
+    log("三重フィルターの吸収ゲージ"+Math.round(G.absorbP)+"が荷電粒子砲に乗った。","good");
+    G.absorbP=0;
+  }
+  if(G.player.id==="owen"&&s[0].includes("サキヨミ")){
+    G.sakiyomiP=600;fxFloater(G.px,G.py-92,"未来予知（サキヨミ）","#ffb03a",true);
+    log("未来予知（サキヨミ）で先を読んだ。弾が先読みで当たりやすく、相手の攻撃も躱しやすい。八つの大嘘の1つ。","good");
+  }
+  if(G.player.id==="hozuki"&&s[0].includes("三重フィルター")){
+    G.filterP=600;G.absorbP=Math.min(100,(G.absorbP||0)+25);
+    fxFloater(G.px,G.py-92,"三重フィルター","#8fe3c8",true);
+    log("開傘・三重フィルター展開。術式効果の中和・魔力吸収・物理攻撃防御（吸収ゲージ"+Math.round(G.absorbP)+"）。","good");
+  }
   if(s[3]==="heal"&&s[2]===0){
-    if(G.soulSealP>0){ /* 王の魂斬り: 回復技も効かない */
+    if(G.diesB>0){
+      fxFloater(G.px,G.py-72,"怒りの日・回復封じ","#ff7a3c",true);
+      log("『怒りの日』の演奏ホール内では回復が封じられている。回復技は効かなかった。","bad");
+    }else if(G.soulSealP>0){ /* 王の魂斬り: 回復技も効かない */
       fxFloater(G.px,G.py-72,"魂斬り・回復封じ","#ffd23f",true);
       log("魂斬りの封じで回復技は効かなかった。","bad");
     }else{
       const used=extraUsesOf(G,"p:"+s[0]);
-      const heal=Math.round(G.pmax*(s[5]==="rewind"?(used===0?.38:.12):s[5]==="godReconstruct"?.3:.25));
+      let heal=Math.round(G.pmax*(s[5]==="rewind"?(used===0?.38:.12):s[5]==="godReconstruct"?.3:s[5]==="owenHeal"?(used===0?.34:used===1?.18:.09):s[5]==="hozMaerchenHeal"?(used===0?.36:used===1?.2:.1):.25));
+      const healCap=G.pmax-Math.round(G.pmax*.04*(G.mappoP||0));
+      heal=Math.max(0,Math.min(heal,healCap-G.php));
+      if(G.mappoP>0)log("末法の傷は塞がらない。回復はそこまで届かない。","bad");
       G.php=clamp(G.php+heal,0,G.pmax);
       fxFloater(G.px,G.py-72,"+"+heal,"#5eff9a",true);
       log("「"+s[0]+"」でHPを"+heal+"回復した。"+(s[5]==="rewind"?(used===0?"一度だけ大きく戻る。":"巻き戻しはもう小さい。"):""),"good");
     }
   }
-  if(healSkill&&G.soulSealP<=0){
-    const heal=Math.round(G.pmax*.3);G.php=clamp(G.php+heal,0,G.pmax);
+  if(healSkill&&G.soulSealP<=0&&!(G.diesB>0)){
+    const heal=Math.max(0,Math.min(Math.round(G.pmax*.3),(G.pmax-Math.round(G.pmax*.04*(G.mappoP||0)))-G.php));G.php=clamp(G.php+heal,0,G.pmax);
     fxFloater(G.px,G.py-72,"+"+heal,"#5eff9a",true);
     log("『"+healSkill[0]+"』でHPを"+heal+"回復した。","good");
   }
@@ -7331,7 +7903,12 @@ function useSpecial(){
   const bits=[];
   profile.self.forEach(x=>{if(G.buffs[x[0]]!=null){G.buffs[x[0]]=Math.max(G.buffs[x[0]],x[1]*180);bits.push("自分に"+STATUS_DEFS[x[0]][0]+(x[1]*3)+"秒")}});
   if(profile.enemy.length&&!judgeThrough(G.player,G.enemy)){
-    profile.enemy.forEach(x=>{if(G.bossDebuffs[x[0]]!=null){G.bossDebuffs[x[0]]=Math.max(G.bossDebuffs[x[0]],x[1]*180);bits.push("ボスに"+STATUS_DEFS[x[0]][0]+(x[1]*3)+"秒")}});
+    if(G.enemy.id==="hozuki"&&G.filterB>0&&!isLiarEight(s)){
+      G.absorbB=Math.min(100,(G.absorbB||0)+18);
+      bits.push("ボスの三重フィルターが術式効果を中和し魔力を吸収した");
+    }else if(G.player.id==="owen"&&opponentIsAbility(G.enemy)){
+      bits.push("嘘は異能には効かなかった");
+    }else profile.enemy.forEach(x=>{if(G.bossDebuffs[x[0]]!=null){G.bossDebuffs[x[0]]=Math.max(G.bossDebuffs[x[0]],x[1]*180);bits.push("ボスに"+STATUS_DEFS[x[0]][0]+(x[1]*3)+"秒")}});
     G.enemies.forEach(e=>{e.bindT=Math.max(e.bindT||0,300)});
     if(G.enemies.length)bits.push("敵波に絡み・鈍足5秒");
   }
@@ -7341,7 +7918,7 @@ function useSpecial(){
     if(n)bits.push("ボスの強化・結界を解除（"+n+"件）");
   }
   if(G.boss&&G.boss.state==="charge")interruptBossCharge();
-  if(G.player.id==="eredi"||profile.dispelSelf){Object.keys(G.buffs).forEach(k=>{if(k.endsWith("Down"))G.buffs[k]=0});bits.push("自分の弱体を解除")}
+  if(G.player.id==="eredi"||profile.dispelSelf){Object.keys(G.buffs).forEach(k=>{if(k.endsWith("Down")&&!(G.liarFixedP&&LIAR_FIXED_KEYS.includes(k)))G.buffs[k]=0});bits.push("自分の弱体を解除"+(G.liarFixedP?"（確定した嘘は消えない）":""))}
   if(bits.length)log("　"+bits.join("／")+"。","good");
   if(profile.self.length){spawnFx("buff",G.px,G.py,G.px,G.py,"#5eff9a",1);sfx("buff")}
   /* character FX: threads to every target / fullscreen crack / slash wave... */
@@ -7492,6 +8069,17 @@ function damagePlayer(dmg,src,opts){
   if(G.buffs.defDown>0)dmg*=1.4;
   if(opts.pierce&&(G.shield>0||G.buffs.defUp>0))log("貫通連撃が"+(G.shield>0?"結界":"防御")+"を貫通した。防げない。","bad");
   if(G.shield>0&&!opts.pierce){const a=Math.min(G.shield,dmg);G.shield-=a;dmg-=a;log("結界が"+Math.round(a)+"防いだ。");fxFloater(G.px,G.py-82,"結界 -"+Math.round(a),"#9fe8ff")}
+  if(G.player.id==="hozuki"&&!opts.pierce&&!opts.sure&&dmg>0){
+    const concept=G.enemy.id==="king";
+    const weakPoint=G.buffs.defDown>0&&!G.liarFixedP;
+    if(!concept&&!weakPoint){
+      let mul=.68;if(G.filterP>0)mul*=.72;
+      const cut=dmg*(1-mul);dmg-=cut;
+      G.absorbP=Math.min(100,(G.absorbP||0)+cut*.15);
+      fxFloater(G.px,G.py-92,(G.filterP>0?"三重フィルター＋湯気":"魔力の湯気"),"#8fe3c8");
+    }
+  }
+  if(G.enemy.id==="owen"&&opponentIsAbility(G.player)&&dmg>0)dmg*=.5;
   if(G.player.id==="sarnia"&&!opts.pierce&&dmg>0){ /* 呪物鎧・スーパーアーマーと大火力の弱点 */
     const bigHit=dmg>=G.pmax*.12;
     dmg*=G.armorP>0?.68:.82;
@@ -7508,6 +8096,14 @@ function damagePlayer(dmg,src,opts){
     (G.pFams||[]).forEach(fam=>fam.learn=Math.max(fam.learn||0,G.learnP));
   }
   if(G.player.id==="kazuma"&&dmg>0)G.chargeP=Math.min(5,(G.chargeP||0)+1);
+  if(G.doomP>0&&dmg>0&&!G.doomGuard&&G.boss&&!G.dying&&G.boss.hp>1&&!judgeThrough(G.player,G.enemy)){
+    G.doomGuard=true;
+    const shared=Math.min(G.boss.hp-1,Math.max(1,Math.round(dmg*2.2)));
+    G.boss.hp-=shared;fxFloater(G.boss.x,G.boss.y-92,"破滅の日・共有 -"+shared,"#ff5a4a",true);
+    log("『破滅の日』の共有・転写。受けた傷がボスにも現れた。自分も傷を負う相打ち型。","good");
+    G.doomGuard=false;
+    if(G.boss.hp<=0)startBossDeath();
+  }
   if(G.player.id==="uno"&&dmg>0&&G.php>0&&G.boss&&!G.enemy.invulnerable&&Math.random()<.25){
     const counter=Math.round(G.player.atk*1.1);
     damageBoss(counter);
@@ -7589,6 +8185,71 @@ function shootingLoop(){
     if(G.shuraB>0)G.shuraB--;
     if(G.armorP>0)G.armorP--;
     if(G.armorB>0)G.armorB--;
+    /* オーウェン／鬼灯 タイマー・継続効果 */
+    if(G.doomP>0)G.doomP--;if(G.doomB>0)G.doomB--;
+    if(G.filterP>0)G.filterP--;if(G.filterB>0)G.filterB--;
+    if(G.sakiyomiP>0)G.sakiyomiP--;if(G.sakiyomiB>0)G.sakiyomiB--;
+    if(G.diesP>0)G.diesP--;if(G.diesB>0)G.diesB--;
+    /* ストック補充: 時間をかけて因果律へ書き込む（有限の蓄積） */
+    if(G.player.id==="hozuki"&&(G.stockP||0)<3){G.stockRefillP=(G.stockRefillP||0)+1;
+      if(G.stockRefillP>=1500){G.stockRefillP=0;G.stockP=Math.min(3,(G.stockP||0)+1);
+        fxFloater(G.px,G.py-84,"ストック書き込み "+G.stockP,"#8fe3c8");log("因果律へストックを書き込んだ（ストック"+G.stockP+"）。","good");updateShootingHud()}}
+    if(G.enemy.id==="hozuki"&&G.boss&&(G.stockB||0)<3){G.stockRefillB=(G.stockRefillB||0)+1;
+      if(G.stockRefillB>=1500){G.stockRefillB=0;G.stockB=Math.min(3,(G.stockB||0)+1);
+        log("ボスが因果律へストックを書き込んだ（ストック"+G.stockB+"）。","bad");updateShootingHud()}}
+    /* 怒りの日ホール: 内部から焼く継続熱ダメージ＋回復・式神封じ */
+    if(G.diesP>0&&G.boss&&!G.dying&&!judgeThrough(G.player,G.enemy)){
+      G.diesTickP=(G.diesTickP||0)+1;
+      const inHall=Math.hypot(G.boss.x-G.px,G.boss.y-G.py)<300;
+      if(inHall&&G.diesTickP>=60){G.diesTickP=0;
+        G.noRegenB=Math.max(G.noRegenB||0,180);
+        const bd=Math.round(damageBoss(G.player.atk*.55,{x:G.px}));
+        fxFloater(G.boss.x,G.boss.y-92,"怒りの日 -"+bd,"#ff7a3c");
+        if(G.frame%300<70)log("『怒りの日』の演奏ホールがボスを内部から焼く。回復・自動回復・式神は封じられている。","good");
+        updateShootingHud();}
+    }
+    if(G.diesB>0&&G.boss&&!G.dyingPlayer&&!judgeThrough(G.enemy,G.player)){
+      G.diesTickB=(G.diesTickB||0)+1;
+      const inHall=Math.hypot(G.boss.x-G.px,G.boss.y-G.py)<300;
+      if(inHall&&G.diesTickB>=60){G.diesTickB=0;
+        G.noRegenP=Math.max(G.noRegenP||0,180);
+        damagePlayer(G.enemy.atk*.32*bossAtkMul(),"『怒りの日（ディエス・イレ）』の演奏ホール");
+        if(G.frame%300<70)log("演奏ホール内で内部から焼かれている。回復・自動回復・式神は封じられている。ホールから出ろ。","bad");
+      }
+    }
+    /* 末法: 塞がらない継続傷だが、その傷では死ねない */
+    if(G.mappoB>0&&G.boss&&!G.dying&&G.boss.hp>1){
+      G.mappoTickB=(G.mappoTickB||0)+1;
+      if(G.mappoTickB>=60){G.mappoTickB=0;
+        const d=Math.min(G.boss.hp-1,Math.max(2,Math.round(G.boss.maxHp*.004*G.mappoB)));
+        G.boss.hp-=d;fxFloater(G.boss.x,G.boss.y-92,"末法 -"+Math.round(d),"#ff5a4a");
+        updateShootingHud();}
+    }
+    if(G.mappoP>0&&!G.dyingPlayer&&G.php>1){
+      G.mappoTickP=(G.mappoTickP||0)+1;
+      if(G.mappoTickP>=60){G.mappoTickP=0;
+        const d=Math.min(G.php-1,Math.max(2,Math.round(G.pmax*.012*G.mappoP)));
+        G.php-=d;fxFloater(G.px,G.py-84,"末法 -"+Math.round(d),"#ff5a4a");
+        updateShootingHud();}
+    }
+    /* 三重フィルター: 近くの敵弾を中和・吸収する */
+    if(G.player.id==="hozuki"&&G.filterP>0&&!G.dyingPlayer){
+      let absorbed=0;
+      G.ebullets=G.ebullets.filter(bl=>{
+        if(!bl.pierce&&Math.hypot(bl.x-G.px,bl.y-G.py)<92){absorbed++;spawnParticles(bl.x,bl.y,5,"#8fe3c8",3,18,3);return false}
+        return true;
+      });
+      if(absorbed){G.absorbP=Math.min(100,(G.absorbP||0)+absorbed*4);
+        if(G.frame%90<2)fxFloater(G.px,G.py-92,"三重フィルター吸収","#8fe3c8")}
+    }
+    if(G.enemy.id==="hozuki"&&G.filterB>0&&G.boss&&!G.dying){
+      let absorbed=0;
+      G.bullets=G.bullets.filter(bl=>{
+        if(!bl.pierce&&Math.hypot(bl.x-G.boss.x,bl.y-G.boss.y)<96){absorbed++;spawnParticles(bl.x,bl.y,5,"#8fe3c8",3,18,3);return false}
+        return true;
+      });
+      if(absorbed)G.absorbB=Math.min(100,(G.absorbB||0)+absorbed*2);
+    }
     [G.pFams,G.bFams].forEach(list=>(list||[]).forEach(fam=>{
       if(fam.buffT>0)fam.buffT--;
       if(fam.grantT>0)fam.grantT--;
@@ -7614,7 +8275,7 @@ function shootingLoop(){
       }
     }
     /* 回復技持ち全員: HP自動回復（自機は通常率。再生封じ中は止まる） */
-    if(G.player.hpRegenSecFrac&&G.php>0&&G.php<G.pmax&&!G.dyingPlayer&&!(G.noRegenP>0)){
+    if(G.player.hpRegenSecFrac&&G.php>0&&G.php<G.pmax&&!G.dyingPlayer&&!(G.noRegenP>0)&&!(G.diesB>0)&&!(G.mappoP>0)){
       const healed=Math.min(hpRegenSecAmt(G.player,G.pmax)/60,G.pmax-G.php);
       G.php=clamp(G.php+healed,0,G.pmax);G.hpRegenAccP=(G.hpRegenAccP||0)+healed;
       if(G.frame%45===0)spawnParticles(G.px+rand(-24,24),G.py+rand(-10,26),2,"#5eff9a",1.4,26,3,-.04);
@@ -7625,7 +8286,7 @@ function shootingLoop(){
     G.fireT--;
     if(G.fireT<=0){playerShot();G.fireT=Math.max(4,Math.round((13-G.player.spd/12)*(G.buffs.accUp>0?.72:1)*(G.buffs.accDown>0?1.35:1)))}
     /* 式神の追加射撃（自機） */
-    if(G.pFams&&G.pFams.length&&!G.dyingPlayer){
+    if(G.pFams&&G.pFams.length&&!G.dyingPlayer&&!(G.diesB>0)){
       if(G.frame%240===0&&shikigamiDef(G.player)&&shikigamiDef(G.player).mode==="rotate")G.pFamRotate++;
       G.pFamT--;
       if(G.pFamT<=0){
@@ -7695,7 +8356,7 @@ function shootingLoop(){
       }
     }
     /* 式神の追加射撃（ボス）: 格付け比例の枠内で控えめに */
-    if(G.boss&&G.bFams&&G.bFams.length&&!G.dying&&G.freezeT<=0&&G.boss.state==="normal"){
+    if(G.boss&&G.bFams&&G.bFams.length&&!G.dying&&G.freezeT<=0&&G.boss.state==="normal"&&!(G.diesP>0)){
       if(G.frame%300===0&&shikigamiDef(G.enemy)&&shikigamiDef(G.enemy).mode==="rotate")G.bFamRotate++;
       G.bFamT--;
       if(G.bFamT<=0){
@@ -7881,7 +8542,7 @@ function shootingLoop(){
       if(G.bossBuffs.regenUp>0&&!G.enemy.invulnerable&&b.hp<b.maxHp)
         b.hp=Math.min(b.maxHp,b.hp+b.maxHp*.00015);
       /* 回復技持ちボス: HP自動回復（通常の1/3、連戦ボスは1/5に抑える） */
-      if(G.enemy.hpRegenSecFrac&&!G.enemy.invulnerable&&b.hp>0&&b.hp<b.maxHp&&!(G.noRegenB>0)){
+      if(G.enemy.hpRegenSecFrac&&!G.enemy.invulnerable&&b.hp>0&&b.hp<b.maxHp&&!(G.noRegenB>0)&&!(G.diesP>0)&&!(G.mappoB>0)){
         const healed=Math.min(hpRegenSecAmt(G.enemy,b.maxHp,hpRegenFactor(true,G.road,G.enemy))/60,b.maxHp-b.hp);
         b.hp=Math.min(b.maxHp,b.hp+healed);G.hpRegenAccB=(G.hpRegenAccB||0)+healed;
         if(G.frame%45===0)spawnParticles(b.x+rand(-40,40),b.y+rand(-20,44),2,"#5eff9a",1.4,26,3,-.04);
@@ -7911,9 +8572,23 @@ function shootingLoop(){
       }
       if(bl.wave)bl.x+=Math.sin(bl.t*.35)*2.4;
       if(stage.curve)bl.vx+=Math.sin(bl.t*.08)*.05*stage.curve;
+      if(G.player.id==="owen"&&G.sakiyomiP>0&&G.boss&&!bl.fam){
+        const dx=G.boss.x-bl.x,dy=G.boss.y-bl.y,len=Math.hypot(dx,dy)||1;
+        bl.vx+=dx/len*.35;bl.vy+=dy/len*.35;
+      }
       bl.x+=bl.vx;bl.y+=bl.vy;
       bl.dist+=Math.hypot(bl.vx,bl.vy);
       if(bl.dist>bl.maxDist){
+        /* オーウェン核: 外れても「当たった」という嘘が信じられれば命中扱い */
+        if(G.player.id==="owen"&&!bl.fam&&G.boss&&!G.dying&&!judgeThrough(G.player,G.enemy)
+           &&!opponentIsAbility(G.enemy)&&Math.hypot(G.boss.x-bl.x,G.boss.y-bl.y)<130
+           &&Math.random()<.16+(G.pEvo?G.pEvo.stage:0)*.05){
+          const bd=Math.round(damageBoss(bl.dmg*.7,{x:bl.x}));
+          fxFloater(G.boss.x,G.boss.y-92,"「当たった」 -"+bd,"#ff8a7a",true);
+          if(G.frame%240<3)log("外れたはずの弾が、「当たった」という嘘で命中扱いになった。","good");
+          addEvolveHitShoot("p",1);updateShootingHud();
+          return false;
+        }
         if(bl.maxDist<9000)spawnParticles(bl.x,bl.y,3,bl.col,1.6,16,2.6);
         return false;
       }
@@ -7949,7 +8624,8 @@ function shootingLoop(){
       }
       if(G.boss&&!G.dying&&Math.hypot(G.boss.x-bl.x,G.boss.y-bl.y)<G.boss.r+bl.r){
         if(judgeThrough(bl.fam?null:G.player,G.enemy)){if(G.frame%50===0){log("弾はジャッジを透過している。ダメージ0。","bad");fxFloater(G.boss.x,G.boss.y-76,"透過 0","#c9d4de")}return true}
-        if(!bl.pierce&&Math.random()<bossDodgeChance()){
+        if(!bl.pierce&&Math.random()<bossDodgeChance()
+           &&!(G.player.id==="owen"&&!bl.fam&&!opponentIsAbility(G.enemy)&&Math.random()<.35)){
           if(G.frame%24===0)fxFloater(G.boss.x,G.boss.y-76,"回避！","#9fe8ff");
           spawnParticles(bl.x,bl.y,4,"#9fe8ff",2.6,16,3);
           return false;
@@ -7983,6 +8659,14 @@ function shootingLoop(){
       bl.x+=bl.vx;bl.y+=bl.vy;
       bl.dist+=Math.hypot(bl.vx,bl.vy);
       if(bl.dist>bl.maxDist){
+        if(G.enemy.id==="owen"&&bl.fromBoss&&!G.dyingPlayer&&G.invulnT<=0
+           &&!judgeThrough(G.enemy,G.player)&&!opponentIsAbility(G.player)
+           &&Math.hypot(G.px-bl.x,G.py-bl.y)<72&&Math.random()<.1){
+          fxFloater(G.px,G.py-84,"「当たった」","#ff8a7a",true);
+          log("外れたはずの弾が、「当たった」という嘘で命中扱いになった。","bad");
+          damagePlayer(bl.dmg*.45,"嘘の魔法「当たった」",{attackerCh:G.enemy});
+          return false;
+        }
         if(bl.maxDist<9000)spawnParticles(bl.x,bl.y,3,bl.col||"#ff4d6d",1.6,16,2.6);
         return false;
       }
@@ -8274,6 +8958,33 @@ function shootingLoop(){
       ctx.restore();
     }
   }
+  /* 怒りの日 演奏ホール／三重フィルターの可視化 */
+  if(G.diesP>0&&!G.dyingPlayer){
+    ctx.save();ctx.strokeStyle="rgba(255,122,60,.85)";ctx.fillStyle="rgba(255,122,60,.08)";ctx.lineWidth=2.6;
+    ctx.beginPath();ctx.arc(G.px,G.py,300,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.fillStyle="#ffb03a";ctx.font="15px 'DotGothic16',sans-serif";ctx.textAlign="center";
+    ctx.fillText("怒りの日・演奏ホール",G.px,G.py-308>14?G.py-308:18);ctx.restore();
+  }
+  if(G.diesB>0&&G.boss&&!G.dying){
+    ctx.save();ctx.strokeStyle="rgba(255,90,74,.9)";ctx.fillStyle="rgba(255,90,74,.09)";ctx.lineWidth=2.6;
+    ctx.beginPath();ctx.arc(G.boss.x,G.boss.y,300,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.fillStyle="#ff9db0";ctx.font="15px 'DotGothic16',sans-serif";ctx.textAlign="center";
+    ctx.fillText("怒りの日・演奏ホール（外へ出ろ）",G.boss.x,Math.max(18,G.boss.y-308));ctx.restore();
+  }
+  if(G.filterP>0&&!G.dyingPlayer){
+    ctx.save();ctx.strokeStyle="rgba(143,227,200,.9)";ctx.lineWidth=2.4;
+    ctx.beginPath();ctx.arc(G.px,G.py,92,0,Math.PI*2);ctx.stroke();
+    ctx.strokeStyle="rgba(143,227,200,.5)";
+    ctx.beginPath();ctx.arc(G.px,G.py,74,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle="#8fe3c8";ctx.font="13px 'DotGothic16',sans-serif";ctx.textAlign="center";
+    ctx.fillText("三重フィルター",G.px,G.py-100);ctx.restore();
+  }
+  if(G.filterB>0&&G.boss&&!G.dying){
+    ctx.save();ctx.strokeStyle="rgba(143,227,200,.9)";ctx.lineWidth=2.4;
+    ctx.beginPath();ctx.arc(G.boss.x,G.boss.y+8,96,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle="#8fe3c8";ctx.font="13px 'DotGothic16',sans-serif";ctx.textAlign="center";
+    ctx.fillText("三重フィルター",G.boss.x,G.boss.y-104);ctx.restore();
+  }
   if(isShigure(G.player)&&!G.dyingPlayer)drawInterceptCircle(ctx,G.px,G.py,INTERCEPT_R_PLAYER,G.frame,false);
   if(G.player.id==="yu"&&!G.dyingPlayer)drawInterceptCircle(ctx,G.px,G.py,108,G.frame,false);
   if(G.boss&&G.enemy.id==="yu"&&!G.dying)drawInterceptCircle(ctx,G.boss.x,G.boss.y+8,92,G.frame,true);
@@ -8360,7 +9071,10 @@ function startLibrary(player){
      ghosts:[{x:70,y:90,t:0},{x:410,y:90,t:50},{x:240,y:300,t:100}]};initFx();
   stageInfoText(G.stage,"ページ回収中");
   log("ヒエロニュムス図書館。散らばったあかれこのページ12枚を75秒以内に回収してほしい。眠い。","sys");
-  if(player.hpRegenTurnFrac)log(player.name+"はHP自動回復パッシブ（"+hpRegenRunLabel(player)+"）を持つ。"+(player.reviveOnce?"致命傷を受けても『蘇生』で一度だけHP半分（2）で復帰する。":""),"sys");
+  if(player.hpRegenTurnFrac)log(player.name+"はHP自動回復パッシブ（"+hpRegenRunLabel(player)+"）を持つ。","sys");
+  if(player.reviveOnce)log(player.name+"は『"+reviveName(player)+"』を持つ。致命傷を受けても戦闘中1回だけHP"+Math.round(reviveFrac(player)*100)+"%で復帰する。"+(player.id==="hozuki"?"自身の死を条件に予約発動し、肉体を丸一日分リセットする。":""),"sys");
+  if(player.id==="owen")log("オーウェン：『八つの大嘘（ライアー・エイト）』残弾は残り3つ。「当たっていない」という嘘を確定させる。","sys");
+  if(player.id==="hozuki")log("鬼灯：外付けストック3つ。距離帳消しはストック制で常時無敵ではない。魔力の湯気で衝突をたまに受け流す。序盤は手加減し、進むほど本気化する。","sys");
   updateLibraryHud();libraryLoop();
 }
 function updateLibraryHud(){
@@ -8512,7 +9226,7 @@ function startRun(player){
   G={kind:"run",mode:"run",player,stage:STAGES[0],frame:0,paused:false,over:false,timers:[],
      px:110,py:0,vy:0,jumps:0,hp:3,maxHp:3,invulnT:0,dist:0,speed:4.6,obstacles:[],spawnT:70,score:0,
      runSpecial:sp,specialCd:0,shieldRun:false,slowT:0,glideT:0,dashT:0,threadT:0,wasAir:false,
-     reviveLeft:player.reviveOnce?1:0,regenT:0};
+     reviveLeft:player.reviveOnce?1:0,regenT:0,liarLeft:3,stock:3,stockRefillT:0,steamCd:0,hitsTaken:0};
   G.groundY=296;G.py=G.groundY;initFx();
   stageInfoText(G.stage,"検証特区ラン開始・特殊技「"+sp.name+"」");
   log("検証特区ラン開始。13特区を駆け抜けろ。特殊技は「"+sp.name+"」（クールダウン"+sp.cd+"秒）。","sys");
@@ -8620,12 +9334,42 @@ function runSpecialUse(){
     G.dashT=190;G.invulnT=Math.max(G.invulnT,200);
     spawnSkillFx(G.player,G.player.skills[2],G.px,G.py-40,G.px+180,G.py-40,1.3);
     log("無敵ダッシュ！","good");sfx("special");
+  }else if(sp.type==="owenLie"){
+    /* オーウェン: 「当たっていない」という嘘＋拡声器の怒りの日ホール */
+    if((G.liarLeft||0)>0){
+      G.liarLeft--;
+      spawnFx("sound",G.px,G.py-40,G.px+260,G.py-50,"#ffb03a",1.6);
+      spawnFx("burst",G.px+160,G.py-40,G.px+160,G.py-40,"#ff5a4a",1.4,48);
+      destroyAhead(520,"八つの大嘘");
+      G.dashT=130;G.invulnT=Math.max(G.invulnT,170);G.slowT=260;
+      fxBanner("八つの大嘘","ライアー・エイト・残り"+G.liarLeft+"つ","#ff5a4a",75);
+      log("「障害は当たっていない」という嘘が真実として確定した。拡声器の怒りの日ホールで周囲も鈍る。残弾は残り"+G.liarLeft+"つ。","good");
+      if(G.liarLeft<=0)sp.name="嘘の魔法「当たっていない」";
+    }else{
+      spawnFx("sound",G.px,G.py-40,G.px+220,G.py-50,"#ffb03a",1.3);
+      destroyAhead(340,"嘘の魔法");
+      G.dashT=90;G.invulnT=Math.max(G.invulnT,120);G.slowT=180;
+      log("八つの大嘘はもう残っていない。通常の嘘の魔法で切り抜けた。","sys");
+    }
+    sfx("special");
   }else if(sp.type==="maerchen"){
-    /* 鬼灯『メルヒェン』: 障害・落下を「なかったこと」にして無敵ダッシュ。傘飛行はしない */
-    spawnFx("heal",G.px,G.py-40,G.px+200,G.py-40,"#c792ff",1.4);
-    destroyAhead(380,"『メルヒェン』の帳消し");
-    G.dashT=150;G.invulnT=Math.max(G.invulnT,180);
-    log("あったことを無かったことにした。無敵ダッシュ！","good");sfx("heal");
+    /* 鬼灯『メルヒェン』距離帳消し: ストック制・短距離テレポート。常時無敵ではない。傘飛行はしない */
+    if((G.stock||0)>0){
+      G.stock--;
+      const stage=G.dist>1200?3:G.dist>700?2:G.dist>300?1:0;
+      spawnParticles(G.px,G.py-40,30,"#8fe3c8",4.5,34,3.8);
+      spawnFx("spirit",G.px,G.py-40,G.px+200,G.py-40,"#8fe3c8",1.4);
+      destroyAhead(300+stage*70,"距離帳消し");
+      G.dashT=110+stage*25;G.invulnT=Math.max(G.invulnT,130+stage*20);
+      fxFloater(G.px+30,G.py-124,"距離帳消し・ストック残り"+G.stock,"#8fe3c8",true);
+      log("距離を帳消しして短距離テレポートした（ストック残り"+G.stock+"）。"+(stage>=2?"「腹立ってきた」。本気化して後隙が消えている。":""),"good");
+    }else{
+      spawnFx("wind",G.px,G.py-40,G.px+180,G.py-40,"#8fe3c8",1.1);
+      destroyAhead(200,"黒傘・風の斬撃");
+      G.dashT=60;G.invulnT=Math.max(G.invulnT,70);
+      log("外付けストックが無く、距離帳消しは成立しない。黒傘・風の斬撃で切り抜けた。ストックは時間をかけて書き込む。","bad");
+    }
+    sfx("heal");
   }else if(sp.type==="dustwarp"){
     /* ジェロニモ: 自身を塵にして前方で復元するワープ。落下からの復帰はしない */
     spawnParticles(G.px,G.py-40,34,"#f4f0e6",4.5,42,3.5);
@@ -8655,7 +9399,10 @@ function updateRunHud(){
   $("game-hud").innerHTML=
     fighterHud({ch:G.player,hp:G.hp,maxHp:G.maxHp,en:Math.floor(G.dist%500),maxEn:500,reviveLeft:G.reviveLeft,hpRegenLabel:hpRegenRunLabel(G.player),status:st},"HP／次の特区まで",false)+
     '<div class="vs">'+Math.floor(G.dist)+'m</div>'+
-    '<div class="who right"><b>'+esc(zone.name)+'</b><span class="hptext">スコア '+G.score+"<br>特殊技「"+esc(G.runSpecial.name)+"」"+(G.specialCd>0?" あと"+Math.ceil(G.specialCd/60)+"秒":" READY")+"</span></div>";
+    '<div class="who right"><b>'+esc(zone.name)+'</b><span class="hptext">スコア '+G.score+"<br>特殊技「"+esc(G.runSpecial.name)+"」"+(G.specialCd>0?" あと"+Math.ceil(G.specialCd/60)+"秒":" READY")
+    +(G.player.id==="owen"?"<br>八つの大嘘：残り"+(G.liarLeft||0)+"つ":"")
+    +(G.player.id==="hozuki"?"<br>外付けストック："+(G.stock||0)+"／死亡予約："+(G.reviveLeft>0?"残り1回":"使用済み"):"")
+    +"</span></div>";
   const tp=$("tp-run-special");
   if(tp){tp.disabled=G.specialCd>0||G.over;tp.textContent=G.specialCd>0?("特殊技 あと"+Math.ceil(G.specialCd/60)+"秒"):("★ "+G.runSpecial.name)}
   const b=$("btn-run-special");
@@ -8701,6 +9448,13 @@ function runLoop(){
     }else G.wasAir=true;
     if(G.dashT>0&&G.frame%3===0)spawnParticles(G.px-24,G.py-20,2,fxColorFor(G.player,fxKindFor(G.player,G.player.skills[0])),2,22,4,0);
     if(G.invulnT>0)G.invulnT--;
+    if(G.steamCd>0)G.steamCd--;
+    if(G.player.id==="hozuki"&&(G.stock||0)<3){
+      G.stockRefillT=(G.stockRefillT||0)+1;
+      if(G.stockRefillT>=1500){G.stockRefillT=0;G.stock=Math.min(3,(G.stock||0)+1);
+        fxFloater(G.px,G.py-110,"ストック書き込み "+G.stock,"#8fe3c8",true);
+        log("因果律へストックを書き込んだ（ストック"+G.stock+"）。","good");updateRunHud()}
+    }
     /* 回復技持ち全員: 回復率に応じた間隔でHP1自動回復（紫苑は20秒ごと） */
     if(G.player.hpRegenTurnFrac&&G.hp>0&&G.hp<G.maxHp){
       G.regenT++;
@@ -8719,18 +9473,24 @@ function runLoop(){
       const hit=o.x<G.px+24&&o.x+o.w>G.px-24&&(o.air?(G.py>G.groundY-120&&G.py<o.y+44):(G.py>G.groundY-o.h+16));
       if(hit&&G.invulnT<=0){
         if(G.player.invulnerable){log("障害物はジャッジを透過した。","good");fxFloater(G.px,G.py-92,"透過 0","#c9d4de");G.invulnT=80}
+        else if(G.player.id==="hozuki"&&G.steamCd<=0){
+          G.steamCd=1200;G.invulnT=95;G.hitsTaken=(G.hitsTaken||0)+1;
+          log("魔力の湯気で衝突を受け流した。ほぼ無傷だが、常時ではない。"+(G.hitsTaken>=2?"「腹立ってきた」。":""),"good");
+          spawnParticles(G.px,G.py-40,22,"#cfe8ff",4,30,3.6);
+          fxFloater(G.px,G.py-92,"魔力の湯気","#8fe3c8",true);sfx("clear");updateRunHud();
+        }
         else if(G.shieldRun){G.shieldRun=false;G.invulnT=95;log("結界が衝突を防いだ。","good");
           spawnFx("buff",G.px,G.py-34,G.px,G.py-34,"#4de8ff",1.2);fxFloater(G.px,G.py-92,"結界！","#9fe8ff",true);sfx("clear");updateRunHud()}
         else{G.hp--;G.invulnT=85;log("ぶつかった。HP残り"+Math.max(0,G.hp)+"。","bad");
           spawnParticles(G.px,G.py-24,24,"#ff4d6d",5,34,4);fxShake(7,16);fxFlash("#ff4d6d",6);sfx("hurt");
           fxFloater(G.px,G.py-92,"HP -1","#ff9db0",true);updateRunHud();
           if(G.hp<=0){
-            if(G.reviveLeft>0){G.reviveLeft=0;G.hp=2;G.invulnT=210;G.vy=-11;G.jumps=1;
+            if(G.reviveLeft>0){G.reviveLeft=0;G.hp=Math.max(1,Math.ceil(G.maxHp*reviveFrac(G.player)));G.invulnT=210;G.vy=-11;G.jumps=1;
               G.obstacles=G.obstacles.filter(o=>o.x<G.px-40||o.x>G.px+300);
-              fxBanner("蘇生",G.player.name+"がHP半分で復帰した","#5eff9a",95);
+              fxBanner(reviveName(G.player),G.player.name+"が復帰した","#5eff9a",95);
               spawnFx("heal",G.px,G.py-34,G.px,G.py-34,"#5eff9a",1.6);
               spawnParticles(G.px,G.py-24,54,"#ffd23f",5.5,48,4);sfx("heal");
-              log("特殊技『蘇生』！ "+G.player.name+"は致命傷から一度だけHP半分（2）で復帰した。蘇生はもう残っていない。","good");
+              log("パッシブ『"+reviveName(G.player)+"』！ "+G.player.name+"は致命傷から戦闘中1回だけHP"+G.hp+"で復帰した。もう残っていない。"+(G.player.id==="hozuki"?"肉体を丸一日分リセットした。":""),"good");
               updateRunHud();
             }else endRun();
           }}
