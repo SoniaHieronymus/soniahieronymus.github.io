@@ -268,6 +268,7 @@ body.playing .wrap{padding-top:6px}
       ・検証特区ランにもキャラごとの特殊技がある（クールダウン制）。粘糸で吊る、斬撃で薙ぐ、罅で画面ごと割る、など技の再現を優先している。<br>
       ・シューティングには射程制限がある。近接・短射程のキャラは近づかないと弾が届かず、遠距離型は画面の端から撃てる。射程はキャラ選択画面と詳細に表示される。ボス側にも同じ制限がかかるが、短射程のボスは間合いを詰めてきて、予告付き特殊技は射程外にも届く。<br>
       ・反転術式・再生・治癒などの回復技持ちはHP自動回復パッシブを持つ。回復率は作中の回復力で変わり、自機は通常率、敵／ボス時は通常の1/3、連戦ボス時は1/5に抑えられる。薄野紫苑は常時若返りによる自動回復に加え、特殊技『蘇生』で一度だけHP半分で復帰する（連戦では1回だけ）。<br>
+      ・残HPによる性能変化は、設定に根拠のあるキャラだけに付く。安倍晴明は残HP25%以下で呪霊操術全開と両立して物量と威力が倍増し、朝霧紅月（暁）は血を浴びるほど『鬼乃怒号』の斬撃だけが鋭くなり（鬼神化解除後は大きな負荷）、鏡楼蘭は残HP25%以下の瀕死域で一度だけ半神性存在化する。根拠の無いキャラへの一律の低HP強化は無く、五現神・元五現神の格付けもそのまま。ジャッジはHP1・透過のまま残HP連動なし。<br>
       ・ドット絵は公開されている外見要素（髪・瞳・服装・装備など）から新規に描いたもの。公式サイトの画像は使っていない。</p>
     </div>
   </section>
@@ -542,7 +543,7 @@ C("uno","二瀞うの","SSSS","その他","能力なし","肉",1500,120,165,98,5
  ["鉈『無尽刀』",0,1.6,"dmg","重たい鉈の遠心力を利用した斬撃。能力の補助は一切ない。"],
  ["チェーンソー",25,3.0,"multi","遠心力で振り回すチェーンソーが、当たれば削り続ける。"],
  ["回避特化",40,0,"buff","関節を外し可動域の限界を超えて、攻撃をすれすれで躱す。回避が大きく上がる。"]],{cheat:true,evasion:.75}),
-C("seimei","安倍晴明","SSSS","陰陽師","呪術","無",2600,999,125,72,65,"orbit",V("long","#1c1c22","#a03040","#f2efe6","#2e8a4a","kimono","none","fox"),"長い黒髪に白い和装と市松模様、赤い耳飾り。史上最強の呪術師。術式は借用・摘出・投影の単一術式『理御』のみ。借り受け（出力は本来の半分程度）は「天星」、構築術式、赤血操術、無下限（蒼／赫、虚式は使えない）、シェイクスピアの仮想霊式神。摘出（本来性能）は「解」「捌」、呪霊操術、呪言、神蟠毒、未来視・狭間の道標（呪言と未来視は保有の明記のみで使用描写は未確認）。使用明言だが取得方法未確定の十種影法術（玉犬・混、万象、八握剣異戒神将魔虚羅）と破戒拳も使う。狐の血を引き、たまに尻尾が出る。異能は持たない。呪力もHPも桁違い。",[
+C("seimei","安倍晴明","SSSS","陰陽師","呪術","無",2600,999,125,72,65,"orbit",V("long","#1c1c22","#a03040","#f2efe6","#2e8a4a","kimono","none","fox"),"長い黒髪に白い和装と市松模様、赤い耳飾り。史上最強の呪術師。術式は借用・摘出・投影の単一術式『理御』のみ。借り受け（出力は本来の半分程度）は「天星」、構築術式、赤血操術、無下限（蒼／赫、虚式は使えない）、シェイクスピアの仮想霊式神。摘出（本来性能）は「解」「捌」、呪霊操術、呪言、神蟠毒、未来視・狭間の道標（呪言と未来視は保有の明記のみで使用描写は未確認）。使用明言だが取得方法未確定の十種影法術（玉犬・混、万象、八握剣異戒神将魔虚羅）と破戒拳も使う。狐の血を引き、たまに尻尾が出る。異能は持たない。呪力もHPも桁違い。残HP25%以下では呪霊操術全開と両立して物量と威力が倍増する（段階倍率とは重ねない）。",[
  ["理御・借用投影",0,1.3,"dmg","借りた術式を投影する。出力は本来より落ちる。"],
  ["理御・摘出投影",70,2.6,"pierce","死体から摘出した術式は本来の性能で使える。"],
  ["領域展開『毘藍婆神威』",220,4.2,"multi","半径180km。結界で閉じない領域。"]],{cheat:true}),
@@ -576,7 +577,7 @@ C("yuri","如月悠里","SSSS","その他","結界術","無",760,700,96,74,58,"o
  ["結界・模倣",0,1.2,"dmg","相手の術式を結界で受け、流し込んで使う。"],
  ["分身",55,1.8,"multi","分身との連携。"],
  ["空きスロット全開",150,3.4,"reflect","受けた術式をそのまま返し続ける。"]],{cheat:true}),
-C("rouran","鏡楼蘭","SSSS","ヴァンパイア・ハンター","呪術","光",840,720,112,86,42,"slash",V("long","#141418","#3a6ac8","#1e1e26","#c22b3a","coat","katana"),"短髪ツンツンにTシャツとレザーコート。頬の傷は左下のみ。限界突破と対吸血鬼特化。妖刀『八咫烏』は日光の呪力特性を持ち、アンデッドを殺すにおいて最強とされる。領域『降魔晷針苑』は触れた部位の時間を止める。",[
+C("rouran","鏡楼蘭","SSSS","ヴァンパイア・ハンター","呪術","光",840,720,112,86,42,"slash",V("long","#141418","#3a6ac8","#1e1e26","#c22b3a","coat","katana"),"短髪ツンツンにTシャツとレザーコート。頬の傷は左下のみ。限界突破と対吸血鬼特化。妖刀『八咫烏』は日光の呪力特性を持ち、アンデッドを殺すにおいて最強とされる。領域『降魔晷針苑』は触れた部位の時間を止める。『八咫烏』を心臓に突き刺すと半神性存在化でき、残HP25%以下の瀕死域で一度だけ半神化する（ダメージ×1.45、五現神の格は超えない）。限界突破は常時発動で負荷なし。",[
  ["八咫烏",0,1.4,"burn","日光の刃。吸血鬼には致命的。"],
  ["限界突破",60,2.3,"buff","肉体の限界を超えて踏み込む。"],
  ["領域展開『降魔晷針苑』",170,3.7,"stun","触れた部位の時間が止まる。"]],{cheat:true}),
@@ -776,7 +777,7 @@ C("chris","クリス・ニルソン","SSS","協会（牙狩り）","血鬼術","
  ["ファントム",0,1.3,"stun","左腕の義肢。指向性の音波で鼓膜を破壊し、混乱させる。"],
  ["ロシナンテ",60,2.0,"multi","左足の義肢。痩せた馬を生成する。弱いが燃費が良く、陽動と物量で優秀。"],
  ["衝撃波",150,3.3,"pierce","ファントムの音波を衝撃波にして物理的に破壊する。"]],{}),
-C("kougetsu","朝霧紅月（暁）","未公表","エルドレッド魔法学園","術式（区分未公表）","無",440,560,80,82,30,"slash",V("messy","#c82020","#e02020","#2c2c34","#8a1a1a","blazer","katana"),"エルドレッド魔法学園1年生。赤髪に真紅の目、体毛が大体赤い。鬼神の一族である朝霧家を抜け出した鬼の子で、偽名『暁』で寮生活を送る。術式は鬼神化。刀は脆く鋭い『蝋鋭』と硬く鈍い『硬煎』の2本で、現在は素振り以外で使ったことはない。左目の使徒眼は未完成で使用制限中のため技には入れていない。模擬戦の後に瀕死の重傷を負い、長期入院・リハビリ中とされる。ケープコート風ローブはエルドレッド生徒の制服。公式HPの人物ページは本文が空で画像もなく、姿は設定投稿の描写から描いた。",[
+C("kougetsu","朝霧紅月（暁）","未公表","エルドレッド魔法学園","術式（区分未公表）","無",440,560,80,82,30,"slash",V("messy","#c82020","#e02020","#2c2c34","#8a1a1a","blazer","katana"),"エルドレッド魔法学園1年生。赤髪に真紅の目、体毛が大体赤い。鬼神の一族である朝霧家を抜け出した鬼の子で、偽名『暁』で寮生活を送る。術式は鬼神化。刀は脆く鋭い『蝋鋭』と硬く鈍い『硬煎』の2本で、現在は素振り以外で使ったことはない。左目の使徒眼は未完成で使用制限中のため技には入れていない。模擬戦の後に瀕死の重傷を負い、長期入院・リハビリ中とされる。刀『鬼乃怒号』は血を浴びるほど鋭さが急上昇し、被弾して残HPが減るほど斬撃だけが鋭くなる。解放条件は鬼神化以上で、鬼神化解除後は大きな負荷がかかる。ケープコート風ローブはエルドレッド生徒の制服。公式HPの人物ページは本文が空で画像もなく、姿は設定投稿の描写から描いた。",[
  ["蝋鋭／硬煎",0,1.3,"dmg","脆く鋭い刀と硬く鈍い刀の二刀。"],
  ["鬼神化",60,0,"buff","術式・鬼神化。鬼の力を解放する。"],
  ["鬼乃怒号／豪惨劇",140,3.2,"pierce","2本の刀の本来の姿。鬼神眼もしくは鬼神化以上を完璧に発動させて解放する。退魔・魂呪と、術式封じ・不可視の斬撃。"]],{scale:.9}),
@@ -1524,7 +1525,7 @@ const EXTRA_MOVES={
 const EXTRA_PASSIVES={
   yu:{name:"絶対領域・呼吸法",text:"パッシブ『絶対領域』：領域内へ入った攻撃の一部を自動迎撃して軽減し、反撃する（処理能力に上限があり、濃い弾幕は一部抜ける）。『穢相修羅』は量から質への切替で、全斬撃に業火の熱が乗る。呼吸法で瞬発力とスタミナを補完する。京八流奥義や幻影個人技は使わない。"},
   mary:{name:"精神汚染・具現化体",text:"パッシブ『精神汚染』：対峙・接近するだけで相手へ継続デバフがかかる。精神具現化の生命様の存在が随伴し、能力付与で空間操作を与えられる。【意志の消去】は回数・頻度制限付き。世界線消去は現実改変の上位演出として統合している。"},
-  rouran:{name:"時間停止",text:"パッシブ『時間停止』：触れた部位の時間を止める術式と領域『降魔晷針苑』が根拠。被弾の有無に関係なく、急に相手の攻撃が軽減されたり、止めた時間の中で位置を変えた結果として瞬間移動したように見えたりする。無敵ではない。"},
+  rouran:{name:"時間停止・半神化",text:"パッシブ『時間停止』：触れた部位の時間を止める術式と領域『降魔晷針苑』が根拠。被弾の有無に関係なく、急に相手の攻撃が軽減されたり、止めた時間の中で位置を変えた結果として瞬間移動したように見えたりする。無敵ではない。残HP25%以下の瀕死域では『八咫烏』を心臓に突き刺して一度だけ半神性存在化し、ダメージが×1.45になる（五現神の格は超えない）。限界突破は常時発動で負荷なしのため代償は付けない。"},
   king:{name:"再生不可・魂斬り",text:"パッシブ『再生不可・魂斬り』：不可視の斬撃は全世界射程で部位を切断し、魂ごと斬る。受けた傷は自動回復だけでなく回復技も蘇生も効かなくなる。王の血は従者への強化で、自己バフではない。ジャッジだけは透過する。"},
   uno:{name:"のけぞり無効",text:"パッシブ『関節外し・のけぞり無効』：関節を外して衝撃を受け流し、のけぞらない。被弾時に変則軌道で反撃することがある。"},
   shigure:{name:"六眼・自動迎撃",text:"パッシブ『六眼』：原子レベルの呪力操作と看破で命中・回避が高い。自動迎撃の円は常時展開し、チェンソーのように纏って接触と相殺も行う。"},
@@ -1546,7 +1547,7 @@ const EXTRA_PASSIVES={
   owen:{name:"嘘の魔法・信じ込み",text:"パッシブ『嘘の魔法』：嘘を相手に「有り得る」と信じ込ませれば現実になり、一度刻まれた嘘は真実として確定してバレても戻らない。疑い続ける相手には成立せず無能力に等しく、異能には効かない。創った範囲までしか使えない部分再現に留まる。『八つの大嘘（ライアー・エイト）』は残弾3つで、確定＝解除不可の弱体を刻む。末法は塞がらないがその傷では死ねない。"},
   hozuki:{name:"魔力の湯気・スロースターター・外付けストック",text:"パッシブ『魔力の湯気』：全身から魔力を湯気のように立ち昇らせ、大抵の攻撃はほぼ無傷だが、弱点付与・必中・概念攻撃は通る。出力を絞れず常に蛇口全開で消費が激しく、魔力回復は遅め。スロースターターで序盤は手加減し、被弾・経過で「腹立ってきた」と本気化して攻撃が跳ね上がり後隙が消える。『メルヒェン』は傷・距離・過程・後隙・結界・扉・回避行動・術式効果などを帳消しにするが、自分か触れた相手のみ対象で、消費は対象依存で燃費が悪く、手順と時間が必要で中断され得る。帳消ししたものは復活できず、焼き切れ自体は消せない。外付けストックは有限の蓄積（開始3つ、時間をかけて書き込み補充）で、距離・過程・後隙・結界の帳消しに消費する。自身の死を条件に予約発動し、蘇生と同時に肉体を丸一日分リセットできる（戦闘中1回だけ、味方蘇生ではない）。『模倣』は虚構で、相手の技を自由にコピーする能力ではない。"},
   geronimo:{name:"風化・復元",text:"パッシブ『風化』：千年単位の時間操作で触れたものを一瞬で風化させ塵にする。相手から触れられるだけでも発動し得て、フルオートとマニュアルの切替がある。『復元』は反転術式ではない高速復元で、服まで元通りになる。領域展開『千年王国（ミレニアム）』の後は術式焼き切れが回避できないが、回復は僅か7秒。殺しはせず無力化が方針で、剣術自体は幻影より数枚下。"},
-  kougetsu:{name:"ハシュマル",text:"随伴ハシュマルが戦う。鬼神化は段階で蓄積し、血を浴びるほど怒号が重くなる。"}
+  kougetsu:{name:"ハシュマル・鬼乃怒号",text:"随伴ハシュマルが戦う。刀『鬼乃怒号』は血を浴びるほど鋭さが急上昇し、被弾して残HPが減るほど斬撃のダメージだけが上がる（残HP25%で×1.68、最大×1.9）。物量や全体性能は上がらず、解放は鬼神化以上が条件のままで低HPでは無条件解放しない。鬼神化の解除後は大きな負荷でしばらく弱る（攻撃×0.62）。"}
 };
 /* 復活系パッシブの名前と復帰割合（紫苑の『蘇生』は既存のまま半分） */
 const REVIVE_DEFS={shion:{name:"蘇生",frac:.5},sarnia:{name:"意識転送",frac:.28},
@@ -3043,7 +3044,7 @@ function fidelitySpecialMulShoot(side,s){
 }
 function fidelitySkillLockedShoot(side,s,idx){
   const ch=side==="p"?G.player:G.enemy,m=fidelityMechShoot(side);
-  if(!m||!isFidelity(ch))return false;const n=s[0];
+  if(!m||!isFidelity(ch)||!s)return false;const n=s[0]; /* 回復技なしボスの healIdx=-1 でも落ちない */
   if(ch.id==="termidor"){
     if(m.mode==="順転"&&idx!==0&&s[3]!=="heal")return true;
     if(m.mode==="反転"&&s[3]==="heal")return true;
@@ -3765,11 +3766,26 @@ function timeStopShoot(){
     }
   }
 }
-/* ============ 性能変化（2026-12-30 Rgray指示: 手数の多いキャラ） ============
-   公開設定で技の手数が多い8名だけが対象。残HP・対敵ヒット数・経過ターン／時間で
-   段階0→3へ進み、通常攻撃・特殊技・式神の出方が変わる。設定に無い能力は足さない。
-   ジャッジはHP1・透過維持のためヒット数と経過だけで解放が進む。
-   ビアンカは弾丸付与の蓄積（上限12）が火力に直結する。段階はHUD・ログ・演出で表示。 */
+/* ============ 性能変化（2026-12-30／2027-01-02 Rgray指示） ============
+   手数の多いキャラは対敵ヒット数・経過ターン／時間で段階0→3へ進み、
+   通常攻撃・特殊技・式神の出方が変わる。設定に無い能力は足さない。
+   残HPが段階進行の条件になるのは根拠のあるキャラだけ（鬼一・晴明・タタラ・
+   ジェロニモ・鬼灯）。信・ヘルマン・ソルグンナの式神同時数とビアンカの蓄積は
+   手数の翻訳でHP根拠が無いため、段階進行に残HP条件は付けない
+   （ビアンカの半死は『遺言綺語』が技として既に担う）。
+   ジャッジはHP1・透過維持のためヒット数と経過だけで解放が進み、残HP連動なし。
+   オーウェンもHP条件なし。五現神・元五現神と、根拠の無いキャラには
+   一律の低HP強化を付けない。弱いキャラは弱いまま。
+   残HP連動（2027-01-02）: 晴明は残HP25%以下で物量・威力が倍増する
+   （段階倍率1+段階×6%とは重ねず、倍増に一本化。呪霊操術全開と両立）。
+   朝霧紅月（暁）は『鬼乃怒号』が血を浴びるほど鋭くなる設定で、残HP低下に
+   比例して斬撃のダメージだけが上がる（解放は鬼神化以上が条件のままで、
+   低HPで無条件解放はしない。鬼神化解除後は大きな負荷で弱る）。
+   鏡楼蘭は『八咫烏』を心臓に突き刺す半神性存在化を、残HP25%以下の瀕死域で
+   戦闘中一度だけ発動する形に翻訳する（×1.45、五現神の格は超えない。
+   限界突破は常時発動で負荷なしのため代償は付けない）。
+   トーマス・ヴァルターは代償型の切り札が既存技で充足するため新規連動なし。
+   段階・残HP連動はHUD・ログ・演出で表示する。 */
 const EVOLVE_DEFS={
   oniichi:{label:"天候・六韜三略",stages:["晴れ間","曇天・六韜","嵐・三略","天憑綴音に寄る"],
     hits:[0,4,9,15],hp:[1,.7,.45,.25],turns:[0,4,7,10],secs:[0,25,50,80],
@@ -3777,8 +3793,8 @@ const EVOLVE_DEFS={
     desc:"ヒット・残HP・経過で天候と六韜・三略の手数が切り替わり、段階が進むほど通常攻撃と反転術式が強くなり、低HPでは領域展開『天憑綴音』に寄る。"},
   seimei:{label:"理御・解放",stages:["借用投影","摘出解放","十種・全開域","呪霊操術全開域"],
     hits:[0,5,11,18],hp:[1,.75,.5,.25],turns:[0,4,7,10],secs:[0,25,50,80],
-    unlock:["","摘出術式の解放が進み、八握剣異戒神将魔虚羅が現れた。","十種影法術とうずまきまで解放された。","領域展開と呪霊操術全開の域に入る（HP25%以下で群れが埋めつくす）。"],
-    desc:"ヒット・残HP・経過で『理御』の借用・摘出術式の解放が進む。段階1で八握剣異戒神将魔虚羅が現れ、段階2でうずまき、段階3で領域展開まで回り、HP25%以下では呪霊操術全開になる。"},
+    unlock:["","摘出術式の解放が進み、八握剣異戒神将魔虚羅が現れた。","十種影法術とうずまきまで解放された。","領域展開と呪霊操術全開の域に入る（残HP25%以下で群れが埋めつくし、物量・威力が倍増する）。"],
+    desc:"ヒット・残HP・経過で『理御』の借用・摘出術式の解放が進む。段階1で八握剣異戒神将魔虚羅が現れ、段階2でうずまき、段階3で領域展開まで回る。残HP25%以下では呪霊操術全開（呪霊の群れ）と両立して、弾数・群れ・連撃数などの物量とダメージの威力が倍増する（段階倍率とは重ねず倍増に一本化）。自機・敵／ボスの両方、ターン制・シューティング・ラン・連戦で成立する。"},
   judge:{label:"使用技・解放",stages:["基本3技","爆破・地震解放","解除・気絶解放","有罪・ヴァーチャル解放"],
     hits:[0,6,14,24],hp:null,turns:[0,3,6,9],secs:[0,20,45,75],
     unlock:["","爆破と地震・大地割れが解放された。","プロテクト解除と気絶が解放された。","『有罪（ギルティ）』と『ヴァーチャル・インサニティ』が解放された。9技全部を使う。"],
@@ -3788,25 +3804,25 @@ const EVOLVE_DEFS={
     unlock:["","『ジ・イレイサー』が全開になり、強制貫通連撃が4段になる。","『釈魂刀』が魂ごと斬り裂き、強制貫通連撃が5段になる。通常斬撃も結界を貫通する。","否定が完成し、強制貫通連撃が6段になる。ジャッジだけは透過する。"],
     desc:"ヒット・残HP・経過で否定の段階が進み、『釈魂刀・強制貫通連撃』の段数が3段から最大6段まで増える。段階2からは通常斬撃も結界・防御を貫通する。ジャッジだけは最後まで透過する。"},
   bianca:{label:"弾丸付与・蓄積",stages:["解析開始","蓄積","最適化","指数関数"],
-    hits:[0,3,6,9],hp:[1,.7,.45,.25],turns:[0,5,9,13],secs:[0,30,60,95],
+    hits:[0,3,6,9],hp:null,turns:[0,5,9,13],secs:[0,30,60,95],
     unlock:["","弾丸付与の蓄積が進み、相性のいい術式が最適化されてきた。","弾丸付与が最適化され、撃つほど破壊力が増す。","弾丸付与が指数関数的に増す域に入った（蓄積上限12）。"],
-    desc:"相手を分析して相性のいい術式を弾丸に付与し続けるため、ヒットを重ねるほど蓄積（上限12）が増え、通常攻撃も特殊技も火力が上がる（蓄積1につき+6%）。随伴する炎の鳥ふらり火の炎も蓄積に合わせて強くなる。蓄積はHUDに表示される。"},
+    desc:"相手を分析して相性のいい術式を弾丸に付与し続けるため、ヒットを重ねるほど蓄積（上限12）が増え、通常攻撃も特殊技も火力が上がる（蓄積1につき+6%）。蓄積は残HPでは進まない（半死トリガーは『遺言綺語』が技として担うため二重強化にしない）。随伴する炎の鳥ふらり火の炎も蓄積に合わせて強くなる。蓄積はHUDに表示される。"},
   shin:{label:"式神展開",stages:["1体入れ替え","2体同時","3体同時","切り札・蒼李優先"],
-    hits:[0,4,9,15],hp:[1,.7,.45,.25],turns:[0,4,7,10],secs:[0,25,50,80],
+    hits:[0,4,9,15],hp:null,turns:[0,4,7,10],secs:[0,25,50,80],
     unlock:["","式神が2体同時に出るようになった。","式神が3体同時に出るようになった。","切り札『蒼李』を優先して出す。"],
-    desc:"ヒット・残HP・経過で同時に出る式神が1体から最大3体まで増え、最後は切り札『蒼李』を優先する。式神にはHPがあり、倒れると一定時間後に復活する。"},
+    desc:"ヒット・経過で同時に出る式神が1体から最大3体まで増え、最後は切り札『蒼李』を優先する（同時数は手数の翻訳で、残HPでは進まない）。式神にはHPがあり、倒れると一定時間後に復活する。"},
   hermann:{label:"サンソン・翼連携",stages:["サンソン1体","サンソン2体","翼の狩人強化","クインケ連携"],
-    hits:[0,4,9,15],hp:[1,.7,.45,.25],turns:[0,4,7,10],secs:[0,25,50,80],
+    hits:[0,4,9,15],hp:null,turns:[0,4,7,10],secs:[0,25,50,80],
     unlock:["","生首式神『サンソン1/6』が2体になった。","『翼の狩人』が強化された。","クインケと翼とサンソンの連携が完成した。"],
-    desc:"ヒット・残HP・経過で生首式神『サンソン1/6』が2体になり、『翼の狩人』とクインケの連携が強くなる。式神にはHPがあり、倒れると一定時間後に復活する。"},
+    desc:"ヒット・経過で生首式神『サンソン1/6』が2体になり、『翼の狩人』とクインケの連携が強くなる（同時数は手数の翻訳で、残HPでは進まない）。式神にはHPがあり、倒れると一定時間後に復活する。"},
   geronimo:{label:"頁・風化・領域",stages:["頁バヨネット","風化","頁の結界・復元","千年王国に寄る"],
     hits:[0,4,9,15],hp:[1,.7,.45,.25],turns:[0,4,7,10],secs:[0,25,50,80],
     unlock:["","風化の段階に入り、触れたものを塵にする圧が増した。","頁の物理結界と復元が厚くなり、通常攻撃も重くなる。","低HPで領域展開『千年王国（ミレニアム）』に寄る。焼き切れの回復は僅か7秒。"],
     desc:"ヒット・残HP・経過で聖書の頁・バヨネットから風化、頁の物理結界・復元へと手数が進み、低HPでは領域展開『千年王国（ミレニアム）』に寄る。設定に無い能力は足していない。"},
   solgunna:{label:"生霊コピー",stages:["コピー1体","コピー持続","コピー2体","式神の群れ"],
-    hits:[0,4,9,15],hp:[1,.7,.45,.25],turns:[0,4,7,10],secs:[0,25,50,80],
+    hits:[0,4,9,15],hp:null,turns:[0,4,7,10],secs:[0,25,50,80],
     unlock:["","生霊コピーが長く持続し、霧散しても早く戻る。","生霊コピーが2体になった。","『ハンド・ミー・ダウンズ』の式神の群れになる。"],
-    desc:"ヒット・残HP・経過で生霊コピーの持続が伸び、2体になり、最後は式神の群れになる。コピーにはHPがあり、倒れると一定時間後に復活する。"},
+    desc:"ヒット・経過で生霊コピーの持続が伸び、2体になり、最後は式神の群れになる（同時数は手数の翻訳で、残HPでは進まない）。コピーにはHPがあり、倒れると一定時間後に復活する。"},
   owen:{label:"嘘の信じ込み",stages:["疑われている","有り得ると思われ始めた","嘘が刻まれた","確定した嘘"],
     hits:[0,3,7,12],hp:null,turns:[0,4,7,11],secs:[0,25,50,80],
     unlock:["","相手が「有り得る」と思い始めた。嘘が通りやすくなる。","嘘が刻まれた。バレても戻らない。","嘘が真実として確定した。疑いでは崩れない。"],
@@ -3814,10 +3830,18 @@ const EVOLVE_DEFS={
   hozuki:{label:"スロースターター",stages:["手加減","本気になりかけ","腹立ってきた","本気・後隙なし"],
     hits:[0,99,99,99],hp:[1,.85,.65,.4],turns:[0,3,5,8],secs:[0,18,35,55],
     unlock:["","手加減をやめ始めた。","「腹立ってきた」。攻撃が跳ね上がり、後隙が消えていく。","本気。後隙が消え、無隙で攻め続ける。"],
-    desc:"序盤は手加減で弱いが、被弾（残HP低下）・経過で「腹立ってきた」と本気化し、攻撃が跳ね上がって後隙が消える。魔力の湯気で大抵の攻撃はほぼ無傷だが、弱点付与・必中・概念攻撃は通る。"}
+    desc:"序盤は手加減で弱いが、被弾（残HP低下）・経過で「腹立ってきた」と本気化し、攻撃が跳ね上がって後隙が消える。魔力の湯気で大抵の攻撃はほぼ無傷だが、弱点付与・必中・概念攻撃は通る。"},
+  kougetsu:{label:"鬼乃怒号・血浴び",stages:["通常","血浴び","血浴び","血浴び"],
+    hits:[0,999,999,999],hp:null,turns:[0,999,999,999],secs:[0,9999,9999,9999],
+    unlock:["","","",""],
+    desc:"刀『鬼乃怒号』は血を浴びるほど鋭さが急上昇する。被弾して残HPが減るほど斬撃のダメージだけが上がり（残HP50%で×1.45、25%で×1.68、瀕死で最大×1.9）、物量や全体性能は上がらない。解放条件は鬼神化以上なので、低HPだけで無条件に解放・全体強化はしない。鬼神化の解除後は大きな負荷でしばらく弱る（攻撃×0.62）。"},
+  rouran:{label:"八咫烏・半神化",stages:["通常","半神性存在化","半神性存在化","半神性存在化"],
+    hits:[0,999,999,999],hp:null,turns:[0,999,999,999],secs:[0,9999,9999,9999],
+    unlock:["","","",""],
+    desc:"妖刀『八咫烏』を心臓に突き刺すと半神性存在化できる。残HP25%以下の瀕死域で戦闘中一度だけ半神化し、ダメージが×1.45になる（五現神の格は超えない）。限界突破は常時発動で負荷なしと明記されているため、そちらに代償は付けない。時間停止もそのまま使える。"}
 };
 function evolveDef(ch){return ch?EVOLVE_DEFS[ch.id]||null:null}
-function newEvolve(){return{hits:0,stage:0,stack:0}}
+function newEvolve(){return{hits:0,stage:0,stack:0,frac:1,lowAnnounced:false,demi:false,demiUsed:false,sharpTier:0,oniT:0,oniLoadT:0}}
 function evolveStageCalc(ch,evo,hpFrac,elapsed,isTurn){
   const d=evolveDef(ch);if(!d||!evo)return 0;
   let st=0;
@@ -3830,25 +3854,56 @@ function evolveStageCalc(ch,evo,hpFrac,elapsed,isTurn){
   return st;
 }
 function evolveStageName(ch,stage){const d=evolveDef(ch);return d?d.stages[clamp(stage,0,3)]:""}
-function evolveHudText(ch,evo){
+function evolveHudText(ch,evo,frac){
   const d=evolveDef(ch);if(!d||!evo)return "";
+  const f=frac!=null?frac:(evo.frac!=null?evo.frac:1);
+  if(ch.id==="seimei")return "　性能変化："+d.label+" 段階"+evo.stage+"『"+d.stages[evo.stage]+"』（ヒット"+evo.hits+"）"
+    +(f<=.25?"　残HP25%以下：物量・威力×2・呪霊操術全開中":"");
+  if(ch.id==="kougetsu")return "　残HP連動：鬼乃怒号・血浴び 斬撃×"+kougetsuSharpMul(f).toFixed(2)
+    +(evo.oniT>0?"／鬼神化中":evo.oniLoadT>0?"／鬼神化解除後の負荷（攻撃×0.62）":"");
+  if(ch.id==="rouran")return (evo.demi||f<=.25)
+    ?"　残HP連動：八咫烏・半神性存在化中（ダメージ×1.45）"
+    :"　残HP連動：八咫烏・半神化は残HP25%以下で一度だけ";
   if(ch.id==="owen")return "　性能変化：嘘の信じ込み 段階"+evo.stage+"『"+d.stages[evo.stage]+"』";
   if(ch.id==="hozuki")return "　性能変化：スロースターター 段階"+evo.stage+"『"+d.stages[evo.stage]+"』（攻撃×"+hozukiStageMul(evo.stage)+"）";
   if(ch.id==="bianca")return "　性能変化：弾丸付与・蓄積 "+evo.stack+"/12（火力+"+(evo.stack*6)+"%）段階"+evo.stage+"『"+d.stages[evo.stage]+"』";
   if(ch.id==="tatara")return "　性能変化：否定の段階"+evo.stage+"『"+d.stages[evo.stage]+"』（強制貫通連撃"+(3+evo.stage)+"段・ヒット"+evo.hits+"）";
   return "　性能変化："+d.label+" 段階"+evo.stage+"『"+d.stages[evo.stage]+"』（ヒット"+evo.hits+"）";
 }
+function evolveStartText(ch){
+  const d=evolveDef(ch);if(!d)return "";
+  if(ch.id==="kougetsu")return "残HP連動する（鬼乃怒号・血浴び）。被弾して残HPが減るほど斬撃だけが鋭くなる。解放は鬼神化以上が条件で、解除後は大きな負荷がかかる。";
+  if(ch.id==="rouran")return "残HP連動する（八咫烏・半神化）。残HP25%以下の瀕死域で一度だけ半神性存在化する。限界突破は常時発動で負荷なし。";
+  if(ch.id==="seimei")return "性能変化する（"+d.label+"）。ヒット・残HP・経過で段階が進み、残HP25%以下では呪霊操術全開と両立して物量・威力が倍増する。";
+  return "性能変化する（"+d.label+"）。"+(d.hp?"残HP・ヒット数・経過で段階が進む。":"ヒット数・経過で段階が進む（残HPでは進まない）。");
+}
 function evolveDetailText(ch){
   const d=evolveDef(ch);if(!d)return "";
-  return "性能変化（手数の多いキャラ）："+d.desc+"段階はHUDとログに表示される。";
+  return "性能変化："+d.desc+"段階・残HP連動はHUDとログに表示される。";
 }
-function evolveDmgMul(ch,evo,skillIdx){
+/* 残HP連動の核。frac は攻撃側の残HP割合。根拠のあるキャラだけに効く。 */
+function seimeiLow(ch,frac){return !!ch&&ch.id==="seimei"&&frac!=null&&frac<=.25}
+function kougetsuSharpMul(frac){return 1+.9*(1-clamp(frac==null?1:frac,0,1))}
+function rouranDemiMul(ch,evo,frac){
+  return (ch&&ch.id==="rouran"&&((evo&&evo.demi)||(frac!=null&&frac<=.25)))?1.45:1;
+}
+/* 段階倍率を通らないダメージ経路（ハザード・接触・群れ等）用の残HP連動分だけ */
+function lowHpDmgMul(ch,evo,frac){
+  if(seimeiLow(ch,frac))return 2;
+  if(ch&&ch.id==="kougetsu")return kougetsuSharpMul(frac)*((evo&&evo.oniLoadT>0)?.62:1);
+  return rouranDemiMul(ch,evo,frac);
+}
+function evolveDmgMul(ch,evo,skillIdx,frac){
   if(!ch||!evo)return 1;
   const st=evo.stage||0;
+  const f=frac!=null?frac:(evo.frac!=null?evo.frac:1);
+  if(ch.id==="kougetsu")return kougetsuSharpMul(f)*((evo.oniLoadT>0)?.62:1);
+  if(ch.id==="rouran")return rouranDemiMul(ch,evo,f);
   if(ch.id==="bianca")return 1+Math.min(evo.stack||0,12)*.06;
   if(ch.id==="tatara")return skillIdx===2?1+st*.05:1+st*.07;
   if(ch.id==="oniichi")return 1+st*.08;
-  if(ch.id==="seimei")return 1+st*.06;
+  /* 晴明: 残HP25%以下は段階倍率（1+段階×6%）と重ねず、威力倍増に一本化 */
+  if(ch.id==="seimei")return f<=.25?2:1+st*.06;
   if(ch.id==="judge")return 1+st*.05;
   if(ch.id==="hermann")return skillIdx===2?1+st*.09:1+st*.03;
   if(ch.id==="solgunna")return skillIdx===2?1+st*.09:1+st*.02;
@@ -3892,9 +3947,51 @@ function announceEvolve(ch,evo,isPlayerSide,x,y){
   spawnParticles(x!=null?x:240,y!=null?y:220,30,isPlayerSide?"#5eff9a":"#ff7a9a",4.5,38,4);
   sfx("buff");
 }
+/* 残HP連動の発動検知と演出。晴明の倍増・楼蘭の半神化（一度だけ）・
+   暁の鋭さ上昇を、跨いだ瞬間にHUD／ログ／バナーで知らせる。 */
+function checkLowHp(ch,evo,frac,isPlayerSide,x,y,silent){
+  if(!ch||!evo||frac==null)return;
+  evo.frac=frac;
+  const col=isPlayerSide?"#5eff9a":"#ff7a9a",kind=isPlayerSide?"good":"bad";
+  if(ch.id==="seimei"){
+    if(frac>.3)evo.lowAnnounced=false;
+    if(frac<=.25&&!evo.lowAnnounced){
+      evo.lowAnnounced=true;
+      log("残HP25%以下！ "+ch.name+"の物量と威力が倍増した。呪霊操術全開と両立し、弾数・群れ・連撃数とダメージが2倍になる（段階倍率とは重ならない）。予告と隙間は残る。",kind);
+      if(!silent){fxBanner("物量・威力倍増",ch.name+"・残HP25%以下／呪霊操術全開",col,90);
+        if(x!=null)fxFloater(x,y-96,"物量・威力×2",col,true);
+        spawnParticles(x!=null?x:240,y!=null?y:220,36,"#b08ac8",4.8,40,4);sfx("boss");}
+    }
+  }else if(ch.id==="rouran"){
+    if(frac<=.25&&!evo.demiUsed){
+      evo.demiUsed=true;evo.demi=true;
+      log("瀕死域！ "+ch.name+"は妖刀『八咫烏』を心臓に突き刺し、半神性存在化した（ダメージ×1.45、戦闘中一度だけ。五現神の格は超えない）。限界突破は常時発動で負荷なしのまま。",kind);
+      if(!silent){fxBanner("半神性存在化",ch.name+"・八咫烏を心臓に",col,95);
+        if(x!=null)fxFloater(x,y-96,"半神化 ×1.45",col,true);
+        spawnParticles(x!=null?x:240,y!=null?y:220,40,"#ffd23f",5,42,4);fxFlash("#3a2a08",7);sfx("boss");}
+    }
+  }else if(ch.id==="kougetsu"){
+    const tier=frac<=.25?3:frac<=.5?2:frac<=.75?1:0;
+    if(tier>(evo.sharpTier||0)){
+      evo.sharpTier=tier;
+      log("血を浴びた！ "+ch.name+"の刀『鬼乃怒号』の鋭さが急上昇した（斬撃×"+kougetsuSharpMul(frac).toFixed(2)+"）。上がるのは斬撃のダメージだけで、解放は鬼神化以上が条件のまま。",kind);
+      if(!silent&&x!=null){fxFloater(x,y-96,"鬼乃怒号・血浴び ×"+kougetsuSharpMul(frac).toFixed(2),"#ff5a4a",true);
+        spawnParticles(x,y,26,"#c82020",4.4,34,3.8);sfx("slash");}
+    }
+  }
+}
+/* 鬼神化の解除後の大きな負荷（暁のみ）。ターン制は statusTick、
+   シューティング／ランはフレームで oniT→oniLoadT を進める。 */
+function startOniLoad(ch,evo,isPlayerSide,x,y){
+  if(!ch||ch.id!=="kougetsu"||!evo)return;
+  log("鬼神化が解けた。"+ch.name+"に大きな負荷がかかり、しばらく弱る（攻撃×0.62）。",isPlayerSide?"bad":"good");
+  if(x!=null)fxFloater(x,y-96,"鬼神化解除・大きな負荷","#ff9db0",true);
+  sfx("debuff");
+}
 function refreshEvolveTurn(f,isPlayer,silent){
   if(!f||!evolveDef(f.ch))return 0;
   if(!f.evo)f.evo=newEvolve();
+  checkLowHp(f.ch,f.evo,f.maxHp?f.hp/f.maxHp:1,isPlayer,isPlayer?120:360,228,silent);
   const st=evolveStageCalc(f.ch,f.evo,f.maxHp?f.hp/f.maxHp:1,(typeof G!=="undefined"&&G)?G.turn:1,true);
   if(st>f.evo.stage){f.evo.stage=st;if(!silent)announceEvolve(f.ch,f.evo,isPlayer,isPlayer?120:360,228)}
   return f.evo.stage;
@@ -3915,6 +4012,9 @@ function refreshEvolveShoot(side,silent){
   const evo=G[key];
   const hpFrac=isP?(G.pmax?G.php/G.pmax:1):(G.boss?G.boss.hp/G.boss.maxHp:1);
   const elapsed=(G.roundT||0)/60;
+  const beforeLow=(evo.demi?1:0)+(evo.lowAnnounced?2:0)+(evo.sharpTier||0)*4;
+  checkLowHp(ch,evo,hpFrac,isP,isP?G.px:(G.boss?G.boss.x:240),isP?G.py:(G.boss?G.boss.y:120),silent);
+  if(((evo.demi?1:0)+(evo.lowAnnounced?2:0)+(evo.sharpTier||0)*4)!==beforeLow)updateShootingHud();
   const st=evolveStageCalc(ch,evo,hpFrac,elapsed,false);
   if(st>evo.stage){
     evo.stage=st;
@@ -6587,7 +6687,7 @@ function fighterHud(f,label,right){
   const famList=(f.familiars&&f.familiars.length)?visibleFamiliars(f):[];
   const famTxt=famList.length?("　"+famKind(f.ch)+"："+famList.map(x=>x.alive?(x.name+" HP"+Math.max(0,Math.ceil(x.hp))+"/"+x.maxHp):(x.name+" 復活まで"+(x.reviveSecT>0?Math.ceil(x.reviveSecT/60)+"秒":(x.reviveT||0)+"ターン"))).join("・")):"";
   const swarmTxt=f.curseFull?("　呪霊の群れ："+(f.swarmCount||0)+"体（個体HPあり・撃ち落とせる／補充される）"):"";
-  const evoTxt=f.evoText!=null?f.evoText:evolveHudText(f.ch,f.evo);
+  const evoTxt=f.evoText!=null?f.evoText:evolveHudText(f.ch,f.evo,f.maxHp?f.hp/f.maxHp:1);
   return '<div class="who'+(right?" right":"")+((right&&menaceLevel(f.ch)>=.35)?" menace":"")+'"><b>'+esc(godTitle(f.ch)?"【"+godTitle(f.ch)+"】":"")+esc(f.ch.name)+'</b><span class="hptext">'+label+esc(godTxt)+" HP "+Math.ceil(Math.max(0,f.hp))+" / "+f.maxHp+reviveTxt+noRegenTxt+hpRegenTxt+esc(ohTxt)+famTxt+swarmTxt+evoTxt+"　魔力 "+Math.floor(f.en)+" / "+f.maxEn+regenTxt+'</span>'+(st?'<span class="hptext">'+st+"</span>":"")+'<div class="bar hp"><i style="width:'+pct+'%"></i></div><div class="bar en"><i style="width:'+epct+'%"></i></div></div>';
 }
 function updateTurnHud(){
@@ -6625,7 +6725,7 @@ function tryTurnRevive(f,isPlayer){
 function startTurn(mode,player){
   canvas.width=480;canvas.height=360;canvas.className="wide";
   $("touch-pad").classList.add("hidden");
-  $("game-help").innerHTML=(passiveText(player)?esc(passiveText(player))+" ":"")+(interceptText(player)?esc(interceptText(player))+" ":"")+"技を選んで戦う。技ごとにバフ／デバフ（攻撃・防御・命中・回避・速度・魔力回復の上下、絡みなど）が付き、残りターンは名前の下に表示される。魔力（資源）は毎ターン自動回復する。回復幅はキャラごとに違う（"+esc(player.name)+"は毎ターン+"+regenPerTurn(player)+"）。防御・集中でさらに回復。敵はボスとして格付け比例にHP・防御・攻撃・技の回転が強く、HP66%／33%で加速・最終局面に入る（弱い相手は弱いまま、連戦は通常より抑えた係数）。回復技持ちは敵側もHP自動回復する（敵側は抑えられ、五現神・元五現神はHPプールが大きい分さらに抑えられる）。連戦では残HPだけを引き継ぎ、魔力は各戦闘の開始時に全回復する。ジャッジ相手はダメージが通らないので、撤退も立派な判断（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。晴明が敵でHP25%以下になると呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくして毎ターン群れが追加攻撃してくる（個体にもHPがあり倒せるが補充される。防御・結界・回復で凌げる）。手数の多いキャラ（鬼一・晴明・ジャッジ・タタラ・ビアンカ・信・ヘルマン・ソルグンナ・ジェロニモ）は残HP・ヒット数・経過ターンで性能変化し、段階がHUDに表示される。オーウェンは嘘の信じ込み、鬼灯はスロースターターで性能変化する。式神（ビアンカのふらり火も含む）にはHPがあり、倒れると一定ターン後に復活する。設定上の手数は照合済みで、追加技も自機・敵の両方が使う。楼蘭は時間停止で急にダメージが減ったり位置が変わったりする。";
+  $("game-help").innerHTML=(passiveText(player)?esc(passiveText(player))+" ":"")+(interceptText(player)?esc(interceptText(player))+" ":"")+"技を選んで戦う。技ごとにバフ／デバフ（攻撃・防御・命中・回避・速度・魔力回復の上下、絡みなど）が付き、残りターンは名前の下に表示される。魔力（資源）は毎ターン自動回復する。回復幅はキャラごとに違う（"+esc(player.name)+"は毎ターン+"+regenPerTurn(player)+"）。防御・集中でさらに回復。敵はボスとして格付け比例にHP・防御・攻撃・技の回転が強く、HP66%／33%で加速・最終局面に入る（弱い相手は弱いまま、連戦は通常より抑えた係数）。回復技持ちは敵側もHP自動回復する（敵側は抑えられ、五現神・元五現神はHPプールが大きい分さらに抑えられる）。連戦では残HPだけを引き継ぎ、魔力は各戦闘の開始時に全回復する。ジャッジ相手はダメージが通らないので、撤退も立派な判断（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。晴明は自機・敵のどちらでも残HP25%以下で呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくして毎ターン群れが追加攻撃し、物量（連撃数・群れ）と威力が倍増する（段階倍率とは重ならない。個体にもHPがあり倒せるが補充される。防御・結界・回復で凌げる）。朝霧紅月（暁）は被弾して残HPが減るほど『鬼乃怒号』の斬撃だけが鋭くなり、鬼神化解除後は大きな負荷で弱る。鏡楼蘭は残HP25%以下の瀕死域で一度だけ半神性存在化する（×1.45）。手数の多いキャラはヒット数・経過ターンで性能変化し（鬼一・晴明・タタラ・ジェロニモ・鬼灯は残HPも条件。信・ヘルマン・ソルグンナ・ビアンカの段階は残HPでは進まない）、段階がHUDに表示される。オーウェンは嘘の信じ込み、鬼灯はスロースターターで性能変化する。ジャッジはHP1・透過のまま残HP連動なし。式神（ビアンカのふらり火も含む）にはHPがあり、倒れると一定ターン後に復活する。設定上の手数は照合済みで、追加技も自機・敵の両方が使う。楼蘭は時間停止で急にダメージが減ったり位置が変わったりする。";
   const road=mode==="road-turn";
   G={kind:"turn",mode,road,player,stage:chosenStage(),round:0,ladder:road?roadLadder(8):null,
      carryHp:null,frame:0,paused:false,busy:false,over:false,turn:1,timers:[],
@@ -6659,7 +6759,7 @@ function nextTurnBattle(){
   if(!enemy.weak&&!enemy.invulnerable)
     log("敵HP "+G.e.maxHp+"。ボスとして格付け比例に硬く、攻撃と技の回転も重い。"+(G.road?"連戦のため通常ボスより抑えた係数で出てくる。":""),"bad");
   if(enemy.invulnerable)log(G.player.id==="judge"?"警告：ジャッジ同士であれば攻撃が通る。HP1なので当たれば即死する。相手の攻撃もこちらに通る。":"警告：ジャッジには通常の物理・魔術・呪術・異能がすべて透過する。ダメージは通らない。ジャッジ同士であれば攻撃が通る。","bad");
-  if(enemy.id==="seimei")log("警告：晴明は呪力もHPも桁違いに多い。短期決戦は望めない。HP25%以下で呪霊操術を全開にし、数十体の呪霊がフィールドを埋めつくして追加攻撃してくる。","bad");
+  if(enemy.id==="seimei")log("警告：晴明は呪力もHPも桁違いに多い。短期決戦は望めない。残HP25%以下で呪霊操術を全開にし、数十体の呪霊がフィールドを埋めつくして追加攻撃し、物量と威力も倍増する。","bad");
   if(menaceLevel(enemy)>=.35){
     const gt=godTitle(enemy);
     fxBanner(gt?"【"+gt+"】"+enemy.name:enemy.name,
@@ -6686,8 +6786,8 @@ function nextTurnBattle(){
   if(G.player.id==="tatara")log("タタラの特殊技『釈魂刀・強制貫通連撃』は、防御・結界・回避・自動迎撃・式神の肩代わりを貫通して全段が必ず当たる。ジャッジだけは透過する。","good");
   if(enemy.id==="tatara")log("警告：タタラの特殊技『釈魂刀・強制貫通連撃』は、防御・結界・回避・自動迎撃・式神の肩代わりを貫通して全段が必ず当たる。防御・集中では防げない。","bad");
   refreshEvolveTurn(G.p,true,true);refreshEvolveTurn(G.e,false,true);
-  if(evolveDef(G.player))log(G.player.name+"は性能変化する（"+evolveDef(G.player).label+"）。残HP・ヒット数・経過ターンで段階が進む。","good");
-  if(evolveDef(enemy))log("警告："+enemy.name+"は性能変化する（"+evolveDef(enemy).label+"）。残HP・ヒット数・経過ターンで段階が進む。","bad");
+  if(evolveDef(G.player))log(G.player.name+"は"+evolveStartText(G.player),"good");
+  if(evolveDef(enemy))log("警告："+enemy.name+"は"+evolveStartText(enemy),"bad");
   [[G.p,G.player,"good"],[G.e,enemy,"bad"]].forEach(pair=>{
     const f=pair[0],d=shikigamiDef(pair[1]);
     if(d){const k=famKind(pair[1]);
@@ -6733,13 +6833,13 @@ function turnLoop(){
   drawStageBg(ctx,w,h,G.stage,G.frame);
   drawGodBackdrop(ctx,w,h,G.enemy,G.e.phase||1,G.frame);
   ctx.fillStyle="rgba(0,0,0,.35)";ctx.fillRect(0,h-64,w,64);
-  drawMenaceVignette(ctx,w,h,menaceLevel(G.enemy),G.e.curseFull?3:(G.e.phase||1),G.frame);
+  drawMenaceVignette(ctx,w,h,menaceLevel(G.enemy),(G.e.curseFull||G.p.curseFull)?3:(G.e.phase||1),G.frame);
   if(godTier(G.player)&&G.p.hp>0)drawMenaceAura(ctx,120,h-150,menaceLevel(G.player),1,G.frame,"#5eff9a");
   if(G.e.hp>0)drawMenaceAura(ctx,w-120,h-150,menaceLevel(G.enemy),
     G.e.curseFull?3:(G.e.phase||1),G.frame,"#ff4d6d");
-  /* 呪霊操術全開: 数十体の呪霊がフィールドを埋めつくす（敵側の晴明のみ）。
-     本体の後ろに敷き詰める形で、晴明側ほど濃く、自機側にも回り込む */
-  if(G.enemy.id==="seimei"&&G.e.curseFull&&G.e.hp>0){
+  /* 呪霊操術全開: 数十体の呪霊がフィールドを埋めつくす（自機・敵の両方）。
+     本体の後ろに敷き詰める形で、晴明側ほど濃く、相手側にも回り込む */
+  if((G.enemy.id==="seimei"&&G.e.curseFull&&G.e.hp>0)||(G.player.id==="seimei"&&G.p.curseFull&&G.p.hp>0)){
     const swarmPos=[[36,64],[92,48],[150,70],[208,52],[262,74],[318,50],[374,68],[430,54],
       [58,126],[116,112],[174,132],[232,114],[290,130],[348,112],[406,128],[452,116],
       [40,190],[100,178],[160,196],[220,180],[278,198],[336,182],[394,196],[446,184],
@@ -6925,6 +7025,11 @@ function applySkill(att,def,skillIdx,isPlayer){
       fxFloater(ax,ay-96,"三重フィルター","#8fe3c8",true);
       log(att.ch.name+"は開傘・三重フィルターを展開した。術式効果の中和・魔力吸収・物理攻撃防御の三つ（3ターン、吸収ゲージ"+Math.round(att.absorbGauge)+"）。",isPlayer?"good":"bad");
     }else log(att.ch.name+"は強化された。","good");
+    if(att.ch.id==="kougetsu"&&s[0].includes("鬼神化")){
+      if(!att.evo)att.evo=newEvolve();
+      att.evo.oniT=3;att.evo.oniLoadT=0;
+      log(att.ch.name+"は鬼神化した。解放は鬼神化以上が条件で、低HPだけでは解放しない。解除後は大きな負荷がかかる。",isPlayer?"good":"bad");
+    }
     if(att.ch.id==="thomas"&&s[0].includes("氷の砦")){
       att.status.burn=Math.max(att.status.burn,2);
       log("心臓を凍らせるリミッター解除の代償が"+att.ch.name+"を蝕む。","sys");
@@ -7048,7 +7153,7 @@ function applySkill(att,def,skillIdx,isPlayer){
     spawnParticles(dx,dy,30,"#9fe8ff",5,36,4);
   }
   let power=s[2];
-  let dmg=power*att.ch.atk*rand(.9,1.12)*evolveDmgMul(att.ch,att.evo,skillIdx)*(att.atkMul||1)*absorbMul*fidelityDmgMulTurn(att,def,s);
+  let dmg=power*att.ch.atk*rand(.9,1.12)*evolveDmgMul(att.ch,att.evo,skillIdx,att.maxHp?att.hp/att.maxHp:1)*(att.atkMul||1)*absorbMul*fidelityDmgMulTurn(att,def,s);
   if(isStockSkill(s)&&!att.stockUsed)dmg*=.55; /* ストックなしの帳消しは成立しない */
   if(att.ch.id==="owen"&&opponentIsAbility(def.ch)){
     dmg*=.45;
@@ -7087,7 +7192,10 @@ function applySkill(att,def,skillIdx,isPlayer){
     if(pierceAll){const hits=3+(att.evo?att.evo.stage:0);dmg=Math.round(dmg*.5*hits);
       dmg=Math.min(dmg,Math.max(1,Math.round(def.maxHp*.6)));
       log(hits+"連撃！ 全段が貫通して当たった（否定の段階"+(att.evo?att.evo.stage:0)+"）。");}
-    else{const hits=irand(2,3);dmg=Math.round(dmg*.55*hits);log(hits+"連撃！")}
+    else if(seimeiLow(att.ch,att.maxHp?att.hp/att.maxHp:1)){
+      const hits=irand(4,6);dmg=Math.round(dmg*.55*hits/2);
+      log(hits+"連撃！ 残HP25%以下で物量が倍増している。");
+    }else{const hits=irand(2,3);dmg=Math.round(dmg*.55*hits);log(hits+"連撃！")}
   }
   /* 敵ボスの一撃で満タンから即死させない（ジャッジ同士のHP1は例外） */
   if(!isPlayer&&!def.ch.invulnerable)dmg=Math.min(dmg,Math.max(1,Math.floor(def.maxHp*.85)));
@@ -7330,6 +7438,14 @@ function statusTick(f){
   }
   if(f.status.burn>0){const d=Math.max(2,Math.round(f.maxHp*.04));f.hp-=d;f.status.burn--;log(f.ch.name+"は燃焼で"+d+"ダメージ。","bad")}
   if(f.status.poison>0){const d=Math.max(2,Math.round(f.maxHp*.035));f.hp-=d;f.status.poison--;log(f.ch.name+"は毒で"+d+"ダメージ。","bad")}
+  if(f.ch.id==="kougetsu"&&f.evo){
+    if(f.evo.oniLoadT>0)f.evo.oniLoadT--;
+    else if(f.evo.oniT>0){f.evo.oniT--;
+      if(f.evo.oniT===0){f.evo.oniLoadT=2;
+        f.status.atkDown=Math.max(f.status.atkDown,2);
+        f.status.spdDown=Math.max(f.status.spdDown,2);
+        startOniLoad(f.ch,f.evo,f===G.p,f===G.p?120:360,228);}}
+  }
   const expired=[];
   ["atkUp","defUp","accUp","evaUp","spdUp","regenUp","atkDown","defDown","accDown","evaDown","spdDown","bind"].forEach(k=>{
     if(f.status[k]>0){
@@ -7419,6 +7535,7 @@ function familiarTurn(att,def,isPlayer){
     const multiF=fams.length>=4?.5:fams.length===3?.66:fams.length===2?.84:1;
     let dmg=fam.pow*att.ch.atk*rand(.9,1.12)*(att.atkMul||1)*(fam.canAdapt?1+(fam.adapt||0)*.12:1)*multiF*famBuffMul(fam)
       *(att.ch.id==="solgunna"?1+(att.evo?att.evo.stage:0)*.08:1)
+      *(seimeiLow(att.ch,att.maxHp?att.hp/att.maxHp:1)?2:1)
       *(att.ch.id==="bianca"?1+Math.min(att.evo?att.evo.stack||0:0,12)*.03:1);
     dmg*=fidelityFamMulTurn(att);
     if(att.status.atkUp>0)dmg*=1.2;
@@ -7459,49 +7576,63 @@ function familiarTurn(att,def,isPlayer){
         log(famLabel(fam)+"は時間経過で霧散した。"+fam.restTurns+"ターン後に再び出る。","sys")}}
   });
 }
-/* 晴明（敵側のみ）: HP25%以下で呪霊操術全開。群れが毎ターン追加攻撃する。
-   自機が晴明の場合の挙動は変えない。 */
+/* 晴明（自機・敵の両方）: 残HP25%以下で呪霊操術全開＋物量・威力倍増。
+   群れが毎ターン追加攻撃する。回復して25%を超えると全開は解ける。 */
 function checkSeimeiCurseFullTurn(){
-  if(!G||G.kind!=="turn"||!G.e||G.enemy.id!=="seimei"||G.e.hp<=0||G.e.curseFull)return false;
-  if(G.e.hp>G.e.maxHp*.25)return false;
-  G.e.curseFull=true;G.e.swarmCount=G.road?26:33;
-  fxBanner("呪霊操術全開","フィールドを呪霊が埋めつくす","#b08ac8",105);
-  log("⚠ 晴明が呪霊操術を全開にした！ 呪霊"+G.e.swarmCount+"体がフィールドを埋めつくし、毎ターン群れが追加攻撃してくる。個体にもHPがあり攻撃で倒せるが、毎ターン補充される。防御・結界・回復で凌ごう。","bad");
-  fxShake(8,20);fxFlash("#66507a",8);sfx("boss");
-  return true;
+  if(!G||G.kind!=="turn")return false;
+  let changed=false;
+  [[G.p,true],[G.e,false]].forEach(pair=>{
+    const f=pair[0],isPlayer=pair[1];
+    if(!f||f.ch.id!=="seimei")return;
+    if(f.hp>0&&f.hp<=f.maxHp*.25&&!f.curseFull){
+      f.curseFull=true;f.swarmCount=G.road?26:33;changed=true;
+      fxBanner("呪霊操術全開",(isPlayer?"自機":"敵")+"・フィールドを呪霊が埋めつくす・物量と威力が倍増","#b08ac8",105);
+      log((isPlayer?"":"⚠ ")+f.ch.name+"が呪霊操術を全開にした！ 呪霊"+f.swarmCount+"体がフィールドを埋めつくし、毎ターン群れが追加攻撃する。物量と威力も倍増している。個体にもHPがあり攻撃で倒せるが、毎ターン補充される。防御・結界・回復で凌げる。",isPlayer?"good":"bad");
+      fxShake(8,20);fxFlash("#66507a",8);sfx("boss");
+    }else if(f.curseFull&&f.hp>f.maxHp*.25){
+      f.curseFull=false;f.swarmCount=0;changed=true;
+      log(f.ch.name+"は回復して残HP25%を超えた。呪霊操術全開と物量・威力の倍増が解けた。","sys");
+    }
+  });
+  return changed;
 }
-function seimeiCurseSwarmTurn(){
-  if(!G.e.curseFull||G.e.hp<=0||G.p.hp<=0)return;
-  if(G.p.ch.invulnerable){log("呪霊の群れもジャッジを透過した。ダメージ0。","good");return}
+function seimeiCurseSwarmTurn(att,def,isPlayer){
+  att=att||G.e;def=def||G.p;isPlayer=isPlayer==null?false:isPlayer;
+  if(!att.curseFull||att.hp<=0||def.hp<=0)return;
+  if(def.ch.invulnerable){log("呪霊の群れもジャッジを透過した。ダメージ0。",isPlayer?"bad":"good");return}
   const cap=G.road?26:33;
-  if(G.e.swarmCount<cap){const add=Math.min(cap-G.e.swarmCount,3);G.e.swarmCount+=add;
-    log("呪霊の群れが"+add+"体補充された（現在"+G.e.swarmCount+"体）。","sys")}
-  const hits=Math.max(1,Math.min(G.road?7:9,Math.ceil(G.e.swarmCount/4)));let total=0,landed=0;
-  spawnFx("smoke",310,170,120,228,"#66507a",1.3,54);
-  for(let i=0;i<hits&&G.p.hp>0;i++){
-    let eva=clamp((G.p.ch.evasion||0)+(G.p.status.evaUp>0?.18:0)-(G.p.status.evaDown>0?.16:0),0,.92);
+  if(att.swarmCount<cap){const add=Math.min(cap-att.swarmCount,3);att.swarmCount+=add;
+    log("呪霊の群れが"+add+"体補充された（現在"+att.swarmCount+"体）。","sys")}
+  const hits=Math.max(1,Math.min(G.road?7:9,Math.ceil(att.swarmCount/4)));let total=0,landed=0;
+  const dx=isPlayer?360:120,ax=isPlayer?120:360;
+  spawnFx("smoke",ax+(isPlayer?70:-70),170,dx,228,"#66507a",1.3,54);
+  /* 群れの合計で満タンから即死させない上限（防御・結界・回復で凌げる範囲） */
+  const totalCap=Math.max(1,Math.floor(def.maxHp*.4));
+  for(let i=0;i<hits&&def.hp>0&&total<totalCap;i++){
+    let eva=clamp((def.ch.evasion||0)+(def.status.evaUp>0?.18:0)-(def.status.evaDown>0?.16:0),0,.92);
     if(eva>0&&Math.random()<eva)continue;
-    let dmg=G.e.ch.atk*.15*rand(.85,1.1)*(G.e.atkMul||1);
-    if(G.e.status.atkUp>0)dmg*=1.2;
-    if(G.e.status.atkDown>0)dmg*=.75;
-    dmg-=G.p.ch.def*.32;
-    if(G.p.status.defUp>0)dmg*=.65;
-    if(G.p.status.defDown>0)dmg*=1.25;
-    if(G.p.guard)dmg*=.5;
-    if(G.stage.cover)dmg*=G.stage.cover;
+    let dmg=att.ch.atk*.15*rand(.85,1.1)*(att.atkMul||1)*2; /* 威力倍増分 */
+    if(att.status.atkUp>0)dmg*=1.2;
+    if(att.status.atkDown>0)dmg*=.75;
+    dmg-=def.ch.def*.32;
+    if(def.status.defUp>0)dmg*=.65;
+    if(def.status.defDown>0)dmg*=1.25;
+    if(def.guard)dmg*=.5;
+    if(G.stage.cover&&def===G.p)dmg*=G.stage.cover;
     dmg=Math.max(1,Math.round(dmg));
-    if(G.p.status.shield>0){
-      const absorbed=Math.min(G.p.status.shield,dmg);
-      G.p.status.shield-=absorbed;dmg-=absorbed;
+    dmg=Math.min(dmg,totalCap-total);
+    if(def.status.shield>0){
+      const absorbed=Math.min(def.status.shield,dmg);
+      def.status.shield-=absorbed;dmg-=absorbed;
       if(absorbed>0)log("結界が呪霊の群れの攻撃を"+absorbed+"防いだ。");
     }
-    if(dmg>0){G.p.hp-=dmg;total+=dmg;landed++}
+    if(dmg>0){def.hp-=dmg;total+=dmg;landed++}
   }
-  G.p.hurtT=Math.max(G.p.hurtT,12);
-  CURSE_COLS.forEach((c,i)=>spawnParticles(120+rand(-52,52),228+rand(-60,24),9,c,3.8,36,4));
-  fxFloater(120,150,"呪霊の群れ "+total,"#b08ac8",true);
-  log("呪霊の群れ（"+G.e.swarmCount+"体）の追加攻撃！ "+landed+"体が取り付き、"+G.p.ch.name+"に合計"+total+"ダメージ。","bad");
-  addEvolveHitTurn(G.e,1,false);
+  def.hurtT=Math.max(def.hurtT,12);
+  CURSE_COLS.forEach((c,i)=>spawnParticles(dx+rand(-52,52),228+rand(-60,24),9,c,3.8,36,4));
+  fxFloater(dx,150,"呪霊の群れ "+total,"#b08ac8",true);
+  log("呪霊の群れ（"+att.swarmCount+"体）の追加攻撃！ "+landed+"体が取り付き、"+def.ch.name+"に合計"+total+"ダメージ。",isPlayer?"good":"bad");
+  addEvolveHitTurn(att,1,isPlayer);
 }
 /* 晴明（ターン制）: 『理御』の借用・摘出術式を全部使う。
    敵側は毎ターンの行動そのものがローテーションになり、自機側は控えめな追撃になる。 */
@@ -7557,8 +7688,10 @@ function seimeiTechniqueTurn(att,def,isPlayer,tech,scale){
   }else if(tech.id==="kai"){
     seimeiTurnDamage(att,def,1.65*scale,isPlayer,{pierce:true});
   }else if(tech.id==="hachi"){
-    const hits=irand(2,3);log(hits+"連撃！");
-    seimeiTurnDamage(att,def,1.05*scale*hits,isPlayer,{});
+    const low=seimeiLow(att.ch,att.maxHp?att.hp/att.maxHp:1);
+    const hits=low?irand(4,6):irand(2,3);
+    log(hits+"連撃！"+(low?" 残HP25%以下で物量が倍増している。":""));
+    seimeiTurnDamage(att,def,1.05*scale*hits/(low?2:1),isPlayer,{});
   }else if(tech.id==="senketsu"){
     seimeiTurnDamage(att,def,1.95*scale,isPlayer,{pierce:true});
   }else if(tech.id==="jugon"){
@@ -7660,7 +7793,7 @@ function seimeiEnemyTechnique(){
   const tech=seimeiTech(cycle[(G.e.techIdx||0)%cycle.length]);
   G.e.techIdx=(G.e.techIdx||0)+1;
   /* 攻撃倍率は seimeiTurnDamage 側で atkMul として掛かる（連戦抑制もそこに含む） */
-  seimeiTechniqueTurn(G.e,G.p,false,tech,evolveDmgMul(G.enemy,G.e.evo,1));
+  seimeiTechniqueTurn(G.e,G.p,false,tech,evolveDmgMul(G.enemy,G.e.evo,1,G.e.maxHp?G.e.hp/G.e.maxHp:1));
 }
 function seimeiBorrowedFollowUp(){
   /* 自機晴明: 借用・摘出術式の控えめな追撃（領域は特殊技枠のまま） */
@@ -7668,9 +7801,13 @@ function seimeiBorrowedFollowUp(){
   const all=["kai","ao","senketsu","gyokuken","jugon","hachi","tensei","kamuno","aka",
     "supernova","bansho","kozo","mirai","hakai","hoshikuzushi","kuroshosei","virtual","curse","araya"];
   const cycle=seimeiCycleFor(all,G.p.evo?G.p.evo.stage:0);
-  const tech=seimeiTech(cycle[(G.p.techIdx||0)%cycle.length]);
-  G.p.techIdx=(G.p.techIdx||0)+1;
-  seimeiTechniqueTurn(G.p,G.e,true,tech,.34*evolveDmgMul(G.player,G.p.evo,1));
+  const frac=G.p.maxHp?G.p.hp/G.p.maxHp:1;
+  const times=seimeiLow(G.player,frac)?2:1; /* 物量倍増: 追撃が2術式になる */
+  for(let k=0;k<times&&G.e.hp>0;k++){
+    const tech=seimeiTech(cycle[(G.p.techIdx||0)%cycle.length]);
+    G.p.techIdx=(G.p.techIdx||0)+1;
+    seimeiTechniqueTurn(G.p,G.e,true,tech,(k===0?.34:.17)*evolveDmgMul(G.player,G.p.evo,1,frac));
+  }
 }
 function playerTurn(skillIdx){
   if(!G||G.busy||G.over||G.paused)return;
@@ -7685,6 +7822,7 @@ function playerTurn(skillIdx){
     if(G.e.hp>0)seimeiBorrowedFollowUp();
     checkTurnBossPhase(); /* 式神・追撃で跨いだフェーズも明示する */
     checkSeimeiCurseFullTurn();
+    if(G.e.hp>0)seimeiCurseSwarmTurn(G.p,G.e,true);
   }
   updateTurnHud();
   if(checkTurnEnd())return;
@@ -7699,8 +7837,9 @@ function playerTurn(skillIdx){
       if(G.enemy.id==="seimei")seimeiEnemyTechnique();
       else applySkill(G.e,G.p,aiChoose(),false);
       if(G.p.hp>0)familiarTurn(G.e,G.p,false);
-      if(G.p.hp>0)seimeiCurseSwarmTurn();
+      if(G.p.hp>0)seimeiCurseSwarmTurn(G.e,G.p,false);
     }
+    checkSeimeiCurseFullTurn(); /* 自機が瀕死域に入った場合もその場で全開を明示する */
     updateTurnHud();
     if(checkTurnEnd())return;
     /* end of round */
@@ -7708,7 +7847,8 @@ function playerTurn(skillIdx){
     [G.p,G.e].forEach(f=>{
       const bossRegen=(f===G.e&&!f.ch.weak&&!f.ch.invulnerable)
         ?(G.road?1.05+.1*bossGradeFFor(f.ch):1.15+.2*bossGradeFFor(f.ch)):1;
-      f.en=clamp(f.en+Math.round(regenPerTurn(f.ch)*bossRegen*(f.status.regenUp>0?1.5:1))+(G.stage.enRegen||0),0,f.maxEn)});
+      f.en=clamp(f.en+Math.round(regenPerTurn(f.ch)*bossRegen*(f.status.regenUp>0?1.5:1)
+        *((f.ch.id==="kougetsu"&&f.evo&&f.evo.oniLoadT>0)?.5:1))+(G.stage.enRegen||0),0,f.maxEn)});
     /* 回復技持ち全員: HP自動回復（自機は通常率、敵側は抑制。五現神・元五現神はさらに抑制） */
     [[G.p,120,true],[G.e,360,false]].forEach(pair=>{
       const f=pair[0];
@@ -7863,7 +8003,7 @@ function endTurnBattle(won,retreated){
 /* ============ shooting ============ */
 function startShooting(mode,player){
   canvas.width=480;canvas.height=640;canvas.className="";
-  $("game-help").innerHTML="射程制限："+esc(player.name)+"は"+esc(rangeText(player))+"、ボスは"+esc(rangeText(charById(state.enemyId)))+"（連戦では相手ごとに変わる）。近接・短射程は近づかないと弾が届かず、弾は射程の端で消える（画面の点線が自機の射程の目安）。ボスの通常弾にも同じ制限がかかるが、短射程のボスは間合いを詰めてきて、予告付き特殊技は射程外にも届く。"+(passiveText(player)?esc(passiveText(player)):"")+(interceptText(player)?esc(interceptText(player)):"")+"操作：ドラッグ／<span class='kbd'>←↑↓→</span>・<span class='kbd'>WASD</span>で移動、弾は自動。特殊技はボタンか<span class='kbd'>Space</span>で、技ごとにバフ（自分）／デバフ（ボス・敵波）が数秒付く。ボスも予告（⚠と技名の溜め）付きで自分の特殊技を使い、バフ・デバフ・回復・結界も張ってくる。通常ボスの溜めは特殊技で中断できるが、チート格の溜めは止まらない。ボスの圧（HP・防御・弾幕の密度と弾速・移動・特殊技の頻度）はレートと格付けに比例して強く、弱い相手は弱いまま、強い相手ほど設定通りに強い。連戦のボスは残HP引き継ぎのため通常ボスより抑えた係数で出る。当たったダメージは数字で表示され、大ダメージではヒットストップと画面揺れが入る。凍結も格付けが高いボスほど早く振りほどく。HPが減るとボスの弾幕と移動は激しくなり、フェーズ移行時には隙間のある環状弾幕を放つ。晴明がボスのときは『理御』の借用・摘出術式（天星/星崩/黒衝星・構築術式・赤血操術の穿血/超新星・無下限の蒼/赫・仮想霊式神・「解」「捌」・呪霊操術うずまき・呪言・神蟠毒・未来視・十種影法術の玉犬・混/万象・破戒拳・領域展開）を性能変化の段階で解放しながらローテーションで使い、HP25%以下で呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくす（出現予告あり・撃って道を開けられる）。強敵は格付け比例でオーラや登場演出が重くなるが、当たり判定は変わらない。残り秒数は名前の下に表示される。魔力ゲージは時間で自動回復する（"+esc(player.name)+"は毎秒+"+regenPerSec(player)+"、命中・撃破でも少し増える）。回復幅はキャラごとに違う。回復技持ちはボス側もHP自動回復する（ボス側は抑えられ、五現神・元五現神はHPプールが大きい分さらに抑えられる）。連戦では残HPだけを引き継ぎ、戦闘間では全快せず、魔力ゲージは各戦闘の開始時に初期値へ戻る。ジャッジ相手は弾が透過する（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。手数の多いキャラ（鬼一・晴明・ジャッジ・タタラ・ビアンカ・信・ヘルマン・ソルグンナ・ジェロニモ）は残HP・ヒット数・経過時間で性能変化し、段階・蓄積がHUDに表示される。オーウェンは嘘の信じ込み（外れた弾も「当たった」嘘で命中扱いになることがあり、八つの大嘘は残り3つ）、鬼灯はスロースターターと外付けストック・三重フィルター・死亡予約リセットで戦う。式神（ビアンカのふらり火も含む）にはHPがあり撃ち落とせ、倒れると影と残り秒数を出して一定時間後に復活する。呪霊の群れの個体もHPを持ち撃ち落とせる（全開中は補充）。設定上の手数は照合済みで、追加技は自機の特殊技ローテーションとボスの予告付き特殊技の両方に入る。楼蘭は時間停止で急に位置が変わり、受けたダメージの一部が減っている。";
+  $("game-help").innerHTML="射程制限："+esc(player.name)+"は"+esc(rangeText(player))+"、ボスは"+esc(rangeText(charById(state.enemyId)))+"（連戦では相手ごとに変わる）。近接・短射程は近づかないと弾が届かず、弾は射程の端で消える（画面の点線が自機の射程の目安）。ボスの通常弾にも同じ制限がかかるが、短射程のボスは間合いを詰めてきて、予告付き特殊技は射程外にも届く。"+(passiveText(player)?esc(passiveText(player)):"")+(interceptText(player)?esc(interceptText(player)):"")+"操作：ドラッグ／<span class='kbd'>←↑↓→</span>・<span class='kbd'>WASD</span>で移動、弾は自動。特殊技はボタンか<span class='kbd'>Space</span>で、技ごとにバフ（自分）／デバフ（ボス・敵波）が数秒付く。ボスも予告（⚠と技名の溜め）付きで自分の特殊技を使い、バフ・デバフ・回復・結界も張ってくる。通常ボスの溜めは特殊技で中断できるが、チート格の溜めは止まらない。ボスの圧（HP・防御・弾幕の密度と弾速・移動・特殊技の頻度）はレートと格付けに比例して強く、弱い相手は弱いまま、強い相手ほど設定通りに強い。連戦のボスは残HP引き継ぎのため通常ボスより抑えた係数で出る。当たったダメージは数字で表示され、大ダメージではヒットストップと画面揺れが入る。凍結も格付けが高いボスほど早く振りほどく。HPが減るとボスの弾幕と移動は激しくなり、フェーズ移行時には隙間のある環状弾幕を放つ。晴明がボスのときは『理御』の借用・摘出術式（天星/星崩/黒衝星・構築術式・赤血操術の穿血/超新星・無下限の蒼/赫・仮想霊式神・「解」「捌」・呪霊操術うずまき・呪言・神蟠毒・未来視・十種影法術の玉犬・混/万象・破戒拳・領域展開）を性能変化の段階で解放しながらローテーションで使い、残HP25%以下で呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくして物量（弾数・群れ）と威力が倍増する（出現予告と環状弾幕の隙間は残る。自機が晴明の場合も弾数と群れの追撃が倍増する）。朝霧紅月（暁）は残HPが減るほど斬撃だけが鋭くなり鬼神化解除後は負荷で弱り、鏡楼蘭は残HP25%以下で一度だけ半神性存在化する。強敵は格付け比例でオーラや登場演出が重くなるが、当たり判定は変わらない。残り秒数は名前の下に表示される。魔力ゲージは時間で自動回復する（"+esc(player.name)+"は毎秒+"+regenPerSec(player)+"、命中・撃破でも少し増える）。回復幅はキャラごとに違う。回復技持ちはボス側もHP自動回復する（ボス側は抑えられ、五現神・元五現神はHPプールが大きい分さらに抑えられる）。連戦では残HPだけを引き継ぎ、戦闘間では全快せず、魔力ゲージは各戦闘の開始時に初期値へ戻る。ジャッジ相手は弾が透過する（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。手数の多いキャラはヒット数・経過時間で性能変化し（鬼一・晴明・タタラ・ジェロニモ・鬼灯は残HPも条件。信・ヘルマン・ソルグンナ・ビアンカの段階は残HPでは進まない）、段階・蓄積・残HP連動がHUDに表示される。ジャッジはHP1・透過のまま残HP連動なし。オーウェンは嘘の信じ込み（外れた弾も「当たった」嘘で命中扱いになることがあり、八つの大嘘は残り3つ）、鬼灯はスロースターターと外付けストック・三重フィルター・死亡予約リセットで戦う。式神（ビアンカのふらり火も含む）にはHPがあり撃ち落とせ、倒れると影と残り秒数を出して一定時間後に復活する。呪霊の群れの個体もHPを持ち撃ち落とせる（全開中は補充）。設定上の手数は照合済みで、追加技は自機の特殊技ローテーションとボスの予告付き特殊技の両方に入る。楼蘭は時間停止で急に位置が変わり、受けたダメージの一部が減っている。";
   const road=mode==="road-shooting";
   G={kind:"shooting",mode,road,player,stage:chosenStage(),round:0,ladder:road?roadLadder(6):null,
      carryHp:null,frame:0,paused:false,over:false,timers:[],score:0,
@@ -7912,12 +8052,12 @@ function nextShootingRound(){
   /* 式神（随伴機）: 自機側は最初から、ボス側はボス出現時に付く。HPがあり撃ち落とせる */
   G.pFams=makeFamiliars(G.player);scaleShootingFams(G.pFams,"p");G.pFamT=20;G.pFamRotate=0;
   fidelityInitShoot();
-  G.seimeiBorrowT=240;G.seimeiBorrowIdx=0;
+  G.seimeiBorrowT=240;G.seimeiBorrowIdx=0;G.pCurseT=0;
   G.bFams=[];G.bFamT=90;G.bFamRotate=0;
   stageInfoText(G.stage,G.road?("連戦 "+(G.round+1)+" / "+G.ladder.length+"戦目・残HP引き継ぎ中・魔力ゲージは初期値"):"ボス："+enemy.name);
   log("―― 出撃："+G.player.name+" ／ ボス "+enemy.name+"（"+enemy.rate+"）／ "+G.stage.name+" ――","sys");
   if(enemy.invulnerable)log(G.player.id==="judge"?"警告：ジャッジ同士であれば弾が通る。HP1なので当たれば即死する。相手の弾もこちらに通る。":"警告：ジャッジには弾が透過する（ジャッジ同士であれば攻撃が通る）。45秒生存すれば撤退判定になる。","bad");
-  if(enemy.id==="seimei")log("警告：晴明のHPは桁違い。特殊技を温存して削り切れ。定期的に呪霊操術極ノ番『うずまき』（予告の帯から横へ逃げろ）を撃ち、HP25%以下で呪霊操術全開となり数十体の呪霊がフィールドを埋めつくす。","bad");
+  if(enemy.id==="seimei")log("警告：晴明のHPは桁違い。特殊技を温存して削り切れ。定期的に呪霊操術極ノ番『うずまき』（予告の帯から横へ逃げろ）を撃ち、残HP25%以下で呪霊操術全開となり数十体の呪霊がフィールドを埋めつくして物量と威力が倍増する。","bad");
   if(godTitle(enemy))log("警告：【"+godTitle(enemy)+"】"+enemy.name+"。晴明・鬼一・うの同格組より"+(godTier(enemy)>=2?"明確に上の格":"同等〜やや上の格")+"で、弾幕・特殊技の回転・フェーズ圧も最上位。予告と隙間は残る。","bad");
   if(godTitle(G.player))log("自機は【"+godTitle(G.player)+"】"+G.player.name+"。格付け最上位の手数で戦う。","good");
   log("射程：自機 "+rangeText(G.player)+"／ボス "+rangeText(enemy)+"。"+(rangePxFor(G.player)<=275?"近づかないと弾が届かない。前に出て撃とう。":""),"sys");
@@ -7928,8 +8068,8 @@ function nextShootingRound(){
   if(shikigamiDef(enemy)){const k=famKind(enemy);
     log("警告："+enemy.name+"は"+(k==="式神"?"式神使い":k+"を連れている")+"。ボス出現時に"+k+"も出て一対多になる。"+k+"にはHPがあり撃ち落とせるが、一定秒後に復活する。","bad");}
   refreshEvolveShoot("p",true);
-  if(evolveDef(G.player))log(G.player.name+"は性能変化する（"+evolveDef(G.player).label+"）。残HP・ヒット数・経過時間で段階が進む。","good");
-  if(evolveDef(enemy))log("警告：ボス"+enemy.name+"は性能変化する（"+evolveDef(enemy).label+"）。残HP・ヒット数・経過時間で段階が進む。予告は維持される。","bad");
+  if(evolveDef(G.player))log(G.player.name+"は"+evolveStartText(G.player),"good");
+  if(evolveDef(enemy))log("警告：ボス"+enemy.name+"は"+evolveStartText(enemy)+"予告は維持される。","bad");
   if(isShigure(G.player))log(G.player.name+"は自動迎撃の円を常時展開している。円内の敵弾は撃ち落とされ、円内の敵には自動攻撃が当たる。処理能力に上限があるので、濃い弾幕は一部抜ける。","good");
   if(isShigure(enemy))log("警告："+enemy.name+"は自動迎撃の円を常時展開している。円へ入った弾は迎撃されるので、遠距離から弾幕の密度で押し切るか、特殊技で削ること。円へ近づくと自動攻撃を受ける。","bad");
   if(G.player.id==="rouran")log(G.player.name+"は時間停止が使える。被弾の有無に関係なく、急に位置が変わって受けたダメージの一部が減っている。","good");
@@ -8292,7 +8432,7 @@ function updateShootingHud(){
   if(sp){sp.disabled=G.gauge<100||G.over||G.dying;const healSk=G.player.skills.find(sk=>sk[3]==="heal"&&!sk[5]);
     const jIdx=playerSpecialIdx(true);
     const pt=profileText(G.player,jIdx);
-    sp.innerHTML=esc(skillDisplayName(G.player,G.player.skills[jIdx],jIdx,G.pEvo))+"<small>魔力ゲージ "+Math.floor(G.gauge)+" / 100（毎秒+"+regenPerSec(G.player)+"自動回復）　"+esc(G.player.skills[jIdx][4])+(G.player.id==="judge"?"　（解放済みの技をローテーション。段階が進むと増える）":extraSkillIdxs(G.player).length?"　（特殊技は追加技までローテーションする）":"")+esc(evolveHudText(G.player,G.pEvo))+(pt?"　["+esc(pt).replace(/ターン/g,"×3秒")+"]":"")+(healSk&&healSk!==G.player.skills[jIdx]&&fidelityAutoHealShoot("p")?"　発動時に『"+esc(healSk[0])+"』で回復":"")+"</small>"}
+    sp.innerHTML=esc(skillDisplayName(G.player,G.player.skills[jIdx],jIdx,G.pEvo))+"<small>魔力ゲージ "+Math.floor(G.gauge)+" / 100（毎秒+"+regenPerSec(G.player)+"自動回復）　"+esc(G.player.skills[jIdx][4])+(G.player.id==="judge"?"　（解放済みの技をローテーション。段階が進むと増える）":extraSkillIdxs(G.player).length?"　（特殊技は追加技までローテーションする）":"")+esc(evolveHudText(G.player,G.pEvo,G.pmax?G.php/G.pmax:1))+(pt?"　["+esc(pt).replace(/ターン/g,"×3秒")+"]":"")+(healSk&&healSk!==G.player.skills[jIdx]&&fidelityAutoHealShoot("p")?"　発動時に『"+esc(healSk[0])+"』で回復":"")+"</small>"}
   const tp=$("tp-special");
   if(tp)tp.textContent=G.gauge>=100?"特殊技 READY":"特殊技 "+Math.floor(G.gauge)+"%";
 }
@@ -8438,7 +8578,8 @@ function drawShootingFam(ctx,fam,size,flip,i){
 function playerShot(){
   const ch=G.player;
   const evoStage=G.pEvo?G.pEvo.stage:0;
-  let dmg=ch.atk/3.1*evolveDmgMul(ch,G.pEvo,0)*fidelityShotMulP();
+  const frac=G.pmax?G.php/G.pmax:1;
+  let dmg=ch.atk/3.1*evolveDmgMul(ch,G.pEvo,0,frac)*fidelityShotMulP();
   if(G.buffs.atkUp>0)dmg*=1.4;
   if(G.buffs.atkDown>0)dmg*=.7;
   if(G.shuraP>0)dmg*=1.18;
@@ -8447,7 +8588,10 @@ function playerShot(){
   const maxDist=rangePxFor(ch);
   /* タタラ段階2からは通常斬撃も結界・防御・回避・自動迎撃を貫通する（ジャッジは透過） */
   const pierce=ch.id==="tatara"&&evoStage>=2;
-  const mk=(x,y,vx,vy,r)=>{if(G.bullets.length>=140)return;G.bullets.push({x,y,vx,vy,dmg,r:r||5,col:fxColorFor(ch,kind),kind,homing:ch.shot==="homing"||G.buffs.accUp>0,wave:ch.shot==="wave"||(ch.id==="oniichi"&&evoStage>=2),t:0,dist:0,maxDist,pierce,drain:ch.skills[0][3]==="drain"})};
+  const vol=seimeiLow(ch,frac)?2:1; /* 晴明・残HP25%以下は弾数が倍増する */
+  const mk1=(x,y,vx,vy,r)=>{if(G.bullets.length>=140)return;G.bullets.push({x,y,vx,vy,dmg,r:r||5,col:fxColorFor(ch,kind),kind,homing:ch.shot==="homing"||G.buffs.accUp>0,wave:ch.shot==="wave"||(ch.id==="oniichi"&&evoStage>=2),t:0,dist:0,maxDist,pierce,drain:ch.skills[0][3]==="drain"})};
+  const mk=(x,y,vx,vy,r)=>{mk1(x,y,vx,vy,r);
+    if(vol===2)mk1(x+(x<G.px?-17:17),y+7,vx+(vx<0?-.9:.9),vy,r)};
   if(ch.id==="yu"&&G.domainP>0){mk(G.px-34,G.py-20,-3.2,-spd);mk(G.px+34,G.py-20,3.2,-spd)}
   if(ch.id==="oniichi"&&evoStage>=2){mk(G.px-26,G.py-24,-2.2,-spd);mk(G.px+26,G.py-24,2.2,-spd)}
   if(ch.id==="hermann"&&evoStage>=3){mk(G.px-30,G.py-20,-3,-spd*.92);mk(G.px+30,G.py-20,3,-spd*.92)}
@@ -8464,7 +8608,9 @@ const EBULLET_R={slash:8,claw:8,thread:7,star:8,crack:8,book:8,heart:8,flame:7,i
 function enemyShot(x,y,atk,pattern,opts){
   opts=opts||{};
   let dmg=Math.max(3,atk/4.2)*(opts.dmgMul||1);
-  if(opts.boss)dmg*=evolveDmgMul(G.enemy,G.bEvo,0);
+  const bossFrac=G.boss?G.boss.hp/G.boss.maxHp:1;
+  if(opts.boss)dmg*=evolveDmgMul(G.enemy,G.bEvo,0,bossFrac);
+  const vol=(opts.boss&&seimeiLow(G.enemy,bossFrac))?2:1; /* 晴明ボス・残HP25%以下は弾数が倍増 */
   if(opts.boss&&G.bossDebuffs.atkDown>0)dmg*=.62;
   const dx=G.px-x,dy=G.py-y,len=Math.hypot(dx,dy)||1,sm=opts.spdMul||1;
   const kind=opts.kind||(pattern==="slash"?"slash":"");
@@ -8474,14 +8620,16 @@ function enemyShot(x,y,atk,pattern,opts){
     pierce:!!(opts.boss&&G.enemy.id==="tatara"&&G.bEvo&&G.bEvo.stage>=2),
     bind:opts.boss&&kind==="thread"?85:0,dist:0,maxDist,fromBoss:!!opts.boss,
     drainBoss:!!(opts.boss&&G.enemy.skills[0][3]==="drain")})}
-  if(pattern==="spread"||pattern==="burst"){const step=opts.dense?.15:.225;
+  if(pattern==="spread"||pattern==="burst"){const step=(opts.dense?.15:.225)/vol;
     for(let a=-.45;a<=.451;a+=step){const s=3.4;mk(Math.sin(a)*s+dx/len*1.2,Math.cos(a)*s)}}
-  else if(pattern==="laser"){mk(dx/len*5.2,dy/len*5.2)}
-  else if(pattern==="rain"){const n=opts.dense?7:5;for(let i=0;i<n;i++)mk(rand(-2,2),rand(2.6,4))}
-  else if(pattern==="orbit"||pattern==="wave"){const step=opts.dense?Math.PI/7:Math.PI/5;
+  else if(pattern==="laser"){mk(dx/len*5.2,dy/len*5.2);
+    if(vol===2)mk(dx/len*5.2-1.1,dy/len*5.2)}
+  else if(pattern==="rain"){const n=(opts.dense?7:5)*vol;for(let i=0;i<n;i++)mk(rand(-2,2),rand(2.6,4))}
+  else if(pattern==="orbit"||pattern==="wave"){const step=(opts.dense?Math.PI/7:Math.PI/5)/vol;
     for(let a=0;a<Math.PI*2;a+=step)mk(Math.cos(a)*2.6,Math.sin(a)*2.6+1)}
-  else if(pattern==="slash"){mk(dx/len*4.4,dy/len*4.4);mk(dx/len*4.4-1,dy/len*4.4);mk(dx/len*4.4+1,dy/len*4.4)}
-  else mk(dx/len*3.6,dy/len*3.6);
+  else if(pattern==="slash"){mk(dx/len*4.4,dy/len*4.4);mk(dx/len*4.4-1,dy/len*4.4);mk(dx/len*4.4+1,dy/len*4.4);
+    if(vol===2){mk(dx/len*4.4-2,dy/len*4.4);mk(dx/len*4.4+2,dy/len*4.4);mk(dx/len*4.4,dy/len*4.4-.8)}}
+  else{mk(dx/len*3.6,dy/len*3.6);if(vol===2)mk(dx/len*3.6-1,dy/len*3.6)}
 }
 
 /* ============ boss special attacks ============
@@ -8505,13 +8653,14 @@ function bossBullet(x,y,vx,vy,dmg,kind,opts){
      通常弾幕は enemyShot 側でキャラの射程に制限される。 */
   const maxDist=opts.rangePx!=null?opts.rangePx:Math.max(rangePxFor(G.enemy),640);
   const sm=bossBulletSpeedMul(G.enemy,G.road);
-  G.ebullets.push({x,y,vx:vx*sm,vy:vy*sm,dmg:dmg*bossAtkMul()*evolveDmgMul(G.enemy,G.bEvo,2),r:opts.r||EBULLET_R[kind]||6,t:0,kind,menace:menaceLevel(G.enemy),
+  G.ebullets.push({x,y,vx:vx*sm,vy:vy*sm,dmg:dmg*bossAtkMul()*evolveDmgMul(G.enemy,G.bEvo,2,G.boss?G.boss.hp/G.boss.maxHp:1),r:opts.r||EBULLET_R[kind]||6,t:0,kind,menace:menaceLevel(G.enemy),
     col:fxColorFor(G.enemy,kind),bind:opts.bind||0,slow:opts.slow||0,pierce:!!opts.pierce,
     gaugeDrain:opts.gaugeDrain||0,homing:opts.homing||0,wobble:opts.wobble||0,
     dist:0,maxDist,fromBoss:!opts.fam,drainBoss:G.enemy.skills[0][3]==="drain"});
 }
 function bossFan(n,speed,spread,kind,dmg,opts){
   const b=G.boss;opts=opts||{};
+  if(seimeiLow(G.enemy,b?b.hp/b.maxHp:1))n*=2; /* 物量倍増（隙間と予告は維持） */
   let base=Math.atan2(G.py-(b.y+26),G.px-b.x);
   if(G.bossDebuffs.accDown>0)base+=rand(-.22,.22); /* 命中↓はボスの狙いもずらす */
   for(let i=0;i<n;i++){
@@ -8521,6 +8670,7 @@ function bossFan(n,speed,spread,kind,dmg,opts){
 }
 function bossRing(n,speed,kind,dmg,opts){
   const b=G.boss;
+  if(seimeiLow(G.enemy,b?b.hp/b.maxHp:1))n*=2; /* 物量倍増（自機方向の隙間は維持） */
   const gap=Math.atan2(G.py-b.y,G.px-b.x); /* 自機方向に逃げ道の隙間を残す */
   for(let i=0;i<n;i++){
     const a=(i/n)*Math.PI*2+b.t*.01;
@@ -8671,6 +8821,11 @@ function applyPlayerDebuff(key,frames,attCh){
 function executeBossSkill(){
   const b=G.boss,ch=G.enemy,tier=bossTier();
   const idx=b.skillIdx,skill=ch.skills[idx],ult=idx===2;
+  if(ch.id==="kougetsu"&&skill[0].includes("鬼神化")){
+    if(!G.bEvo)G.bEvo=newEvolve();
+    G.bEvo.oniT=540;G.bEvo.oniLoadT=0;
+    log(ch.name+"は鬼神化した。解除後は大きな負荷がかかる。","bad");
+  }
   const kind=fxKindFor(ch,skill),profile=skillProfile(ch,idx);
   const gf=bossGradeF();
   if(b.uzumaki){
@@ -8698,7 +8853,7 @@ function executeBossSkill(){
     spawnParticles(G.px,G.py,44,"#b08ac8",5,40,4);
     log(b.skillName+"！ 領域内では必中する。回避できない。","bad");
     if(judgeThrough(G.enemy,G.player))log("しかし領域の必中もジャッジを透過した。ダメージ0。","good");
-    else if(damagePlayer(ch.atk*(G.road?.4:.48)*bossAtkMul()*evolveDmgMul(ch,G.bEvo,2),b.skillName+"（必中）",{sure:true}))addEvolveHitShoot("b",2);
+    else if(damagePlayer(ch.atk*(G.road?.4:.48)*bossAtkMul()*evolveDmgMul(ch,G.bEvo,2,b.hp/b.maxHp),b.skillName+"（必中）",{sure:true}))addEvolveHitShoot("b",2);
     const baseD=tier==="weak"?rand(600,720):rand(360-50*gf,460-60*gf);
     b.specialT=Math.round(baseD*(b.phase>=3?.74:b.phase===2?.88:1)*(G.road?1.22:1));
     updateShootingHud();
@@ -8732,7 +8887,7 @@ function executeBossSkill(){
       if(!G.player.invulnerable){
         applyPlayerDebuff("spdDown",210);applyPlayerDebuff("accDown",180);
         G.gauge=clamp(G.gauge-12,0,100);
-        damagePlayer(ch.atk*.16*bossAtkMul(),"呪言");
+        damagePlayer(ch.atk*.16*bossAtkMul()*lowHpDmgMul(ch,G.bEvo,b.hp/b.maxHp),"呪言");
       }else log("呪言はジャッジを透過した。","good");
       sfx("debuff");
     }else if(tech.id==="hachi"){
@@ -8787,7 +8942,7 @@ function executeBossSkill(){
         if(G.shield>0){G.shield=0;n++}
         log("神蟠毒が術式効果を破壊した。自機の強化・結界を解除（"+n+"件）。","bad");
         applyPlayerDebuff("defDown",240);
-        damagePlayer(ch.atk*.2*bossAtkMul(),"神蟠毒");
+        damagePlayer(ch.atk*.2*bossAtkMul()*lowHpDmgMul(ch,G.bEvo,b.hp/b.maxHp),"神蟠毒");
       }else log("神蟠毒はジャッジを透過した。","good");
       bossFan(5,3.6,.7,"thread",dmg*.65,{bind:110});
       sfx("debuff");
@@ -8822,7 +8977,7 @@ function executeBossSkill(){
         spawnFx("burst",hz.x,hz.y,hz.x,hz.y,col,1.8,42);
         fxShake(8,18);sfx("explosion");
         if(Math.hypot(G.px-hz.x,G.py-hz.y)<hz.r)
-          damagePlayer(hz.dmg*bossAtkMul(),tech.name);
+          damagePlayer(hz.dmg*bossAtkMul()*lowHpDmgMul(G.enemy,G.bEvo,G.boss?G.boss.hp/G.boss.maxHp:1),tech.name);
         if(tech.id==="hoshikuzushi"&&!G.player.invulnerable){
           G.px+=(hz.x-G.px)*.22;G.py+=(hz.y-G.py)*.22;
         }
@@ -8989,7 +9144,7 @@ function executeBossSkill(){
         spawnParticles(hz.x,hz.y,54,fxColorFor(ch,hz.kind),6.5,44,5);
         spawnFx("burst",hz.x,hz.y,hz.x,hz.y,fxColorFor(ch,hz.kind),1.9,44);
         fxShake(8,18);sfx("explosion");
-        if(Math.hypot(G.px-hz.x,G.py-hz.y)<hz.r)damagePlayer(hz.dmg*bossAtkMul(),"ボス特殊技「"+skill[0]+"」");
+        if(Math.hypot(G.px-hz.x,G.py-hz.y)<hz.r)damagePlayer(hz.dmg*bossAtkMul()*lowHpDmgMul(G.enemy,G.bEvo,G.boss?G.boss.hp/G.boss.maxHp:1),"ボス特殊技「"+skill[0]+"」");
         hz.life=26;
       }else if(hz.type==="beam"){
         hz.life=26;sfx("special");
@@ -9074,12 +9229,12 @@ function updateBossHazards(){
         const along=px*dx+py*dy,perp=Math.abs(px*dy-py*dx);
         if(along>0&&perp<hz.width/2+12){
           hz.hitDone=true;
-          damagePlayer(hz.dmg*bossAtkMul(),hz.uzumaki?"呪霊操術極ノ番『うずまき』":hz.tech==="senketsu"?"赤血操術『穿血』":hz.tech==="kuroshosei"?"「天星」極ノ番『黒衝星』":"ボスのビーム");
+          damagePlayer(hz.dmg*bossAtkMul()*lowHpDmgMul(G.enemy,G.bEvo,G.boss?G.boss.hp/G.boss.maxHp:1),hz.uzumaki?"呪霊操術極ノ番『うずまき』":hz.tech==="senketsu"?"赤血操術『穿血』":hz.tech==="kuroshosei"?"「天星」極ノ番『黒衝星』":"ボスのビーム");
         }
       }
       if(hz.type==="column"&&!hz.hitDone&&Math.abs(G.px-hz.x)<hz.width/2+10&&G.py>70){
         hz.hitDone=true;
-        damagePlayer(hz.dmg*bossAtkMul(),"ボスの落雷");
+        damagePlayer(hz.dmg*bossAtkMul()*lowHpDmgMul(G.enemy,G.bEvo,G.boss?G.boss.hp/G.boss.maxHp:1),"ボスの落雷");
         applyPlayerDebuff("spdDown",160);
       }
       if(hz.t>=(hz.life||24))return false;
@@ -9262,7 +9417,7 @@ function activateCurseFullShooting(){
   if(!b||b.curseFull||b.hp<=0)return;
   b.curseFull=true;G.curseSpawnT=30;G.curseShotT=0;
   fxBanner("呪霊操術全開","フィールドを呪霊が埋めつくす","#b08ac8",105);
-  log("⚠ 晴明が呪霊操術を全開にした！ 数十体の呪霊がフィールドを埋めつくす。個体にもHPがあり撃ち落とせるが、倒しても補充される。出現予告の輪から離れ、撃って道を開けよう。","bad");
+  log("⚠ 晴明が呪霊操術を全開にした！ 数十体の呪霊がフィールドを埋めつくし、物量と威力も倍増している。個体にもHPがあり撃ち落とせるが、倒しても補充される。出現予告の輪から離れ、撃って道を開けよう。","bad");
   fxShake(9,22);fxFlash("#66507a",9);sfx("boss");
   /* 発動直後に画面が埋まるよう、予告をずらして一斉に湧かせる */
   const burst=G.road?14:18;
@@ -9280,7 +9435,8 @@ function updateCurseSwarm(){
       /* 特殊技で一掃されてもすぐ埋め直す。半分を切ったら多めに湧かせる */
       const n=counts.normal<cap*.5?5:3;
       for(let i=0;i<n;i++)spawnCurseSpirit(i*7);
-      G.curseSpawnT=Math.round((G.road?32:24)*(G.bossDebuffs.bind>0?1.6:1));
+      /* 残HP25%以下は補充も倍速（物量倍増）。上限と出現予告は維持して逃げ場を残す */
+      G.curseSpawnT=Math.round((G.road?16:12)*(G.bossDebuffs.bind>0?1.6:1));
     }
   }
   G.curseSwarm=G.curseSwarm.filter(e=>{
@@ -9342,7 +9498,7 @@ function updateCurseSwarm(){
     if(e.shootT<=0){
       e.shootT=Math.round(irand(340,580)*(G.road?1.15:1));
       if(len<450&&G.curseShotT<=0&&G.ebullets.length<120){
-        G.curseShotT=G.road?34:26;
+        G.curseShotT=G.road?17:13; /* 群れの射撃間隔も半分（物量倍増） */
         bossBullet(e.x,e.y+10,dx/len*2.0,dy/len*2.0,
           G.enemy.atk*(G.road?.07:.08)*(e.dmgMul||1),"smoke",{r:7,fam:true});
         const bl=G.ebullets[G.ebullets.length-1];
@@ -9351,7 +9507,7 @@ function updateCurseSwarm(){
     }
     if(len<e.r+12&&e.touchCd<=0){
       e.touchCd=95;
-      damagePlayer(G.enemy.atk*(G.road?.06:.07)*(e.dmgMul||1)*bossAtkMul(),
+      damagePlayer(G.enemy.atk*(G.road?.06:.07)*(e.dmgMul||1)*bossAtkMul()*lowHpDmgMul(G.enemy,G.bEvo,G.boss?G.boss.hp/G.boss.maxHp:1),
         e.virtual?"仮想霊に触れた":e.wolf?"玉犬・混に噛まれた":"呪霊の群れに触れた",{attackerCh:null});
       /* 触れた個体は弾き飛ばして、自機の周りに一瞬の隙間を作る */
       e.vx-=dx/len*2.8;e.vy-=dy/len*2.8;
@@ -9432,7 +9588,7 @@ function useSpecial(){
   log("特殊技「"+skillDisplayName(G.player,s,judgeIdx,G.pEvo)+"」！","sys");
   if(pierceAll)log("領域展延＋『ジ・イレイサー』で否定し、『釈魂刀』の斬撃が"+(3+(G.pEvo?G.pEvo.stage:0))+"段連射される。防御・結界・回避・自動迎撃を貫通する。","sys");
   fxBanner(skillDisplayName(G.player,s,judgeIdx,G.pEvo),G.player.name,"#ffd23f",62);
-  let dmg=s[2]*G.player.atk*2.2*evolveDmgMul(G.player,G.pEvo,judgeIdx)*fidelitySpecialMulShoot("p",s);
+  let dmg=s[2]*G.player.atk*2.2*evolveDmgMul(G.player,G.pEvo,judgeIdx,G.pmax?G.php/G.pmax:1)*fidelitySpecialMulShoot("p",s);
   if(s[5]==="stack")dmg*=1+Math.min(extraUsesOf(G,"p:"+s[0]),5)*.09;
   if(s[5]==="random")dmg*=rand(.75,1.45);
   if(s[5]==="selfharm"&&extraUsesOf(G,"p:"+s[0])>0)dmg*=.55;
@@ -9561,6 +9717,21 @@ function useSpecial(){
       log("ボスに"+bd+"ダメージ"+(pierceAll?"（"+(3+(G.pEvo?G.pEvo.stage:0))+"段・全段貫通）":"")+"。","good");
       addEvolveHitShoot("p",2);
     }
+  }
+  if(G.player.id==="kougetsu"&&s[0].includes("鬼神化")){
+    if(!G.pEvo)G.pEvo=newEvolve();
+    G.pEvo.oniT=540;G.pEvo.oniLoadT=0;
+    log(G.player.name+"は鬼神化した。解放は鬼神化以上が条件で、低HPだけでは解放しない。解除後は大きな負荷がかかる。","good");
+  }
+  if(seimeiLow(G.player,G.pmax?G.php/G.pmax:1)){
+    /* 物量倍増: 特殊技に呪霊の群れの追撃が重なる */
+    for(let i=0;i<10;i++){
+      const a=(i/9-.5)*1.5;
+      G.bullets.push({x:G.px+Math.sin(a)*46,y:G.py-30,vx:Math.sin(a)*3.4,vy:-8.6,
+        dmg:(G.player.atk/3.1)*.8,r:7,col:CURSE_COLS[i%CURSE_COLS.length],kind:"smoke",
+        homing:true,wave:false,t:0,dist:0,maxDist:rangePxFor(G.player),drain:false});
+    }
+    log("呪霊の群れが特殊技に重なった（物量倍増）。","good");
   }
   extraTagShoot("p",s);
   spawnParticles(G.px,G.py-20,42,G.player.vis.accent,5.5,38,4);
@@ -9745,7 +9916,8 @@ function shootingLoop(){
   if(!G.over&&logic){
     G.roundT++;
     /* movement */
-    const speed=(2.6+G.player.spd/26)*(stage.slow||1)*(G.buffs.spdUp>0?1.3:1)*(G.buffs.spdDown>0?.72:1)*(G.buffs.bind>0?.42:1);
+    const speed=(2.6+G.player.spd/26)*(stage.slow||1)*(G.buffs.spdUp>0?1.3:1)*(G.buffs.spdDown>0?.72:1)*(G.buffs.bind>0?.42:1)
+      *((G.player.id==="kougetsu"&&G.pEvo&&G.pEvo.oniLoadT>0)?.82:1); /* 鬼神化解除後の負荷 */
     if(keys["arrowleft"]||keys["a"])G.px-=speed;
     if(keys["arrowright"]||keys["d"])G.px+=speed;
     if(keys["arrowup"]||keys["w"])G.py-=speed;
@@ -9765,7 +9937,7 @@ function shootingLoop(){
           map[k]--;if(map[k]===0)fxFloater(fx,fy,STATUS_DEFS[k][0]+"終了","#c9d4de")}
       });
     });
-    G.gauge=clamp(G.gauge+regenPerSec(G.player)/60*(G.buffs.regenUp>0?1.6:1)*(stage.magicCost<1?1.35:1)+(stage.enRegen?stage.enRegen/60:0),0,100);
+    G.gauge=clamp(G.gauge+regenPerSec(G.player)/60*(G.buffs.regenUp>0?1.6:1)*((G.player.id==="kougetsu"&&G.pEvo&&G.pEvo.oniLoadT>0)?.5:1)*(stage.magicCost<1?1.35:1)+(stage.enRegen?stage.enRegen/60:0),0,100);
     if(G.frame%30===0){refreshEvolveShoot("p",false);if(G.boss)refreshEvolveShoot("b",false)}
     updateShootingFams();
     timeStopShoot();
@@ -9876,6 +10048,27 @@ function shootingLoop(){
     }
     G.drainHealWindowT++;
     if(G.drainHealWindowT>=60){G.drainHealWindowT=0;G.drainHealThisSec=0;G.bossDrainThisSec=0}
+    /* 残HP連動の定期検知（回復・継続ダメージでも跨ぎを拾う）と鬼神化の負荷 */
+    if(G.frame%30===0){refreshEvolveShoot("p",false);if(G.boss)refreshEvolveShoot("b",false)}
+    [[G.pEvo,G.player,true,G.px,G.py],[G.bEvo,G.enemy,false,G.boss?G.boss.x:240,G.boss?G.boss.y:120]].forEach(cfg=>{
+      const evo=cfg[0];if(!evo||cfg[1].id!=="kougetsu")return;
+      if(evo.oniLoadT>0){evo.oniLoadT--;if(evo.oniLoadT===0)updateShootingHud()}
+      else if(evo.oniT>0){evo.oniT--;
+        if(evo.oniT===0){evo.oniLoadT=360;startOniLoad(cfg[1],evo,cfg[2],cfg[3],cfg[4]);updateShootingHud()}}
+    });
+    /* 自機晴明・残HP25%以下: 呪霊操術全開の群れが追撃する（物量倍増） */
+    if(seimeiLow(G.player,G.pmax?G.php/G.pmax:1)&&!G.dyingPlayer){
+      G.pCurseT=(G.pCurseT||0)-1;
+      if(G.pCurseT<=0){
+        G.pCurseT=34;
+        [-52,52].forEach(off=>{
+          if(G.bullets.length<140)G.bullets.push({x:clamp(G.px+off,30,450),y:G.py-16,
+            vx:off<0?1.6:-1.6,vy:-7.6,dmg:(G.player.atk/3.1)*.55,r:7,
+            col:pick(CURSE_COLS),kind:"smoke",homing:true,wave:false,t:0,dist:0,
+            maxDist:rangePxFor(G.player),drain:false});
+        });
+      }
+    }
     /* fire */
     G.fireT--;
     if(G.fireT<=0){playerShot();G.fireT=Math.max(4,Math.round((13-G.player.spd/12)*(G.buffs.accUp>0?.72:1)*(G.buffs.accDown>0?1.35:1)))}
@@ -9884,13 +10077,13 @@ function shootingLoop(){
       if(G.frame%240===0&&shikigamiDef(G.player)&&shikigamiDef(G.player).mode==="rotate")G.pFamRotate++;
       G.pFamT--;
       if(G.pFamT<=0){
-        G.pFamT=30;
+        G.pFamT=seimeiLow(G.player,G.pmax?G.php/G.pmax:1)?15:30; /* 物量倍増 */
         const fams=shootingFams(G.pFams,G.pFamRotate);
         const multiF=fams.length>=4?.5:fams.length===3?.66:fams.length===2?.84:1;
         fams.forEach((fam,i)=>{
           fam.atkT=10;
           G.bullets.push({x:fam.x,y:fam.y-16,vx:0,vy:-9,fam:true,
-            dmg:(G.player.atk/3.1)*fam.pow*1.15*multiF*famBuffMul(fam)*(fam.canAdapt?1+Math.min(3,Math.floor(G.roundT/1200))*.1:1)*(G.player.id==="bianca"?1+Math.min(G.pEvo?G.pEvo.stack||0:0,12)*.03:1)*(G.buffs.atkUp>0?1.4:1)*(G.buffs.atkDown>0?.7:1),
+            dmg:(G.player.atk/3.1)*fam.pow*1.15*multiF*famBuffMul(fam)*(fam.canAdapt?1+Math.min(3,Math.floor(G.roundT/1200))*.1:1)*(seimeiLow(G.player,G.pmax?G.php/G.pmax:1)?2:1)*(G.player.id==="bianca"?1+Math.min(G.pEvo?G.pEvo.stack||0:0,12)*.03:1)*(G.buffs.atkUp>0?1.4:1)*(G.buffs.atkDown>0?.7:1),
             r:5,col:fam.col,kind:fam.fx==="poison"?"smoke":fam.fx,homing:G.player.shot==="homing"||fam.grantT>0,wave:false,
             t:0,dist:0,maxDist:rangePxFor(G.player),drain:false});
         });
@@ -9900,14 +10093,15 @@ function shootingLoop(){
     if(G.player.id==="seimei"&&!G.dyingPlayer){
       G.seimeiBorrowT--;
       if(G.seimeiBorrowT<=0){
-        G.seimeiBorrowT=300-(G.pEvo?G.pEvo.stage:0)*35;
+        G.seimeiBorrowT=Math.round((300-(G.pEvo?G.pEvo.stage:0)*35)
+          /(seimeiLow(G.player,G.pmax?G.php/G.pmax:1)?2:1)); /* 物量倍増 */
         const all=["kai","ao","senketsu","gyokuken","jugon","hachi","tensei","kamuno","aka",
           "supernova","bansho","kozo","mirai","hakai","hoshikuzushi","kuroshosei","virtual","curse","araya"];
         const cycle=seimeiCycleFor(all,G.pEvo?G.pEvo.stage:0);
         const tech=seimeiTech(cycle[G.seimeiBorrowIdx%cycle.length]);
         G.seimeiBorrowIdx++;
         fxFloater(G.px,G.py-78,tech.name,"#b08ac8");
-        const dmg=(G.player.atk/3.1)*1.25*evolveDmgMul(G.player,G.pEvo,1)*(G.buffs.atkUp>0?1.4:1)*(G.buffs.atkDown>0?.7:1);
+        const dmg=(G.player.atk/3.1)*1.25*evolveDmgMul(G.player,G.pEvo,1,G.pmax?G.php/G.pmax:1)*(G.buffs.atkUp>0?1.4:1)*(G.buffs.atkDown>0?.7:1);
         const mk=(vx,kind,col,homing)=>G.bullets.push({x:G.px,y:G.py-38,vx,vy:-9.5,dmg,r:6,
           col,kind,homing:!!homing,wave:false,t:0,dist:0,maxDist:rangePxFor(G.player),drain:false});
         if(tech.id==="kai"||tech.id==="araya")mk(0,"slash","#fff3a8");
@@ -9954,7 +10148,8 @@ function shootingLoop(){
       if(G.frame%300===0&&shikigamiDef(G.enemy)&&shikigamiDef(G.enemy).mode==="rotate")G.bFamRotate++;
       G.bFamT--;
       if(G.bFamT<=0){
-        G.bFamT=Math.round((G.enemy.weak?170:125-35*bossGradeF())*(G.boss.phase>=3?.7:G.boss.phase===2?.84:1)*(G.road?1.18:1)/(godTier(G.enemy)>=2?1.15:godTier(G.enemy)===1?1.07:1));
+        G.bFamT=Math.round((G.enemy.weak?170:125-35*bossGradeF())*(G.boss.phase>=3?.7:G.boss.phase===2?.84:1)*(G.road?1.18:1)/(godTier(G.enemy)>=2?1.15:godTier(G.enemy)===1?1.07:1)
+          /(seimeiLow(G.enemy,G.boss.hp/G.boss.maxHp)?2:1)); /* 物量倍増 */
         const fams=shootingFams(G.bFams,G.bFamRotate);
         const multiF=fams.length>=4?.5:fams.length===3?.66:fams.length===2?.84:1;
         fams.forEach((fam,i)=>{
@@ -10012,6 +10207,11 @@ function shootingLoop(){
       if(!G.enemy.invulnerable){
         const frac=b.hp/b.maxHp;
         if(G.enemy.id==="seimei"&&frac<=.25)activateCurseFullShooting();
+        if(G.enemy.id==="seimei"&&b.curseFull&&frac>.25){
+          b.curseFull=false;
+          log("晴明は回復して残HP25%を超えた。呪霊操術全開と物量・威力の倍増が解けた（残った呪霊は消えていく）。","good");
+          updateShootingHud();
+        }
         const newPhase=frac<=.33?3:frac<=.66?2:1;
         if(newPhase>b.phase){
           b.phase=newPhase;
@@ -10142,7 +10342,7 @@ function shootingLoop(){
         if(G.frame%45===0)spawnParticles(b.x+rand(-40,40),b.y+rand(-20,44),2,"#5eff9a",1.4,26,3,-.04);
       }
       if(b.hurtT>0)b.hurtT--;if(b.atkT>0)b.atkT--;
-      if(Math.hypot(b.x-G.px,b.y-G.py)<b.r+18)damagePlayer(G.enemy.atk/2*bossAtkMul(),"ボス接触");
+      if(Math.hypot(b.x-G.px,b.y-G.py)<b.r+18)damagePlayer(G.enemy.atk/2*bossAtkMul()*lowHpDmgMul(G.enemy,G.bEvo,b.hp/b.maxHp),"ボス接触");
       if(b.hp<=0&&!G.enemy.invulnerable)startBossDeath();
       if(G.enemy.invulnerable&&G.roundT>60*45&&!G.over){
         fxBanner("生存撤退","ジャッジは倒せない。それが上限だ","#9fe8ff",110);sfx("clear");
@@ -10810,7 +11010,7 @@ function endLibraryResult(won,reason){
 function startRun(player){
   canvas.width=640;canvas.height=360;canvas.className="wide";
   const sp=runSpecialFor(player);
-  $("game-help").innerHTML=(passiveText(player)?esc(passiveText(player))+" ":"")+"操作：タップ／クリック／<span class='kbd'>Space</span>・<span class='kbd'>↑</span>でジャンプ（2段まで）。特殊技はボタンか<span class='kbd'>X</span>キー。「"+esc(sp.name)+"」（クールダウン"+sp.cd+"秒）"+esc(sp.desc)+"。障害物を避けて13特区を駆け抜ける。500mごとに特区が変わる。";
+  $("game-help").innerHTML=(passiveText(player)?esc(passiveText(player))+" ":"")+(evolveDetailText(player)?esc(evolveDetailText(player))+" ":"")+"操作：タップ／クリック／<span class='kbd'>Space</span>・<span class='kbd'>↑</span>でジャンプ（2段まで）。特殊技はボタンか<span class='kbd'>X</span>キー。「"+esc(sp.name)+"」（クールダウン"+sp.cd+"秒）"+esc(sp.desc)+"。障害物を避けて13特区を駆け抜ける。500mごとに特区が変わる。ランはHP3つ制のため、残HP25%以下の瀕死域はHP1として扱う。";
   $("touch-pad").classList.remove("hidden");
   $("touch-pad").style.gridTemplateColumns="1.35fr 1fr";
   $("touch-pad").innerHTML='<button class="btn amber" id="tp-jump">ジャンプ</button><button class="btn" id="tp-run-special">特殊技</button>';
@@ -10822,13 +11022,32 @@ function startRun(player){
   G={kind:"run",mode:"run",player,stage:STAGES[0],frame:0,paused:false,over:false,timers:[],
      px:110,py:0,vy:0,jumps:0,hp:3,maxHp:3,invulnT:0,dist:0,speed:4.6,obstacles:[],spawnT:70,score:0,
      runSpecial:sp,specialCd:0,shieldRun:false,slowT:0,glideT:0,dashT:0,threadT:0,wasAir:false,
-     reviveLeft:player.reviveOnce?1:0,regenT:0,liarLeft:3,stock:3,stockRefillT:0,steamCd:0,hitsTaken:0};
+     reviveLeft:player.reviveOnce?1:0,regenT:0,liarLeft:3,stock:3,stockRefillT:0,steamCd:0,hitsTaken:0,
+     runEvo:newEvolve(),oniDash:false,oniLoadT:0};
   G.groundY=296;G.py=G.groundY;initFx();G.mech=newMech(player);
   if(player.id==="nom")G.mech.snap={hp:G.hp};
   stageInfoText(G.stage,"検証特区ラン開始・特殊技「"+sp.name+"」");
   log("検証特区ラン開始。13特区を駆け抜けろ。特殊技は「"+sp.name+"」（クールダウン"+sp.cd+"秒）。","sys");
   if(player.hpRegenTurnFrac)log(player.name+"はHP自動回復パッシブ（"+hpRegenRunLabel(player)+"）を持つ。"+(player.reviveOnce?"致命傷を受けても『蘇生』で一度だけHP半分（2）で復帰する。":""),"sys");
   updateRunHud();runLoop();
+}
+/* ランはHP3つ制。残HP25%以下の瀕死域はHP1、暁の鋭さはHP2で中間として翻訳する。 */
+function runHpFrac(){return !G?1:G.hp<=1?.25:G.hp===2?.5:1}
+function runLowMul(){
+  if(!G)return 1;
+  if(seimeiLow(G.player,runHpFrac()))return 2;
+  if(G.player.id==="kougetsu")return kougetsuSharpMul(runHpFrac());
+  return rouranDemiMul(G.player,G.runEvo,runHpFrac());
+}
+function checkRunLowHp(){
+  if(!G||G.kind!=="run"||!G.runEvo)return;
+  checkLowHp(G.player,G.runEvo,runHpFrac(),true,G.px,G.py,false);
+}
+function runLowHudText(){
+  if(!G||!evolveDef(G.player))return "";
+  let t=evolveHudText(G.player,G.runEvo,runHpFrac());
+  if(G.player.id==="kougetsu"&&G.oniLoadT>0)t+="／鬼神化解除後の負荷 残り"+Math.ceil(G.oniLoadT/60)+"秒（速度低下・特殊技の回転低下）";
+  return t;
 }
 function runJump(){
   if(!G||G.kind!=="run"||G.over||G.paused)return;
@@ -10838,14 +11057,20 @@ function runJump(){
 function runSpecialUse(){
   if(!G||G.kind!=="run"||G.over||G.paused||G.specialCd>0)return;
   const sp=G.runSpecial,kind=fxKindFor(G.player,G.player.skills[2]);
-  G.specialCd=sp.cd*60;
+  const lowMul=runLowMul();
+  /* 晴明は物量・威力倍増で回転も倍速、楼蘭の半神化は回転が速くなる。
+     暁は斬撃の鋭さだけが上がるためクールダウンは変えない。 */
+  G.specialCd=Math.round(sp.cd*60/(seimeiLow(G.player,runHpFrac())?2:(G.player.id==="rouran"&&lowMul>1)?1.4:1));
+  if(lowMul>1)log("残HP連動中：特殊技の威力・範囲×"+lowMul.toFixed(2)+"。","sys");
+  if(G.player.id==="kougetsu")G.oniDash=true;
   log("特殊技「"+sp.name+"」！ "+sp.desc+"。","sys");
   fxFloater(G.px+30,G.py-96,sp.name,"#ffd23f",true);
   const destroyAhead=(range,label)=>{
+    range=Math.round(range*lowMul); /* 残HP連動の威力・物量を範囲に翻訳する */
     let n=0;
     G.obstacles=G.obstacles.filter(o=>{
       if(o.x>G.px-30&&o.x<G.px+range){
-        n++;G.score+=150;
+        n++;G.score+=Math.round(150*lowMul);
         spawnParticles(o.x+o.w/2,(o.air?o.y+16:G.groundY+34-o.h/2),26,"#ffd23f",5.5,38,4);
         spawnFx("burst",o.x+o.w/2,(o.air?o.y+16:G.groundY+34-o.h/2),o.x+o.w/2,(o.air?o.y+16:G.groundY+34-o.h/2),"#ffd23f",.9,34);
         return false;
@@ -10996,7 +11221,7 @@ function updateRunHud(){
   if(G.slowT>0)st.spdDown=Math.ceil(G.slowT/60);
   if(G.dashT>0)st.spdUp=Math.ceil(G.dashT/60);
   $("game-hud").innerHTML=
-    fighterHud({ch:G.player,hp:G.hp,maxHp:G.maxHp,en:Math.floor(G.dist%500),maxEn:500,reviveLeft:G.reviveLeft,hpRegenLabel:hpRegenRunLabel(G.player),status:st},"HP／次の特区まで",false)+
+    fighterHud({ch:G.player,hp:G.hp,maxHp:G.maxHp,en:Math.floor(G.dist%500),maxEn:500,reviveLeft:G.reviveLeft,hpRegenLabel:hpRegenRunLabel(G.player),status:st,evoText:runLowHudText()},"HP／次の特区まで",false)+
     '<div class="vs">'+Math.floor(G.dist)+'m</div>'+
     '<div class="who right"><b>'+esc(zone.name)+'</b><span class="hptext">スコア '+G.score+"<br>特殊技「"+esc(G.runSpecial.name)+"」"+(G.specialCd>0?" あと"+Math.ceil(G.specialCd/60)+"秒":" READY")
     +(G.player.id==="owen"?"<br>八つの大嘘：残り"+(G.liarLeft||0)+"つ":"")
@@ -11033,7 +11258,12 @@ function runLoop(){
   if(G.hitstop>0){G.hitstop--;logic=false}
   if(!G.over&&logic){
     ["specialCd","slowT","glideT","dashT","threadT"].forEach(k=>{if(G[k]>0)G[k]--});
-    const slowF=G.slowT>0?.42:1,dashF=G.dashT>0?1.55:1;
+    if(G.player.id==="kougetsu"&&G.oniDash&&G.dashT<=0){
+      G.oniDash=false;G.oniLoadT=300;G.specialCd+=180;
+      startOniLoad(G.player,G.runEvo,true,G.px,G.py);updateRunHud();
+    }
+    if(G.oniLoadT>0)G.oniLoadT--;
+    const slowF=G.slowT>0?.42:1,dashF=(G.dashT>0?1.55:1)*(G.oniLoadT>0?.72:1);
     G.speed=(4.6+G.dist/900+G.player.spd/90)*slowF*dashF;
     G.dist+=G.speed/9;G.score=Math.max(G.score,Math.floor(G.dist*2));
     const grav=G.glideT>0?.2:(G.threadT>0?.3:.72);
@@ -11083,6 +11313,7 @@ function runLoop(){
         else if(G.shieldRun){G.shieldRun=false;G.invulnT=95;log("結界が衝突を防いだ。","good");
           spawnFx("buff",G.px,G.py-34,G.px,G.py-34,"#4de8ff",1.2);fxFloater(G.px,G.py-92,"結界！","#9fe8ff",true);sfx("clear");updateRunHud()}
         else{G.hp--;G.invulnT=85;log("ぶつかった。HP残り"+Math.max(0,G.hp)+"。","bad");
+          if(G.hp>0)checkRunLowHp();
           spawnParticles(G.px,G.py-24,24,"#ff4d6d",5,34,4);fxShake(7,16);fxFlash("#ff4d6d",6);sfx("hurt");
           fxFloater(G.px,G.py-92,"HP -1","#ff9db0",true);updateRunHud();
           if(G.hp<=0){
