@@ -557,7 +557,7 @@ C("judge","ジャッジ","SSSS","エルドレッド魔法学園","術式（区�
  ["プロテクト解除",40,1.6,"pierce","軽く触れるだけで、相手のプロテクトを絹糸を解くように消す。"],
  ["気絶",70,1.8,"control","一瞬で相手の意識を奪う。"],
  ["『ヴァーチャル・インサニティ』",200,4.4,"multi","術式名として伝わるが効果・制約は不明。観測された現象の複合として再現する。"]],{cheat:true,invulnerable:true,float:true}),
-C("oniichi","鬼一法眼","SSSS","エルダーズ","呪術","風",2400,980,128,84,62,"wave",V("messy","#e02020","#e02040","#f2f2f2","#e02030","uniform","none","wings"),"鮮やかな赤髪にアホ毛、赤い瞳、背中に大きな黒い翼。白ジャージに、肩までしっかり覆う両袖が前面で紐で繋がった黒い長手甲。ハイウエストの黒いワイドパンツに赤いリボン・紐の装飾、赤い靴紐の黒ブーツ。生得術式『天候操術』。六韜・三略 外典の諸技と領域展開『天憑綴音』を持ち、反転術式の使い手でもある。晴明と同格レベルの実力とされる。",[
+C("oniichi","鬼一法眼","SSSS","エルダーズ","呪術","風",2400,980,128,84,62,"wave",V("messy","#e02020","#e02040","#f2f2f2","#e02030","uniform","none","wings"),"鮮やかな赤髪にアホ毛、赤い瞳、背中に大きな黒い翼。白ジャージに、肩までしっかり覆う両袖が前面で紐で繋がった黒い長手甲。ハイウエストの黒いワイドパンツに赤いリボン・紐の装飾、赤い靴紐の黒ブーツ。生得術式『天候操術』。六韜・三略 外典の諸技と領域展開『天憑綴音』を持ち、反転術式の使い手でもある。六韜・三略『外典』の応用編『迦楼羅』は、筋収縮の電気信号を雷と解釈して増幅し敏捷性を大幅に上げ、血液を水と解釈して操り血流と脈拍を加速させて速度と破壊力を限界突破させ、自身の周囲のみを低気圧化して負荷を軽減する体内領域への干渉で、自身の身体を天候として解釈し直す自己強化。「もはや天狗という枠組みすら超越したナニカ」で、術式効果の破壊が完了する前に攻撃を終わらせるほどの速度を狙い、発動後は『山嵐』等がかつてない速度と出力で放たれ、本人曰く「何もかもが遅く見える」。晴明と同格レベルの実力とされ、五現神の格は超えない。",[
  ["天候操術・霹靂",0,1.45,"stun","天候そのものを武器にする。"],
  ["反転術式",80,0,"heal","負の呪力を掛け合わせ正の呪力を生む治癒技術。アウトプットはできない。"],
  ["領域展開『天憑綴音』",200,4.2,"multi","必中の領域。"]],{cheat:true}),
@@ -1351,7 +1351,9 @@ const TAG_PROFILE={
   hozNoGap:{self:[["atkUp",3],["spdUp",3],["evaUp",2]],enemy:[]},
   hozEraseDef:{enemy:[["defDown",3],["evaDown",2]],dispel:true},
   hozTri:{enemy:[["defDown",2],["evaDown",2]]},
-  hozFake:{enemy:[["accDown",2]]}
+  hozFake:{enemy:[["accDown",2]]},
+  /* 鬼一法眼『迦楼羅』: 体内領域への干渉による自己強化 */
+  garuda:{self:[["atkUp",3],["spdUp",3],["evaUp",3],["accUp",2]]}
 };
 const EXTRA_MOVES={
   yu:[["躑躅川流剣術奥義『絶対領域』",95,2.9,"multi","躑躅川流剣術の奥義。領域内へ入ったものを自動迎撃し、尋常でない速度と量の多段斬撃で斬り払う。一番弟子・白金幻影の使用描写が根拠で、こちらは本家上位版。量の型。","godDomain"],
@@ -1371,7 +1373,8 @@ const EXTRA_MOVES={
   uno:[["関節外し変則斬撃",45,2.3,"multi","関節を外して可動域を超えた変則軌道で斬る。能力の補助は一切ない。","teleport"],
        ["のけぞり無効",40,0,"buff","関節を外して衝撃を受け流す。のけぞらず、回避と防御が上がる。","counter"]],
   seimei:[["妖刀『阿頼耶』",65,2.1,"pierce","妖刀『阿頼耶』の光の斬撃。防御を貫く。","sure"]],
-  oniichi:[["羽団扇設置",55,1.4,"shield","羽団扇を設置して風の遮蔽を作る。","terrain"],
+  oniichi:[["六韜・三略『外典』応用『迦楼羅』",70,0,"buff","六韜・三略『外典』の応用編『迦楼羅』は、筋収縮の電気信号を雷と解釈して増幅し敏捷性を大幅に上げ、血液を水と解釈して操り血流と脈拍を加速させて速度と破壊力を限界突破させ、自身の周囲のみを低気圧化して負荷を軽減する体内領域への干渉で、自身の身体を天候として解釈し直す自己強化。「もはや天狗という枠組みすら超越したナニカ」で、術式効果の破壊が完了する前に攻撃を終わらせるほどの速度を狙い、発動後は『山嵐』等がかつてない速度と出力で放たれ、本人曰く「何もかもが遅く見える」。速度・回避・連撃数・技の回転が上がる自己強化で、段階2『嵐・三略／迦楼羅』からは常時、段階3では全開になる。領域展開『天憑綴音』の必中はそのまま。ジャッジだけは透過する。","garuda"],
+        ["羽団扇設置",55,1.4,"shield","羽団扇を設置して風の遮蔽を作る。","terrain"],
         ["刀変形",50,1.9,"pierce","刀を変形させて間合いと軌道を変える。","sure"],
         ["登竜門",60,0,"debuff","術式を反転させて打ち消す。相手の強化・結界を解除する。","negate"],
         ["飛六方",65,2.1,"pierce","内部を破壊する一撃。防御の内側へ響く。","dot"],
@@ -1523,6 +1526,7 @@ const EXTRA_MOVES={
 };
 /* パッシブ側の手数（技枠ではなく常時／条件で効くもの） */
 const EXTRA_PASSIVES={
+  oniichi:{name:"迦楼羅",text:"パッシブ／自己強化『迦楼羅』：六韜・三略『外典』の応用編『迦楼羅』は、筋収縮の電気信号を雷と解釈して増幅し敏捷性を大幅に上げ、血液を水と解釈して操り血流と脈拍を加速させて速度と破壊力を限界突破させ、自身の周囲のみを低気圧化して負荷を軽減する体内領域への干渉で、自身の身体を天候として解釈し直す自己強化。「もはや天狗という枠組みすら超越したナニカ」で、術式効果の破壊が完了する前に攻撃を終わらせるほどの速度を狙い、発動後は『山嵐』等がかつてない速度と出力で放たれ、本人曰く「何もかもが遅く見える」。技として能動発動でき（ターン制3ターン／シューティング・ラン10秒）、性能変化の段階2『嵐・三略／迦楼羅』からは常時有効、段階3『天憑綴音に寄る・迦楼羅全開』ではさらに速度・回避・連撃数・技の回転が上がる。低HPで領域展開『天憑綴音』に寄る既存の段階進行と両立し、領域展開は必中のまま。理不尽な即死や回避不能にはならず、ジャッジだけは透過する（ジャッジ同士だけ通る）。晴明と同格の格付けは維持し、五現神の格は超えない。"},
   yu:{name:"絶対領域・呼吸法",text:"パッシブ『絶対領域』：領域内へ入った攻撃の一部を自動迎撃して軽減し、反撃する（処理能力に上限があり、濃い弾幕は一部抜ける）。『穢相修羅』は量から質への切替で、全斬撃に業火の熱が乗る。呼吸法で瞬発力とスタミナを補完する。京八流奥義や幻影個人技は使わない。"},
   mary:{name:"精神汚染・具現化体",text:"パッシブ『精神汚染』：対峙・接近するだけで相手へ継続デバフがかかる。精神具現化の生命様の存在が随伴し、能力付与で空間操作を与えられる。【意志の消去】は回数・頻度制限付き。世界線消去は現実改変の上位演出として統合している。"},
   rouran:{name:"時間停止・半神化",text:"パッシブ『時間停止』：触れた部位の時間を止める術式と領域『降魔晷針苑』が根拠。被弾の有無に関係なく、急に相手の攻撃が軽減されたり、止めた時間の中で位置を変えた結果として瞬間移動したように見えたりする。無敵ではない。残HP25%以下の瀕死域では『八咫烏』を心臓に突き刺して一度だけ半神性存在化し、ダメージが×1.45になる（五現神の格は超えない）。限界突破は常時発動で負荷なしのため代償は付けない。"},
@@ -1675,6 +1679,15 @@ function extraTagTurn(att,def,s,isPlayer,dmg){
     att.hp-=self;att.hurtT=Math.max(att.hurtT,12);
     fxFloater(ax,132,"自壊 -"+self,"#ff9db0",true);
     log(att.ch.name+"は自壊の代償で"+self+"ダメージを受けた。",isPlayer?"bad":"good");
+  }
+  if(tag==="garuda"){
+    att.garudaT=Math.max(att.garudaT||0,3);if(att.evo)att.evo.garudaT=Math.max(att.evo.garudaT||0,3);
+    att.tsOff=(Math.random()<.5?-1:1)*34;att.tsT=42;
+    spawnFx("lightning",ax,228,ax,228,"#ffd23f",1.3,44,{big:true});
+    spawnParticles(ax,198,34,"#ffd23f",5,38,4);
+    fxFloater(ax,118,"『迦楼羅』・何もかもが遅く見える","#ffd23f",true);
+    log(att.ch.name+"は『迦楼羅』を発動した。筋収縮の電気信号を雷として増幅し、血液を水として操って血流と脈拍を加速させ、周囲のみを低気圧化して負荷を軽減する。速度・回避・連撃数・技の回転が上がる（3ターン。段階2からは常時、段階3で全開）。",isPlayer?"good":"bad");
+    sfx("buff");
   }
   if(tag==="stack")log(att.ch.name+"の蓄積が"+uses+"になった。使うほど重くなる。","sys");
   if(tag==="random"&&dmg>0&&!judgeThrough(att.ch,def.ch)&&def.hp>0){
@@ -1904,6 +1917,17 @@ function extraTagShoot(side,s){
     else if(G.boss){const self=Math.round(G.boss.maxHp*(uses<=1?.03:.012));G.boss.hp-=self;
       log(G.enemy.name+"は自壊の代償で"+self+"ダメージを受けた。","good");
       if(G.boss.hp<=0)startBossDeath()}
+  }
+  if(tag==="garuda"){
+    const evo=isP?G.pEvo:G.bEvo;if(evo)evo.garudaT=Math.max(evo.garudaT||0,600);
+    const buffs=isP?G.buffs:G.bossBuffs;
+    ["atkUp","spdUp","evaUp","accUp"].forEach(k=>{if(buffs[k]!=null)buffs[k]=Math.max(buffs[k],600)});
+    const gx=isP?G.px:(G.boss?G.boss.x:240),gy=isP?G.py:(G.boss?G.boss.y:120);
+    spawnFx("lightning",gx,gy,gx,gy,"#ffd23f",1.35,46,{big:true});
+    spawnParticles(gx,gy-24,40,"#ffd23f",5.5,40,4.2);
+    fxFloater(gx,gy-92,"『迦楼羅』・何もかもが遅く見える","#ffd23f",true);
+    log((isP?G.player.name:G.enemy.name)+"は『迦楼羅』を発動した。筋収縮の電気信号を雷として増幅し、血液を水として操って血流と脈拍を加速させ、周囲のみを低気圧化して負荷を軽減する。速度・回避・連撃数・技の回転が上がる（10秒。段階2からは常時、段階3で全開）。",isP?"good":"bad");
+    sfx("buff");updateShootingHud();
   }
   if(tag==="stack")log((isP?G.player.name:G.enemy.name)+"の蓄積が"+uses+"になった。使うほど重くなる。","sys");
   if(tag==="random"){
@@ -3389,20 +3413,20 @@ function fidelityTickShoot(){
     if(m.cd>0)m.cd--;
     if(m.jackpot>0){m.jackpot--;if(side==="p"){G.gauge=Math.min(100,G.gauge+.5);
       if(sec)G.php=Math.min(G.pmax,G.php+G.pmax*.012)}
-      else if(sec)G.boss.hp=Math.min(G.boss.maxHp,G.boss.hp+G.boss.maxHp*.008)}
+      else if(sec&&G.boss)G.boss.hp=Math.min(G.boss.maxHp,G.boss.hp+G.boss.maxHp*.008)}
     if(ch.id==="termidor"&&m.mode==="順転"&&sec){
       if(side==="p")G.php=Math.min(G.pmax,G.php+G.pmax*.01);
-      else G.boss.hp=Math.min(G.boss.maxHp,G.boss.hp+G.boss.maxHp*.006)}
+      else if(G.boss)G.boss.hp=Math.min(G.boss.maxHp,G.boss.hp+G.boss.maxHp*.006)}
     if(ch.id==="debora"&&m.circle&&sec){
       if(side==="p"){G.gauge=Math.max(0,G.gauge-4);if(G.gauge<=0){m.circle=false;log("精神負担で閉鎖空間が解けた。")}}
       else if(Math.random()<.08){m.circle=false;log("ボスの閉鎖空間が精神負担で解けた。")}}
     if(ch.id==="thomas"&&m.fortressT>0){m.fortressT--;
       if(m.fortressT<=0){if(side==="p")G.php=Math.max(1,G.php-G.pmax*.3);
-        else G.boss.hp=Math.max(1,G.boss.hp-G.boss.maxHp*.14);
+        else if(G.boss)G.boss.hp=Math.max(1,G.boss.hp-G.boss.maxHp*.14);
         log("『浮上せし氷の砦』のタイマーが尽きた。即死はしないが瀕死になる。")}}
     if(ch.id==="valter"&&m.primeT>0){m.primeT--;
       if(m.primeT<=0){if(side==="p")G.php=Math.max(1,G.php-G.pmax*.08);
-        else G.boss.hp=Math.max(1,G.boss.hp-G.boss.maxHp*.04);
+        else if(G.boss)G.boss.hp=Math.max(1,G.boss.hp-G.boss.maxHp*.04);
         log("若返りの制限時間が切れ、壊死の代償が出た。")}}
     if(ch.id==="shiine"){
       if(m.seed>0){m.seed--;if(m.seed<=0){m.sprouted=true;
@@ -3415,17 +3439,17 @@ function fidelityTickShoot(){
     if(ch.id==="svetlana"&&sec){
       if(m.exposure>=100){m.exposure=30;m.exposureWarn=false;
         if(side==="p")G.php=Math.max(1,G.php-G.pmax*.15);
-        else G.boss.hp=Math.max(1,G.boss.hp-G.boss.maxHp*.07);
+        else if(G.boss)G.boss.hp=Math.max(1,G.boss.hp-G.boss.maxHp*.07);
         log("露見が閾値を超え、王の斬撃が来た。即死ではないが重い。")}
       else if(m.exposure>=70&&!m.exposureWarn){m.exposureWarn=true;
         log("露見ゲージが高い。このままでは王の斬撃が来る。")}
       else if(m.exposure<70)m.exposureWarn=false}
     if(ch.id==="nom"&&sec){
       if(m.cd<=0){if(side==="p")m.snap={hp:G.php,gauge:G.gauge};
-        else m.snap={hp:G.boss.hp,gauge:0}}
+        else if(G.boss)m.snap={hp:G.boss.hp,gauge:0}}
       m.snapT++;if(m.snapT>=7){m.snapT=0;
         if(m.cd<=0){if(side==="p")m.snap={hp:G.php,gauge:G.gauge};
-          else m.snap={hp:G.boss.hp,gauge:0}}}}
+          else if(G.boss)m.snap={hp:G.boss.hp,gauge:0}}}}
     if(ch.id==="kenes"){if(m.zone>0)m.zone--;
       if(m.flag&&side==="p"&&sec)G.gauge=Math.max(0,G.gauge-3)}
     if(ch.id==="kazuma"&&m.mark>0)m.mark--;
@@ -3787,10 +3811,10 @@ function timeStopShoot(){
    トーマス・ヴァルターは代償型の切り札が既存技で充足するため新規連動なし。
    段階・残HP連動はHUD・ログ・演出で表示する。 */
 const EVOLVE_DEFS={
-  oniichi:{label:"天候・六韜三略",stages:["晴れ間","曇天・六韜","嵐・三略","天憑綴音に寄る"],
+  oniichi:{label:"天候・六韜三略／迦楼羅",stages:["晴れ間","曇天・六韜","嵐・三略／迦楼羅","天憑綴音に寄る・迦楼羅全開"],
     hits:[0,4,9,15],hp:[1,.7,.45,.25],turns:[0,4,7,10],secs:[0,25,50,80],
-    unlock:["","天候が曇り、六韜の手数が増えた。","嵐になる。三略の技が切り替わり、通常攻撃が重くなる。","低HPで領域展開『天憑綴音』に寄る。反転術式の回復も厚い。"],
-    desc:"ヒット・残HP・経過で天候と六韜・三略の手数が切り替わり、段階が進むほど通常攻撃と反転術式が強くなり、低HPでは領域展開『天憑綴音』に寄る。"},
+    unlock:["","天候が曇り、六韜の手数が増えた。『迦楼羅』は技として能動発動できる。","嵐になる。三略の技が切り替わり、六韜・三略『外典』応用『迦楼羅』が常時有効になった。筋収縮の電気信号を雷として増幅し、血液を水として操って血流と脈拍を加速させ、周囲のみを低気圧化して負荷を軽減する。速度・回避・連撃数・技の回転が上がり、『山嵐』等がかつてない速度と出力で放たれる。本人曰く「何もかもが遅く見える」。","低HPで領域展開『天憑綴音』に寄り、『迦楼羅』も全開になる。速度・回避・連撃数・技の回転がさらに上がり、反転術式の回復も厚い。領域展開は必中のまま。"],
+    desc:"ヒット・残HP・経過で天候と六韜・三略の手数が切り替わり、段階が進むほど通常攻撃と反転術式が強くなり、低HPでは領域展開『天憑綴音』に寄る。六韜・三略『外典』の応用編『迦楼羅』は、筋収縮の電気信号を雷と解釈して増幅し敏捷性を大幅に上げ、血液を水と解釈して操り血流と脈拍を加速させて速度と破壊力を限界突破させ、自身の周囲のみを低気圧化して負荷を軽減する体内領域への干渉で、自身の身体を天候として解釈し直す自己強化。「もはや天狗という枠組みすら超越したナニカ」で、術式効果の破壊が完了する前に攻撃を終わらせるほどの速度を狙い、発動後は『山嵐』等がかつてない速度と出力で放たれ、本人曰く「何もかもが遅く見える」。技として能動発動でき、段階2からは常時有効、段階3で全開になる。速度・回避・連撃数・技の回転が上がるが、理不尽な即死や回避不能にはならず、ジャッジだけは透過する。晴明と同格の格付けは維持し、五現神の格は超えない。"},
   seimei:{label:"理御・解放",stages:["借用投影","摘出解放","十種・全開域","呪霊操術全開域"],
     hits:[0,5,11,18],hp:[1,.75,.5,.25],turns:[0,4,7,10],secs:[0,25,50,80],
     unlock:["","摘出術式の解放が進み、八握剣異戒神将魔虚羅が現れた。","十種影法術とうずまきまで解放された。","領域展開と呪霊操術全開の域に入る（残HP25%以下で群れが埋めつくし、物量・威力が倍増する）。"],
@@ -3841,7 +3865,29 @@ const EVOLVE_DEFS={
     desc:"妖刀『八咫烏』を心臓に突き刺すと半神性存在化できる。残HP25%以下の瀕死域で戦闘中一度だけ半神化し、ダメージが×1.45になる（五現神の格は超えない）。限界突破は常時発動で負荷なしと明記されているため、そちらに代償は付けない。時間停止もそのまま使える。"}
 };
 function evolveDef(ch){return ch?EVOLVE_DEFS[ch.id]||null:null}
-function newEvolve(){return{hits:0,stage:0,stack:0,frac:1,lowAnnounced:false,demi:false,demiUsed:false,sharpTier:0,oniT:0,oniLoadT:0}}
+function newEvolve(){return{hits:0,stage:0,stack:0,frac:1,lowAnnounced:false,demi:false,demiUsed:false,sharpTier:0,oniT:0,oniLoadT:0,garudaT:0}}
+/* 鬼一法眼『迦楼羅』（2027-01-02 Rgray指示、実ログ『安倍晴明の心象領域』）。
+   六韜・三略『外典』の応用編。筋収縮の電気信号を雷と解釈して増幅し敏捷性を
+   大幅に上げ、血液を水と解釈して操り血流と脈拍を加速させて速度と破壊力を
+   限界突破させ、自身の周囲のみを低気圧化して負荷を軽減する。体内領域への
+   干渉で、自身の身体を天候として解釈し直す自己強化。狙いは術式効果の破壊が
+   完了する前に攻撃を終わらせるほどの速度で、発動後は『山嵐』等がかつてない
+   速度と出力で放たれ、本人曰く「何もかもが遅く見える」。
+   技として能動発動（garudaT: ターン制はターン数、シューティング／ランはフレーム数）でき、
+   段階2『嵐・三略／迦楼羅』からは常時（level1）、段階3では全開（level2）。
+   低HPで領域展開『天憑綴音』に寄る既存進行と両立し、領域展開は必中のまま。
+   設定に無い効果は足さず、理不尽な即死・回避不能にはしない。ジャッジ透過は維持。
+   晴明と同格の格付けは維持し、五現神の格は超えない。ドット絵は変更しない。 */
+function garudaLevel(ch,evo){
+  if(!ch||ch.id!=="oniichi"||!evo)return 0;
+  if(evo.stage>=3)return 2;
+  if(evo.stage>=2||evo.garudaT>0)return 1;
+  return 0;
+}
+function garudaSpeedMul(ch,evo){return 1+garudaLevel(ch,evo)*.18}
+function garudaEvaBonus(ch,evo){return garudaLevel(ch,evo)*.09}
+function garudaCycleMul(ch,evo){return 1+garudaLevel(ch,evo)*.25} /* 技の回転 */
+function garudaComboBonus(ch,evo){return garudaLevel(ch,evo)} /* 連撃数の上乗せ段数 */
 function evolveStageCalc(ch,evo,hpFrac,elapsed,isTurn){
   const d=evolveDef(ch);if(!d||!evo)return 0;
   let st=0;
@@ -3864,6 +3910,8 @@ function evolveHudText(ch,evo,frac){
   if(ch.id==="rouran")return (evo.demi||f<=.25)
     ?"　残HP連動：八咫烏・半神性存在化中（ダメージ×1.45）"
     :"　残HP連動：八咫烏・半神化は残HP25%以下で一度だけ";
+  if(ch.id==="oniichi"){const gl=garudaLevel(ch,evo);return "　性能変化："+d.label+" 段階"+evo.stage+"『"+d.stages[evo.stage]+"』（ヒット"+evo.hits+"）"
+    +(gl>0?"　『迦楼羅』"+(gl>=2?"全開":"発動中")+"：速度・回避・連撃数・技の回転↑":"　『迦楼羅』は技で発動／段階2から常時")}
   if(ch.id==="owen")return "　性能変化：嘘の信じ込み 段階"+evo.stage+"『"+d.stages[evo.stage]+"』";
   if(ch.id==="hozuki")return "　性能変化：スロースターター 段階"+evo.stage+"『"+d.stages[evo.stage]+"』（攻撃×"+hozukiStageMul(evo.stage)+"）";
   if(ch.id==="bianca")return "　性能変化：弾丸付与・蓄積 "+evo.stack+"/12（火力+"+(evo.stack*6)+"%）段階"+evo.stage+"『"+d.stages[evo.stage]+"』";
@@ -3901,7 +3949,7 @@ function evolveDmgMul(ch,evo,skillIdx,frac){
   if(ch.id==="rouran")return rouranDemiMul(ch,evo,f);
   if(ch.id==="bianca")return 1+Math.min(evo.stack||0,12)*.06;
   if(ch.id==="tatara")return skillIdx===2?1+st*.05:1+st*.07;
-  if(ch.id==="oniichi")return 1+st*.08;
+  if(ch.id==="oniichi")return 1+st*.08+((evo.garudaT>0&&st<2)?.08:0); /* 『迦楼羅』能動発動中も破壊力が上がる */
   /* 晴明: 残HP25%以下は段階倍率（1+段階×6%）と重ねず、威力倍増に一本化 */
   if(ch.id==="seimei")return f<=.25?2:1+st*.06;
   if(ch.id==="judge")return 1+st*.05;
@@ -3933,7 +3981,7 @@ function seimeiCycleFor(cycle,stage){
 function skillDisplayName(ch,skill,idx,evo){
   if(!ch||!skill)return skill?skill[0]:"";
   const st=evo?evo.stage:0;
-  if(ch.id==="oniichi"&&idx===0)return ["天候操術・霹靂","天候操術・曇天／六韜","天候操術・嵐／三略","天候操術・天雷"][st];
+  if(ch.id==="oniichi"&&idx===0)return ["天候操術・霹靂","天候操術・曇天／六韜","天候操術・嵐／三略＋『迦楼羅』","天候操術・天雷＋『迦楼羅』全開"][st];
   if(ch.id==="bianca"&&idx===1&&evo)return "合成術式・弾丸付与（蓄積"+evo.stack+"/12）";
   if(ch.id==="tatara"&&idx===2)return "釈魂刀・強制貫通連撃（"+(3+st)+"段）";
   return skill[0];
@@ -3941,6 +3989,8 @@ function skillDisplayName(ch,skill,idx,evo){
 function announceEvolve(ch,evo,isPlayerSide,x,y){
   const d=evolveDef(ch);if(!d)return;
   if(ch.id==="hozuki"&&evo.stage>=2)fxBanner("腹立ってきた",ch.name+"・本気化",isPlayerSide?"#5eff9a":"#ff7a9a",80);
+  if(ch.id==="oniichi"&&evo.stage>=2){fxBanner("『迦楼羅』",ch.name+(evo.stage>=3?"・全開／天憑綴音に寄る":"・何もかもが遅く見える"),"#ffd23f",85);
+    spawnParticles(x!=null?x:240,y!=null?y:220,42,"#ffd23f",5.5,42,4.2);sfx("buff")}
   log("性能変化："+ch.name+"は段階"+evo.stage+"『"+d.stages[evo.stage]+"』になった。"+(d.unlock[evo.stage]||""),isPlayerSide?"good":"bad");
   fxBanner(d.stages[evo.stage],ch.name+"・性能変化 段階"+evo.stage,isPlayerSide?"#5eff9a":"#ff7a9a",72);
   if(x!=null)fxFloater(x,y-96,"段階"+evo.stage+"『"+d.stages[evo.stage]+"』",isPlayerSide?"#5eff9a":"#ff9db0",true);
@@ -6112,6 +6162,7 @@ function fxKindFor(ch,skill){
     if(skill[0].includes("三属性共存")||skill[0].includes("荷電粒子砲")||skill[0].includes("即時喇叭傘"))return "lightning";
     if(skill[0].includes("三重フィルター")||skill[0].includes("距離帳消し")||skill[0].includes("模倣（虚構）"))return "wind";
     if(skill[0].includes("メルヒェン"))return "spirit";
+    if(skill[0].includes("迦楼羅"))return "lightning";
   }
   if(ch.id==="shigure"&&skill&&skill[0].includes("御手杵"))return "ice"; /* 鞘から抜くと雪が降る */
   if(FX_KIND_OVERRIDES[ch.id])return FX_KIND_OVERRIDES[ch.id];
@@ -6120,6 +6171,7 @@ function fxKindFor(ch,skill){
 }
 function fxColorFor(ch,kind){
   if(ch.id==="geronimo")return "#f4f0e6";
+  if(ch.id==="oniichi"&&kind==="lightning")return "#ffd23f";
   if(kind==="thread")return "#bfefff";
   if(kind==="crack")return "#dff6ff";
   if(kind==="slash")return "#ffffff";
@@ -6160,6 +6212,7 @@ function runSpecialFor(ch){
     owen:{name:"八つの大嘘（ライアー・エイト）",type:"owenLie",cd:13,desc:"「障害は当たっていない」という嘘を確定させる。残弾は残り3つで使うたび減り、無くなると通常の嘘の魔法になる。拡声器の怒りの日ホールで周囲も鈍る"},
     hozuki:{name:"『メルヒェン』距離帳消し",type:"maerchen",cd:11,desc:"外付けストックを1つ消費し、距離を帳消しして短距離テレポートする。ストックは有限（開始3つ、時間をかけて書き込み補充）で、常時無敵ではない。傘飛行はしない。死亡予約リセットが1回だけある"},
     geronimo:{name:"塵化・復元ワープ",type:"dustwarp",cd:12,desc:"自身を塵にして前方で復元するワープ＋短時間無敵（事前に切り離した腎臓から復元した実ログが根拠。落下からの復帰はしない）"},
+    oniichi:{name:"六韜・三略『外典』応用『迦楼羅』",type:"garuda",cd:9,desc:"筋収縮の電気信号を雷として増幅し、血液を水として操って血流と脈拍を加速させ、周囲のみを低気圧化して負荷を軽減する自己強化。高速連撃で前方の障害物を薙ぎ払い、10秒間速度・回避・技の回転が上がる。段階2からは常時、段階3で全開。本人曰く「何もかもが遅く見える」"},
     tatara:{name:"釈魂刀・強制貫通連撃",type:"tataraPierce",cd:10,desc:"無意識の縮地で踏み込み、領域展延＋『ジ・イレイサー』で否定した状態から『釈魂刀』の連撃で前方の障害物を硬度・結界・迎撃ごと貫通して斬り払い、短く無敵。蒼い炎は血液"},
     beatrice2:null
   }[ch.id];
@@ -6661,7 +6714,7 @@ function makeFighter(ch,carryHp,reviveLeft){
     soulSealTurns:0,domainTurns:0,shuraTurns:0,armorTurns:0,learnStack:0,
     liarLeft:3,liarFixed:false,mappoStacks:0,doomTurns:0,diesTurns:0,famSealTurns:0,sakiyomi:0,
     stock:3,stockUsed:false,stockRefillT:0,absorbGauge:0,filterTurns:0,lastTaken:0,steamHits:0,
-    reviveLeft:reviveLeft!=null?reviveLeft:(ch.reviveOnce?1:0)};
+    garudaT:0,reviveLeft:reviveLeft!=null?reviveLeft:(ch.reviveOnce?1:0)};
   fidelityInitFighter(f);
   return f;
 }
@@ -6725,7 +6778,7 @@ function tryTurnRevive(f,isPlayer){
 function startTurn(mode,player){
   canvas.width=480;canvas.height=360;canvas.className="wide";
   $("touch-pad").classList.add("hidden");
-  $("game-help").innerHTML=(passiveText(player)?esc(passiveText(player))+" ":"")+(interceptText(player)?esc(interceptText(player))+" ":"")+"技を選んで戦う。技ごとにバフ／デバフ（攻撃・防御・命中・回避・速度・魔力回復の上下、絡みなど）が付き、残りターンは名前の下に表示される。魔力（資源）は毎ターン自動回復する。回復幅はキャラごとに違う（"+esc(player.name)+"は毎ターン+"+regenPerTurn(player)+"）。防御・集中でさらに回復。敵はボスとして格付け比例にHP・防御・攻撃・技の回転が強く、HP66%／33%で加速・最終局面に入る（弱い相手は弱いまま、連戦は通常より抑えた係数）。回復技持ちは敵側もHP自動回復する（敵側は抑えられ、五現神・元五現神はHPプールが大きい分さらに抑えられる）。連戦では残HPだけを引き継ぎ、魔力は各戦闘の開始時に全回復する。ジャッジ相手はダメージが通らないので、撤退も立派な判断（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。晴明は自機・敵のどちらでも残HP25%以下で呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくして毎ターン群れが追加攻撃し、物量（連撃数・群れ）と威力が倍増する（段階倍率とは重ならない。個体にもHPがあり倒せるが補充される。防御・結界・回復で凌げる）。朝霧紅月（暁）は被弾して残HPが減るほど『鬼乃怒号』の斬撃だけが鋭くなり、鬼神化解除後は大きな負荷で弱る。鏡楼蘭は残HP25%以下の瀕死域で一度だけ半神性存在化する（×1.45）。手数の多いキャラはヒット数・経過ターンで性能変化し（鬼一・晴明・タタラ・ジェロニモ・鬼灯は残HPも条件。信・ヘルマン・ソルグンナ・ビアンカの段階は残HPでは進まない）、段階がHUDに表示される。オーウェンは嘘の信じ込み、鬼灯はスロースターターで性能変化する。ジャッジはHP1・透過のまま残HP連動なし。式神（ビアンカのふらり火も含む）にはHPがあり、倒れると一定ターン後に復活する。設定上の手数は照合済みで、追加技も自機・敵の両方が使う。楼蘭は時間停止で急にダメージが減ったり位置が変わったりする。";
+  $("game-help").innerHTML=(passiveText(player)?esc(passiveText(player))+" ":"")+(interceptText(player)?esc(interceptText(player))+" ":"")+"技を選んで戦う。技ごとにバフ／デバフ（攻撃・防御・命中・回避・速度・魔力回復の上下、絡みなど）が付き、残りターンは名前の下に表示される。魔力（資源）は毎ターン自動回復する。回復幅はキャラごとに違う（"+esc(player.name)+"は毎ターン+"+regenPerTurn(player)+"）。防御・集中でさらに回復。敵はボスとして格付け比例にHP・防御・攻撃・技の回転が強く、HP66%／33%で加速・最終局面に入る（弱い相手は弱いまま、連戦は通常より抑えた係数）。回復技持ちは敵側もHP自動回復する（敵側は抑えられ、五現神・元五現神はHPプールが大きい分さらに抑えられる）。連戦では残HPだけを引き継ぎ、魔力は各戦闘の開始時に全回復する。ジャッジ相手はダメージが通らないので、撤退も立派な判断（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。晴明は自機・敵のどちらでも残HP25%以下で呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくして毎ターン群れが追加攻撃し、物量（連撃数・群れ）と威力が倍増する（段階倍率とは重ならない。個体にもHPがあり倒せるが補充される。防御・結界・回復で凌げる）。朝霧紅月（暁）は被弾して残HPが減るほど『鬼乃怒号』の斬撃だけが鋭くなり、鬼神化解除後は大きな負荷で弱る。鏡楼蘭は残HP25%以下の瀕死域で一度だけ半神性存在化する（×1.45）。手数の多いキャラはヒット数・経過ターンで性能変化し（鬼一・晴明・タタラ・ジェロニモ・鬼灯は残HPも条件。信・ヘルマン・ソルグンナ・ビアンカの段階は残HPでは進まない）、段階がHUDに表示される。オーウェンは嘘の信じ込み、鬼灯はスロースターターで性能変化する。ジャッジはHP1・透過のまま残HP連動なし。式神（ビアンカのふらり火も含む）にはHPがあり、倒れると一定ターン後に復活する。設定上の手数は照合済みで、追加技も自機・敵の両方が使う。楼蘭は時間停止で急にダメージが減ったり位置が変わったりする。鬼一法眼は六韜・三略『外典』応用『迦楼羅』（筋収縮の電気信号を雷として増幅し、血液を水として操って血流と脈拍を加速させ、周囲のみを低気圧化して負荷を軽減する自己強化）で速度・回避・連撃数・技の回転が上がる。技として能動発動でき、段階2『嵐・三略／迦楼羅』からは常時、段階3で全開になり、低HPでは領域展開『天憑綴音』（必中）に寄る。";
   const road=mode==="road-turn";
   G={kind:"turn",mode,road,player,stage:chosenStage(),round:0,ladder:road?roadLadder(8):null,
      carryHp:null,frame:0,paused:false,busy:false,over:false,turn:1,timers:[],
@@ -6799,7 +6852,7 @@ function renderTurnControls(){
   const box=$("game-controls");box.innerHTML="";
   if(G.over||G.busy)return;
   G.player.skills.forEach((s,i)=>{
-    const cost=Math.round(s[1]*(G.player.kind.includes("魔術")?G.stage.magicCost:1));
+    const cost=Math.round(s[1]*(G.player.kind.includes("魔術")?G.stage.magicCost:1)/(s[5]==="garuda"?1:garudaCycleMul(G.player,G.p.evo)));
     const b=document.createElement("button");b.className="btn";
     const fidLocked=fidelitySkillLockedTurn(G.p,s,i);
     const locked=(G.player.id==="judge"&&judgeUnlockedIdx(G.p.evo?G.p.evo.stage:0).indexOf(i)<0)
@@ -6932,7 +6985,8 @@ function applySkill(att,def,skillIdx,isPlayer){
   if(att.mech)att.mech.lastSkill={name:s[0],power:s[2],effect:s[3]};
   const fidLock=fidelitySkillLockedTurn(att,s,skillIdx);
   if(fidLock){log(att.ch.name+"の「"+s[0]+"」は今は使えない（"+fidLock+"）。","bad");return}
-  const cost=Math.round(s[1]*(att.ch.kind.includes("魔術")?stage.magicCost:1));
+  const cost=Math.round(s[1]*(att.ch.kind.includes("魔術")?stage.magicCost:1)
+    /(s[5]==="garuda"?1:garudaCycleMul(att.ch,att.evo))); /* 『迦楼羅』で技の回転が上がる */
   att.en=Math.max(0,att.en-cost);att.atkT=16;
   const effect=s[3],profile=skillProfile(att.ch,skillIdx);
   log(att.ch.name+"の「"+skillDisplayName(att.ch,s,skillIdx,att.evo)+"」！");
@@ -7092,6 +7146,8 @@ function applySkill(att,def,skillIdx,isPlayer){
   if(att.status.accDown>0)acc*=.78;
   if(att.status.bind>0)acc*=.85;
   if(def.status.spdUp>0)acc*=.94;
+  acc*=1+garudaLevel(att.ch,att.evo)*.07; /* 『迦楼羅』: 何もかもが遅く見える */
+  acc*=1-garudaLevel(def.ch,def.evo)*.05;
   if(att.sakiyomi>0)acc*=1.7; /* サキヨミ先読み命中 */
   if(def.sakiyomi>0)acc*=.72; /* サキヨミ先読み回避 */
   if(s[5]==="hozDist"&&att.stockUsed)acc*=1.8; /* 距離帳消し・必中化に寄る */
@@ -7115,7 +7171,7 @@ function applySkill(att,def,skillIdx,isPlayer){
     }
   }
   /* evasion: base + 回避↑↓・速度↑↓・絡み */
-  let eva=(def.ch.evasion||0);
+  let eva=(def.ch.evasion||0)+garudaEvaBonus(def.ch,def.evo); /* 『迦楼羅』の敏捷性 */
   if(def.status.evaUp>0)eva+=.18;
   if(def.status.spdUp>0)eva+=.07;
   if(def.status.evaDown>0)eva-=.16;
@@ -7195,7 +7251,10 @@ function applySkill(att,def,skillIdx,isPlayer){
     else if(seimeiLow(att.ch,att.maxHp?att.hp/att.maxHp:1)){
       const hits=irand(4,6);dmg=Math.round(dmg*.55*hits/2);
       log(hits+"連撃！ 残HP25%以下で物量が倍増している。");
-    }else{const hits=irand(2,3);dmg=Math.round(dmg*.55*hits);log(hits+"連撃！")}
+    }else{const gl=garudaLevel(att.ch,att.evo);
+      const hits=irand(2,3)+garudaComboBonus(att.ch,att.evo);
+      dmg=Math.round(dmg*.55*hits/(1+gl*.25));
+      log(hits+"連撃！"+(gl>0?"『迦楼羅』の高速連撃で段数が増えている。":""))}
   }
   /* 敵ボスの一撃で満タンから即死させない（ジャッジ同士のHP1は例外） */
   if(!isPlayer&&!def.ch.invulnerable)dmg=Math.min(dmg,Math.max(1,Math.floor(def.maxHp*.85)));
@@ -7480,6 +7539,8 @@ function aiChoose(){
     if(bossy&&e.ch.skills[i][5])w*=1.35;   /* 追加技も回す */
     const st=e.evo?e.evo.stage:0;
     if(e.ch.id==="oniichi"&&i===2)w*=st>=3?6:st>=2?3:1; /* 低HP・高段階で領域に寄る */
+    if(e.ch.id==="oniichi"&&e.ch.skills[i][5]==="garuda")
+      w*=garudaLevel(e.ch,e.evo)>0?.55:2.4; /* 『迦楼羅』を早めに発動し、発動中は他の技を回す */
     if(e.ch.id==="tatara"&&i===2)w*=1+st*.7;
     if(e.ch.id==="bianca"&&i===1)w*=1+(e.evo?e.evo.stack:0)*.25;
     if(e.ch.id==="judge"&&st>=3&&(i===2||i===8))w*=2.2;
@@ -7527,7 +7588,7 @@ function familiarTurn(att,def,isPlayer){
       return;
     }
     if(Math.random()<.08){log(famLabel(fam)+"の攻撃は外れた。");return}
-    let eva=clamp((def.ch.evasion||0)+(def.status.evaUp>0?.18:0)-(def.status.evaDown>0?.16:0),0,.92);
+    let eva=clamp((def.ch.evasion||0)+garudaEvaBonus(def.ch,def.evo)+(def.status.evaUp>0?.18:0)-(def.status.evaDown>0?.16:0),0,.92);
     if(eva>0&&Math.random()<eva&&!att.ch.unavoidable){
       log(def.ch.name+"は"+famLabel(fam)+"の攻撃を回避した。");return;
     }
@@ -7609,7 +7670,7 @@ function seimeiCurseSwarmTurn(att,def,isPlayer){
   /* 群れの合計で満タンから即死させない上限（防御・結界・回復で凌げる範囲） */
   const totalCap=Math.max(1,Math.floor(def.maxHp*.4));
   for(let i=0;i<hits&&def.hp>0&&total<totalCap;i++){
-    let eva=clamp((def.ch.evasion||0)+(def.status.evaUp>0?.18:0)-(def.status.evaDown>0?.16:0),0,.92);
+    let eva=clamp((def.ch.evasion||0)+garudaEvaBonus(def.ch,def.evo)+(def.status.evaUp>0?.18:0)-(def.status.evaDown>0?.16:0),0,.92);
     if(eva>0&&Math.random()<eva)continue;
     let dmg=att.ch.atk*.15*rand(.85,1.1)*(att.atkMul||1)*2; /* 威力倍増分 */
     if(att.status.atkUp>0)dmg*=1.2;
@@ -7644,7 +7705,7 @@ function seimeiTurnDamage(att,def,power,isPlayer,opts){
     log("攻撃は"+def.ch.name+"を透過した。ダメージ0。","bad");
     return 0;
   }
-  let eva=clamp((def.ch.evasion||0)+(def.status.evaUp>0?.18:0)-(def.status.evaDown>0?.16:0),0,.92);
+  let eva=clamp((def.ch.evasion||0)+garudaEvaBonus(def.ch,def.evo)+(def.status.evaUp>0?.18:0)-(def.status.evaDown>0?.16:0),0,.92);
   if(eva>0&&Math.random()<eva&&!opts.sure){
     fxFloater(dx,158,"回避！","#9fe8ff");
     log(def.ch.name+"は回避した。","bad");
@@ -7848,6 +7909,7 @@ function playerTurn(skillIdx){
       const bossRegen=(f===G.e&&!f.ch.weak&&!f.ch.invulnerable)
         ?(G.road?1.05+.1*bossGradeFFor(f.ch):1.15+.2*bossGradeFFor(f.ch)):1;
       f.en=clamp(f.en+Math.round(regenPerTurn(f.ch)*bossRegen*(f.status.regenUp>0?1.5:1)
+        *garudaCycleMul(f.ch,f.evo)
         *((f.ch.id==="kougetsu"&&f.evo&&f.evo.oniLoadT>0)?.5:1))+(G.stage.enRegen||0),0,f.maxEn)});
     /* 回復技持ち全員: HP自動回復（自機は通常率、敵側は抑制。五現神・元五現神はさらに抑制） */
     [[G.p,120,true],[G.e,360,false]].forEach(pair=>{
@@ -7900,6 +7962,8 @@ function playerTurn(skillIdx){
       }
     });
     [G.p,G.e].forEach(f=>{
+      if(f.garudaT>0){f.garudaT--;if(f.evo)f.evo.garudaT=f.garudaT;
+        if(f.garudaT===0&&garudaLevel(f.ch,f.evo)===0)log(f.ch.name+"の『迦楼羅』が解けた。","sys")}
       if(f.soulSealTurns>0)f.soulSealTurns--;
       if(f.domainTurns>0)f.domainTurns--;
       if(f.shuraTurns>0)f.shuraTurns--;
@@ -8003,7 +8067,7 @@ function endTurnBattle(won,retreated){
 /* ============ shooting ============ */
 function startShooting(mode,player){
   canvas.width=480;canvas.height=640;canvas.className="";
-  $("game-help").innerHTML="射程制限："+esc(player.name)+"は"+esc(rangeText(player))+"、ボスは"+esc(rangeText(charById(state.enemyId)))+"（連戦では相手ごとに変わる）。近接・短射程は近づかないと弾が届かず、弾は射程の端で消える（画面の点線が自機の射程の目安）。ボスの通常弾にも同じ制限がかかるが、短射程のボスは間合いを詰めてきて、予告付き特殊技は射程外にも届く。"+(passiveText(player)?esc(passiveText(player)):"")+(interceptText(player)?esc(interceptText(player)):"")+"操作：ドラッグ／<span class='kbd'>←↑↓→</span>・<span class='kbd'>WASD</span>で移動、弾は自動。特殊技はボタンか<span class='kbd'>Space</span>で、技ごとにバフ（自分）／デバフ（ボス・敵波）が数秒付く。ボスも予告（⚠と技名の溜め）付きで自分の特殊技を使い、バフ・デバフ・回復・結界も張ってくる。通常ボスの溜めは特殊技で中断できるが、チート格の溜めは止まらない。ボスの圧（HP・防御・弾幕の密度と弾速・移動・特殊技の頻度）はレートと格付けに比例して強く、弱い相手は弱いまま、強い相手ほど設定通りに強い。連戦のボスは残HP引き継ぎのため通常ボスより抑えた係数で出る。当たったダメージは数字で表示され、大ダメージではヒットストップと画面揺れが入る。凍結も格付けが高いボスほど早く振りほどく。HPが減るとボスの弾幕と移動は激しくなり、フェーズ移行時には隙間のある環状弾幕を放つ。晴明がボスのときは『理御』の借用・摘出術式（天星/星崩/黒衝星・構築術式・赤血操術の穿血/超新星・無下限の蒼/赫・仮想霊式神・「解」「捌」・呪霊操術うずまき・呪言・神蟠毒・未来視・十種影法術の玉犬・混/万象・破戒拳・領域展開）を性能変化の段階で解放しながらローテーションで使い、残HP25%以下で呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくして物量（弾数・群れ）と威力が倍増する（出現予告と環状弾幕の隙間は残る。自機が晴明の場合も弾数と群れの追撃が倍増する）。朝霧紅月（暁）は残HPが減るほど斬撃だけが鋭くなり鬼神化解除後は負荷で弱り、鏡楼蘭は残HP25%以下で一度だけ半神性存在化する。強敵は格付け比例でオーラや登場演出が重くなるが、当たり判定は変わらない。残り秒数は名前の下に表示される。魔力ゲージは時間で自動回復する（"+esc(player.name)+"は毎秒+"+regenPerSec(player)+"、命中・撃破でも少し増える）。回復幅はキャラごとに違う。回復技持ちはボス側もHP自動回復する（ボス側は抑えられ、五現神・元五現神はHPプールが大きい分さらに抑えられる）。連戦では残HPだけを引き継ぎ、戦闘間では全快せず、魔力ゲージは各戦闘の開始時に初期値へ戻る。ジャッジ相手は弾が透過する（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。手数の多いキャラはヒット数・経過時間で性能変化し（鬼一・晴明・タタラ・ジェロニモ・鬼灯は残HPも条件。信・ヘルマン・ソルグンナ・ビアンカの段階は残HPでは進まない）、段階・蓄積・残HP連動がHUDに表示される。ジャッジはHP1・透過のまま残HP連動なし。オーウェンは嘘の信じ込み（外れた弾も「当たった」嘘で命中扱いになることがあり、八つの大嘘は残り3つ）、鬼灯はスロースターターと外付けストック・三重フィルター・死亡予約リセットで戦う。式神（ビアンカのふらり火も含む）にはHPがあり撃ち落とせ、倒れると影と残り秒数を出して一定時間後に復活する。呪霊の群れの個体もHPを持ち撃ち落とせる（全開中は補充）。設定上の手数は照合済みで、追加技は自機の特殊技ローテーションとボスの予告付き特殊技の両方に入る。楼蘭は時間停止で急に位置が変わり、受けたダメージの一部が減っている。";
+  $("game-help").innerHTML="射程制限："+esc(player.name)+"は"+esc(rangeText(player))+"、ボスは"+esc(rangeText(charById(state.enemyId)))+"（連戦では相手ごとに変わる）。近接・短射程は近づかないと弾が届かず、弾は射程の端で消える（画面の点線が自機の射程の目安）。ボスの通常弾にも同じ制限がかかるが、短射程のボスは間合いを詰めてきて、予告付き特殊技は射程外にも届く。"+(passiveText(player)?esc(passiveText(player)):"")+(interceptText(player)?esc(interceptText(player)):"")+"操作：ドラッグ／<span class='kbd'>←↑↓→</span>・<span class='kbd'>WASD</span>で移動、弾は自動。特殊技はボタンか<span class='kbd'>Space</span>で、技ごとにバフ（自分）／デバフ（ボス・敵波）が数秒付く。ボスも予告（⚠と技名の溜め）付きで自分の特殊技を使い、バフ・デバフ・回復・結界も張ってくる。通常ボスの溜めは特殊技で中断できるが、チート格の溜めは止まらない。ボスの圧（HP・防御・弾幕の密度と弾速・移動・特殊技の頻度）はレートと格付けに比例して強く、弱い相手は弱いまま、強い相手ほど設定通りに強い。連戦のボスは残HP引き継ぎのため通常ボスより抑えた係数で出る。当たったダメージは数字で表示され、大ダメージではヒットストップと画面揺れが入る。凍結も格付けが高いボスほど早く振りほどく。HPが減るとボスの弾幕と移動は激しくなり、フェーズ移行時には隙間のある環状弾幕を放つ。晴明がボスのときは『理御』の借用・摘出術式（天星/星崩/黒衝星・構築術式・赤血操術の穿血/超新星・無下限の蒼/赫・仮想霊式神・「解」「捌」・呪霊操術うずまき・呪言・神蟠毒・未来視・十種影法術の玉犬・混/万象・破戒拳・領域展開）を性能変化の段階で解放しながらローテーションで使い、残HP25%以下で呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくして物量（弾数・群れ）と威力が倍増する（出現予告と環状弾幕の隙間は残る。自機が晴明の場合も弾数と群れの追撃が倍増する）。朝霧紅月（暁）は残HPが減るほど斬撃だけが鋭くなり鬼神化解除後は負荷で弱り、鏡楼蘭は残HP25%以下で一度だけ半神性存在化する。強敵は格付け比例でオーラや登場演出が重くなるが、当たり判定は変わらない。残り秒数は名前の下に表示される。魔力ゲージは時間で自動回復する（"+esc(player.name)+"は毎秒+"+regenPerSec(player)+"、命中・撃破でも少し増える）。回復幅はキャラごとに違う。回復技持ちはボス側もHP自動回復する（ボス側は抑えられ、五現神・元五現神はHPプールが大きい分さらに抑えられる）。連戦では残HPだけを引き継ぎ、戦闘間では全快せず、魔力ゲージは各戦闘の開始時に初期値へ戻る。ジャッジ相手は弾が透過する（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。手数の多いキャラはヒット数・経過時間で性能変化し（鬼一・晴明・タタラ・ジェロニモ・鬼灯は残HPも条件。信・ヘルマン・ソルグンナ・ビアンカの段階は残HPでは進まない）、段階・蓄積・残HP連動がHUDに表示される。ジャッジはHP1・透過のまま残HP連動なし。オーウェンは嘘の信じ込み（外れた弾も「当たった」嘘で命中扱いになることがあり、八つの大嘘は残り3つ）、鬼灯はスロースターターと外付けストック・三重フィルター・死亡予約リセットで戦う。式神（ビアンカのふらり火も含む）にはHPがあり撃ち落とせ、倒れると影と残り秒数を出して一定時間後に復活する。呪霊の群れの個体もHPを持ち撃ち落とせる（全開中は補充）。設定上の手数は照合済みで、追加技は自機の特殊技ローテーションとボスの予告付き特殊技の両方に入る。楼蘭は時間停止で急に位置が変わり、受けたダメージの一部が減っている。鬼一法眼は六韜・三略『外典』応用『迦楼羅』（筋収縮の電気信号を雷として増幅し、血液を水として操って血流と脈拍を加速させ、周囲のみを低気圧化して負荷を軽減する自己強化）で速度・回避・連撃数・技の回転が上がる。特殊技ローテーションで能動発動でき、段階2『嵐・三略／迦楼羅』からは常時、段階3で全開になり、低HPでは領域展開『天憑綴音』（必中）に寄る。";
   const road=mode==="road-shooting";
   G={kind:"shooting",mode,road,player,stage:chosenStage(),round:0,ladder:road?roadLadder(6):null,
      carryHp:null,frame:0,paused:false,over:false,timers:[],score:0,
@@ -8299,7 +8363,7 @@ function bossDamageMult(){
   return m;
 }
 function bossDodgeChance(){
-  let d=(G.enemy.evasion||0)*.5; /* 回避ステータス持ち（うの・幻影・ベア子等）はボスでも躱す（上限あり） */
+  let d=(G.enemy.evasion||0)*.5+garudaEvaBonus(G.enemy,G.bEvo)*.8; /* 回避ステータス持ちはボスでも躱す（上限あり）。『迦楼羅』の敏捷性も乗る */
   if(G.bossBuffs&&G.bossBuffs.evaUp>0)d+=.08;
   if(G.bossDebuffs&&G.bossDebuffs.evaDown>0)d-=.15;
   return clamp(d,0,.45);
@@ -8584,16 +8648,18 @@ function playerShot(){
   if(G.buffs.atkDown>0)dmg*=.7;
   if(G.shuraP>0)dmg*=1.18;
   if(G.learnP>0)dmg*=1+Math.min(G.learnP,5)*.03;
-  const spd=9,kind=fxKindFor(ch,ch.skills[0]);
+  const gl=garudaLevel(ch,G.pEvo);
+  const spd=9*(1+gl*.12),kind=fxKindFor(ch,ch.skills[0]); /* 『迦楼羅』で弾速も上がる */
   const maxDist=rangePxFor(ch);
   /* タタラ段階2からは通常斬撃も結界・防御・回避・自動迎撃を貫通する（ジャッジは透過） */
   const pierce=ch.id==="tatara"&&evoStage>=2;
   const vol=seimeiLow(ch,frac)?2:1; /* 晴明・残HP25%以下は弾数が倍増する */
-  const mk1=(x,y,vx,vy,r)=>{if(G.bullets.length>=140)return;G.bullets.push({x,y,vx,vy,dmg,r:r||5,col:fxColorFor(ch,kind),kind,homing:ch.shot==="homing"||G.buffs.accUp>0,wave:ch.shot==="wave"||(ch.id==="oniichi"&&evoStage>=2),t:0,dist:0,maxDist,pierce,drain:ch.skills[0][3]==="drain"})};
+  const mk1=(x,y,vx,vy,r)=>{if(G.bullets.length>=140)return;G.bullets.push({x,y,vx,vy,dmg,r:r||5,col:fxColorFor(ch,kind),kind,homing:ch.shot==="homing"||G.buffs.accUp>0,wave:ch.shot==="wave"||(ch.id==="oniichi"&&gl>=1),t:0,dist:0,maxDist,pierce,drain:ch.skills[0][3]==="drain"})};
   const mk=(x,y,vx,vy,r)=>{mk1(x,y,vx,vy,r);
     if(vol===2)mk1(x+(x<G.px?-17:17),y+7,vx+(vx<0?-.9:.9),vy,r)};
   if(ch.id==="yu"&&G.domainP>0){mk(G.px-34,G.py-20,-3.2,-spd);mk(G.px+34,G.py-20,3.2,-spd)}
-  if(ch.id==="oniichi"&&evoStage>=2){mk(G.px-26,G.py-24,-2.2,-spd);mk(G.px+26,G.py-24,2.2,-spd)}
+  if(ch.id==="oniichi"&&gl>=1){mk(G.px-26,G.py-24,-2.2,-spd);mk(G.px+26,G.py-24,2.2,-spd);
+    if(gl>=2){mk(G.px-13,G.py-30,-1.1,-spd);mk(G.px+13,G.py-30,1.1,-spd)}} /* 『迦楼羅』連撃: 段階2で両翼、全開で内側も増える */
   if(ch.id==="hermann"&&evoStage>=3){mk(G.px-30,G.py-20,-3,-spd*.92);mk(G.px+30,G.py-20,3,-spd*.92)}
   switch(ch.shot){
     case "spread":case "burst":mk(G.px,G.py-34,0,-spd);mk(G.px-14,G.py-26,-1.6,-spd);mk(G.px+14,G.py-26,1.6,-spd);break;
@@ -8767,7 +8833,7 @@ function startBossCharge(){
       kuroshosei:82,hoshikuzushi:72,supernova:70,hakai:64,mirai:52}[b.technique.id]||64)
       +((G.bossDebuffs.bind>0||G.bossDebuffs.spdDown>0)?18:0)
     :Math.max(42,Math.round(((ult?74:60)+(tier==="weak"?16:-Math.round(((tier==="cheat"||tier==="judge")?8:2)+6*bossGradeF())))
-    *(godTier(ch)>=2?.88:godTier(ch)===1?.94:1))
+    *(godTier(ch)>=2?.88:godTier(ch)===1?.94:1)/(1+garudaLevel(ch,G.bEvo)*.1)) /* 『迦楼羅』で溜めも速い（最短42は維持） */
     +((G.bossDebuffs.bind>0||G.bossDebuffs.spdDown>0)?18:0))
     +(isLiarEight(skill)?55:0) /* 八つの大嘘は発動に時間がかかる（予告が長い） */
     +(skill[5]==="hozMaerchenHeal"?35:0) /* 帳消し回復は手順と時間が必要で中断され得る */
@@ -8855,7 +8921,7 @@ function executeBossSkill(){
     if(judgeThrough(G.enemy,G.player))log("しかし領域の必中もジャッジを透過した。ダメージ0。","good");
     else if(damagePlayer(ch.atk*(G.road?.4:.48)*bossAtkMul()*evolveDmgMul(ch,G.bEvo,2,b.hp/b.maxHp),b.skillName+"（必中）",{sure:true}))addEvolveHitShoot("b",2);
     const baseD=tier==="weak"?rand(600,720):rand(360-50*gf,460-60*gf);
-    b.specialT=Math.round(baseD*(b.phase>=3?.74:b.phase===2?.88:1)*(G.road?1.22:1));
+    b.specialT=Math.round(baseD*(b.phase>=3?.74:b.phase===2?.88:1)*(G.road?1.22:1)/garudaCycleMul(ch,G.bEvo));
     updateShootingHud();
     return;
   }
@@ -9111,7 +9177,7 @@ function executeBossSkill(){
       log(ch.name+"がHPを"+heal+"回復した。","bad");sfx("heal");
     }
   }
-  if((skill[3]==="shield"||skill[3]==="reflect"||skill[3]==="buff")&&!ch.invulnerable){
+  if((skill[3]==="shield"||skill[3]==="reflect"||skill[3]==="buff")&&skill[5]!=="garuda"&&!ch.invulnerable){ /* 『迦楼羅』は自己強化で結界ではない */
     /* 結界の張り直しは回数で逓減する。特殊技の回転が速くなっても
        結界ループで倒せなくならないようにする（回復技の逓減と同じ扱い） */
     const dim=[1,.55,.3,.15,.07,.03][Math.min(5,b.shieldCount||0)];b.shieldCount=(b.shieldCount||0)+1;
@@ -9135,7 +9201,7 @@ function executeBossSkill(){
   }
   /* 弾・ハザードの発動 */
   const delivery=b.delivery||"fan";
-  const nFan=Math.round((ult?9:6)*tierN)+(tier==="weak"?(b.phase>=3?2:0):(b.phase>=3?4:b.phase>=2?2:0));
+  const nFan=Math.round((ult?9:6)*tierN)+(tier==="weak"?(b.phase>=3?2:0):(b.phase>=3?4:b.phase>=2?2:0))+garudaComboBonus(ch,G.bEvo)*2; /* 『迦楼羅』連撃 */
   if(delivery==="beam"||delivery==="blast"||delivery==="columns"){
     G.bossHazards.forEach(hz=>{
       if(hz.state!=="warn")return;
@@ -9196,7 +9262,7 @@ function executeBossSkill(){
     if(kind==="heart"||kind==="water"||kind==="smoke")opts.wobble=1;
     if(skill[3]==="freeze"||skill[3]==="stun")opts.slow=200;
     if(kind==="vines")opts.bind=120;
-    const speed=kind==="slash"||kind==="claw"?4.5:kind==="star"?4.1:3.7;
+    const speed=(kind==="slash"||kind==="claw"?4.5:kind==="star"?4.1:3.7)*(1+garudaLevel(ch,G.bEvo)*.09);
     bossFan(nFan,speed+(ult?.35:0),kind==="slash"||kind==="claw"?.8:1.0,kind,dmg,opts);
     if(ult)bossRing(Math.round(12*tierN),2.5,kind,dmg*.75,opts);
   }
@@ -9205,7 +9271,7 @@ function executeBossSkill(){
   const base=tier==="weak"?rand(600,720):(tier==="cheat"||tier==="judge")?rand(330-45*gf,430-55*gf):rand(380-55*gf,485-65*gf);
   const phaseMul=tier==="weak"?(b.phase>=3?.8:1):b.phase>=3?.72-.08*gf:b.phase>=2?.88:1;
   b.specialT=Math.round(base*phaseMul*(G.road?(tier==="weak"?1.15:1.22):1)
-    /(godTier(ch)>=2?1.18:godTier(ch)===1?1.08:1));
+    /(godTier(ch)>=2?1.18:godTier(ch)===1?1.08:1)/garudaCycleMul(ch,G.bEvo)); /* 『迦楼羅』で技の回転が上がる */
   updateShootingHud();
 }
 function interruptBossCharge(){
@@ -9649,7 +9715,7 @@ function useSpecial(){
     fxFloater(G.px,G.py-72,"+"+heal,"#5eff9a",true);
     log("『"+healSkill[0]+"』でHPを"+heal+"回復した。","good");
   }
-  if(s[3]==="shield"||s[3]==="reflect"||s[3]==="buff")G.shield+=Math.round(G.pmax*.35);
+  if((s[3]==="shield"||s[3]==="reflect"||s[3]==="buff")&&s[5]!=="garuda")G.shield+=Math.round(G.pmax*.35); /* 『迦楼羅』は自己強化で結界ではない */
   if(s[3]==="control"||s[3]==="freeze"||s[3]==="stun"){
     /* ボスは格付け分だけ凍結を振りほどくのが早い（弱いボスは現行通り4秒止まる）。
        特殊技の連打で強格ボスを永久停止させないための、格付け比例の耐性。 */
@@ -9732,6 +9798,17 @@ function useSpecial(){
         homing:true,wave:false,t:0,dist:0,maxDist:rangePxFor(G.player),drain:false});
     }
     log("呪霊の群れが特殊技に重なった（物量倍増）。","good");
+  }
+  if(G.player.id==="oniichi"&&garudaLevel(G.player,G.pEvo)>=1&&s[3]==="multi"){
+    /* 『迦楼羅』発動後は『山嵐』等がかつてない速度と出力で放たれる: 高速の追撃弾 */
+    const gl=garudaLevel(G.player,G.pEvo),n=4+gl*2;
+    for(let i=0;i<n;i++){
+      const a=(i/(n-1)-.5)*1.1;
+      if(G.bullets.length<140)G.bullets.push({x:G.px+Math.sin(a)*40,y:G.py-30,vx:Math.sin(a)*3.6,vy:-10.5-gl,
+        dmg:(G.player.atk/3.1)*.7,r:6,col:"#ffd23f",kind:"lightning",homing:false,wave:true,t:0,dist:0,
+        maxDist:rangePxFor(G.player),drain:false});
+    }
+    log("『迦楼羅』の高速連撃が重なった（追撃"+n+"発）。","good");
   }
   extraTagShoot("p",s);
   spawnParticles(G.px,G.py-20,42,G.player.vis.accent,5.5,38,4);
@@ -9818,7 +9895,7 @@ function damagePlayer(dmg,src,opts){
   opts=opts||{};
   if((G.invulnT>0&&!opts.sure)||G.over||G.dying||G.dyingPlayer)return false;
   if(judgeThrough(opts.attackerCh===undefined?G.enemy:opts.attackerCh,G.player)){log("攻撃はジャッジを透過した。ダメージ0。","good");fxFloater(G.px,G.py-66,"透過 0","#c9d4de");G.invulnT=30;return false}
-  let eva=(G.player.evasion||0)*.7;
+  let eva=(G.player.evasion||0)*.7+garudaEvaBonus(G.player,G.pEvo)*.8; /* 『迦楼羅』の敏捷性（必中・貫通は従来通り） */
   if(G.buffs.evaUp>0)eva+=.22;
   if(G.buffs.spdUp>0)eva+=.08;
   if(G.buffs.evaDown>0)eva-=.2;
@@ -9917,12 +9994,13 @@ function shootingLoop(){
     G.roundT++;
     /* movement */
     const speed=(2.6+G.player.spd/26)*(stage.slow||1)*(G.buffs.spdUp>0?1.3:1)*(G.buffs.spdDown>0?.72:1)*(G.buffs.bind>0?.42:1)
+      *garudaSpeedMul(G.player,G.pEvo) /* 『迦楼羅』の敏捷性 */
       *((G.player.id==="kougetsu"&&G.pEvo&&G.pEvo.oniLoadT>0)?.82:1); /* 鬼神化解除後の負荷 */
     if(keys["arrowleft"]||keys["a"])G.px-=speed;
     if(keys["arrowright"]||keys["d"])G.px+=speed;
     if(keys["arrowup"]||keys["w"])G.py-=speed;
     if(keys["arrowdown"]||keys["s"])G.py+=speed;
-    if(pointerPos&&pointerDown){G.px+=(pointerPos.x-G.px)*.35;G.py+=(pointerPos.y-46-G.py)*.35}
+    if(pointerPos&&pointerDown){const pf=Math.min(.52,.35*garudaSpeedMul(G.player,G.pEvo));G.px+=(pointerPos.x-G.px)*pf;G.py+=(pointerPos.y-46-G.py)*pf}
     if(keys[" "]){useSpecial();keys[" "]=false}
     G.px=clamp(G.px,30,w-30);G.py=clamp(G.py,180,h-44);
     if(G.invulnT>0)G.invulnT--;
@@ -9937,7 +10015,7 @@ function shootingLoop(){
           map[k]--;if(map[k]===0)fxFloater(fx,fy,STATUS_DEFS[k][0]+"終了","#c9d4de")}
       });
     });
-    G.gauge=clamp(G.gauge+regenPerSec(G.player)/60*(G.buffs.regenUp>0?1.6:1)*((G.player.id==="kougetsu"&&G.pEvo&&G.pEvo.oniLoadT>0)?.5:1)*(stage.magicCost<1?1.35:1)+(stage.enRegen?stage.enRegen/60:0),0,100);
+    G.gauge=clamp(G.gauge+regenPerSec(G.player)/60*garudaCycleMul(G.player,G.pEvo)*(G.buffs.regenUp>0?1.6:1)*((G.player.id==="kougetsu"&&G.pEvo&&G.pEvo.oniLoadT>0)?.5:1)*(stage.magicCost<1?1.35:1)+(stage.enRegen?stage.enRegen/60:0),0,100);
     if(G.frame%30===0){refreshEvolveShoot("p",false);if(G.boss)refreshEvolveShoot("b",false)}
     updateShootingFams();
     timeStopShoot();
@@ -9951,6 +10029,13 @@ function shootingLoop(){
     if(G.shuraB>0)G.shuraB--;
     if(G.armorP>0)G.armorP--;
     if(G.armorB>0)G.armorB--;
+    [[G.pEvo,G.player,true,G.px,G.py],[G.bEvo,G.enemy,false,G.boss?G.boss.x:240,G.boss?G.boss.y:120]].forEach(cfg=>{
+      const evo=cfg[0];if(!evo||cfg[1].id!=="oniichi"||evo.garudaT<=0)return;
+      evo.garudaT--;
+      if(evo.garudaT===0&&garudaLevel(cfg[1],evo)===0){
+        fxFloater(cfg[3],cfg[4]-92,"『迦楼羅』終了","#c9d4de");
+        log(cfg[1].name+"の『迦楼羅』が解けた。",cfg[2]?"bad":"good");updateShootingHud()}
+    });
     /* オーウェン／鬼灯 タイマー・継続効果 */
     if(G.doomP>0)G.doomP--;if(G.doomB>0)G.doomB--;
     if(G.filterP>0)G.filterP--;if(G.filterB>0)G.filterB--;
@@ -10071,7 +10156,7 @@ function shootingLoop(){
     }
     /* fire */
     G.fireT--;
-    if(G.fireT<=0){playerShot();G.fireT=Math.max(4,Math.round((13-G.player.spd/12)*(G.buffs.accUp>0?.72:1)*(G.buffs.accDown>0?1.35:1)))}
+    if(G.fireT<=0){playerShot();G.fireT=Math.max(4,Math.round((13-G.player.spd/12)*(G.buffs.accUp>0?.72:1)*(G.buffs.accDown>0?1.35:1)/(1+garudaLevel(G.player,G.pEvo)*.22)))} /* 『迦楼羅』連射 */
     /* 式神の追加射撃（自機） */
     if(G.pFams&&G.pFams.length&&!G.dyingPlayer&&!(G.diesB>0)){
       if(G.frame%240===0&&shikigamiDef(G.player)&&shikigamiDef(G.player).mode==="rotate")G.pFamRotate++;
@@ -10251,9 +10336,9 @@ function shootingLoop(){
         if(G.enemy.id==="king")amp=26; /* 王は玉座から動かないまま全世界を斬る */
         if(G.enemy.id==="yu")amp*=1.18;
         const freq=(.0105+G.enemy.spd*.000115)*(tier==="weak"?[1,1,1.16,1.34]:[1,1.08+.06*gf,1.3+.1*gf,1.55+.18*gf])[b.phase]
-          *(G.bossBuffs.spdUp>0?1.25:1)*(G.road&&tier!=="weak"?.94:1);
+          *(G.bossBuffs.spdUp>0?1.25:1)*(G.road&&tier!=="weak"?.94:1)*garudaSpeedMul(G.enemy,G.bEvo); /* 『迦楼羅』 */
         let targetX=240+Math.sin(b.t*freq)*amp;
-        let lerpRate=(.045+G.enemy.spd/1600)*(tier==="weak"?1:(1.12+.18*gf)*(G.road?.94:1));
+        let lerpRate=(.045+G.enemy.spd/1600)*(tier==="weak"?1:(1.12+.18*gf)*(G.road?.94:1))*garudaSpeedMul(G.enemy,G.bEvo);
         if(G.enemy.id==="yu"&&b.state==="normal"){ /* 尋常でない速度の踏み込み */
           b.dashCd--;
           if(b.dashCd<=0){b.dashT=16;b.dashX=clamp(G.px+rand(-130,130),70,410);
@@ -10263,7 +10348,7 @@ function shootingLoop(){
         if(G.enemy.spd>=78&&G.enemy.id!=="yu"&&G.enemy.id!=="king"&&b.state==="normal"){
           b.dashCd--;
           if(b.dashCd<=0){b.dashT=20;b.dashX=clamp(G.px+rand(-110,110),76,404);
-            b.dashCd=irand(180,290)/(tier==="weak"?(b.phase>=3?1.5:1):b.phase>=3?1.85:b.phase>=2?1.4:1.1);
+            b.dashCd=irand(180,290)/(tier==="weak"?(b.phase>=3?1.5:1):b.phase>=3?1.85:b.phase>=2?1.4:1.1)/garudaSpeedMul(G.enemy,G.bEvo);
             spawnParticles(b.x,b.y,14,G.enemy.vis.accent,3.5,24,3)}
         }
         if(b.dashT>0){b.dashT--;targetX=b.dashX;lerpRate=.17;
@@ -10297,8 +10382,8 @@ function shootingLoop(){
             const kind=fxKindFor(G.enemy,G.enemy.skills[0]);
             const gf=bossGradeF();
             const spdMul=(tier==="weak"?[1,1,1.07,1.15]:[1,1.08+.07*gf,1.16+.09*gf,1.26+.12*gf])[b.phase]
-              *(G.bossBuffs.accUp>0?1.1:1)*(G.road?.95:1);
-            const dense=tier!=="weak"&&(b.phase>=2||gf>=.6);
+              *(G.bossBuffs.accUp>0?1.1:1)*(G.road?.95:1)*(1+garudaLevel(G.enemy,G.bEvo)*.08);
+            const dense=tier!=="weak"&&(b.phase>=2||gf>=.6||garudaLevel(G.enemy,G.bEvo)>=1); /* 『迦楼羅』連撃 */
             enemyShot(b.x,b.y+30,G.enemy.atk,G.enemy.shot,
               {boss:true,kind,dmgMul:bossAtkMul(),spdMul,dense});
             const extraEvery=tier==="weak"?(b.phase>=3?3:4):(b.phase>=3?2:(gf>=.45?2:3));
@@ -10312,10 +10397,11 @@ function shootingLoop(){
             const phaseMul=tier==="weak"?[1,1,.93,.86][b.phase]:[1,1,.78-.05*gf,.6-.07*gf][b.phase];
             /* 連戦は残HP引き継ぎのため、弾幕間隔も通常より明確に空ける */
             b.shootT=base*phaseMul*(G.road?(tier==="weak"?1.1:1.18):1)*(G.bossDebuffs.accDown>0?1.45:1)*(slowed?1.3:1)
-              *(G.bossBuffs.accUp>0?.82:1)/(godTier(G.enemy)>=2?1.12:godTier(G.enemy)===1?1.06:1);
+              *(G.bossBuffs.accUp>0?.82:1)/(godTier(G.enemy)>=2?1.12:godTier(G.enemy)===1?1.06:1)
+              /(1+garudaLevel(G.enemy,G.bEvo)*.22); /* 『迦楼羅』連射 */
           }
           /* 特殊技タイマー */
-          b.specialT-=G.bossDebuffs.bind>0?.35:slowed?.6:1;
+          b.specialT-=(G.bossDebuffs.bind>0?.35:slowed?.6:1)*garudaCycleMul(G.enemy,G.bEvo);
           if(b.specialT<=0)startBossCharge();
         }else if(b.state==="charge"){
           b.chargeT--;
@@ -11047,11 +11133,12 @@ function runLowHudText(){
   if(!G||!evolveDef(G.player))return "";
   let t=evolveHudText(G.player,G.runEvo,runHpFrac());
   if(G.player.id==="kougetsu"&&G.oniLoadT>0)t+="／鬼神化解除後の負荷 残り"+Math.ceil(G.oniLoadT/60)+"秒（速度低下・特殊技の回転低下）";
+  if(G.player.id==="oniichi"&&G.runEvo&&G.runEvo.garudaT>0&&G.runEvo.stage<2)t+="／『迦楼羅』残り"+Math.ceil(G.runEvo.garudaT/60)+"秒";
   return t;
 }
 function runJump(){
   if(!G||G.kind!=="run"||G.over||G.paused)return;
-  if(G.jumps<2){G.vy=G.jumps===0?-13.5:-11;G.jumps++;
+  if(G.jumps<2){G.vy=(G.jumps===0?-13.5:-11)*(1+garudaLevel(G.player,G.runEvo)*.07);G.jumps++; /* 『迦楼羅』の敏捷性 */
     spawnParticles(G.px,G.py+30,G.jumps>1?14:8,G.jumps>1?"#9fe8ff":"#b6ffd2",3,22,3,0);sfx("jump")}
 }
 function runSpecialUse(){
@@ -11060,7 +11147,7 @@ function runSpecialUse(){
   const lowMul=runLowMul();
   /* 晴明は物量・威力倍増で回転も倍速、楼蘭の半神化は回転が速くなる。
      暁は斬撃の鋭さだけが上がるためクールダウンは変えない。 */
-  G.specialCd=Math.round(sp.cd*60/(seimeiLow(G.player,runHpFrac())?2:(G.player.id==="rouran"&&lowMul>1)?1.4:1));
+  G.specialCd=Math.round(sp.cd*60/((seimeiLow(G.player,runHpFrac())?2:(G.player.id==="rouran"&&lowMul>1)?1.4:1)*garudaCycleMul(G.player,G.runEvo))); /* 『迦楼羅』で技の回転が上がる */
   if(lowMul>1)log("残HP連動中：特殊技の威力・範囲×"+lowMul.toFixed(2)+"。","sys");
   if(G.player.id==="kougetsu")G.oniDash=true;
   log("特殊技「"+sp.name+"」！ "+sp.desc+"。","sys");
@@ -11086,6 +11173,20 @@ function runSpecialUse(){
     spawnFx("thread",G.px,G.py-40,G.px+150,26,"#bfefff",1.15,86);
     if(G.py>=G.groundY-4){G.vy=-11;G.jumps=1}
     sfx("special");
+  }else if(sp.type==="garuda"){
+    /* 六韜・三略『外典』応用『迦楼羅』: 体内領域への干渉で身体を天候として解釈し直す自己強化。
+       高速連撃で前方の障害物を薙ぎ払い、10秒間速度・回避・技の回転が上がる。 */
+    if(G.runEvo)G.runEvo.garudaT=Math.max(G.runEvo.garudaT||0,600);
+    const gl=garudaLevel(G.player,G.runEvo);
+    G.dashT=Math.max(G.dashT,90+gl*30);G.invulnT=Math.max(G.invulnT,110+gl*30);
+    const n=destroyAhead(420+gl*90,"『迦楼羅』高速連撃");
+    if(G.runEvo)G.runEvo.hits=(G.runEvo.hits||0)+n;
+    for(let i=0;i<3+gl;i++)spawnFx("slash",G.px,G.py-20-i*26,G.px+240+i*50,G.py-50-i*24,"#ffd23f",1.15,26+i*5);
+    spawnFx("lightning",G.px,G.py-40,G.px,G.py-40,"#ffd23f",1.3,44,{big:true});
+    spawnParticles(G.px,G.py-40,46,"#ffd23f",6,42,4.2);
+    fxFloater(G.px+30,G.py-124,"『迦楼羅』・何もかもが遅く見える","#ffd23f",true);
+    log(G.player.name+"は『迦楼羅』を発動した。筋収縮の電気信号を雷として増幅し、血液を水として操って血流と脈拍を加速させ、周囲のみを低気圧化して負荷を軽減する。速度・回避・連撃数・技の回転が上がる（10秒。段階2からは常時、段階3で全開）。","good");
+    fxShake(5,14);sfx("buff");updateRunHud();
   }else if(sp.type==="slash"){
     spawnFx("slash",G.px,G.py-30,G.px+190,G.py-30,"#ffffff",1.7,46,{big:true});
     spawnFx("slash",G.px,G.py-70,G.px+230,G.py-64,"#9fe8ff",1.4,42);
@@ -11263,9 +11364,20 @@ function runLoop(){
       startOniLoad(G.player,G.runEvo,true,G.px,G.py);updateRunHud();
     }
     if(G.oniLoadT>0)G.oniLoadT--;
+    if(G.player.id==="oniichi"&&G.runEvo){
+      if(G.runEvo.garudaT>0){G.runEvo.garudaT--;
+        if(G.runEvo.garudaT===0&&garudaLevel(G.player,G.runEvo)===0){
+          fxFloater(G.px+30,G.py-124,"『迦楼羅』終了","#c9d4de");
+          log(G.player.name+"の『迦楼羅』が解けた。","sys");updateRunHud()}}
+      if(G.frame%30===0){ /* 天候・六韜三略／迦楼羅の段階進行（低HPで天憑綴音に寄る） */
+        const st=evolveStageCalc(G.player,G.runEvo,runHpFrac(),G.frame/60,false);
+        if(st>G.runEvo.stage){G.runEvo.stage=st;announceEvolve(G.player,G.runEvo,true,G.px,G.py-60);updateRunHud()}
+      }
+    }
     const slowF=G.slowT>0?.42:1,dashF=(G.dashT>0?1.55:1)*(G.oniLoadT>0?.72:1);
     G.speed=(4.6+G.dist/900+G.player.spd/90)*slowF*dashF;
-    G.dist+=G.speed/9;G.score=Math.max(G.score,Math.floor(G.dist*2));
+    /* 『迦楼羅』の速度は距離の伸びとして現れ、障害物の接近速度は上げない（何もかもが遅く見える） */
+    G.dist+=G.speed/9*garudaSpeedMul(G.player,G.runEvo);G.score=Math.max(G.score,Math.floor(G.dist*2));
     const grav=G.glideT>0?.2:(G.threadT>0?.3:.72);
     G.vy+=grav;
     if(G.glideT>0)G.vy=Math.min(G.vy,2.6);
