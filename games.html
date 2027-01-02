@@ -146,27 +146,38 @@ label{font-size:12px;color:var(--dim);display:block;margin:10px 0 5px;letter-spa
 .hud .who.menace .bar.hp{height:16px;border-color:#ff4d6d;box-shadow:0 0 14px rgba(255,77,109,.45)}
 .hud .vs{font-family:"DotGothic16","Hiragino Maru Gothic ProN","Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif;color:var(--amber);font-size:20px}
 .hptext{color:var(--dim);font-size:12px;display:block;line-height:1.6}
-.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:flex-start}
 .controls .btn{flex:1;min-width:130px;text-align:left}
-.controls .btn small{display:block;font-family:"IBM Plex Mono","SFMono-Regular",Consolas,"Hiragino Kaku Gothic ProN","Yu Gothic",monospace;font-size:11px;color:var(--dim);margin-top:3px;line-height:1.5}
+.controls .btn small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;font-family:"IBM Plex Mono","SFMono-Regular",Consolas,"Hiragino Kaku Gothic ProN","Yu Gothic",monospace;font-size:11px;color:var(--dim);margin-top:3px;line-height:1.5}
 .controls .btn.active small{color:#06351b}
 .log{background:#010604;border:1px solid #143d24;padding:12px;height:150px;overflow:auto;font-size:13px;line-height:1.85;color:#c9f5d8;white-space:pre-wrap}
 .log .sys{color:var(--amber)} .log .bad{color:#ff9db0} .log .good{color:var(--green)}
 .result{border:1px solid var(--amber);background:#171204;padding:18px;margin:14px 0;text-align:center}
 .result h2{font-size:30px;color:var(--amber)}
 .result p{color:#e8d9a8;line-height:1.8;font-size:14px}
-.winner-line{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;width:min(94vw,560px);background:rgba(3,18,9,.93);border:1px solid var(--amber);box-shadow:0 10px 34px rgba(0,0,0,.75);padding:12px 38px 12px 16px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;animation:wl-in .25s ease-out}
-@keyframes wl-in{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+/* 決着・登場セリフのカットイン: 画面上部寄りの帯で大きく出す。全面は覆わず、
+   タップで閉じる／自動で消える。誤タップ対策（選択・長押し無効）も維持。 */
+.winner-line{position:fixed;left:50%;top:max(56px,13dvh);transform:translateX(-50%);z-index:80;width:min(96vw,680px);max-height:72dvh;overflow:auto;background:linear-gradient(180deg,rgba(10,32,18,.96),rgba(3,18,9,.94));border:2px solid var(--amber);box-shadow:0 14px 44px rgba(0,0,0,.8),0 0 24px rgba(255,210,63,.22);padding:14px 40px 12px 16px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;animation:wl-in .28s cubic-bezier(.2,1.4,.4,1)}
+.winner-line::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:repeating-linear-gradient(90deg,var(--amber) 0 14px,transparent 14px 22px);opacity:.85}
+@keyframes wl-in{from{opacity:0;transform:translate(calc(-50% - 34px),0) scale(.97)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.winner-line{animation:none}}
-.winner-line .wl-badge{display:inline-block;border:1px solid var(--amber);color:var(--amber);font-size:11px;padding:1px 7px;margin-right:8px;vertical-align:2px}
-.winner-line .wl-name{display:block;color:var(--green2);font-size:13px;margin-bottom:3px}
-.winner-line .wl-quote{display:block;color:#fff;font-size:17px;line-height:1.65}
-.winner-line .wl-note{display:block;color:var(--dim);font-size:12px;line-height:1.6;margin-top:5px}
-.winner-line .wl-close{position:absolute;top:6px;right:12px;color:var(--dim);font-size:18px;line-height:1}
-.winner-line.kakeai{width:min(94vw,520px);padding:8px 34px 8px 12px;background:rgba(3,18,9,.88)}
-.winner-line .wl-line{margin:2px 0}
-.winner-line .wl-line .wl-name{display:inline;margin:0 6px 0 0;font-size:12px}
-.winner-line .wl-line .wl-quote{display:inline;font-size:14px;line-height:1.55}
+.winner-line .wl-badge{display:inline-block;background:var(--amber);color:#1a1200;font-weight:700;font-size:12px;padding:2px 9px;margin-bottom:8px;letter-spacing:.08em}
+.winner-line .wl-line{display:flex;gap:14px;align-items:center;margin:4px 0}
+.winner-line .wl-line.alt{flex-direction:row-reverse;text-align:right}
+.winner-line .wl-sprite{flex:none;width:92px;height:122px;image-rendering:pixelated;background:radial-gradient(circle at 50% 32%,#1a4d2c,#04120a 72%);border:1px solid var(--line);filter:drop-shadow(0 6px 10px rgba(0,0,0,.65))}
+.winner-line .wl-body{min-width:0}
+.winner-line .wl-name{display:block;color:var(--amber);font-family:"DotGothic16","Hiragino Maru Gothic ProN","Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif;font-size:16px;margin-bottom:4px}
+.winner-line .wl-quote{display:block;color:#fff;font-size:clamp(21px,5.4vw,29px);font-weight:700;line-height:1.55;text-shadow:0 2px 0 rgba(0,0,0,.6);overflow-wrap:anywhere}
+.winner-line .wl-note{display:block;color:var(--dim);font-size:12px;line-height:1.6;margin-top:8px}
+.winner-line .wl-hint{display:block;color:var(--dim);font-size:11px;text-align:right;margin-top:6px}
+.winner-line .wl-close{position:absolute;top:8px;right:12px;color:var(--dim);font-size:22px;line-height:1}
+.winner-line.kakeai .wl-line{margin:8px 0}
+.winner-line.kakeai .wl-sprite{width:62px;height:82px}
+.winner-line.kakeai .wl-name{font-size:14px;margin-bottom:2px}
+.winner-line.kakeai .wl-quote{font-size:clamp(18px,4.8vw,23px);line-height:1.5}
+@media(max-width:560px){.winner-line{top:max(48px,10dvh);padding:12px 34px 10px 12px}
+ .winner-line .wl-sprite{width:74px;height:98px}
+ .winner-line.kakeai .wl-sprite{width:52px;height:69px}}
 .touch-pad{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
 .touch-pad .btn{text-align:center;font-size:18px;padding:14px 6px}
 .kbd{border:1px solid var(--line);border-bottom-width:3px;padding:1px 7px;font-size:12px;color:var(--green2)}
@@ -5545,10 +5556,10 @@ function drawSprite(ctx,ch,cx,baseY,px,opt){
   if(hurt>0){ctx.save();ctx.globalAlpha=Math.min(.75,hurt);ctx.fillStyle="#ffffff";ctx.fillRect(ox+4*u,oy,16*u,32*u);ctx.restore()}
   if(opt.ghost){ctx.save();ctx.globalAlpha=.5;ctx.fillStyle=acc;ctx.fillRect(ox+5*u,oy+2*u,14*u,28*u);ctx.restore()}
 }
-function spriteCanvas(ch,w,h,frame){
+function spriteCanvas(ch,w,h,frame,opt){
   const cv=document.createElement("canvas");cv.width=w;cv.height=h;
   const ctx=cv.getContext("2d");ctx.imageSmoothingEnabled=false;
-  drawSprite(ctx,ch,w/2,h-6,Math.min(w/26,h/34),{frame:frame||20,noAura:true});
+  drawSprite(ctx,ch,w/2,h-6,Math.min(w/26,h/34),Object.assign({frame:frame||20,noAura:true},opt||{}));
   return cv;
 }
 
@@ -6481,7 +6492,7 @@ function hideResult(){$("game-result").classList.add("hidden");$("game-result").
 const WIN_LINES={"al": "美しくない！", "ashbel": "これまでの試合の相手は、みんなぼくよりも子どもだったのかな……。キミはどうなんだ？ぼくより大人なのか、子どもなのか……。", "beatrice": "よし。じゃお開きにしよっか。", "believe": "あんたらより上だって証明してあげるから", "beret": "まぁ、一時の楽しみとして置くとしよう。", "bianca": "……でもこの程度じゃ私には無意味よ。", "cannon": "いただきまーす", "chris": "くだらん作品を楽しめる人生の方が面白いぞ。", "claudia": "微笑ましいな──きっとまた会えるさ。", "crack": "……名残惜しいけれど──またね。", "crevasse": "……チェックメイトだ。", "debora": "……神の御加護があらんことを。", "douman": "まぁまぁね〜、万が一にも負けることは無いだろうけど。", "eredi": "楽しかったわよ、意外と。リベンジならいつでも受け付ける。", "gee": "毒の雪に埋もれて死ね。", "genei": "……。", "geronimo": "……もう一度言う。立ち去れ。そうすれば危害は加えない。", "hagane": "じゃーなーっ！また会おうぜッ！", "haoyu": "俺はまだまだいけるよ。切り札もいっぱいあるし。", "hayes": "…とっくに終わらせてますよ。", "heine": "………俺の勝ちだ…。", "hermann": "さてと。時間が惜しい。今できることをしましょう。", "hozuki": "さっさと負けてよね。", "ilya": "楽しかったよ。", "judge": "……懲罰房にでも入ってろ。", "kafka": "ふふふ。参ったね。僕はどうやら人気者らしい。", "kagero": "俺に勝とうってかい？益々粋だねぇ。だがおまいさん──流石に相手が悪いぜ。", "kaito": "……俺の勝ちだ", "kazuma": "面白いですね、そういう顔も。", "kenes": "次の戦いを、楽しみにしているよ！", "kougetsu": "だいたい終わった", "lilyva": "終わったようですよ。", "maicho": "……ちえっ、面白くないなぁ……。", "mary": "おぉ、やる気満々だね。あたしも聴く準備はできてるよ、いつでもどうぞ？", "misty": "いいよ別に。それが戦いだ。", "nero": "ぬるいってんだのぉ……弱いものいじめは趣味じゃねぇんじゃ。", "nie": "……ありがとう。", "nom": "また会いましょう。", "oniichi": "オマエも──所詮は花だったか。", "owen": "はい、この話終わり。", "rouran": "……ゆっくり眠れ──それが俺に出来る精一杯の手向けだ。", "rumble": "勝った気がしねぇ……。", "seimei": "終わったな。", "seth": "…じゃあな、またどっかで。", "sharon": "話し終わったなら帰るねー。", "shigure": "……それじゃあね。", "shiine": "……勝った……。", "shin": "大したことではありませんよ。", "shion": "悪くなかったぞ。此方の弟子にしてやらんでもないが？", "solgunna": "生霊として飼ってあげようかしら。", "sourin": "ふふふ。私なんてまだまだですよ。しかしこの勝利は有難く頂戴致します。", "spiritus": "君もかなり成長しているね。僕は感心しているんだよ。", "svetlana": "話は今終わったところよ。", "tatara": "……チッ。楽しいといっつも直ぐ終わっちまう。クソが……。", "termidor": "どういたしまして〜。…っと。一通り終わったかな？", "toa": "頑張りすぎね。そのお陰で勝てはしたけれど……", "trishula": "最後のファンサービスぐらい受け取れェァ！！！！", "valter": "人は勝とうと思わないと勝てんからな。", "yuri": "面白い話をきかせてくれてありがとうね。ばいば〜い。", "zera": "降伏すんなら──今のうちだぜっ！"};
 const PAIR_LINES={"ashbel|ilya": {"canon": "ilya", "lines": {"ashbel": "降参なら今のうちだよ──そのうち声も出せなくなる。", "ilya": "双方、それまで─────動けばこの場で一度「静かに」してもらいます…審判。"}, "title": "イリヤ・カフカ vs アシュベル（成人化）"}, "ashbel|kafka": {"canon": "kafka", "lines": {"ashbel": "キヒッ。", "kafka": "……あっちゃいけないんだ。親が子どもの人生を縛るなんて……。絶対に。"}, "title": "イリヤ・カフカ vs アシュベル（成人化）"}, "ashbel|kougetsu": {"canon": null, "lines": {"ashbel": "降参なら今のうちだよ──そのうち声も出せなくなる。", "kougetsu": "するわけないだろ！AATF！"}, "title": "暁・黒栗 vs アシュベル（模擬戦トーナメント決勝）"}, "believe|lilyva": {"canon": "lilyva", "lines": {"believe": "お互いに奥義か…面白い…！", "lilyva": "審判、判定をお願いします。"}, "title": "リリーヴァ・シィ・アルストロア vs ビリーヴ"}, "bianca|douman": {"canon": null, "lines": {"bianca": "……蓄積ね。でもこの程度じゃ私には無意味よ。", "douman": "あーあ、せっかくいい所だったのに。"}, "title": "安倍晴明・道満 vs ビアンカ・アレハンドロ・ふらり火"}, "bianca|seimei": {"canon": null, "lines": {"bianca": "まだまだ──ッ！", "seimei": "ふふふふふふ………っははは!!!!!!いい、実にいいぞ!!!!ここまで追い込まれたのは実に久しぶりだ!!!!!!"}, "title": "安倍晴明・道満 vs ビアンカ・アレハンドロ・ふらり火"}, "bianca|tatara": {"canon": "tatara", "lines": {"bianca": "……悪い、わね。頼んだわよ。", "tatara": "──最高だ、手前！"}, "title": "ビアンカ vs タタラ"}, "douman|seimei": {"canon": null, "lines": {"douman": "いいわねぇ！！いっちょやってやるわよ！！", "seimei": "なら、少しギアを上げるか。"}, "title": "晴明 vs 道満（修行）"}, "eredi|misty": {"canon": "eredi", "lines": {"eredi": "私の、勝ち…。", "misty": "──タダじゃあ負けないっ……！"}, "title": "エレディ・アンバーディア vs ミスティ・マイム=ベッサンソン"}, "eredi|zera": {"canon": "eredi", "lines": {"eredi": "「これからも家族思いでいなさい」…てね。", "zera": "──堕ちろ。"}, "title": "エレディ・アンバーディア vs ゼラ"}, "genei|geronimo": {"canon": "genei", "lines": {"genei": "……やれやれ……、まさか偉人を……、斬ることになるとは……。", "geronimo": "──結論を出す前に死ねば無益──それは余りにも悲しいぞ。"}, "title": "幻影・オーウェン・ロボ vs ジェロニモ"}, "geronimo|owen": {"canon": "owen", "lines": {"geronimo": "──結論を出す前に死ねば無益──それは余りにも悲しいぞ。", "owen": "堕ちろ、どん底まで。"}, "title": "幻影・オーウェン・ロボ vs ジェロニモ"}, "hozuki|toa": {"canon": "toa", "lines": {"hozuki": "さっさと負けてよね。", "toa": "頑張りすぎね。そのお陰で勝てはしたけれど……"}, "title": "トア＆みみず＆媚娘 vs 鬼灯（傘奪取の賭け試合）"}, "ilya|kafka": {"canon": null, "lines": {"ilya": "…っと、残念。時間ね。", "kafka": "見えるね──少なくとも僕よりは。"}, "title": "イリヤ・ハーレクイン vs カフカ・ロビンフッド（鍛錬・模擬戦）"}, "kagero|owen": {"canon": null, "lines": {"kagero": "俺はこう見えて依頼人第一を掲げててね……。悪ィが宴は此処いらでお開きだ。いつか一緒に呑もうぜ。", "owen": "残念ながらフィナーレだ。"}, "title": "オーウェン vs 陽炎"}, "oniichi|seimei": {"canon": "seimei", "lines": {"oniichi": "面白い……！", "seimei": "───────見事。"}, "title": "安倍晴明 vs 鬼一"}, "seimei|shigure": {"canon": null, "lines": {"seimei": "お前もここまで引き出せるわけか。", "shigure": "手ェ抜いたら殺すからね。"}, "title": "晴明 vs 時雨（修練場の稽古）"}, "seimei|tatara": {"canon": null, "lines": {"seimei": "惜しいな。そして、今。お前を認めよう。", "tatara": "殺し合いは今度にした！"}, "title": "安倍晴明 vs タタラ"}};
 /* ============ 掛け合い（開始時・決着時） ============
-   実際に戦った組み合わせのみ。開始時は戦闘開始時に小さく表示し、タップで閉じられ自動で消える。
+   実際に戦った組み合わせのみ。開始時は戦闘開始時にスプライト付きカットインで大きく表示し、タップで閉じられ自動で消える。
    決着時は原作の勝者想定に合う結果の時だけ表示し、逆の結果では通常の勝者セリフに落とす
    （イリヤ×クレバスのみ勝敗どちらでも表示）。優先順位: 決着時掛け合い ＞ 原作対戦 ＞ 通常勝者セリフ。
    ジャッジは登場時、相手が誰でも一律で「貴様は『有罪（ギルティ）』だ。」と言う。 */
@@ -6508,23 +6519,39 @@ function hideWinnerLine(){
   const el=$("winner-line");if(el){el.classList.add("hidden");el.classList.remove("kakeai");el.innerHTML=""}
   if(winnerLineTimer){clearTimeout(winnerLineTimer);winnerLineTimer=null}
 }
+/* entries: [{ch:キャラ, quote:セリフ, adult:アシュベル大人姿か}]。
+   スプライトと大きなセリフのカットインで出す。タップで閉じ、自動でも消える。 */
 function showDialogue(badge,entries,note,aria,ms){
   const el=$("winner-line");if(!el||!entries||!entries.length)return;
-  el.innerHTML=(badge?'<span class="wl-badge">'+esc(badge)+'</span>':"")
-    +entries.map(e=>'<div class="wl-line"><span class="wl-name">'+esc(e[0])+'</span><span class="wl-quote">「'+esc(e[1])+'」</span></div>').join("")
-    +(note?'<span class="wl-note">'+esc(note)+'</span>':"")
-    +'<span class="wl-close" aria-hidden="true">×</span>';
-  el.classList.add("kakeai");el.classList.remove("hidden");
+  el.innerHTML="";
+  if(badge){const b=document.createElement("span");b.className="wl-badge";b.textContent=badge;el.appendChild(b)}
+  const multi=entries.length>1;
+  entries.forEach((e,i)=>{
+    const row=document.createElement("div");
+    row.className="wl-line"+(multi&&i%2?" alt":"");
+    const sp=spriteCanvas(e.ch,multi?124:184,multi?164:244,20,e.adult?{adult:true}:null);
+    sp.className="wl-sprite";sp.setAttribute("aria-hidden","true");
+    const body=document.createElement("div");body.className="wl-body";
+    const nm=document.createElement("span");nm.className="wl-name";nm.textContent=e.ch.name;
+    const q=document.createElement("span");q.className="wl-quote";q.textContent="「"+e.quote+"」";
+    body.appendChild(nm);body.appendChild(q);
+    row.appendChild(sp);row.appendChild(body);el.appendChild(row);
+  });
+  if(note){const n=document.createElement("span");n.className="wl-note";n.textContent=note;el.appendChild(n)}
+  const hint=document.createElement("span");hint.className="wl-hint";hint.textContent="タップで閉じる";el.appendChild(hint);
+  const close=document.createElement("span");close.className="wl-close";close.setAttribute("aria-hidden","true");close.textContent="×";el.appendChild(close);
+  el.classList.toggle("kakeai",multi);el.classList.remove("hidden");
+  el.scrollTop=0;
   el.setAttribute("aria-label",aria+"。タップで閉じる");
-  entries.forEach(e=>log("―― "+e[0]+"「"+e[1]+"」"+(badge?"（"+badge+"）":""),"sys"));
+  entries.forEach(e=>log("―― "+e.ch.name+"「"+e.quote+"」"+(badge?"（"+badge+"）":""),"sys"));
   if(winnerLineTimer)clearTimeout(winnerLineTimer);
   winnerLineTimer=setTimeout(hideWinnerLine,ms||8000);
 }
-function kakeaiEntries(lines){return lines.map(l=>[charById(l[0]).name,l[1]])}
+function kakeaiEntries(lines){return lines.map(l=>({ch:charById(l[0]),quote:l[1]}))}
 function showStartKakeai(player,enemy){
   if(!player||!enemy)return;
   if(player.id==="judge"||enemy.id==="judge"){
-    showDialogue("掛け合い",[[charById("judge").name,"貴様は『有罪（ギルティ）』だ。"]],"","ジャッジの登場セリフ",7000);return;
+    showDialogue("登場",[{ch:charById("judge"),quote:"貴様は『有罪（ギルティ）』だ。"}],"","ジャッジの登場セリフ",7000);return;
   }
   if(player.id===enemy.id)return;
   const lines=KAKEAI_START[[player.id,enemy.id].sort().join("|")];
@@ -6556,13 +6583,14 @@ function showWinnerLine(winner,loser){
         if(p.canon&&p.canon!==winner.id)note="原作では"+charById(p.canon).name+"が勝った対戦。今回は逆の決着。";
         else if(p.canon===winner.id)note="原作でも"+winner.name+"が勝った対戦。";
         else note="原作では決着がついていない対戦。";
-        showDialogue("原作対戦",[[winner.name,p.lines[winner.id]]],p.title+"／"+note,winner.name+"の勝者セリフ",8000);return;
+        showDialogue("原作対戦",[{ch:winner,quote:p.lines[winner.id],adult:winnerIsAdultAshbel(winner)}],p.title+"／"+note,winner.name+"の勝者セリフ",8000);return;
       }
     }
   }
-  const line=winnerIsAdultAshbel(winner)?ASH_WIN_ADULT:WIN_LINES[winner.id];
+  const adult=winnerIsAdultAshbel(winner);
+  const line=adult?ASH_WIN_ADULT:WIN_LINES[winner.id];
   if(!line)return;
-  showDialogue("",[[winner.name,line]],"",winner.name+"の勝者セリフ",8000);
+  showDialogue("決着",[{ch:winner,quote:line,adult:adult}],"",winner.name+"の勝者セリフ",8000);
 }
 $("winner-line").addEventListener("click",hideWinnerLine);
 $("winner-line").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();hideWinnerLine()}});
@@ -6750,6 +6778,47 @@ function skillProfile(ch,idx){
   const tag=s[5],tp=tag?TAG_PROFILE[tag]:null;
   if(tp){if(tp.self)self=tp.self;if(tp.enemy)enemy=tp.enemy}
   return{self,enemy,dispel:!!((ov&&ov.dispel)||(tp&&tp.dispel)),dispelSelf:!!((ov&&ov.dispelSelf)||(tp&&tp.dispelSelf))};
+}
+/* ボタン内の技説明は要約だけ出す（全文はキャラ詳細の技一覧に残る。性能・数値は無変更）。
+   長い説明は冒頭の文を38字まで拾い、途中で切れるものは個別要約に差し替える。 */
+const SKILL_DESC_SHORT={
+ "六韜・三略『外典』応用『迦楼羅』":"身体を天候と解釈し直す自己強化。速度・回避・連撃↑（残HP25%以下）",
+ "釈魂刀・強制貫通連撃":"防御・結界・回避を貫通し魂ごと斬る連撃。全段必中。",
+ "ボーン・ディス・ウェイ":"ステータスを自在に書き換え、弱体も消す。",
+ "風化":"千年単位の時間操作で触れたものを風化させ塵にする。",
+ "躑躅川流剣術奥義『絶対領域』":"領域内へ入ったものを自動迎撃する多段斬撃の奥義。",
+ "遺言綺語（カルマ・インストール）":"生と半死を同時に成立させ全スペック1.5倍。",
+ "破滅の日（ドゥームズデイ）":"受けた傷が相手にも現れる共有・転写。相打ち型。",
+ "インスタント・カルマ自己再定義":"自分を再定義し、弱体を消して全性能を上げる。",
+ "再生の刻（カリ・ユガ）":"空間の回帰で場の状態を戻す。HPは戻らない。",
+ "テクノクロス／ノーブル・チェイサー":"機関銃の乱射＋ホーミング魔銃の二丁運用。",
+ "ジ・イレイサー＋領域展延":"相手の異能と術師系技能を封印し物理戦闘に持ち込む。",
+ "ジ・イレイサー＋領域展延・二層無効化":"異能と術師系技能を二層で無効化する。",
+ "特級呪具『御手杵』・全開":"御手杵を全開にする。本来の効果は伏せられている。",
+ "鬼乃怒号／豪惨劇":"2本の刀の本来の姿。退魔・魂呪と術式封じ・不可視の斬撃。",
+ "スターゲイザー":"心を星座の形で見て弱点を射抜き、ステータスも書き換える。",
+ "妖刀『夜鷹』本領『よだかの星』":"黒炎が蒼炎へ変わる一撃。",
+ "粘糸・粘着／伸縮切替":"粘着（拘束・引き寄せ）と伸縮（移動・回避）の切替制。",
+ "結界・防御帳消し（ストック消費）":"ストックを消費し相手の結界・防御・強化を帳消しにする。",
+ "武術格闘":"武術の格闘で踏み込む。",
+ "『有罪（ギルティ）』":"使うたび技が切り替わる裁きのローテーション。本体は透過する。"
+};
+function shortSkillDesc(name,desc){
+  if(!desc)return "";
+  if(SKILL_DESC_SHORT[name])return SKILL_DESC_SHORT[name];
+  const LIMIT=38;
+  if(desc.length<=LIMIT)return desc;
+  let out="";
+  for(const part of desc.split("。")){
+    if(!part)continue;
+    const next=out+part+"。";
+    if(next.length>LIMIT)break;
+    out=next;
+  }
+  if(out.length>=12)return out;
+  const cut=desc.slice(0,LIMIT);
+  const j=Math.max(cut.lastIndexOf("、"),cut.lastIndexOf("・"),cut.lastIndexOf("／"));
+  return (j>=18?cut.slice(0,j):cut)+"…";
 }
 function profileText(ch,idx){
   const pr=skillProfile(ch,idx),bits=[];
@@ -7498,7 +7567,7 @@ function renderTurnControls(){
     const ohSuffix=isLiarEight(s)?"　（残弾：残り"+(G.p.liarLeft||0)+"つ・魔力消費なし・発動に時間がかかる）"
       :isStockSkill(s)?"　（外付けストック："+(G.p.stock||0)+"）"
       :(G.player.id==="hozuki"&&isParticleCannon(s)?"　（吸収ゲージ"+Math.round(G.p.absorbGauge||0)+"）":"");
-    b.innerHTML=esc(skillDisplayName(G.player,s,i,G.p.evo))+"<small>消費"+cost+"／威力"+s[2]+"　"+esc(s[4])+esc(ohSuffix)+(locked?(isLiarEight(s)?"　（残弾なし）":garudaLocked?"　（残HP25%以下でのみ発動できる）":fidLocked?"　（"+fidLocked+"）":"　（性能変化の段階が進むと解放）"):"")+(profileText(G.player,i)?"　["+esc(profileText(G.player,i))+"]":"")+"</small>";
+    b.innerHTML=esc(skillDisplayName(G.player,s,i,G.p.evo))+"<small>消費"+cost+"／威力"+s[2]+"　"+esc(shortSkillDesc(s[0],s[4]))+esc(ohSuffix)+(locked?(isLiarEight(s)?"　（残弾なし）":garudaLocked?"　（残HP25%以下でのみ発動できる）":fidLocked?"　（"+fidLocked+"）":"　（性能変化の段階が進むと解放）"):"")+(profileText(G.player,i)?"　["+esc(profileText(G.player,i))+"]":"")+"</small>";
     b.disabled=G.p.en<cost||locked;
     b.addEventListener("click",e=>{e.currentTarget.blur();playerTurn(i)});
     box.appendChild(b);
@@ -9242,7 +9311,7 @@ function updateShootingHud(){
   if(sp){sp.disabled=G.gauge<100||G.over||G.dying;const healSk=G.player.skills.find(sk=>sk[3]==="heal"&&!sk[5]);
     const jIdx=playerSpecialIdx(true);
     const pt=profileText(G.player,jIdx);
-    sp.innerHTML=esc(skillDisplayName(G.player,G.player.skills[jIdx],jIdx,G.pEvo))+"<small>魔力ゲージ "+Math.floor(G.gauge)+" / 100（毎秒+"+regenPerSec(G.player)+"自動回復）　"+esc(G.player.skills[jIdx][4])+(G.player.id==="judge"?"　（解放済みの技をローテーション。段階が進むと増える）":extraSkillIdxs(G.player).length?"　（特殊技は追加技までローテーションする）":"")+esc(evolveHudText(G.player,G.pEvo,G.pmax?G.php/G.pmax:1))+(pt?"　["+esc(pt).replace(/ターン/g,"×3秒")+"]":"")+(healSk&&healSk!==G.player.skills[jIdx]&&fidelityAutoHealShoot("p")?"　発動時に『"+esc(healSk[0])+"』で回復":"")+"</small>"}
+    sp.innerHTML=esc(skillDisplayName(G.player,G.player.skills[jIdx],jIdx,G.pEvo))+"<small>魔力ゲージ "+Math.floor(G.gauge)+" / 100（毎秒+"+regenPerSec(G.player)+"自動回復）　"+esc(shortSkillDesc(G.player.skills[jIdx][0],G.player.skills[jIdx][4]))+(G.player.id==="judge"?"　（解放済みの技をローテーション。段階が進むと増える）":extraSkillIdxs(G.player).length?"　（特殊技は追加技までローテーションする）":"")+(pt?"　["+esc(pt).replace(/ターン/g,"×3秒")+"]":"")+(healSk&&healSk!==G.player.skills[jIdx]&&fidelityAutoHealShoot("p")?"　発動時に『"+esc(healSk[0])+"』で回復":"")+"</small>"}
   const tp=$("tp-special");
   if(tp)tp.textContent=G.gauge>=100?"特殊技 READY":"特殊技 "+Math.floor(G.gauge)+"%";
 }
@@ -12329,7 +12398,7 @@ function updateRunHud(){
   if(tp){tp.disabled=G.specialCd>0||G.over||garudaLocked;tp.textContent=G.specialCd>0?("特殊技 あと"+Math.ceil(G.specialCd/60)+"秒"):garudaLocked?("『迦楼羅』は残HP25%以下で"):("★ "+G.runSpecial.name)}
   const b=$("btn-run-special");
   if(b){b.disabled=G.specialCd>0||G.over||garudaLocked;
-    b.innerHTML=esc(G.runSpecial.name)+"<small>"+(G.specialCd>0?("クールダウン中 あと"+Math.ceil(G.specialCd/60)+"秒"):garudaLocked?"残HP25%以下（HP1）でのみ発動できる":("READY（Xキー）"))+"／クールダウン"+G.runSpecial.cd+"秒　"+esc(G.runSpecial.desc)+"</small>"}
+    b.innerHTML=esc(G.runSpecial.name)+"<small>"+(G.specialCd>0?("クールダウン中 あと"+Math.ceil(G.specialCd/60)+"秒"):garudaLocked?"残HP25%以下（HP1）でのみ発動できる":("READY（Xキー）"))+"／クールダウン"+G.runSpecial.cd+"秒　"+esc(shortSkillDesc(G.runSpecial.name,G.runSpecial.desc))+"</small>"}
 }
 function ashbelAutoRunTick(){
   /* ラン・大人アシュベル: 走行と並行して複数の特殊技が自動発動し、前方を薙ぎ払う。
