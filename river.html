@@ -55,14 +55,17 @@ body.embed header{padding:10px 12px}
 body.embed h1{font-size:20px}
 body.embed .sub{display:none}
 body.embed #status{display:none}
-body.embed .controls a{display:none}
+body.embed .controls a.tools{display:none}
+#full{display:none}
+body.embed #full{display:inline-block}
 body.embed .controls button{font-size:12px;padding:6px 9px}
 </style></head><body>
 <header>
   <div><h1>言葉の滝</h1><div class="sub">名前・用語・台詞が降ってくる。気になった言葉をクリック。</div></div>
   <div class="controls">
     <button id="pause" type="button">一時停止</button>
-    <a href="tools.html">ツール一覧</a>
+    <a id="full" href="river.html" target="_blank" rel="noopener">全画面</a>
+    <a class="tools" href="tools.html">ツール一覧</a>
   </div>
 </header>
 <div id="stage" aria-label="検証特区の言葉が降ってくる画面"></div>
