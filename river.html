@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>言葉の滝 ― ヒエロニュムス図書館</title>
+<meta property="og:title" content="言葉の滝 ― ヒエロニュムス図書館">
+<meta property="og:description" content="検証特区の名前・用語・台詞が降ってくる。気になった言葉をクリックすると該当ページへ。">
+<meta property="og:image" content="https://soniahieronymus.github.io/og.gif">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap');
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#020604;color:#eaffef;
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-weight:900}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:linear-gradient(rgba(57,255,106,.06) 1px,transparent 1px),
+             linear-gradient(90deg,rgba(57,255,106,.06) 1px,transparent 1px);
+  background-size:36px 36px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;
+  background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+#stage{position:fixed;inset:0;z-index:1}
+.item{position:absolute;top:0;left:0;display:block;text-decoration:none;white-space:normal;
+  word-break:break-word;line-height:1.45;padding:6px 8px;margin:-6px -8px;border-radius:4px;
+  font-family:"Hiragino Mincho ProN","Yu Mincho","MS PMincho",serif;font-weight:700;
+  will-change:transform,opacity;animation:fall linear forwards}
+.item .sway{display:inline-block;animation:sway ease-in-out infinite alternate}
+@keyframes fall{
+  0%{transform:translate3d(0,-12vh,0);opacity:0}
+  6%{opacity:var(--op,1)}
+  88%{opacity:var(--op,1)}
+  100%{transform:translate3d(var(--drift,0px),112vh,0);opacity:0}}
+@keyframes sway{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
+.item:hover,.item:focus-visible{animation-play-state:paused;z-index:5;opacity:1!important;
+  background:rgba(0,24,9,.92);outline:1px solid rgba(57,255,106,.8);
+  text-shadow:0 0 10px rgba(57,255,106,.9)}
+.item:hover .sway,.item:focus-visible .sway{animation-play-state:paused}
+#stage.paused .item,#stage.paused .item .sway{animation-play-state:paused}
+.k-name{color:#eaffef;text-shadow:0 0 12px rgba(57,255,106,.45)}
+.k-term,.k-word{color:#39ff6a;text-shadow:0 0 10px rgba(57,255,106,.55)}
+.k-page{color:#b8ffd0;text-shadow:0 0 10px rgba(57,255,106,.5)}
+.k-line{color:rgba(216,255,226,.92);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-weight:700}
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:flex-start;
+  justify-content:space-between;gap:12px;padding:14px 16px;pointer-events:none;
+  background:linear-gradient(rgba(2,6,4,.88),transparent)}
+h1{font-family:"DotGothic16",sans-serif;font-weight:400;font-size:clamp(22px,5vw,34px);
+  color:#39ff6a;text-shadow:0 0 10px rgba(57,255,106,.8);margin:0;letter-spacing:.06em}
+.sub{font-size:12px;color:#9fe8b4;margin-top:4px;line-height:1.6}
+.controls{display:flex;gap:8px;pointer-events:auto;flex:none}
+.controls button,.controls a{font-family:"DotGothic16",sans-serif;font-size:14px;
+  background:rgba(0,18,7,.9);color:#39ff6a;border:1px solid rgba(57,255,106,.7);
+  padding:8px 12px;cursor:pointer;text-decoration:none}
+.controls button:hover,.controls a:hover{background:#39ff6a;color:#020604}
+#status{position:fixed;left:16px;bottom:12px;z-index:10;font-size:11px;color:#6fc98a;
+  text-shadow:0 1px 4px #000;pointer-events:none;line-height:1.7}
+</style></head><body>
+<header>
+  <div><h1>言葉の滝</h1><div class="sub">名前・用語・台詞が降ってくる。気になった言葉をクリック。</div></div>
+  <div class="controls">
+    <button id="pause" type="button">一時停止</button>
+    <a href="tools.html">ツール一覧</a>
+  </div>
+</header>
+<div id="stage" aria-label="検証特区の言葉が降ってくる画面"></div>
+<div id="status">読み込み中…</div>
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById('stage'),status=document.getElementById('status'),
+    pauseBtn=document.getElementById('pause');
+var bags={name:[],term:[],word:[],page:[],line:[]},paused=false,timer=null,lastText='';
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function draw(kind){
+  if(!bags[kind].length)return null;
+  var item=bags[kind].pop();
+  if(item.t===lastText&&bags[kind].length){var other=bags[kind].pop();bags[kind].push(item);item=other}
+  lastText=item.t;return item;
+}
+function pick(){
+  var r=Math.random(),kind;
+  if(r<0.52)kind='line';else if(r<0.82)kind='name';else if(r<0.93)kind='term';else kind=Math.random()<0.7?'word':'page';
+  return draw(kind)||draw('line')||draw('name')||draw('term')||draw('word')||draw('page');
+}
+function fontSize(item,mobile){
+  var len=item.t.length;
+  if(item.k==='line')return (mobile?13:14)+Math.random()*5;
+  if(item.k==='name')return (mobile?19:23)+Math.random()*20-(len>10?6:0);
+  return (mobile?17:20)+Math.random()*16-(len>10?5:0);
+}
+function spawn(){
+  if(paused||document.hidden)return;
+  var mobile=window.innerWidth<640,maxItems=mobile?15:27;
+  if(stage.children.length>=maxItems)return;
+  var item=pick();if(!item)return;
+  var a=document.createElement('a');
+  a.className='item k-'+item.k;a.href=item.u;a.target='_blank';a.rel='noopener';
+  a.title=(item.k==='line'?(item.s+'のページへ'):(item.t+'のページへ'));
+  var span=document.createElement('span');span.className='sway';span.textContent=item.t;
+  span.style.animationDuration=(2.6+Math.random()*2.8)+'s';
+  a.appendChild(span);
+  var width=item.k==='line'?(mobile?62:34):(mobile?52:30);
+  a.style.maxWidth=width+'vw';
+  a.style.left=(Math.random()*(100-width*0.72))+'vw';
+  a.style.fontSize=fontSize(item,mobile)+'px';
+  a.style.setProperty('--op',(0.55+Math.random()*0.45).toFixed(2));
+  a.style.setProperty('--drift',((Math.random()-0.5)*90)+'px');
+  var dur=17+Math.random()*17;
+  a.style.animationDuration=dur+'s';
+  a.addEventListener('animationend',function(){a.remove()});
+  stage.appendChild(a);
+}
+function loop(){
+  spawn();
+  timer=setTimeout(loop,window.innerWidth<640?900:620);
+}
+pauseBtn.addEventListener('click',function(){
+  paused=!paused;
+  stage.classList.toggle('paused',paused);
+  pauseBtn.textContent=paused?'再開':'一時停止';
+});
+fetch('river.json').then(function(r){
+  if(!r.ok)throw new Error(r.status);return r.json();
+}).then(function(d){
+  (d.items||[]).forEach(function(i){if(bags[i.k])bags[i.k].push(i)});
+  Object.keys(bags).forEach(function(k){shuffle(bags[k])});
+  var total=(d.items||[]).length;
+  status.textContent='本日の言葉 '+total.toLocaleString()+'件（台詞は全'+(d.pool||0).toLocaleString()+'件から日替わり）';
+  for(var i=0;i<10;i++){spawn();
+    var el=stage.lastElementChild;
+    if(el)el.style.animationDelay=(-Math.random()*14)+'s';}
+  if(reduced){paused=true;stage.classList.add('paused');pauseBtn.textContent='再開';}
+  loop();
+}).catch(function(){
+  status.textContent='読み込みに失敗しました。少し待って再読み込みしてください。';
+});
+})();
+</script></body></html>
