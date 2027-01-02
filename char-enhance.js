@@ -101,8 +101,9 @@
       if(!lines||!lines.length||!el)return;
       function draw(){
         var q=lines[Math.floor(Math.random()*lines.length)];
-        el.innerHTML='<span style="font-size:11px;letter-spacing:.2em;color:#6fc98a">台詞</span><br>'+esc(q)
-          +' <button id="ce-quote-reroll" title="別の台詞" style="color:#39ff6a;background:transparent;border:1px solid rgba(57,255,106,.6);font-size:11px;padding:1px 7px;border-radius:10px;cursor:pointer">別の台詞</button>';
+        el.innerHTML='<span style="font-size:11px;letter-spacing:.2em;color:#6fc98a">台詞</span><br>'
+          +'<button id="ce-quote-reroll" title="別の台詞" style="color:#39ff6a;background:transparent;border:1px solid rgba(57,255,106,.6);font-size:14px;line-height:1;width:1.6em;height:1.6em;padding:0;border-radius:50%;cursor:pointer;vertical-align:middle;margin-right:6px">↻</button>'
+          +esc(q);
         document.getElementById('ce-quote-reroll').onclick=draw;
       }
       draw();
