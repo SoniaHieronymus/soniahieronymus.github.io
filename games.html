@@ -155,6 +155,14 @@ label{font-size:12px;color:var(--dim);display:block;margin:10px 0 5px;letter-spa
 .result{border:1px solid var(--amber);background:#171204;padding:18px;margin:14px 0;text-align:center}
 .result h2{font-size:30px;color:var(--amber)}
 .result p{color:#e8d9a8;line-height:1.8;font-size:14px}
+.winner-line{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;width:min(94vw,560px);background:rgba(3,18,9,.93);border:1px solid var(--amber);box-shadow:0 10px 34px rgba(0,0,0,.75);padding:12px 38px 12px 16px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;animation:wl-in .25s ease-out}
+@keyframes wl-in{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){.winner-line{animation:none}}
+.winner-line .wl-badge{display:inline-block;border:1px solid var(--amber);color:var(--amber);font-size:11px;padding:1px 7px;margin-right:8px;vertical-align:2px}
+.winner-line .wl-name{display:block;color:var(--green2);font-size:13px;margin-bottom:3px}
+.winner-line .wl-quote{display:block;color:#fff;font-size:17px;line-height:1.65}
+.winner-line .wl-note{display:block;color:var(--dim);font-size:12px;line-height:1.6;margin-top:5px}
+.winner-line .wl-close{position:absolute;top:6px;right:12px;color:var(--dim);font-size:18px;line-height:1}
 .touch-pad{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
 .touch-pad .btn{text-align:center;font-size:18px;padding:14px 6px}
 .kbd{border:1px solid var(--line);border-bottom-width:3px;padding:1px 7px;font-size:12px;color:var(--green2)}
@@ -499,6 +507,7 @@ body.playing .wrap{padding-top:6px}
     <div class="touch-pad hidden" id="touch-pad"></div>
     <div class="controls" id="game-controls"></div>
     <div class="result hidden" id="game-result"></div>
+    <div class="winner-line hidden" id="winner-line" role="button" tabindex="0" aria-live="polite"></div>
     <div class="log" id="game-log" aria-live="polite"></div>
     <p class="small" id="game-help"></p>
   </section>
@@ -4793,7 +4802,7 @@ const MODES=[
 {id:"road-shooting",tag:"ROAD / SHOOTING",name:"格闘王への道・射撃編",desc:"連戦シューティング。最終戦の相手は自分で選べる。残HPをそのまま引き継ぎ、戦闘間では全快しない。回復技持ちは戦闘中だけHP自動回復する（自機は通常率、連戦ボスは通常の1/5。紫苑の蘇生は連戦全体で1回だけ）。射程制限あり。ボスは特殊技を使ってくるが、連戦用に少しだけ抑えてある。"},
 {id:"road-turn",tag:"ROAD / TURN",name:"格闘王への道・ターン編",desc:"連戦ターン制。相手は段階的に強くなり、最終戦の相手は自分で選べる。残HPを引き継ぎ、戦闘間では全快しない。回復技持ちは戦闘中だけHP自動回復する（自機は通常率、連戦の敵は通常の1/5）。"},
 {id:"library",tag:"MINI GAME",name:"図書館あかれこ回収",desc:"見下ろし型。ヒエロニュムス図書館で散らばったページを制限時間内に回収。眠気の影に注意。"},
-{id:"run",tag:"MINI GAME",name:"検証特区ラン",desc:"横スクロール。タップでジャンプ、キャラごとの特殊技（クールダウン制）で13特区を駆け抜ける。"}
+{id:"run",tag:"MINI GAME",name:"検証特区ラン",desc:"横スクロール。タップでジャンプ、キャラごとの特殊技（クールダウン制）で13特区（6500m）を駆け抜けると完走。"}
 ];
 /* ============ chibi pixel sprites (about 2 heads tall, thick outline) ============ */
 /* single-file export: 124 sprites embedded as base64 (no external files) */
@@ -6458,6 +6467,47 @@ function setResult(title,text,buttons){
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
 }
 function hideResult(){$("game-result").classList.add("hidden");$("game-result").innerHTML=""}
+/* ============ 勝者セリフ（決着時） ============
+   実ログ（Discord物語チャンネル）の本人の台詞から、決着時にふさわしいものを1つ選んだもの。新規作成はしていない。
+   躑躅川游・NOIZの王・二瀞うの・サーニア・ドゥギエドゥム・エイミー・マッカートニー・ソニア=ヒエロニュムス・
+   サラ・ブレッド・兎原紫織は、実ログで本人の台詞（兎原紫織は「……。」のみ）を確認できなかったため未収録で、
+   そのキャラが勝ってもセリフは出ない。オリキャラも同様。検証特区ランの完走時も、対戦相手がいないので通常セリフを出す。
+   PAIR_LINESは全戦闘まとめ（戦闘415件）から抽出した、ロスター同士が実際に戦った18組の特別仕様。
+   その対戦の実ログから両者の台詞を拾い、canonは原作で勝者が決まっている場合の勝者id（決着なしはnull）。 */
+const WIN_LINES={"al": "美しくない！", "ashbel": "降参なら今のうちだよ──そのうち声も出せなくなる。", "beatrice": "よし。じゃお開きにしよっか。先生が戻って来れないのならここに居ても仕方ないからね。", "believe": "お互いに奥義か…面白い…！", "beret": "まぁ、一時の楽しみとして置くとしよう。", "bianca": "……蓄積ね。でもこの程度じゃ私には無意味よ。", "cannon": "いただきまーす", "chris": "くだらん作品を楽しめる人生の方が面白いぞ。", "claudia": "微笑ましいな──きっとまた会えるさ。", "crack": "……名残惜しいけれど──またね。", "crevasse": "……チェックメイトだ。", "debora": "……神の御加護があらんことを。", "douman": "まぁまぁね〜、万が一にも負けることは無いだろうけど。", "duran": "カッ！俺たちにゃ話を聞かれたくねぇってか。そんじゃお暇するよ。", "eredi": "楽しかったわよ、意外と。リベンジならいつでも受け付ける。", "gee": "毒の雪に埋もれて死ね", "genei": "ふむ……。なら私の勝ちだな。夕食は私が作らせてもらうぞ。", "geronimo": "……もう一度言う。立ち去れ。そうすれば危害は加えない。", "hagane": "じゃーなーっ！また会おうぜッ！", "haoyu": "まだまだお楽しみ頂きますよぉッ！", "hayes": "…とっくに終わらせてますよ。", "heine": "………俺の勝ちだ…。", "hermann": "さてと。時間が惜しい。今できることをしましょう。", "hozuki": "さっさと負けてよね。", "ilya": "楽しかったよ。", "judge": "……懲罰房にでも入ってろ。", "kafka": "ふふふ。参ったね。僕はどうやら人気者らしい。", "kagero": "へぇっ……！いいじゃあねえか。面白ぇ。", "kaito": "……俺の勝ちだ", "kazuma": "面白いですね、そういう顔も。", "kenes": "楽しみにしているよ。", "kougetsu": "だいたい終わった", "lilyva": "終わったようですよ。", "maicho": "……ちえっ、面白くないなぁ……。", "mary": "おぉ、やる気満々だね。あたしも聴く準備はできてるよ、いつでもどうぞ？", "misty": "だろうね。いいよ別に。それが戦いだ。", "nero": "ぬるいってんだのぉ……弱いものいじめは趣味じゃねぇんじゃ。", "nie": "……ありがとう。", "nom": "また会いましょう。", "oniichi": "あっそ──じゃあ死ね！", "owen": "はい、この話終わり。", "rouran": "……ゆっくり眠れ──それが俺に出来る精一杯の手向けだ。", "rumble": "勝った気がしねぇ……。", "seimei": "終わったな。", "seth": "っははは！！キタキタ、お前ら行くぞ！！道筋は出来た、この「試合」貰うぜぇ！！", "sharon": "話し終わったなら帰るねー。", "shigure": "……それじゃあね。", "shiine": "……勝った……。", "shin": "大したことではありませんよ。", "shion": "斬撃は悪くなかったぞ。", "solgunna": "うふ。傑作よね。剥製にしてうちのエントランスに飾りたい表情だったわ。", "sourin": "ふふふ。私なんてまだまだですよ。しかしそのお言葉は有難く頂戴致します。", "spiritus": "気遣ったわけじゃあないよ。正しく評価しただけ。", "svetlana": "話は今終わったところよ。", "tatara": "……チッ。楽しいといっつも直ぐ終わっちまう。クソが……。", "termidor": "どういたしまして〜。…っと。一通り終わったかな？", "thomas": "俺に任せろ！！！うおおお！！！！", "toa": "頑張りすぎね。そのお陰で勝てはしたけれど……", "trishula": "最後のファンサービスぐらい受け取れェァ！！！！", "valter": "人は勝とうと思わないと勝てんからな。", "yuri": "こちらこそ。面白い話を聞かせてくれてありがとうね。ばいば〜い。", "zera": "降伏すんなら──今のうちだぜっ！"};
+const PAIR_LINES={"ashbel|ilya": {"canon": "ilya", "lines": {"ashbel": "降参なら今のうちだよ──そのうち声も出せなくなる。", "ilya": "双方、それまで─────動けばこの場で一度「静かに」してもらいます…審判。"}, "title": "イリヤ・カフカ vs アシュベル（成人化）"}, "ashbel|kafka": {"canon": "kafka", "lines": {"ashbel": "キヒッ。", "kafka": "……あっちゃいけないんだ。親が子どもの人生を縛るなんて……。絶対に。"}, "title": "イリヤ・カフカ vs アシュベル（成人化）"}, "ashbel|kougetsu": {"canon": null, "lines": {"ashbel": "降参なら今のうちだよ──そのうち声も出せなくなる。", "kougetsu": "するわけないだろ！AATF！"}, "title": "暁・黒栗 vs アシュベル（模擬戦トーナメント決勝）"}, "believe|lilyva": {"canon": "lilyva", "lines": {"believe": "お互いに奥義か…面白い…！", "lilyva": "審判、判定をお願いします。"}, "title": "リリーヴァ・シィ・アルストロア vs ビリーヴ"}, "bianca|douman": {"canon": null, "lines": {"bianca": "……蓄積ね。でもこの程度じゃ私には無意味よ。", "douman": "あーあ、せっかくいい所だったのに。"}, "title": "安倍晴明・道満 vs ビアンカ・アレハンドロ・ふらり火"}, "bianca|seimei": {"canon": null, "lines": {"bianca": "まだまだ──ッ！", "seimei": "ふふふふふふ………っははは!!!!!!いい、実にいいぞ!!!!ここまで追い込まれたのは実に久しぶりだ!!!!!!"}, "title": "安倍晴明・道満 vs ビアンカ・アレハンドロ・ふらり火"}, "bianca|tatara": {"canon": "tatara", "lines": {"bianca": "……悪い、わね。頼んだわよ。", "tatara": "──最高だ、手前！"}, "title": "ビアンカ vs タタラ"}, "douman|seimei": {"canon": null, "lines": {"douman": "いいわねぇ！！いっちょやってやるわよ！！", "seimei": "なら、少しギアを上げるか。"}, "title": "晴明 vs 道満（修行）"}, "eredi|misty": {"canon": "eredi", "lines": {"eredi": "私の、勝ち…。", "misty": "──タダじゃあ負けないっ……！"}, "title": "エレディ・アンバーディア vs ミスティ・マイム=ベッサンソン"}, "eredi|zera": {"canon": "eredi", "lines": {"eredi": "「これからも家族思いでいなさい」…てね。", "zera": "──堕ちろ。"}, "title": "エレディ・アンバーディア vs ゼラ"}, "genei|geronimo": {"canon": "genei", "lines": {"genei": "……やれやれ……、まさか偉人を……、斬ることになるとは……。", "geronimo": "──結論を出す前に死ねば無益──それは余りにも悲しいぞ。"}, "title": "幻影・オーウェン・ロボ vs ジェロニモ"}, "geronimo|owen": {"canon": "owen", "lines": {"geronimo": "──結論を出す前に死ねば無益──それは余りにも悲しいぞ。", "owen": "堕ちろ、どん底まで。"}, "title": "幻影・オーウェン・ロボ vs ジェロニモ"}, "hozuki|toa": {"canon": "toa", "lines": {"hozuki": "さっさと負けてよね。", "toa": "頑張りすぎね。そのお陰で勝てはしたけれど……"}, "title": "トア＆みみず＆媚娘 vs 鬼灯（傘奪取の賭け試合）"}, "ilya|kafka": {"canon": null, "lines": {"ilya": "…っと、残念。時間ね。", "kafka": "見えるね──少なくとも僕よりは。"}, "title": "イリヤ・ハーレクイン vs カフカ・ロビンフッド（鍛錬・模擬戦）"}, "kagero|owen": {"canon": null, "lines": {"kagero": "俺はこう見えて依頼人第一を掲げててね……。悪ィが宴は此処いらでお開きだ。いつか一緒に呑もうぜ。", "owen": "残念ながらフィナーレだ。"}, "title": "オーウェン vs 陽炎"}, "oniichi|seimei": {"canon": "seimei", "lines": {"oniichi": "面白い……！", "seimei": "───────見事。"}, "title": "安倍晴明 vs 鬼一"}, "seimei|shigure": {"canon": null, "lines": {"seimei": "お前もここまで引き出せるわけか。", "shigure": "手ェ抜いたら殺すからね。"}, "title": "晴明 vs 時雨（修練場の稽古）"}, "seimei|tatara": {"canon": null, "lines": {"seimei": "惜しいな。そして、今。お前を認めよう。", "tatara": "殺し合いは今度にした！"}, "title": "安倍晴明 vs タタラ"}};
+let winnerLineTimer=null;
+function hideWinnerLine(){
+  const el=$("winner-line");if(el){el.classList.add("hidden");el.innerHTML=""}
+  if(winnerLineTimer){clearTimeout(winnerLineTimer);winnerLineTimer=null}
+}
+function showWinnerLine(winner,loser){
+  if(!winner||!winner.id)return;
+  let line=WIN_LINES[winner.id],special=null,note="";
+  if(loser&&loser.id&&loser.id!==winner.id){
+    const p=PAIR_LINES[[winner.id,loser.id].sort().join("|")];
+    if(p&&p.lines[winner.id]){
+      line=p.lines[winner.id];special=p;
+      if(p.canon&&p.canon!==winner.id)note="原作では"+charById(p.canon).name+"が勝った対戦。今回は逆の決着。";
+      else if(p.canon===winner.id)note="原作でも"+winner.name+"が勝った対戦。";
+      else note="原作では決着がついていない対戦。";
+    }
+  }
+  if(!line)return;
+  const el=$("winner-line");if(!el)return;
+  el.innerHTML=(special?'<span class="wl-badge">原作対戦</span>':"")
+    +'<span class="wl-name">'+esc(winner.name)+'</span>'
+    +'<span class="wl-quote">「'+esc(line)+'」</span>'
+    +(special?'<span class="wl-note">'+esc(special.title)+'／'+esc(note)+'</span>':"")
+    +'<span class="wl-close" aria-hidden="true">×</span>';
+  el.classList.remove("hidden");
+  el.setAttribute("aria-label",winner.name+"の勝者セリフ。タップで閉じる");
+  log("―― "+winner.name+"「"+line+"」"+(special?"（原作対戦："+special.title+"）":""),"sys");
+  if(winnerLineTimer)clearTimeout(winnerLineTimer);
+  winnerLineTimer=setTimeout(hideWinnerLine,8000);
+}
+$("winner-line").addEventListener("click",hideWinnerLine);
+$("winner-line").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();hideWinnerLine()}});
 let gameGen=0;
 function stopGame(){
   gameGen++;
@@ -6465,6 +6515,7 @@ function stopGame(){
   if(G&&G.timers)G.timers.forEach(t=>clearTimeout(t));
   G=null;pointerDown=false;pointerPos=null;
   if(typeof hideAshbelRoll==="function")hideAshbelRoll();
+  if(typeof hideWinnerLine==="function")hideWinnerLine();
   Object.keys(keys).forEach(k=>keys[k]=false);
   resetQuitButton();
 }
@@ -8651,6 +8702,7 @@ function endTurnBattle(won,retreated){
     }
   };
   if(retreated){showResult();return}
+  showWinnerLine(won?G.player:G.enemy,won?G.enemy:G.player);
   /* 倒した感: big FX + banner + slow beat before the result panel */
   if(won){
     const s=G.player.skills[2],menace=menaceLevel(G.enemy);
@@ -11757,6 +11809,7 @@ function endShooting(won,survived){
   if(!G||G.over)return;
   hideAshbelRoll();
   G.over=true;updateShootingHud();
+  if(!survived)showWinnerLine(won?G.player:G.enemy,won?G.enemy:G.player);
   if(G.road){
     G.carryHp=Math.max(0,G.php);
     if(won&&G.round<G.ladder.length-1){
@@ -11945,6 +11998,7 @@ function endLibrary(won,reason){
   if(!G||G.over)return;hideAshbelRoll();G.over=true;updateLibraryHud();
   fxBanner(won?"回収完了":"回収失敗",won?"司書は寝る":"ページはまだ散らばっている",won?"#ffd23f":"#ff7a9a",95);
   if(won){spawnParticles(G.px,G.py-40,60,"#ffd23f",6,54,4);sfx("clear")}else sfx("explosion");
+  if(won)showWinnerLine(G.player,null);
   later(()=>endLibraryResult(won,reason),REDUCED_MOTION?400:950);
 }
 function endLibraryResult(won,reason){
@@ -11961,10 +12015,13 @@ function endLibraryResult(won,reason){
   }
 }
 /* ============ tokku run ============ */
+/* 13特区×500m＝6500mで完走（決着）。完走時のみ自機の通常勝者セリフを出す */
+const RUN_GOAL=STAGES.length*500;
+function runZone(){return STAGES[Math.min(STAGES.length-1,Math.floor(G.dist/500))]}
 function startRun(player){
   canvas.width=640;canvas.height=360;canvas.className="wide";
   const sp=runSpecialFor(player);
-  $("game-help").innerHTML=(passiveText(player)?esc(passiveText(player))+" ":"")+(evolveDetailText(player)?esc(evolveDetailText(player))+" ":"")+"操作：タップ／クリック／<span class='kbd'>Space</span>・<span class='kbd'>↑</span>でジャンプ（2段まで）。特殊技はボタンか<span class='kbd'>X</span>キー。「"+esc(sp.name)+"」（クールダウン"+sp.cd+"秒）"+esc(sp.desc)+"。障害物を避けて13特区を駆け抜ける。500mごとに特区が変わる。ランはHP3つ制のため、残HP25%以下の瀕死域はHP1として扱う。";
+  $("game-help").innerHTML=(passiveText(player)?esc(passiveText(player))+" ":"")+(evolveDetailText(player)?esc(evolveDetailText(player))+" ":"")+"操作：タップ／クリック／<span class='kbd'>Space</span>・<span class='kbd'>↑</span>でジャンプ（2段まで）。特殊技はボタンか<span class='kbd'>X</span>キー。「"+esc(sp.name)+"」（クールダウン"+sp.cd+"秒）"+esc(sp.desc)+"。障害物を避けて13特区（6500m）を駆け抜けると完走。500mごとに特区が変わる。ランはHP3つ制のため、残HP25%以下の瀕死域はHP1として扱う。";
   $("touch-pad").classList.remove("hidden");
   $("touch-pad").style.gridTemplateColumns="1.35fr 1fr";
   $("touch-pad").innerHTML='<button class="btn amber" id="tp-jump">ジャンプ</button><button class="btn" id="tp-run-special">特殊技</button>';
@@ -12191,7 +12248,7 @@ window.addEventListener("keydown",e=>{
   if(G&&G.kind==="run"&&(e.key.toLowerCase()==="x"||e.key==="Shift"))runSpecialUse();
 });
 function updateRunHud(){
-  const zone=STAGES[Math.floor(G.dist/500)%STAGES.length];
+  const zone=runZone();
   const st={};
   if(G.shieldRun)st.shield=1;
   const fidRunTxt=mechHudText(G.player,G.mech);
@@ -12238,7 +12295,7 @@ function runLoop(){
   if(G.paused)return;
   G.frame++;
   const ctx=gctx,w=canvas.width,h=canvas.height;
-  const zone=STAGES[Math.floor(G.dist/500)%STAGES.length];
+  const zone=runZone();
   if(zone.id!==G.stage.id){G.stage=zone;stageInfoText(zone,"検証特区ラン");log(zone.name+"に突入。"+zone.desc,"sys");
     fxBanner(zone.name,Math.floor(G.dist)+"m地点",zone.accent,72);sfx("page")}
   const fo=fxOffset();ctx.save();ctx.translate(fo[0],fo[1]);
@@ -12296,6 +12353,7 @@ function runLoop(){
     G.speed=(4.6+G.dist/900+G.player.spd/90)*slowF*dashF;
     /* 『迦楼羅』の速度は距離の伸びとして現れ、障害物の接近速度は上げない（何もかもが遅く見える） */
     G.dist+=G.speed/9*garudaSpeedMul(G.player,G.runEvo);G.score=Math.max(G.score,Math.floor(G.dist*2));
+    if(G.dist>=RUN_GOAL){G.dist=RUN_GOAL;G.score=Math.max(G.score,Math.floor(G.dist*2));endRun(true);ctx.restore();return}
     const grav=G.glideT>0?.2:(G.threadT>0?.3:.72);
     G.vy+=grav;
     if(G.glideT>0)G.vy=Math.min(G.vy,2.6);
@@ -12421,9 +12479,21 @@ function runLoop(){
   if(G.specialCd<=0&&!G.over){ctx.fillStyle="#ffd23f";ctx.textAlign="left";ctx.fillText("★ "+G.runSpecial.name+" READY",14,52)}
   ctx.restore();
 }
-function endRun(){
+function endRun(won){
   if(!G||G.over)return;hideAshbelRoll();G.over=true;updateRunHud();
-  const zones=Math.floor(G.dist/500)+1;
+  const zones=Math.min(STAGES.length,Math.floor(G.dist/500)+1);
+  if(won){
+    spawnParticles(G.px,G.py-24,60,"#ffd23f",6,54,4);sfx("clear");
+    fxBanner("ラン完走","13特区・"+Math.floor(G.dist)+"m","#ffd23f",100);
+    log("検証特区ラン完走。13特区を駆け抜けた。","good");
+    showWinnerLine(G.player,null); /* 対戦相手がいないので通常勝者セリフ。未収録キャラは出ない */
+    later(()=>{
+      setResult("ラン完走","13特区（"+RUN_GOAL+"m）を駆け抜けた。スコア "+G.score+"。特殊技「"+G.runSpecial.name+"」はクールダウン"+G.runSpecial.cd+"秒。",[
+        {label:"もう一度",fn:startGame},{label:"キャラ選択へ",cls:"secondary",fn:()=>openSetup(state.mode)}
+      ]);
+    },REDUCED_MOTION?400:1000);
+    return;
+  }
   spawnParticles(G.px,G.py-24,54,"#ff4d6d",6,52,5);
   fxShake(9,22);fxFlash("#ff4d6d",9);sfx("explosion");
   fxBanner("ラン終了",Math.floor(G.dist)+"m・"+zones+"特区目","#ff7a9a",100);
