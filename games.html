@@ -843,7 +843,11 @@ function regenPerTurn(c){
   if(REGEN_OVERRIDE[c.id]!=null)v*=REGEN_OVERRIDE[c.id];
   return clamp(Math.round(v),0,60);
 }
-function regenPerSec(c){const r=regenPerTurn(c);return r<=0?0:Math.round((2.5+r*.3)*10)/10}
+/* シューティングの魔力ゲージ回復。旧式（2.5+毎ターン回復×0.3）は最上位で
+   毎秒+20を超え、命中分と合わせて特殊技が約4秒ごとに回って全画面弾消しと
+   回復でボス戦が無傷化していた（2027-01-02是正）。最上位でも毎秒+8弱に
+   抑え、特殊技は切り札の間隔に戻す。ターン制の回復量は無変更。 */
+function regenPerSec(c){const r=regenPerTurn(c);return r<=0?0:Math.round((1+r*.115)*10)/10}
 CHARS.forEach(c=>{c.regenTurn=regenPerTurn(c)});
 /* ============ shooting range (射程制限) + passive (自動回復・蘇生) ============
    射程は原作の戦い方に合わせる。近接・短は近づかないと弾が届かず、
@@ -953,9 +957,9 @@ CHARS.forEach(c=>{
   ensureHpRegen(c);
   if(c.hpRegenTurnFrac&&c.desc.indexOf("HP自動回復パッシブ（")<0){
     if(c.id==="shion"){
-      c.desc+=" 敵／ボス時は通常の1/3、連戦ボス時は1/5に抑えられる。";
+      c.desc+=" 敵／ボス時は通常の1/3、連戦ボス時は1/5に抑えられる（シューティングのボス時はHPプールが大きい分さらに抑えられ、被弾直後は自動回復が止まる）。";
     }else{
-      c.desc+=" HP自動回復パッシブ（"+c.hpRegenSource+"）：ターン制は毎ターン最大HPの"+fmtHpRegenPct(c.hpRegenTurnFrac)+"％、シューティングは毎秒最大HPの"+fmtHpRegenPct(c.hpRegenSecFrac)+"％、ラン／図書館は"+Math.max(5,Math.round(40/(c.hpRegenTurnFrac*100)))+"秒ごとにHP1回復する。敵／ボス時は"+hpRegenFactorLabel(true,false,c)+"、連戦ボス時は"+hpRegenFactorLabel(true,true,c)+"に抑えられる。"+(c.hpRegenNote||"");
+      c.desc+=" HP自動回復パッシブ（"+c.hpRegenSource+"）：ターン制は毎ターン最大HPの"+fmtHpRegenPct(c.hpRegenTurnFrac)+"％、シューティングは毎秒最大HPの"+fmtHpRegenPct(c.hpRegenSecFrac)+"％、ラン／図書館は"+Math.max(5,Math.round(40/(c.hpRegenTurnFrac*100)))+"秒ごとにHP1回復する。敵／ボス時は"+hpRegenFactorLabel(true,false,c)+"、連戦ボス時は"+hpRegenFactorLabel(true,true,c)+"に抑えられる（シューティングのボス時はHPプールが大きい分さらに抑えられ、被弾直後は自動回復が止まる）。"+(c.hpRegenNote||"");
     }
   }
 });
@@ -987,10 +991,14 @@ function hpRegenTurnLabel(ch,maxHp,isEnemy,road){
   const f=hpRegenFactor(isEnemy,road,ch);
   return ch.hpRegenSource+"・毎ターン最大HPの"+fmtHpRegenPct(ch.hpRegenTurnFrac,f)+"％（+"+fmtHpRegenAmt(hpRegenTurnAmt(ch,maxHp,f))+(isEnemy?"・"+hpRegenFactorLabel(true,road,ch):"")+"）";
 }
-function hpRegenSecLabel(ch,maxHp,isEnemy,road){
+/* シューティングのボスはHPプールが素のHPの十数倍あるため、最大HP割合の
+   自動回復をそのまま掛けると毎秒数十〜百点戻って戦闘が長引く。
+   ボス時はさらに抑えた係数を使う（ターン制の敵側係数は無変更）。 */
+function bossRegenFactor(ch,road){return hpRegenFactor(true,road,ch)*.18}
+function hpRegenSecLabel(ch,maxHp,isEnemy,road,factorOverride){
   if(!ch||!ch.hpRegenSecFrac)return "";
-  const f=hpRegenFactor(isEnemy,road,ch);
-  return ch.hpRegenSource+"・毎秒最大HPの"+fmtHpRegenPct(ch.hpRegenSecFrac,f)+"％（約+"+fmtHpRegenAmt(hpRegenSecAmt(ch,maxHp,f))+(isEnemy?"・ボス側"+hpRegenFactorLabel(true,road,ch).replace("敵側",""):"")+"）";
+  const f=factorOverride!=null?factorOverride:hpRegenFactor(isEnemy,road,ch);
+  return ch.hpRegenSource+"・毎秒最大HPの"+fmtHpRegenPct(ch.hpRegenSecFrac,f)+"％（約+"+fmtHpRegenAmt(hpRegenSecAmt(ch,maxHp,f))+(isEnemy?"・ボス側"+(factorOverride!=null?Math.round(f*100)+"%":hpRegenFactorLabel(true,road,ch).replace("敵側","")):"")+"）";
 }
 function hpRegenRunLabel(ch){
   if(!ch||!ch.hpRegenTurnFrac)return "";
@@ -1895,7 +1903,7 @@ function extraTagShoot(side,s){
       log("傷は再生できない。HP自動回復が6秒止まる。","bad")}
   }
   if((tag==="shield"||tag==="terrain"||tag==="negate"||tag==="counter"||tag==="godDomain"||tag==="godArmor")&&s[3]!=="shield"&&s[3]!=="reflect"&&s[3]!=="buff"){
-    if(isP){const add=Math.round(G.pmax*.18);G.shield+=add;log("結界"+add+"が張られた。","good")}
+    if(isP){const add=Math.round(G.pmax*.08);G.shield=Math.min(Math.round(G.pmax*.22),G.shield+add);log("結界"+add+"が張られた。","good")}
     else if(G.boss){const dim=[1,.55,.3,.15,.07,.03][Math.min(5,G.boss.shieldCount||0)];
       G.boss.shieldCount=(G.boss.shieldCount||0)+1;
       const add=Math.round(G.boss.maxHp*.05*dim);
@@ -3139,8 +3147,8 @@ function fidelityOnSpecialShoot(side,s){
   const m=fidelityMechShoot(side),d=fidelityMechShoot(side==="p"?"b":"p");
   if(!m||!isFidelity(ch))return;
   const n=s[0],isP=side==="p";
-  const shieldAdd=amt=>{if(isP)G.shield=Math.min(G.pmax*.45,(G.shield||0)+amt);
-    else G.bossShield=Math.min(G.boss.maxHp*.45,(G.bossShield||0)+amt)};
+  const shieldAdd=amt=>{if(isP)G.shield=Math.min(G.pmax*.22,(G.shield||0)+amt);
+    else G.bossShield=Math.min(G.boss.maxHp*.12,(G.bossShield||0)+amt)};
   const healSelf=frac=>fidelityHealShoot(side,frac);
   switch(ch.id){
     case "eredi":
@@ -8267,7 +8275,7 @@ function endTurnBattle(won,retreated){
 /* ============ shooting ============ */
 function startShooting(mode,player){
   canvas.width=480;canvas.height=640;canvas.className="";
-  $("game-help").innerHTML="射程制限："+esc(player.name)+"は"+esc(rangeText(player))+"、ボスは"+esc(rangeText(charById(state.enemyId)))+"（連戦では相手ごとに変わる）。近接・短射程は近づかないと弾が届かず、弾は射程の端で消える（画面の点線が自機の射程の目安）。ボスの通常弾にも同じ制限がかかるが、短射程のボスは間合いを詰めてきて、予告付き特殊技は射程外にも届く。"+(passiveText(player)?esc(passiveText(player)):"")+(interceptText(player)?esc(interceptText(player)):"")+"操作：ドラッグ／<span class='kbd'>←↑↓→</span>・<span class='kbd'>WASD</span>で移動、弾は自動。特殊技はボタンか<span class='kbd'>Space</span>で、技ごとにバフ（自分）／デバフ（ボス・敵波）が数秒付く。ボスも予告（⚠と技名の溜め）付きで自分の特殊技を使い、バフ・デバフ・回復・結界も張ってくる。通常ボスの溜めは特殊技で中断できるが、チート格の溜めは止まらない。ボスの圧（HP・防御・弾幕の密度と弾速・移動・特殊技の頻度）はレートと格付けに比例して強く、弱い相手は弱いまま、強い相手ほど設定通りに強い。連戦のボスは残HP引き継ぎのため通常ボスより抑えた係数で出る。当たったダメージは数字で表示され、大ダメージではヒットストップと画面揺れが入る。凍結も格付けが高いボスほど早く振りほどく。HPが減るとボスの弾幕と移動は激しくなり、フェーズ移行時には隙間のある環状弾幕を放つ。晴明がボスのときは『理御』の借用・摘出術式（天星/星崩/黒衝星・構築術式・赤血操術の穿血/超新星・無下限の蒼/赫・仮想霊式神・「解」「捌」・呪霊操術うずまき・呪言・神蟠毒・未来視・十種影法術の玉犬・混/万象・破戒拳・領域展開）を性能変化の段階で解放しながらローテーションで使い、残HP25%以下で呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくして物量（弾数・群れ）と威力が倍増する（出現予告と環状弾幕の隙間は残る。自機が晴明の場合も弾数と群れの追撃が倍増する）。朝霧紅月（暁）は残HPが減るほど斬撃だけが鋭くなり鬼神化解除後は負荷で弱り、鏡楼蘭は残HP25%以下で一度だけ半神性存在化し、白く発光してHPが半分まで戻り、晴明・鬼一・うの・元五現神と同格に並ぶ（通常楼蘭は同格組より下。力関係は五現神＞元五現神＝晴明＝鬼一＝うの＝半神楼蘭＞通常楼蘭・それ以外）。強敵は格付け比例でオーラや登場演出が重くなるが、当たり判定は変わらない。残り秒数は名前の下に表示される。魔力ゲージは時間で自動回復する（"+esc(player.name)+"は毎秒+"+regenPerSec(player)+"、命中・撃破でも少し増える）。回復幅はキャラごとに違う。回復技持ちはボス側もHP自動回復する（ボス側は抑えられ、五現神・元五現神はHPプールが大きい分さらに抑えられる）。連戦では残HPだけを引き継ぎ、戦闘間では全快せず、魔力ゲージは各戦闘の開始時に初期値へ戻る。ジャッジ相手は弾が透過する（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。手数の多いキャラはヒット数・経過時間で性能変化し（鬼一・晴明・タタラ・ジェロニモ・鬼灯は残HPも条件。信・ヘルマン・ソルグンナ・ビアンカの段階は残HPでは進まない）、段階・蓄積・残HP連動がHUDに表示される。ジャッジはHP1・透過のまま残HP連動なし。オーウェンは嘘の信じ込み（外れた弾も「当たった」嘘で命中扱いになることがあり、八つの大嘘は残り3つ）、鬼灯はスロースターターと外付けストック・三重フィルター・死亡予約リセットで戦う。式神（ビアンカのふらり火も含む）にはHPがあり撃ち落とせ、倒れると影と残り秒数を出して一定時間後に復活する。呪霊の群れの個体もHPを持ち撃ち落とせる（全開中は補充）。設定上の手数は照合済みで、追加技は自機の特殊技ローテーションとボスの予告付き特殊技の両方に入る。楼蘭は時間停止で急に位置が変わり、受けたダメージの一部が減っている。鬼一法眼は六韜・三略『外典』応用『迦楼羅』（筋収縮の電気信号を雷として増幅し、血液を水として操って血流と脈拍を加速させ、周囲のみを低気圧化して負荷を軽減する自己強化）で速度・回避・連撃数・技の回転が上がる。残HP25%以下でのみ迦楼羅モードへ入り、特殊技ローテーションの能動技も同じ条件でのみ出る（回復して25%を超えると戻る。全開は残HP25%以下かつ段階3）。低HPでは領域展開『天憑綴音』（必中）にも寄る。モード中は質が変わり、「何もかもが遅く見える」速度で相手の防御・軽減・無効化・適応を上回って攻撃が成立し、回避も大幅に上がって通常攻撃が多段化する。自機・ボスとも多方向・螺旋・波状のピンク・白・青緑の高密度弾幕になり、ボス時は予告と回避可能な隙間が残る。ジャッジだけは透過する。";
+  $("game-help").innerHTML="射程制限："+esc(player.name)+"は"+esc(rangeText(player))+"、ボスは"+esc(rangeText(charById(state.enemyId)))+"（連戦では相手ごとに変わる）。近接・短射程は近づかないと弾が届かず、弾は射程の端で消える（画面の点線が自機の射程の目安）。ボスの通常弾にも同じ制限がかかるが、短射程のボスは間合いを詰めてきて、予告付き特殊技は射程外にも届く。"+(passiveText(player)?esc(passiveText(player)):"")+(interceptText(player)?esc(interceptText(player)):"")+"操作：ドラッグ／<span class='kbd'>←↑↓→</span>・<span class='kbd'>WASD</span>で移動、弾は自動。特殊技はボタンか<span class='kbd'>Space</span>で、技ごとにバフ（自分）／デバフ（ボス・敵波）が数秒付く。ボスも予告（⚠と技名の溜め）付きで自分の特殊技を使い、バフ・デバフ・回復・結界も張ってくる。通常ボスの溜めは特殊技で中断できるが、チート格の溜めは止まらない。ボスの圧（HP・防御・弾幕の密度と弾速・移動・特殊技の頻度）はレートと格付けに比例して強く、弱い相手は弱いまま、強い相手ほど設定通りに強い。格付け上位のボスは通常弾幕にも狙い撃ちと螺旋を混ぜ、長射程でも踏み込んで間合いを詰める（予告と隙間は残る）。自機の特殊技で消えるのは周囲の敵弾だけで、特殊技に付随する回復は回数で逓減する。連戦のボスは残HP引き継ぎのため通常ボスより抑えた係数で出る。当たったダメージは数字で表示され、大ダメージではヒットストップと画面揺れが入る。凍結も格付けが高いボスほど早く振りほどく。HPが減るとボスの弾幕と移動は激しくなり、フェーズ移行時には隙間のある環状弾幕を放つ。晴明がボスのときは『理御』の借用・摘出術式（天星/星崩/黒衝星・構築術式・赤血操術の穿血/超新星・無下限の蒼/赫・仮想霊式神・「解」「捌」・呪霊操術うずまき・呪言・神蟠毒・未来視・十種影法術の玉犬・混/万象・破戒拳・領域展開）を性能変化の段階で解放しながらローテーションで使い、残HP25%以下で呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくして物量（弾数・群れ）と威力が倍増する（出現予告と環状弾幕の隙間は残る。自機が晴明の場合も弾数と群れの追撃が倍増する）。朝霧紅月（暁）は残HPが減るほど斬撃だけが鋭くなり鬼神化解除後は負荷で弱り、鏡楼蘭は残HP25%以下で一度だけ半神性存在化し、白く発光してHPが半分まで戻り、晴明・鬼一・うの・元五現神と同格に並ぶ（通常楼蘭は同格組より下。力関係は五現神＞元五現神＝晴明＝鬼一＝うの＝半神楼蘭＞通常楼蘭・それ以外）。強敵は格付け比例でオーラや登場演出が重くなるが、当たり判定は変わらない。残り秒数は名前の下に表示される。魔力ゲージは時間で自動回復する（"+esc(player.name)+"は毎秒+"+regenPerSec(player)+"、命中・撃破でも少し増える）。回復幅はキャラごとに違う。回復技持ちはボス側もHP自動回復する（ボス側はHPプールが大きい分さらに抑えられ、被弾直後は自機・ボスとも自動回復が止まる）。結界は時間で薄れる。連戦では残HPだけを引き継ぎ、戦闘間では全快せず、魔力ゲージは各戦闘の開始時に初期値へ戻る。ジャッジ相手は弾が透過する（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。手数の多いキャラはヒット数・経過時間で性能変化し（鬼一・晴明・タタラ・ジェロニモ・鬼灯は残HPも条件。信・ヘルマン・ソルグンナ・ビアンカの段階は残HPでは進まない）、段階・蓄積・残HP連動がHUDに表示される。ジャッジはHP1・透過のまま残HP連動なし。オーウェンは嘘の信じ込み（外れた弾も「当たった」嘘で命中扱いになることがあり、八つの大嘘は残り3つ）、鬼灯はスロースターターと外付けストック・三重フィルター・死亡予約リセットで戦う。式神（ビアンカのふらり火も含む）にはHPがあり撃ち落とせ、倒れると影と残り秒数を出して一定時間後に復活する。呪霊の群れの個体もHPを持ち撃ち落とせる（全開中は補充）。設定上の手数は照合済みで、追加技は自機の特殊技ローテーションとボスの予告付き特殊技の両方に入る。楼蘭は時間停止で急に位置が変わり、受けたダメージの一部が減っている。鬼一法眼は六韜・三略『外典』応用『迦楼羅』（筋収縮の電気信号を雷として増幅し、血液を水として操って血流と脈拍を加速させ、周囲のみを低気圧化して負荷を軽減する自己強化）で速度・回避・連撃数・技の回転が上がる。残HP25%以下でのみ迦楼羅モードへ入り、特殊技ローテーションの能動技も同じ条件でのみ出る（回復して25%を超えると戻る。全開は残HP25%以下かつ段階3）。低HPでは領域展開『天憑綴音』（必中）にも寄る。モード中は質が変わり、「何もかもが遅く見える」速度で相手の防御・軽減・無効化・適応を上回って攻撃が成立し、回避も大幅に上がって通常攻撃が多段化する。自機・ボスとも多方向・螺旋・波状のピンク・白・青緑の高密度弾幕になり、ボス時は予告と回避可能な隙間が残る。ジャッジだけは透過する。";
   const road=mode==="road-shooting";
   G={kind:"shooting",mode,road,player,stage:chosenStage(),round:0,ladder:road?roadLadder(6):null,
      carryHp:null,frame:0,paused:false,over:false,timers:[],score:0,
@@ -8303,8 +8311,8 @@ function nextShootingRound(){
   G.bossBuffs={atkUp:0,defUp:0,accUp:0,evaUp:0,spdUp:0,regenUp:0};G.bossShield=0;G.bossHazards=[];
   G.curseSwarm=[];G.curseSpawnT=0;
   G.interceptT=0;G.interceptHitT=0;G.bInterceptT=0;G.bInterceptHitT=0;
-  G.dying=false;G.dyingPlayer=false;G.deathT=0;G.drainHealThisSec=0;G.drainHealWindowT=0;G.bossDrainThisSec=0;G.hpRegenAccP=0;G.hpRegenAccB=0;
-  G.noRegenP=0;G.noRegenB=0;G.extraUses={};G.specialCycleI=0;G.tsP=420;G.tsMarkP=null;G.chargeP=0;initFx();
+  G.dying=false;G.dyingPlayer=false;G.deathT=0;G.drainHealThisSec=0;G.drainHealWindowT=0;G.bossDrainThisSec=0;G.hpRegenAccP=0;G.hpRegenAccB=0;G.regenPauseP=0;G.regenPauseB=0;
+  G.noRegenP=0;G.noRegenB=0;G.extraUses={};G.specialCycleI=0;G.healSpecialCount=0;G.tsP=420;G.tsMarkP=null;G.chargeP=0;initFx();
   G.soulSealP=0;G.soulSealB=0;G.domainP=0;G.domainB=0;G.shuraP=0;G.shuraB=0;
   G.armorP=0;G.armorB=0;G.learnP=0;G.learnB=0;G.pollutionT=0;
   G.liarP=3;G.liarB=3;G.liarFixedP=false;G.liarFixedB=false;G.mappoP=0;G.mappoB=0;
@@ -8326,7 +8334,7 @@ function nextShootingRound(){
   if(godTitle(G.player))log("自機は【"+godTitle(G.player)+"】"+G.player.name+"。格付け最上位の手数で戦う。","good");
   log("射程：自機 "+rangeText(G.player)+"／ボス "+rangeText(enemy)+"。"+(rangePxFor(G.player)<=275?"近づかないと弾が届かない。前に出て撃とう。":""),"sys");
   if(G.player.hpRegenSecFrac)log(G.player.name+"はHP自動回復パッシブ（"+hpRegenSecLabel(G.player,G.pmax,false,G.road)+"）を持つ。"+(G.player.reviveOnce?"『蘇生』が"+(G.playerReviveLeft?"残っている（撃墜から一度だけHP半分で復帰）。":"もう残っていない。"):""),"sys");
-  if(enemy.hpRegenSecFrac)log("警告："+enemy.name+"はHP自動回復パッシブ（"+enemy.hpRegenSource+"・毎秒最大HPの"+fmtHpRegenPct(enemy.hpRegenSecFrac,hpRegenFactor(true,G.road,enemy))+"％・ボス側"+hpRegenFactorLabel(true,G.road,enemy).replace("敵側","")+"）を持つ。"+(enemy.reviveOnce?"倒しても『蘇生』で一度だけHP半分で戻る。":""),"bad");
+  if(enemy.hpRegenSecFrac)log("警告："+enemy.name+"はHP自動回復パッシブ（"+enemy.hpRegenSource+"・毎秒最大HPの"+fmtHpRegenPct(enemy.hpRegenSecFrac,bossRegenFactor(enemy,G.road))+"％・ボス側"+Math.round(bossRegenFactor(enemy,G.road)*100)+"%）を持つ。"+(enemy.reviveOnce?"倒しても『蘇生』で一度だけHP半分で戻る。":""),"bad");
   if(shikigamiDef(G.player)){const k=famKind(G.player);
     log(G.player.name+"は"+k+"を"+(k==="式神"?"出した":"連れている")+"（"+shikigamiDef(G.player).note+"）。随伴機として追加射撃する。"+k+"にはHPがあり、撃ち落とされると一定秒後に復活する。","good");}
   if(shikigamiDef(enemy)){const k=famKind(enemy);
@@ -8370,6 +8378,19 @@ function bossGradeFFor(ch){ /* 0=未公表の中堅／weak、1=SSSSS */
   return clamp((bossGradeScore(ch)-1.7)/3.3,0,1);
 }
 function bossGradeF(){return bossGradeFFor(G.enemy)}
+/* 同格ボス戦の圧（2027-01-02 Rgray指摘「鬼一が晴明相手にほぼノーダメで
+   倒せる。晴明も同様」への是正）。シューティングでは自機の移動速度と
+   特殊技の回転（全画面弾消し＋回復）に対して、ボスの通常弾幕が遅く
+   狙いも無く、特殊技の間隔も空きすぎて、同格同士でもほぼ無傷で勝てた。
+   格付け上位（SSS後半〜SSSSS）だけ圧を上げる係数: SSSで約0.17、
+   SSSS（晴明・鬼一・うの・元五現神）で約0.65、SSSSS（五現神）で1。
+   weakと中堅はほぼ現行のまま。予告・隙間・ジャッジ透過は維持し、
+   回避不能・即死にはしない。連戦では各所で抑えた係数を掛ける。 */
+function bossPressureFFor(ch){
+  if(!ch||ch.weak||ch.invulnerable)return 0;
+  return clamp((bossGradeFFor(ch)-.3)/.7,0,1);
+}
+function bossPressureF(){return bossPressureFFor(G.enemy)}
 /* ボス戦の手応え強化（2026-12-30 Rgray「ボス戦、もっと手応えが欲しい」）。
    一律盛りではなく格付け比例: 通常格はHP+32〜40%、チート／SSSSSは+42〜58%。
    weakは据え置きで弱いまま、ジャッジはHP1・透過維持、晴明等チート格は桁違い維持。
@@ -8381,7 +8402,7 @@ function bossHpBoost(ch){
 }
 function bossDefCoeff(ch,road){
   if(!ch||ch.weak)return .7;
-  return (.88+.28*bossGradeFFor(ch))*(godTier(ch)>=2?1.08:1)*(road?.88:1);
+  return (.74+.22*bossGradeFFor(ch))*(godTier(ch)>=2?1.08:1)*(road?.88:1);
 }
 function bossBulletSpeedMul(ch,road){
   if(!ch||ch.weak)return 1;
@@ -8616,7 +8637,7 @@ function damageBoss(amount,opts){
   }
   if(G.player.id==="owen"&&opponentIsAbility(G.enemy)&&dmg>0)dmg*=.5;
   if(!(opts&&opts.pierce))dmg*=garudaSoftenMul(fidelityDamageBossMul(dmg),gb); /* 無効化・肩代わり・位置交換を速度で上回る */
-  G.boss.hp-=dmg;
+  G.boss.hp-=dmg;if(dmg>0)G.regenPauseB=240; /* 被弾直後は自動回復が止まる */
   if(dmg>0)fidelityOnHitBoss(dmg,opts.attackerCh);G.boss.hurtT=Math.max(G.boss.hurtT,10);
   /* 当たった感触: ダメージ数字（実ダメージの累積表示）・のけぞり・粒子・
      ヒットストップ（上限とクールダウン付きで連打でも固まらない）・画面揺れ（格付け比例）。
@@ -8674,7 +8695,7 @@ function damageBoss(amount,opts){
 }
 function updateShootingHud(){
   const bossHtml=G.boss
-    ?fighterHud({ch:G.enemy,hp:G.boss.hp,maxHp:G.boss.maxHp,en:0,maxEn:1,reviveLeft:G.boss.reviveLeft,familiars:G.bFams,famRotate:G.bFamRotate,evo:G.bEvo,curseFull:G.boss.curseFull,swarmCount:(G.curseSwarm||[]).filter(e=>!e.virtual&&!e.wolf).length,regenLabel:rangeText(G.enemy)+(G.enemy.hpRegenSecFrac?"／HP自動回復 "+hpRegenSecLabel(G.enemy,G.boss.maxHp,true,G.road):"")
+    ?fighterHud({ch:G.enemy,hp:G.boss.hp,maxHp:G.boss.maxHp,en:0,maxEn:1,reviveLeft:G.boss.reviveLeft,familiars:G.bFams,famRotate:G.bFamRotate,evo:G.bEvo,curseFull:G.boss.curseFull,swarmCount:(G.curseSwarm||[]).filter(e=>!e.virtual&&!e.wolf).length,regenLabel:rangeText(G.enemy)+(G.enemy.hpRegenSecFrac?"／HP自動回復 "+hpRegenSecLabel(G.enemy,G.boss.maxHp,true,G.road,bossRegenFactor(G.enemy,G.road)):"")
       +(G.soulSealB>0?"／魂斬り封じ"+Math.ceil(G.soulSealB/60)+"秒":"")
       +(G.domainB>0?"／絶対領域":"")+(G.shuraB>0?"／穢相修羅":"")
       +(G.armorB>0?"／呪物鎧":"")+(G.learnB>0?"／学習"+G.learnB+"/5":"")
@@ -8724,10 +8745,12 @@ function spawnBoss(){
      チートは桁違いのまま。HP倍率は格付け（bossGradeF）に比例して上げる。
      連戦（残HP引き継ぎ・戦闘間では全快しない）では通常の80%に抑えて破綻を防ぐ。 */
   const gf=bossGradeF();
-  const hpMult=(tier==="judge"?1:tier==="weak"?3.8:tier==="cheat"?10.8+3*gf:10.2+2.6*gf)*bossHpBoost(G.enemy);
+  /* チート格のHPは桁違いを維持しつつ僅かに下げ、圧を上げた分だけ
+     戦闘が長引いて一方的に削られる形を避ける（2027-01-02） */
+  const hpMult=(tier==="judge"?1:tier==="weak"?3.8:tier==="cheat"?6.6+2.1*gf:8.8+2.3*gf)*bossHpBoost(G.enemy);
   /* 連戦は残HP引き継ぎのため通常ボスの68%に抑える（通常との差を明示する） */
   const hp=Math.round(G.enemy.hp*hpMult*(G.road&&tier!=="judge"?(tier==="weak"?.8:.68):1));
-  const firstSpecial=Math.round(((tier==="weak"?270:tier==="cheat"||tier==="judge"?165-35*gf:195-45*gf)
+  const firstSpecial=Math.round(((tier==="weak"?270:tier==="cheat"||tier==="judge"?165-35*gf-30*bossPressureF():195-45*gf)
     +(G.road?(tier==="weak"?60:75):0))/(godTier(G.enemy)>=2?1.18:1));
   G.boss={x:240,y:110,hp,maxHp:hp,t:0,shootT:55,r:52,hurtT:0,atkT:0,
     phase:1,volleyN:0,state:"normal",specialT:firstSpecial,chargeT:0,chargeDur:60,
@@ -8757,7 +8780,7 @@ function spawnBoss(){
     log("画面が歪む。【"+godTitle(G.enemy)+"】"+G.enemy.name+"（"+G.enemy.rate+"）が現れた。格が違う。","bad");
   }else if(menace>=.35)log("画面の空気が重い。"+G.enemy.name+"（"+G.enemy.rate+"）は格が違う。","bad");
   spawnFx("burst",240,110,240,110,"#ff4d6d",1.6+menace*.5);
-  log("ボス "+G.enemy.name+" 出現。HP "+hp+"（"+rangeText(G.enemy)+"）。通常敵とは格が違う。予告付きで特殊技を使ってくる。"+(rangePxFor(G.enemy)<=275?"短射程のため、間合いを詰めてくる。":"")+(G.enemy.hpRegenSecFrac?"HP自動回復は"+hpRegenSecLabel(G.enemy,hp,true,G.road)+"。":"")+(G.road&&tier!=="judge"&&tier!=="weak"?"連戦のため通常ボスより抑えた係数（HP68%・攻撃と弾幕も抑制）で出てくる。":""),"bad");
+  log("ボス "+G.enemy.name+" 出現。HP "+hp+"（"+rangeText(G.enemy)+"）。通常敵とは格が違う。予告付きで特殊技を使ってくる。"+(rangePxFor(G.enemy)<=275?"短射程のため、間合いを詰めてくる。":"")+(G.enemy.hpRegenSecFrac?"HP自動回復は"+hpRegenSecLabel(G.enemy,hp,true,G.road,bossRegenFactor(G.enemy,G.road))+"。":"")+(G.road&&tier!=="judge"&&tier!=="weak"?"連戦のため通常ボスより抑えた係数（HP68%・攻撃と弾幕も抑制）で出てくる。":""),"bad");
 }
 /* 式神の随伴位置。信は入れ替えで、性能変化の段階で同時数が増える。
    シューティングの式神HPは格付けに合わせて調整する（魔虚羅は適応で硬めだが倒せる）。 */
@@ -8824,7 +8847,7 @@ function damageShootingFam(fam,amount,side){
     spawnFx("burst",fam.x,fam.y,fam.x,fam.y,fam.col,.95,34);
     fxFloater(fam.x,fam.y-48,(fam.kind==="式神"?"式神撃破":fam.name+"撃破")+"・復活まで"+(fam.def.reviveSec||10)+"秒","#ff9db0",true);
     log(famLabel(fam)+"を"+(side==="b"?"撃ち落とした":"撃ち落とされた")+"。"+(fam.def.reviveSec||10)+"秒後にHP70%で復活する。",side==="b"?"good":"bad");
-    if(side==="b"){G.score+=200;G.gauge=clamp(G.gauge+6,0,100)}
+    if(side==="b"){G.score+=200;G.gauge=clamp(G.gauge+3,0,100)}
     updateShootingHud();
     return true;
   }
@@ -8847,7 +8870,7 @@ function playerShot(){
   const ch=G.player;
   const evoStage=G.pEvo?G.pEvo.stage:0;
   const frac=G.pmax?G.php/G.pmax:1;
-  let dmg=ch.atk/3.1*evolveDmgMul(ch,G.pEvo,0,frac)*fidelityShotMulP();
+  let dmg=ch.atk/2.75*evolveDmgMul(ch,G.pEvo,0,frac)*fidelityShotMulP();
   if(G.buffs.atkUp>0)dmg*=1.4;
   if(G.buffs.atkDown>0)dmg*=.7;
   if(G.shuraP>0)dmg*=1.18;
@@ -8911,6 +8934,17 @@ function enemyShot(x,y,atk,pattern,opts){
     for(let a=0;a<Math.PI*2;a+=step)mk(Math.cos(a)*2.6,Math.sin(a)*2.6+1)}
   else if(pattern==="slash"){mk(dx/len*4.4,dy/len*4.4);mk(dx/len*4.4-1,dy/len*4.4);mk(dx/len*4.4+1,dy/len*4.4);
     if(vol===2){mk(dx/len*4.4-2,dy/len*4.4);mk(dx/len*4.4+2,dy/len*4.4);mk(dx/len*4.4,dy/len*4.4-.8)}}
+  else if(pattern==="spiral"){
+    /* 格付け上位ボスの螺旋弾幕: 回転する腕の間に隙間が残る */
+    const arms=opts.arms||3,baseA=(opts.volley||0)*.47;
+    for(let i=0;i<arms;i++){const a=baseA+i*Math.PI*2/arms;
+      mk(Math.sin(a)*2.7,Math.cos(a)*1.2+2.3)}
+  }else if(pattern==="aimed"){
+    /* 格付け上位ボスの狙い撃ち: 自機方向への扇。横移動で抜けられる */
+    const n=opts.n||3,aim=Math.atan2(dx,dy);
+    for(let i=0;i<n;i++){const t=n===1?0:(i/(n-1)-.5)*(opts.spread||.5);
+      const a=aim+t;mk(Math.sin(a)*3.9,Math.cos(a)*3.9)}
+  }
   else if(pattern==="garudaSpiral"){
     /* 『迦楼羅』ボス弾幕・螺旋: 回転する腕から低速弾の流れ（隙間は腕の間） */
     const gb=opts.gb||1,arms=2+gb,baseA=(opts.volley||0)*.42;
@@ -8932,7 +8966,7 @@ function enemyShot(x,y,atk,pattern,opts){
 function bossAtkMul(){
   /* 格付け比例で攻撃も重く。weak据え置き、連戦は通常より明確に抑える */
   const gf=bossGradeF();
-  let m=G.enemy.weak?(G.road?.88:1):(G.road?.82:1)*(1.08+.14*gf)*godPressure(G.enemy)
+  let m=G.enemy.weak?(G.road?.88:1):(G.road?.82:1)*(1.08+.14*gf+.33*bossPressureF())*godPressure(G.enemy)
     *(G.shuraB>0?1.16:1)*(1+Math.min(G.learnB||0,5)*.025);
   if(G.bossBuffs.atkUp>0)m*=1.3;
   if(G.bossDebuffs.atkDown>0)m*=.62;
@@ -9135,7 +9169,7 @@ function executeBossSkill(){
     });
     CURSE_COLS.forEach(c=>spawnParticles(b.x,b.y+16,16,c,5.5,40,4.5));
     fxShake(10,24);fxFlash("#66507a",8);sfx("special");
-    b.specialT=Math.round((G.road?400:315)*(b.phase>=3?.78:b.phase===2?.9:1));
+    b.specialT=Math.round((G.road?400:315-60*bossPressureF())*(b.phase>=3?.74:b.phase===2?.88:1));
     updateShootingHud();
     return;
   }
@@ -9150,8 +9184,8 @@ function executeBossSkill(){
     spawnParticles(G.px,G.py,44,"#b08ac8",5,40,4);
     log(b.skillName+"！ 領域内では必中する。回避できない。","bad");
     if(judgeThrough(G.enemy,G.player))log("しかし領域の必中もジャッジを透過した。ダメージ0。","good");
-    else if(damagePlayer(ch.atk*(G.road?.4:.48)*bossAtkMul()*evolveDmgMul(ch,G.bEvo,2,b.hp/b.maxHp),b.skillName+"（必中）",{sure:true}))addEvolveHitShoot("b",2);
-    const baseD=tier==="weak"?rand(600,720):rand(360-50*gf,460-60*gf);
+    else if(damagePlayer(ch.atk*(G.road?.5:.6)*bossAtkMul()*evolveDmgMul(ch,G.bEvo,2,b.hp/b.maxHp),b.skillName+"（必中）",{sure:true}))addEvolveHitShoot("b",2);
+    const baseD=tier==="weak"?rand(600,720):rand(360-50*gf-55*bossPressureF(),460-60*gf-65*bossPressureF());
     b.specialT=Math.round(baseD*(b.phase>=3?.74:b.phase===2?.88:1)*(G.road?1.22:1)/garudaCycleMul(ch,G.bEvo));
     updateShootingHud();
     return;
@@ -9162,7 +9196,7 @@ function executeBossSkill(){
     b.state="recover";b.chargeT=36;b.atkT=22;
     fxBanner(tech.name,tech.sub,"#b08ac8",58);
     log("晴明の"+tech.name+"！（"+tech.sub+"）","bad");
-    const dmg=ch.atk*(G.road?.32:.38)*(b.phase>=3?1.15:b.phase===2?1.06:1);
+    const dmg=ch.atk*(G.road?.38:.48)*(b.phase>=3?1.15:b.phase===2?1.06:1);
     if(tech.id==="kai"){
       /* 「解」: 予告柱の位置に斬撃が落ちる */
       G.bossHazards.forEach(hz=>{
@@ -9199,8 +9233,8 @@ function executeBossSkill(){
       spawnParticles(b.x,b.y,30,"#ffd23f",4.5,38,4);sfx("special");
     }else if(tech.id==="kozo"){
       /* 構築術式: 鉄糸を構築して絡め、構築した装甲で結界を張る */
-      const add=Math.round(b.maxHp*.04);
-      G.bossShield=Math.min(Math.round(b.maxHp*.16),G.bossShield+add);
+      const add=Math.round(b.maxHp*.025);
+      G.bossShield=Math.min(Math.round(b.maxHp*.12),G.bossShield+add);
       log("構築術式で装甲を構築した。ボスに結界"+add+"。","bad");
       bossFan(8,3.6,.9,"thread",dmg*.7,{bind:150,slow:200});
       spawnFx("thread",b.x,b.y+10,G.px,G.py,"#c8ccd4",1.1,60);sfx("special");
@@ -9286,7 +9320,7 @@ function executeBossSkill(){
       });
       spawnParticles(b.x,b.y+16,36,"#2a2a3a",5.5,40,5);fxShake(8,18);sfx("special");
     }
-    b.specialT=Math.round((G.road?375:295)*(b.phase>=3?.78:b.phase===2?.9:1));
+    b.specialT=Math.round((G.road?375:295-75*bossPressureF())*(b.phase>=3?.74:b.phase===2?.88:1));
     updateShootingHud();
     return;
   }
@@ -9364,8 +9398,10 @@ function executeBossSkill(){
   if(skill[3]==="heal"&&!ch.invulnerable&&fidelityAutoHealShoot("b")){
     /* 回復技は設定通り使う。HPプールが格付け分大きくなった分、割合は少し抑えて
        回復ループで戦闘が伸びすぎないようにする（弱いボスは現行のまま） */
+    /* HPプールが桁違いのボスでは最大HP割合の回復が数千点になり戦闘が
+       長引くため、割合を抑える（2027-01-02。weakは現行のまま） */
     let frac=tier==="weak"?[.18,.12,.08][Math.min(2,b.healCount)]*.8
-      :[.15,.1,.06][Math.min(2,b.healCount)];
+      :[.09,.06,.035][Math.min(2,b.healCount)];
     /* 回復ループで倒せなくならないよう、4回目以降はさらに逓減する */
     if(tier!=="weak"&&b.healCount>=4)frac*=.25;
     else if(tier!=="weak"&&b.healCount>=2)frac*=.5;
@@ -9412,8 +9448,8 @@ function executeBossSkill(){
     /* 結界の張り直しは回数で逓減する。特殊技の回転が速くなっても
        結界ループで倒せなくならないようにする（回復技の逓減と同じ扱い） */
     const dim=[1,.55,.3,.15,.07,.03][Math.min(5,b.shieldCount||0)];b.shieldCount=(b.shieldCount||0)+1;
-    const add=Math.round(b.maxHp*(ult?.1:.07)*dim);
-    G.bossShield=Math.min(Math.round(b.maxHp*.16),G.bossShield+add);
+    const add=Math.round(b.maxHp*(ult?.065:.045)*dim);
+    G.bossShield=Math.min(Math.round(b.maxHp*.12),G.bossShield+add);
     bits.push("ボスに結界"+add);
   }
   if(bits.length)log("　"+bits.join("／")+"。","bad");
@@ -9499,8 +9535,8 @@ function executeBossSkill(){
   }
   extraTagShoot("b",skill);
   /* 次の特殊技までの間隔 */
-  const base=tier==="weak"?rand(600,720):(tier==="cheat"||tier==="judge")?rand(330-45*gf,430-55*gf):rand(380-55*gf,485-65*gf);
-  const phaseMul=tier==="weak"?(b.phase>=3?.8:1):b.phase>=3?.72-.08*gf:b.phase>=2?.88:1;
+  const base=tier==="weak"?rand(600,720):(tier==="cheat"||tier==="judge")?rand(330-45*gf-95*bossPressureF(),430-55*gf-105*bossPressureF()):rand(380-55*gf-40*bossPressureF(),485-65*gf-45*bossPressureF());
+  const phaseMul=tier==="weak"?(b.phase>=3?.8:1):b.phase>=3?.66-.08*gf:b.phase>=2?.86:1;
   b.specialT=Math.round(base*phaseMul*(G.road?(tier==="weak"?1.15:1.22):1)
     /(godTier(ch)>=2?1.18:godTier(ch)===1?1.08:1)/garudaCycleMul(ch,G.bEvo)); /* 『迦楼羅』で技の回転が上がる */
   updateShootingHud();
@@ -9739,8 +9775,8 @@ function updateCurseSwarm(){
   G.curseSwarm=G.curseSwarm.filter(e=>{
     e.t++;
     if(e.hp<=0){
-      if(!e.virtual&&!e.wolf){G.score+=80;G.gauge=clamp(G.gauge+3,0,100)}
-      else{G.score+=150;G.gauge=clamp(G.gauge+5,0,100)}
+      if(!e.virtual&&!e.wolf){G.score+=80;G.gauge=clamp(G.gauge+1,0,100)}
+      else{G.score+=150;G.gauge=clamp(G.gauge+1.5,0,100)}
       spawnParticles(e.x,e.y,12,e.col,4.2,32,3.6);
       spawnFx("burst",e.x,e.y,e.x,e.y,e.col,.7,26);
       if(G.floaters&&G.floaters.length<10)
@@ -9976,11 +10012,15 @@ function useSpecial(){
     }
   }
   if(healSkill&&G.soulSealP<=0&&!(G.diesB>0)&&fidelityAutoHealShoot("p")){
-    const heal=isFidelity(G.player)?Math.round(fidelityHealShoot("p",.3)):Math.max(0,Math.min(Math.round(G.pmax*.3),(G.pmax-Math.round(G.pmax*.04*(G.mappoP||0)))-G.php));if(!isFidelity(G.player))G.php=clamp(G.php+heal,0,G.pmax);
+    /* 特殊技に付随する回復は回数で逓減する（2027-01-02是正）。毎回最大HPの
+       30%戻ると、被弾しても特殊技の回転だけで満タンに戻れてしまう */
+    const healFrac=[.14,.08,.04,.015,.008][Math.min(4,G.healSpecialCount||0)];
+    G.healSpecialCount=(G.healSpecialCount||0)+1;
+    const heal=isFidelity(G.player)?Math.round(fidelityHealShoot("p",healFrac)):Math.max(0,Math.min(Math.round(G.pmax*healFrac),(G.pmax-Math.round(G.pmax*.04*(G.mappoP||0)))-G.php));if(!isFidelity(G.player))G.php=clamp(G.php+heal,0,G.pmax);
     fxFloater(G.px,G.py-72,"+"+heal,"#5eff9a",true);
     log("『"+healSkill[0]+"』でHPを"+heal+"回復した。","good");
   }
-  if((s[3]==="shield"||s[3]==="reflect"||s[3]==="buff")&&s[5]!=="garuda")G.shield+=Math.round(G.pmax*.35); /* 『迦楼羅』は自己強化で結界ではない */
+  if((s[3]==="shield"||s[3]==="reflect"||s[3]==="buff")&&s[5]!=="garuda")G.shield=Math.min(Math.round(G.pmax*.22),G.shield+Math.round(G.pmax*.12)); /* 『迦楼羅』は自己強化で結界ではない。結界の重ね張りには上限を付ける */
   if(s[3]==="control"||s[3]==="freeze"||s[3]==="stun"){
     /* ボスは格付け分だけ凍結を振りほどくのが早い（弱いボスは現行通り4秒止まる）。
        特殊技の連打で強格ボスを永久停止させないための、格付け比例の耐性。 */
@@ -10036,9 +10076,13 @@ function useSpecial(){
   /* ボス側の式神にも当たる（HPがあり撃ち落とせる。タタラは肩代わりを貫通して本体にも全段入る） */
   if(G.boss&&!G.enemy.invulnerable)
     shootingFams(G.bFams,G.bFamRotate).slice().forEach(fam=>damageShootingFam(fam,dmg*.55,"b"));
-  /* enemy bullets turn into sparkles instead of vanishing */
-  G.ebullets.forEach(b=>spawnParticles(b.x,b.y,2,"#ffd23f",2,20,3));
-  G.ebullets=[];
+  /* 特殊技の弾消しは自機周囲だけ（2027-01-02是正）。全画面を消すと
+     ボスの弾幕が数秒ごとに無効化され、同格ボスでも無傷で済んでいた。
+     周囲の弾は火花になって消えるが、遠くの弾幕は残る。 */
+  G.ebullets=G.ebullets.filter(b=>{
+    if(Math.hypot(b.x-G.px,b.y-G.py)<175){spawnParticles(b.x,b.y,2,"#ffd23f",2,20,3);return false}
+    return true;
+  });
   if(G.boss){
     if(judgeThrough(G.player,G.enemy))log(pierceAll?"しかしジャッジだけは透過した。強制貫通連撃も当たらない。ダメージ0。デバフも通らない。":"特殊技もジャッジを透過した。ダメージ0。デバフも通らない。","bad");
     else{
@@ -10194,7 +10238,7 @@ function damagePlayer(dmg,src,opts){
       log("大火力で怯み・吹っ飛んだ。呪物鎧が崩れて防御が落ちた（弱点）。","bad");}
   }
   if(G.player.id==="rouran"&&G.pEvo&&G.pEvo.demi&&!opts.pierce)dmg*=.68;
-  G.php-=dmg;G.invulnT=42;
+  G.php-=dmg;G.invulnT=34;if(dmg>0)G.regenPauseP=420; /* 被弾直後は自動回復が止まる */
   if(dmg>0)fidelityOnHitPlayer(dmg);
   if(G.enemy.id==="king"&&dmg>0){G.noRegenP=Math.max(G.noRegenP||0,420);
     G.soulSealP=Math.max(G.soulSealP||0,420);
@@ -10283,11 +10327,18 @@ function shootingLoop(){
       });
     });
     G.gauge=clamp(G.gauge+regenPerSec(G.player)/60*garudaCycleMul(G.player,G.pEvo)*(G.buffs.regenUp>0?1.6:1)*((G.player.id==="kougetsu"&&G.pEvo&&G.pEvo.oniLoadT>0)?.5:1)*(stage.magicCost<1?1.35:1)+(stage.enRegen?stage.enRegen/60:0),0,100);
+    /* 結界は時間で薄れる（2027-01-02是正）。特殊技の回転で張り直し続けると
+       被弾をほぼ全て吸収して無傷化していた。自機は毎秒最大HPの1.2%、
+       ボスは毎秒最大HPの0.5%ずつ減衰する */
+    if(G.shield>0)G.shield=Math.max(0,G.shield-G.pmax*.0004);
+    if(G.boss&&G.bossShield>0)G.bossShield=Math.max(0,G.bossShield-G.boss.maxHp*.000083);
     if(G.frame%30===0){refreshEvolveShoot("p",false);if(G.boss)refreshEvolveShoot("b",false)}
     updateShootingFams();
     timeStopShoot();
     if(G.noRegenP>0)G.noRegenP--;
     if(G.noRegenB>0)G.noRegenB--;
+    if(G.regenPauseP>0)G.regenPauseP--;
+    if(G.regenPauseB>0)G.regenPauseB--;
     if(G.soulSealP>0)G.soulSealP--;
     if(G.soulSealB>0)G.soulSealB--;
     if(G.domainP>0)G.domainP--;
@@ -10390,7 +10441,7 @@ function shootingLoop(){
       }
     }
     /* 回復技持ち全員: HP自動回復（自機は通常率。再生封じ中は止まる） */
-    if(G.player.hpRegenSecFrac&&G.php>0&&G.php<G.pmax&&!G.dyingPlayer&&!(G.noRegenP>0)&&!(G.diesB>0)&&!(G.mappoP>0)){
+    if(G.player.hpRegenSecFrac&&G.php>0&&G.php<G.pmax&&!G.dyingPlayer&&!(G.noRegenP>0)&&!(G.regenPauseP>0)&&!(G.diesB>0)&&!(G.mappoP>0)){
       const healed=Math.min(hpRegenSecAmt(G.player,G.pmax)/60,G.pmax-G.php);
       G.php=clamp(G.php+healed,0,G.pmax);G.hpRegenAccP=(G.hpRegenAccP||0)+healed;
       if(G.frame%45===0)spawnParticles(G.px+rand(-24,24),G.py+rand(-10,26),2,"#5eff9a",1.4,26,3,-.04);
@@ -10443,7 +10494,7 @@ function shootingLoop(){
     if(G.player.id==="seimei"&&!G.dyingPlayer){
       G.seimeiBorrowT--;
       if(G.seimeiBorrowT<=0){
-        G.seimeiBorrowT=Math.round((300-(G.pEvo?G.pEvo.stage:0)*35)
+        G.seimeiBorrowT=Math.round((255-(G.pEvo?G.pEvo.stage:0)*30)
           /(seimeiLow(G.player,G.pmax?G.php/G.pmax:1)?2:1)); /* 物量倍増 */
         const all=["kai","ao","senketsu","gyokuken","jugon","hachi","tensei","kamuno","aka",
           "supernova","bansho","kozo","mirai","hakai","hoshikuzushi","kuroshosei","virtual","curse","araya"];
@@ -10539,7 +10590,7 @@ function shootingLoop(){
         if(G.frame%50===0)spawnParticles(e.x+rand(-16,16),e.y+rand(-8,18),1,"#5eff9a",1.2,22,3,-.04);
       }
       if(Math.hypot(e.x-G.px,e.y-G.py)<e.r+20){damagePlayer(e.elite?e.ch.atk/2:26,"接触",{attackerCh:e.ch||null});e.hp=0}
-      if(e.hp<=0){G.score+=e.elite?300:100;G.gauge=clamp(G.gauge+7,0,100);
+      if(e.hp<=0){G.score+=e.elite?300:100;G.gauge=clamp(G.gauge+4,0,100);
         spawnParticles(e.x,e.y,e.elite?34:20,e.elite?"#ffd23f":"#ff9a5c",5,36,4);
         spawnFx("burst",e.x,e.y,e.x,e.y,"#ffd23f",e.elite?1:.7,30);
         fxFloater(e.x,e.y-30,"+"+(e.elite?300:100),"#ffd23f");
@@ -10600,10 +10651,11 @@ function shootingLoop(){
         let amp=100+Math.min(58,G.enemy.spd*.58)+(tier==="weak"?0:Math.round(22*gf));
         if(G.enemy.id==="king")amp=26; /* 王は玉座から動かないまま全世界を斬る */
         if(G.enemy.id==="yu")amp*=1.18;
-        const freq=(.0105+G.enemy.spd*.000115)*(tier==="weak"?[1,1,1.16,1.34]:[1,1.08+.06*gf,1.3+.1*gf,1.55+.18*gf])[b.phase]
+        const pfM=bossPressureF()*(G.road?.55:1);
+        const freq=(.0105+G.enemy.spd*.000115)*(tier==="weak"?[1,1,1.16,1.34]:[1,1.08+.06*gf+.16*pfM,1.3+.1*gf+.2*pfM,1.55+.18*gf+.24*pfM])[b.phase]
           *(G.bossBuffs.spdUp>0?1.25:1)*(G.road&&tier!=="weak"?.94:1)*garudaSpeedMul(G.enemy,G.bEvo); /* 『迦楼羅』 */
         let targetX=240+Math.sin(b.t*freq)*amp;
-        let lerpRate=(.045+G.enemy.spd/1600)*(tier==="weak"?1:(1.12+.18*gf)*(G.road?.94:1))*garudaSpeedMul(G.enemy,G.bEvo);
+        let lerpRate=(.045+G.enemy.spd/1600)*(tier==="weak"?1:(1.12+.18*gf+.22*pfM)*(G.road?.94:1))*garudaSpeedMul(G.enemy,G.bEvo);
         if(G.enemy.id==="yu"&&b.state==="normal"){ /* 尋常でない速度の踏み込み */
           b.dashCd--;
           if(b.dashCd<=0){b.dashT=16;b.dashX=clamp(G.px+rand(-130,130),70,410);
@@ -10627,7 +10679,10 @@ function shootingLoop(){
            下段に張り付いて一方的に無力化はできない（特殊技も射程外に届く）。 */
         const bossRange=rangePxFor(G.enemy);
         let targetY=G.enemy.id==="king"?96+Math.sin(b.t*.02)*8
-          :104+Math.sin(b.t*.03)*24+(b.phase>=3?Math.max(0,Math.sin(b.t*.008))*46:0);
+          :104+Math.sin(b.t*.03)*24+(b.phase>=3?Math.max(0,Math.sin(b.t*.008))*46:0)
+          /* 格付け上位は長射程でも定期的に踏み込んで間合いを詰める。
+             上段に張り付いたまま一方的に撃ち続けられないようにする */
+          +(pfM>0?Math.max(0,Math.sin(b.t*.0062+1.3))*(52+58*pfM)*(b.phase>=3?1.25:1):0);
         if(bossRange<=390&&G.enemy.id!=="king"&&b.state!=="charge"){
           if(b.diveT>0)b.diveT--;
           else{b.diveCd--;if(b.diveCd<=0){b.diveT=130+(tier==="weak"?0:Math.round(45*bossGradeF()));
@@ -10646,11 +10701,27 @@ function shootingLoop(){
             b.volleyN++;b.atkT=14;
             const kind=fxKindFor(G.enemy,G.enemy.skills[0]);
             const gf=bossGradeF();
-            const spdMul=(tier==="weak"?[1,1,1.07,1.15]:[1,1.08+.07*gf,1.16+.09*gf,1.26+.12*gf])[b.phase]
+            const pf=bossPressureF()*(G.road?.55:1); /* 連戦は圧を抑える */
+            const spdMul=(tier==="weak"?[1,1,1.07,1.15]:[1,1.08+.07*gf+.2*pf,1.16+.09*gf+.22*pf,1.26+.12*gf+.24*pf])[b.phase]
               *(G.bossBuffs.accUp>0?1.1:1)*(G.road?.95:1)*(1+garudaLevel(G.enemy,G.bEvo)*.08);
             const dense=tier!=="weak"&&(b.phase>=2||gf>=.6||garudaLevel(G.enemy,G.bEvo)>=1); /* 『迦楼羅』連撃 */
             enemyShot(b.x,b.y+30,G.enemy.atk,G.enemy.shot,
               {boss:true,kind,dmgMul:bossAtkMul(),spdMul,dense});
+            /* 格付け上位ボスは通常弾幕にも狙い撃ち・螺旋を混ぜる（2027-01-02）。
+               環状・波状だけでは下段で微調整するだけで無傷で済んでいた。
+               狙い撃ちは横移動、螺旋は腕の間の隙間で抜けられる。 */
+            if(pf>0&&tier!=="weak"){
+              const cyc=b.volleyN%3;
+              if(cyc===0)enemyShot(b.x,b.y+30,G.enemy.atk*.86,"aimed",
+                {boss:true,kind,dmgMul:bossAtkMul(),spdMul:spdMul*.98,
+                 n:b.phase>=3?7:5,spread:b.phase>=3?.7:.54});
+              else if(cyc===1)enemyShot(b.x,b.y+30,G.enemy.atk*.62,"spiral",
+                {boss:true,kind,dmgMul:bossAtkMul(),spdMul:spdMul*.94,
+                 arms:b.phase>=3?5:b.phase>=2?4:3,volley:b.volleyN});
+              else if(b.phase>=2)enemyShot(b.x,b.y+30,G.enemy.atk*.78,"aimed",
+                {boss:true,kind,dmgMul:bossAtkMul(),spdMul:spdMul*1.04,
+                 n:3,spread:.34});
+            }
             const gbB=garudaStageLevel(G.enemy,G.bEvo);
             if(gbB>0){
               /* 『迦楼羅』ボス: 螺旋＋中心に隙間のある波状ファンの高密度弾幕。
@@ -10667,8 +10738,8 @@ function shootingLoop(){
               if(b.phase>=3&&gf>=.6)enemyShot(b.x,b.y+30,G.enemy.atk*.66,"spread",
                 {boss:true,kind,dmgMul:bossAtkMul(),spdMul,dense});
             }
-            const base=tier==="weak"?104:(tier==="cheat"||tier==="judge")?48-8*gf:60-10*gf;
-            const phaseMul=tier==="weak"?[1,1,.93,.86][b.phase]:[1,1,.78-.05*gf,.6-.07*gf][b.phase];
+            const base=tier==="weak"?104:(tier==="cheat"||tier==="judge")?50-6*gf-21*pf:60-10*gf-11*pf;
+            const phaseMul=tier==="weak"?[1,1,.93,.86][b.phase]:[1,1,.78-.05*gf-.05*pf,.6-.07*gf-.1*pf][b.phase];
             /* 連戦は残HP引き継ぎのため、弾幕間隔も通常より明確に空ける */
             b.shootT=base*phaseMul*(G.road?(tier==="weak"?1.1:1.18):1)*(G.bossDebuffs.accDown>0?1.45:1)*(slowed?1.3:1)
               *(G.bossBuffs.accUp>0?.82:1)/(godTier(G.enemy)>=2?1.12:1)
@@ -10696,8 +10767,8 @@ function shootingLoop(){
       if(G.bossBuffs.regenUp>0&&!G.enemy.invulnerable&&b.hp<b.maxHp)
         b.hp=Math.min(b.maxHp,b.hp+b.maxHp*.00015);
       /* 回復技持ちボス: HP自動回復（通常の1/3、連戦ボスは1/5に抑える） */
-      if(G.enemy.hpRegenSecFrac&&!G.enemy.invulnerable&&b.hp>0&&b.hp<b.maxHp&&!(G.noRegenB>0)&&!(G.diesP>0)&&!(G.mappoB>0)){
-        const healed=Math.min(hpRegenSecAmt(G.enemy,b.maxHp,hpRegenFactor(true,G.road,G.enemy))/60,b.maxHp-b.hp);
+      if(G.enemy.hpRegenSecFrac&&!G.enemy.invulnerable&&b.hp>0&&b.hp<b.maxHp&&!(G.noRegenB>0)&&!(G.regenPauseB>0)&&!(G.diesP>0)&&!(G.mappoB>0)){
+        const healed=Math.min(hpRegenSecAmt(G.enemy,b.maxHp,bossRegenFactor(G.enemy,G.road))/60,b.maxHp-b.hp);
         b.hp=Math.min(b.maxHp,b.hp+healed);G.hpRegenAccB=(G.hpRegenAccB||0)+healed;
         if(G.frame%45===0)spawnParticles(b.x+rand(-40,40),b.y+rand(-20,44),2,"#5eff9a",1.4,26,3,-.04);
       }
@@ -10748,7 +10819,7 @@ function shootingLoop(){
       }
       for(const e of G.enemies){
         if(Math.hypot(e.x-bl.x,e.y-bl.y)<e.r+bl.r){
-          e.hp-=bl.dmg;G.gauge=clamp(G.gauge+1.1,0,100);addEvolveHitShoot("p",1);
+          e.hp-=bl.dmg;G.gauge=clamp(G.gauge+.25,0,100);addEvolveHitShoot("p",1);
           if(bl.drain&&G.php<G.pmax){
             const cap=G.pmax*.003,heal=Math.min(bl.dmg*.12,Math.max(0,cap-G.drainHealThisSec));
             if(heal>0){G.php=clamp(G.php+heal,0,G.pmax);G.drainHealThisSec+=heal}
@@ -10760,7 +10831,7 @@ function shootingLoop(){
       for(const e of (G.curseSwarm||[])){
         const cdx=e.x-bl.x,cdy=e.y-bl.y,cr=e.r+bl.r;
         if(e.warnT<=0&&e.hp>0&&cdx*cdx+cdy*cdy<cr*cr){
-          e.hp-=bl.dmg;G.gauge=clamp(G.gauge+.8,0,100);addEvolveHitShoot("p",1);
+          e.hp-=bl.dmg;G.gauge=clamp(G.gauge+.2,0,100);addEvolveHitShoot("p",1);
           spawnParticles(bl.x,bl.y,5,e.col,3,20,3);sfx("hit");
           return false;
         }
@@ -10771,7 +10842,7 @@ function shootingLoop(){
           if(bl.garuda&&Math.random()<1-garudaRemain(bl.garuda))continue; /* 肩代わりが速度に間に合わない */
           if(Math.hypot(fam.x-bl.x,fam.y-bl.y)<fam.r+bl.r){
             damageShootingFam(fam,bl.dmg,"b");
-            G.gauge=clamp(G.gauge+1.1,0,100);addEvolveHitShoot("p",1);
+            G.gauge=clamp(G.gauge+.25,0,100);addEvolveHitShoot("p",1);
             sfx("hit");updateShootingHud();
             return false;
           }
@@ -10787,7 +10858,7 @@ function shootingLoop(){
         }
         const bd=damageBoss(bl.dmg,{pierce:!!bl.pierce,x:bl.x,attackerCh:bl.fam?null:undefined});
         addEvolveHitShoot("p",1);
-        G.gauge=clamp(G.gauge+1.3,0,100);
+        G.gauge=clamp(G.gauge+.18,0,100); /* 命中ゲージは控えめに。連射の命中だけで特殊技が回り続けないようにする */
         if(bl.drain&&G.php<G.pmax){
           const cap=G.pmax*.003,heal=Math.min(bl.dmg*.12,Math.max(0,cap-G.drainHealThisSec));
           if(heal>0){G.php=clamp(G.php+heal,0,G.pmax);G.drainHealThisSec+=heal;
