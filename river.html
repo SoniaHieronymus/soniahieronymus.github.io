@@ -51,6 +51,12 @@ h1{font-family:"DotGothic16",sans-serif;font-weight:400;font-size:clamp(22px,5vw
 .controls button:hover,.controls a:hover{background:#39ff6a;color:#020604}
 #status{position:fixed;left:16px;bottom:12px;z-index:10;font-size:11px;color:#6fc98a;
   text-shadow:0 1px 4px #000;pointer-events:none;line-height:1.7}
+body.embed header{padding:10px 12px}
+body.embed h1{font-size:20px}
+body.embed .sub{display:none}
+body.embed #status{display:none}
+body.embed .controls a{display:none}
+body.embed .controls button{font-size:12px;padding:6px 9px}
 </style></head><body>
 <header>
   <div><h1>言葉の滝</h1><div class="sub">名前・用語・台詞が降ってくる。気になった言葉をクリック。</div></div>
@@ -66,11 +72,15 @@ h1{font-family:"DotGothic16",sans-serif;font-weight:400;font-size:clamp(22px,5vw
 "use strict";
 var stage=document.getElementById('stage'),status=document.getElementById('status'),
     pauseBtn=document.getElementById('pause');
-var bags={name:[],term:[],word:[],page:[],line:[]},paused=false,timer=null,lastText='';
+var source={name:[],term:[],word:[],page:[],line:[]},bags={name:[],term:[],word:[],page:[],line:[]},paused=false,timer=null,lastText='';
+if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed');
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function draw(kind){
-  if(!bags[kind].length)return null;
+  if(!bags[kind].length){
+    if(!source[kind].length)return null;
+    bags[kind]=shuffle(source[kind].slice()); // 尽きたら再シャッフルして循環
+  }
   var item=bags[kind].pop();
   if(item.t===lastText&&bags[kind].length){var other=bags[kind].pop();bags[kind].push(item);item=other}
   lastText=item.t;return item;
@@ -105,10 +115,20 @@ function spawn(){
   a.style.setProperty('--drift',((Math.random()-0.5)*90)+'px');
   var dur=17+Math.random()*17;
   a.style.animationDuration=dur+'s';
+  a.dataset.born=Date.now();a.dataset.dur=dur;
   a.addEventListener('animationend',function(){a.remove()});
   stage.appendChild(a);
 }
+function sweep(){
+  if(paused)return;
+  var now=Date.now();
+  Array.prototype.slice.call(stage.children).forEach(function(el){
+    var age=(now-(+el.dataset.born||now))/1000;
+    if(age>(+el.dataset.dur||30)+8&&!el.matches(':hover'))el.remove();
+  });
+}
 function loop(){
+  sweep();
   spawn();
   timer=setTimeout(loop,window.innerWidth<640?900:620);
 }
@@ -120,8 +140,8 @@ pauseBtn.addEventListener('click',function(){
 fetch('river.json').then(function(r){
   if(!r.ok)throw new Error(r.status);return r.json();
 }).then(function(d){
-  (d.items||[]).forEach(function(i){if(bags[i.k])bags[i.k].push(i)});
-  Object.keys(bags).forEach(function(k){shuffle(bags[k])});
+  (d.items||[]).forEach(function(i){if(source[i.k])source[i.k].push(i)});
+  Object.keys(bags).forEach(function(k){bags[k]=shuffle(source[k].slice())});
   var total=(d.items||[]).length;
   status.textContent='本日の言葉 '+total.toLocaleString()+'件（台詞は全'+(d.pool||0).toLocaleString()+'件から日替わり）';
   for(var i=0;i<10;i++){spawn();
