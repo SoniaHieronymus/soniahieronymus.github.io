@@ -275,7 +275,7 @@ body.playing .wrap{padding-top:6px}
   <section id="screen-home">
     <div class="hero">
       <h1>検証特区<br>ドット絵ミニゲーム集</h1>
-      <p>既存キャラとオリキャラで遊ぶ、同一企画のミニゲーム集。技と性能は公開設定に寄せてある。均等バランスにはしていない。<span class="warn">チートはチート、弱い子は弱いまま。ジャッジは体力そのものは1だが、何をどうやってもダメージが通らない。晴明は呪力もHPも桁違いに多い。</span></p>
+      <p>既存キャラとオリキャラで遊ぶ、同一企画のミニゲーム集。技と性能は公開設定に寄せてある。均等バランスにはしていない。<span class="warn">チートはチート、弱い子は弱いまま。ジャッジは体力そのものは1だが、何をどうやってもダメージが通らず、予告なしに画面いっぱいのビームを出し続ける。晴明は呪力もHPも桁違いに多い。</span></p>
       <div class="hero-sprites" aria-hidden="true">
         <img data-hero="judge" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><img data-hero="seimei" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><img data-hero="sonia" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><img data-hero="ilya" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><img data-hero="kafka" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><img data-hero="mary" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><img data-hero="valter" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><img data-hero="shion" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
       </div>
@@ -299,7 +299,7 @@ body.playing .wrap{padding-top:6px}
     <div class="panel">
       <h2>遊ぶ前の注意</h2>
       <p>・キャラの強さは原作寄り。レート差が大きい組み合わせは、普通に勝てない。<br>
-      ・ジャッジは体力そのものは1。当たれば即死だが、そもそも当たらない。ただしジャッジ同士であれば攻撃が通る（HP1のまま当たれば即死）。通常の物理・魔術・呪術・異能がすべて透過してダメージ0になるため、勝ち筋ではなく、撤退か生存が目的になる。<br>
+      ・ジャッジは体力そのものは1。当たれば即死だが、そもそも当たらない。ただしジャッジ同士であれば攻撃が通る（HP1のまま当たれば即死）。通常の物理・魔術・呪術・異能がすべて透過してダメージ0になるため、勝ち筋ではなく、撤退か生存が目的になる。火力も桁違いで、シューティングでは予告（溜め）なしにノータイムで画面いっぱいにビームを出し続ける。隙間は厳しい。自機で使う場合も同じ火力で、ターン制でも一撃が重い。<br>
       ・連戦「格闘王への道」は残HPをそのまま引き継ぎ、戦闘間では全快しない。回復技持ちのHP自動回復も戦闘中だけ効く。魔力は戦闘ごとに初期値へ戻る。<br>
       ・魔力（資源）は自動回復する。回復幅はキャラごとに違い、チートは速く、弱い子や燃費の悪い子は遅い。クローディアは魔力を練れないので回復しない。<br>
       ・バフ／デバフ（攻撃・防御・命中・回避・速度・魔力回復の上下、絡み・燃焼・毒など）は技ごとに付き、残りターン／秒数が表示される。解除できる技もある。<br>
@@ -608,16 +608,16 @@ C("seimei","安倍晴明","SSSS","陰陽師","呪術","無",2950,999,137,72,65,"
  ["理御・借用投影",0,1.3,"dmg","借りた術式を投影する。出力は本来より落ちる。"],
  ["理御・摘出投影",70,2.6,"pierce","死体から摘出した術式は本来の性能で使える。"],
  ["領域展開『毘藍婆神威』",220,4.2,"multi","半径180km。結界で閉じない領域。"]],{cheat:true}),
-C("judge","ジャッジ","SSSS","エルドレッド魔法学園","術式（区分未公表）","月",1,900,95,38,10,"laser",V("bob","#f4f4f8","#e02040","#f2f2f6","#c0c8d8","robe","crutch"),"エルドレッド生徒会長。白い短めボブ・白肌・赤瞳。アホ毛のある白ボブ。薄紫がかった白いフード付きコートに袖を通し、インナーはハイネックの白ジャージと縞ネクタイ、ズボンも白。片手で杖（クラッチ）をつく。身体は最弱級でロフストランドクラッチなしでは歩行も難しい。だがあらゆる攻撃が透過し、魔力も素通りする。体力そのものは1。当たれば即死だが、そもそも当たらない。ただしジャッジ同士であれば攻撃が通る（HP1のまま当たれば即死）。浮遊し、音もなく消えて現れる。『ヴァーチャル・インサニティ』は術式名として伝わるが効果は不明。確認できた使用技は全部入れてある。",[
- ["指先のレーザー",0,1.2,"pierce","指先から放たれた超高出力のレーザービーム。細く、速く、貫く。"],
- ["衝撃波",45,2.0,"multi","周囲を薙ぎ払う衝撃波。"],
- ["『有罪（ギルティ）』",160,4.0,"pierce","有罪宣告とともに、圧潰・レーザー・爆破を叩き込む裁き。"],
- ["指鳴らし・圧潰",60,2.4,"control","指を鳴らすと、四方八方から襲い来る見えない力で相手をペシャンコに潰す。"],
- ["爆破",110,3.4,"burn","相手の腕を膨れ上がらせて爆散させる。当たれば終わる火力。"],
- ["地震・大地割れ",90,2.8,"multi","地震を起こして大地を割る。味方は浮かせて影響下から外す。"],
- ["プロテクト解除",40,1.6,"pierce","軽く触れるだけで、相手のプロテクトを絹糸を解くように消す。"],
- ["気絶",70,1.8,"control","一瞬で相手の意識を奪う。"],
- ["『ヴァーチャル・インサニティ』",200,4.4,"multi","術式名として伝わるが効果・制約は不明。観測された現象の複合として再現する。"]],{cheat:true,invulnerable:true,float:true}),
+C("judge","ジャッジ","SSSS","エルドレッド魔法学園","術式（区分未公表）","月",1,900,150,38,10,"laser",V("bob","#f4f4f8","#e02040","#f2f2f6","#c0c8d8","robe","crutch"),"エルドレッド生徒会長。白い短めボブ・白肌・赤瞳。アホ毛のある白ボブ。薄紫がかった白いフード付きコートに袖を通し、インナーはハイネックの白ジャージと縞ネクタイ、ズボンも白。片手で杖（クラッチ）をつく。身体は最弱級でロフストランドクラッチなしでは歩行も難しい。だがあらゆる攻撃が透過し、魔力も素通りする。体力そのものは1。当たれば即死だが、そもそも当たらない。ただしジャッジ同士であれば攻撃が通る（HP1のまま当たれば即死）。浮遊し、音もなく消えて現れる。火力も桁違いで、予告なしにノータイムで画面いっぱいにビームを出し続ける。隙間は厳しく、生存そのものが目的になる。『ヴァーチャル・インサニティ』は術式名として伝わるが効果は不明。確認できた使用技は全部入れてある。",[
+ ["指先のレーザー",0,1.9,"pierce","指先からノータイムで放たれる超高出力のレーザービーム。細く、速く、貫く。画面いっぱいに何本も出る。"],
+ ["衝撃波",35,2.8,"multi","周囲を薙ぎ払う衝撃波。ビームと重なって画面を埋める。"],
+ ["『有罪（ギルティ）』",110,5.6,"pierce","有罪宣告とともに、圧潰・レーザー・爆破を叩き込む裁き。予告なしに画面いっぱいのビームが来る。"],
+ ["指鳴らし・圧潰",45,3.4,"control","指を鳴らすと、四方八方から襲い来る見えない力で相手をペシャンコに潰す。"],
+ ["爆破",80,4.8,"burn","相手の腕を膨れ上がらせて爆散させる。当たれば終わる火力。"],
+ ["地震・大地割れ",65,4.0,"multi","地震を起こして大地を割る。味方は浮かせて影響下から外す。"],
+ ["プロテクト解除",30,2.2,"pierce","軽く触れるだけで、相手のプロテクトを絹糸を解くように消す。"],
+ ["気絶",50,2.6,"control","一瞬で相手の意識を奪う。"],
+ ["『ヴァーチャル・インサニティ』",140,6.2,"multi","術式名として伝わるが効果・制約は不明。観測された現象の複合として再現する。画面いっぱいのビームで埋め尽くす。"]],{cheat:true,invulnerable:true,float:true}),
 C("oniichi","鬼一法眼","SSSS","エルダーズ","呪術","風",2850,980,152,86,66,"wave",V("messy","#e02020","#e02040","#f2f2f2","#e02030","uniform","none","wings"),"鮮やかな赤髪にアホ毛、前髪あたりに黒い毛束が一束入り、右目は髪で隠れて赤い左目だけが見える。背中に大きな黒い翼。黒ハイネックインナーに白ビーズネックレス、肩まで覆い胸の前で紐で繋げる腕パーツ（ボレロ／アームスリーブ型の黒い長手甲）。白いハイウエストワイドパンツに黒い二重ベルトと脚の黒ストラップ。生得術式『天候操術』。六韜・三略 外典の諸技と領域展開『天憑綴音』を持ち、反転術式の使い手でもある。六韜・三略『外典』の応用編『迦楼羅』は、筋収縮の電気信号を雷と解釈して増幅し敏捷性を大幅に上げ、血液を水と解釈して操り血流と脈拍を加速させて速度と破壊力を限界突破させ、自身の周囲のみを低気圧化して負荷を軽減する体内領域への干渉で、自身の身体を天候として解釈し直す自己強化。「もはや天狗という枠組みすら超越したナニカ」で、術式効果の破壊が完了する前に攻撃を終わらせるほどの速度を狙い、発動後は『山嵐』等がかつてない速度と出力で放たれ、本人曰く「何もかもが遅く見える」。迦楼羅モードでは髪が薄めのピンク寄り赤になって少し逆立ち、毛先は青緑へ変わり、前髪の毛束は白になる。背中には火焔の円が現れ、腕パーツはなくノースリーブになり、翼は金になる。普通になれるのが強すぎるため、迦楼羅モードには残HP25%以下でのみ入れる（能動技も同じ条件。回復して25%を超えると立ち絵も通常へ戻り、再び瀕死域に入ればまたなれる。全開は残HP25%以下かつ段階3）。モード中は質が変わり、「何もかもが遅く見える」状態で術式効果の破壊が間に合わない速度で攻撃が成立して、相手の防御・軽減・無効化・適応を速度で上回る。回避も大幅に上がり、通常攻撃は多段化し、シューティングでは自機・ボスとも多方向・螺旋・波状のピンク・白・青緑の高密度弾幕を出す（ボス時は予告と回避可能な隙間が残る）。通常の特殊技ローテーションに加え、『山嵐』等の追加の特殊技が一定間隔／一定確率で自動発動する（ボス時は予告の溜めを経る）。全開は残HP25%以下かつ段階3。理不尽な即死や回避不能にはならず、ジャッジだけは透過する（ジャッジ同士だけ通る）。晴明と同格レベルの実力とされ、五現神の格は超えない。",[
  ["天候操術・霹靂",0,1.55,"stun","天候そのものを武器にする。"],
  ["反転術式",200,0,"heal","負の呪力を掛け合わせ正の呪力を生む治癒技術。アウトプットはできない。"],
@@ -4021,7 +4021,7 @@ const EVOLVE_DEFS={
   judge:{label:"使用技・解放",stages:["基本3技","爆破・地震解放","解除・気絶解放","有罪・ヴァーチャル解放"],
     hits:[0,6,14,24],hp:null,turns:[0,3,6,9],secs:[0,20,45,75],
     unlock:["","爆破と地震・大地割れが解放された。","プロテクト解除と気絶が解放された。","『有罪（ギルティ）』と『ヴァーチャル・インサニティ』が解放された。9技全部を使う。"],
-    desc:"HP1・透過は維持したまま、対敵ヒット数と経過で9技の解放段階が進む。最初は指先のレーザー・衝撃波・指鳴らし圧潰、段階が進むと爆破・地震、プロテクト解除・気絶、最後に『有罪（ギルティ）』と『ヴァーチャル・インサニティ』を使う。"},
+    desc:"HP1・透過は維持したまま、対敵ヒット数と経過で9技の解放段階が進む。最初は指先のレーザー・衝撃波・指鳴らし圧潰、段階が進むと爆破・地震、プロテクト解除・気絶、最後に『有罪（ギルティ）』と『ヴァーチャル・インサニティ』を使う。火力は桁違いで、シューティングでは予告なしに画面いっぱいのビームを出し続け、ターン制でも一撃が重い。"},
   tatara:{label:"否定の段階",stages:["領域展延","ジ・イレイサー全開","釈魂刀・魂斬り","否定完成"],
     hits:[0,4,9,15],hp:[1,.65,.4,.2],turns:[0,4,7,10],secs:[0,25,50,80],
     unlock:["","『ジ・イレイサー』が全開になり、強制貫通連撃が4段になる。","『釈魂刀』が魂ごと斬り裂き、強制貫通連撃が5段になる。通常斬撃も結界を貫通する。","否定が完成し、強制貫通連撃が6段になる。ジャッジだけは透過する。"],
@@ -6491,11 +6491,15 @@ function hideResult(){$("game-result").classList.add("hidden");$("game-result").
    その対戦の実ログから両者の台詞を拾い、canonは原作で勝者が決まっている場合の勝者id（決着なしはnull）。 */
 const WIN_LINES={"al": "美しくない！", "ashbel": "これまでの試合の相手は、みんなぼくよりも子どもだったのかな……。キミはどうなんだ？ぼくより大人なのか、子どもなのか……。", "beatrice": "よし。じゃお開きにしよっか。", "believe": "あんたらより上だって証明してあげるから", "beret": "まぁ、一時の楽しみとして置くとしよう。", "bianca": "……でもこの程度じゃ私には無意味よ。", "cannon": "いただきまーす", "chris": "くだらん作品を楽しめる人生の方が面白いぞ。", "claudia": "微笑ましいな──きっとまた会えるさ。", "crack": "……名残惜しいけれど──またね。", "crevasse": "……チェックメイトだ。", "debora": "……神の御加護があらんことを。", "douman": "まぁまぁね〜、万が一にも負けることは無いだろうけど。", "eredi": "楽しかったわよ、意外と。リベンジならいつでも受け付ける。", "gee": "毒の雪に埋もれて死ね。", "genei": "……。", "geronimo": "……もう一度言う。立ち去れ。そうすれば危害は加えない。", "hagane": "じゃーなーっ！また会おうぜッ！", "haoyu": "俺はまだまだいけるよ。切り札もいっぱいあるし。", "hayes": "…とっくに終わらせてますよ。", "heine": "………俺の勝ちだ…。", "hermann": "さてと。時間が惜しい。今できることをしましょう。", "hozuki": "さっさと負けてよね。", "ilya": "楽しかったよ。", "judge": "……懲罰房にでも入ってろ。", "kafka": "ふふふ。参ったね。僕はどうやら人気者らしい。", "kagero": "俺に勝とうってかい？益々粋だねぇ。だがおまいさん──流石に相手が悪いぜ。", "kaito": "……俺の勝ちだ", "kazuma": "面白いですね、そういう顔も。", "kenes": "次の戦いを、楽しみにしているよ！", "kougetsu": "だいたい終わった", "lilyva": "終わったようですよ。", "maicho": "……ちえっ、面白くないなぁ……。", "mary": "おぉ、やる気満々だね。あたしも聴く準備はできてるよ、いつでもどうぞ？", "misty": "いいよ別に。それが戦いだ。", "nero": "ぬるいってんだのぉ……弱いものいじめは趣味じゃねぇんじゃ。", "nie": "……ありがとう。", "nom": "また会いましょう。", "oniichi": "オマエも──所詮は花だったか。", "owen": "はい、この話終わり。", "rouran": "……ゆっくり眠れ──それが俺に出来る精一杯の手向けだ。", "rumble": "勝った気がしねぇ……。", "seimei": "終わったな。", "seth": "…じゃあな、またどっかで。", "sharon": "話し終わったなら帰るねー。", "shigure": "……それじゃあね。", "shiine": "……勝った……。", "shin": "大したことではありませんよ。", "shion": "悪くなかったぞ。此方の弟子にしてやらんでもないが？", "solgunna": "生霊として飼ってあげようかしら。", "sourin": "ふふふ。私なんてまだまだですよ。しかしこの勝利は有難く頂戴致します。", "spiritus": "君もかなり成長しているね。僕は感心しているんだよ。", "svetlana": "話は今終わったところよ。", "tatara": "……チッ。楽しいといっつも直ぐ終わっちまう。クソが……。", "termidor": "どういたしまして〜。…っと。一通り終わったかな？", "toa": "頑張りすぎね。そのお陰で勝てはしたけれど……", "trishula": "最後のファンサービスぐらい受け取れェァ！！！！", "valter": "人は勝とうと思わないと勝てんからな。", "yuri": "面白い話をきかせてくれてありがとうね。ばいば〜い。", "zera": "降伏すんなら──今のうちだぜっ！"};
 const PAIR_LINES={"ashbel|ilya": {"canon": "ilya", "lines": {"ashbel": "降参なら今のうちだよ──そのうち声も出せなくなる。", "ilya": "双方、それまで─────動けばこの場で一度「静かに」してもらいます…審判。"}, "title": "イリヤ・カフカ vs アシュベル（成人化）"}, "ashbel|kafka": {"canon": "kafka", "lines": {"ashbel": "キヒッ。", "kafka": "……あっちゃいけないんだ。親が子どもの人生を縛るなんて……。絶対に。"}, "title": "イリヤ・カフカ vs アシュベル（成人化）"}, "ashbel|kougetsu": {"canon": null, "lines": {"ashbel": "降参なら今のうちだよ──そのうち声も出せなくなる。", "kougetsu": "するわけないだろ！AATF！"}, "title": "暁・黒栗 vs アシュベル（模擬戦トーナメント決勝）"}, "believe|lilyva": {"canon": "lilyva", "lines": {"believe": "お互いに奥義か…面白い…！", "lilyva": "審判、判定をお願いします。"}, "title": "リリーヴァ・シィ・アルストロア vs ビリーヴ"}, "bianca|douman": {"canon": null, "lines": {"bianca": "……蓄積ね。でもこの程度じゃ私には無意味よ。", "douman": "あーあ、せっかくいい所だったのに。"}, "title": "安倍晴明・道満 vs ビアンカ・アレハンドロ・ふらり火"}, "bianca|seimei": {"canon": null, "lines": {"bianca": "まだまだ──ッ！", "seimei": "ふふふふふふ………っははは!!!!!!いい、実にいいぞ!!!!ここまで追い込まれたのは実に久しぶりだ!!!!!!"}, "title": "安倍晴明・道満 vs ビアンカ・アレハンドロ・ふらり火"}, "bianca|tatara": {"canon": "tatara", "lines": {"bianca": "……悪い、わね。頼んだわよ。", "tatara": "──最高だ、手前！"}, "title": "ビアンカ vs タタラ"}, "douman|seimei": {"canon": null, "lines": {"douman": "いいわねぇ！！いっちょやってやるわよ！！", "seimei": "なら、少しギアを上げるか。"}, "title": "晴明 vs 道満（修行）"}, "eredi|misty": {"canon": "eredi", "lines": {"eredi": "私の、勝ち…。", "misty": "──タダじゃあ負けないっ……！"}, "title": "エレディ・アンバーディア vs ミスティ・マイム=ベッサンソン"}, "eredi|zera": {"canon": "eredi", "lines": {"eredi": "「これからも家族思いでいなさい」…てね。", "zera": "──堕ちろ。"}, "title": "エレディ・アンバーディア vs ゼラ"}, "genei|geronimo": {"canon": "genei", "lines": {"genei": "……やれやれ……、まさか偉人を……、斬ることになるとは……。", "geronimo": "──結論を出す前に死ねば無益──それは余りにも悲しいぞ。"}, "title": "幻影・オーウェン・ロボ vs ジェロニモ"}, "geronimo|owen": {"canon": "owen", "lines": {"geronimo": "──結論を出す前に死ねば無益──それは余りにも悲しいぞ。", "owen": "堕ちろ、どん底まで。"}, "title": "幻影・オーウェン・ロボ vs ジェロニモ"}, "hozuki|toa": {"canon": "toa", "lines": {"hozuki": "さっさと負けてよね。", "toa": "頑張りすぎね。そのお陰で勝てはしたけれど……"}, "title": "トア＆みみず＆媚娘 vs 鬼灯（傘奪取の賭け試合）"}, "ilya|kafka": {"canon": null, "lines": {"ilya": "…っと、残念。時間ね。", "kafka": "見えるね──少なくとも僕よりは。"}, "title": "イリヤ・ハーレクイン vs カフカ・ロビンフッド（鍛錬・模擬戦）"}, "kagero|owen": {"canon": null, "lines": {"kagero": "俺はこう見えて依頼人第一を掲げててね……。悪ィが宴は此処いらでお開きだ。いつか一緒に呑もうぜ。", "owen": "残念ながらフィナーレだ。"}, "title": "オーウェン vs 陽炎"}, "oniichi|seimei": {"canon": "seimei", "lines": {"oniichi": "面白い……！", "seimei": "───────見事。"}, "title": "安倍晴明 vs 鬼一"}, "seimei|shigure": {"canon": null, "lines": {"seimei": "お前もここまで引き出せるわけか。", "shigure": "手ェ抜いたら殺すからね。"}, "title": "晴明 vs 時雨（修練場の稽古）"}, "seimei|tatara": {"canon": null, "lines": {"seimei": "惜しいな。そして、今。お前を認めよう。", "tatara": "殺し合いは今度にした！"}, "title": "安倍晴明 vs タタラ"}};
-/* ============ 掛け合い（開始時・決着時） ============
-   実際に戦った組み合わせのみ。開始時は戦闘開始時にスプライト付きカットインで大きく表示し、タップで閉じられ自動で消える。
+/* ============ 掛け合い（登場時・決着時） ============
+   実際に戦った組み合わせのみ。登場時はボス登場の演出に伴ってスプライト付きカットインで大きく表示し、
+   約3秒で自動で消える（タップでも閉じられる）。戦闘開始直後には出さない:
+   シューティングはボス出現時（spawnBoss）、ターン制・連戦は各戦で敵が現れる時（nextTurnBattle）。
+   ボスのいないラン／図書館では出さない。
    決着時は原作の勝者想定に合う結果の時だけ表示し、逆の結果では通常の勝者セリフに落とす
    （イリヤ×クレバスのみ勝敗どちらでも表示）。優先順位: 決着時掛け合い ＞ 原作対戦 ＞ 通常勝者セリフ。
    ジャッジは登場時、相手が誰でも一律で「貴様は『有罪（ギルティ）』だ。」と言う。 */
+const INTRO_LINE_MS=3000; /* 登場台詞の表示時間。決着時セリフは現行のまま（8000／9000） */
 const KAKEAI_START={
  "oniichi|seimei":[["oniichi","……戦う前に少し話をしようか、安倍晴明──"],["seimei","腕試しがお望みか？"]],
  "seimei|shigure":[["seimei","持てる全てで来い。見合った力加減で戦ってやる。"],["shigure","は？……このやろ〜……、後悔させてやるよ。博依、呪具。"]],
@@ -6548,14 +6552,16 @@ function showDialogue(badge,entries,note,aria,ms){
   winnerLineTimer=setTimeout(hideWinnerLine,ms||8000);
 }
 function kakeaiEntries(lines){return lines.map(l=>({ch:charById(l[0]),quote:l[1]}))}
+/* ボス登場に伴って呼ぶこと（シューティングはspawnBoss、ターン制・連戦はnextTurnBattle）。
+   戦闘開始直後やボスのいないモードでは呼ばない。約3秒で消える。 */
 function showStartKakeai(player,enemy){
   if(!player||!enemy)return;
   if(player.id==="judge"||enemy.id==="judge"){
-    showDialogue("登場",[{ch:charById("judge"),quote:"貴様は『有罪（ギルティ）』だ。"}],"","ジャッジの登場セリフ",7000);return;
+    showDialogue("登場",[{ch:charById("judge"),quote:"貴様は『有罪（ギルティ）』だ。"}],"","ジャッジの登場セリフ",INTRO_LINE_MS);return;
   }
   if(player.id===enemy.id)return;
   const lines=KAKEAI_START[[player.id,enemy.id].sort().join("|")];
-  if(lines)showDialogue("掛け合い",kakeaiEntries(lines),"","開始時の掛け合い",7000);
+  if(lines)showDialogue("掛け合い",kakeaiEntries(lines),"","登場時の掛け合い",INTRO_LINE_MS);
 }
 const ASH_WIN_ADULT="ギャギャギャギャギャギャギャギャギャギャギャギャ！！！！！！！！！！！！！"; /* アシュベル大人モードで勝った時の通常勝者セリフ（子供時はWIN_LINES.ashbel） */
 function winnerIsAdultAshbel(winner){
@@ -6801,7 +6807,7 @@ const SKILL_DESC_SHORT={
  "粘糸・粘着／伸縮切替":"粘着（拘束・引き寄せ）と伸縮（移動・回避）の切替制。",
  "結界・防御帳消し（ストック消費）":"ストックを消費し相手の結界・防御・強化を帳消しにする。",
  "武術格闘":"武術の格闘で踏み込む。",
- "『有罪（ギルティ）』":"使うたび技が切り替わる裁きのローテーション。本体は透過する。"
+ "『有罪（ギルティ）』":"予告なしに画面いっぱいのビーム。使うたび技が切り替わる裁き。本体は透過する。"
 };
 function shortSkillDesc(name,desc){
   if(!desc)return "";
@@ -6891,7 +6897,7 @@ function runSpecialFor(ch){
     kenes:{name:"煙界",type:"invuln",cd:11,desc:"煙に消えて無敵になる"},
     spiritus:{name:"姿を消す",type:"invuln",cd:11,desc:"姿を消して無敵になる"},
     sonia:{name:"本の弾幕",type:"clear",cd:12,desc:"書架の本が前方の障害物を叩き落とす"},
-    judge:{name:"『有罪（ギルティ）』",type:"judge",cd:11,desc:"使うたびに技が切り替わる（指先のレーザー→衝撃波→指鳴らし・圧潰→爆破→地震・大地割れ→プロテクト解除→気絶→『有罪（ギルティ）』→『ヴァーチャル・インサニティ』）。本体は元々透過する（ジャッジ同士は通る）"},
+    judge:{name:"『有罪（ギルティ）』",type:"judge",cd:8,desc:"使うたびに技が切り替わる（指先のレーザー→衝撃波→指鳴らし・圧潰→爆破→地震・大地割れ→プロテクト解除→気絶→『有罪（ギルティ）』→『ヴァーチャル・インサニティ』）。火力は桁違い。本体は元々透過する（ジャッジ同士は通る）"},
     yu:{name:"躑躅川流剣術奥義『絶対領域』",type:"slash",cd:10,desc:"自動迎撃の多段斬撃で前方の障害物を斬り払い、短く無敵"},
     mary:{name:"【意志の消去】",type:"slow",cd:13,desc:"周囲の意志を消去して動きを止める（スロー）"},
     king:{name:"不可視・全世界射程の斬撃",type:"clear",cd:13,desc:"玉座から動かないまま全画面を斬り、前方の障害物を切断する"},
@@ -7481,7 +7487,7 @@ function tryTurnRevive(f,isPlayer){
 function startTurn(mode,player){
   canvas.width=480;canvas.height=360;canvas.className="wide";
   $("touch-pad").classList.add("hidden");
-  $("game-help").innerHTML=(passiveText(player)?esc(passiveText(player))+" ":"")+(interceptText(player)?esc(interceptText(player))+" ":"")+"技を選んで戦う。技ごとにバフ／デバフ（攻撃・防御・命中・回避・速度・魔力回復の上下、絡みなど）が付き、残りターンは名前の下に表示される。魔力（資源）は毎ターン自動回復する。回復幅はキャラごとに違う（"+esc(player.name)+"は毎ターン+"+regenPerTurn(player)+"）。防御・集中でさらに回復。敵はボスとして格付け比例にHP・防御・攻撃・技の回転が強く、HP66%／33%で加速・最終局面に入る（弱い相手は弱いまま、連戦は通常より抑えた係数）。回復技持ちは敵側もHP自動回復する（敵側は抑えられ、五現神・元五現神はHPプールが大きい分さらに抑えられる）。連戦では残HPだけを引き継ぎ、魔力は各戦闘の開始時に全回復する。ジャッジ相手はダメージが通らないので、撤退も立派な判断（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。晴明は自機・敵のどちらでも残HP25%以下で呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくして毎ターン群れが追加攻撃し、物量（連撃数・群れ）と威力が倍増する（段階倍率とは重ならない。個体にもHPがあり倒せるが補充される。防御・結界・回復で凌げる）。朝霧紅月（暁）は被弾して残HPが減るほど『鬼乃怒号』の斬撃だけが鋭くなり、鬼神化解除後は大きな負荷で弱る。鏡楼蘭は残HP25%以下の瀕死域で一度だけ半神性存在化し、白く発光してHPが半分まで戻り、晴明・鬼一・うの・元五現神と同格に並ぶ（ダメージ×2.15・時間停止の軽減も厚くなる。通常楼蘭は同格組より下。力関係は五現神＞元五現神＝晴明＝鬼一＝うの＝半神楼蘭＞大人アシュベル＞通常楼蘭・それ以外）。アシュベルは子供モードでは11歳相応の体力で特殊技の回転が爆速、保有術式666から色々な技を使い、HP自動回復を持つ。死んだ瞬間に『捷血路』の成人形態（大人モード）へ変貌し、71術式を即時同時使用（全術式名がキャラの後ろをエンドロールで流れ、戦闘は止まらない）して複数のバフ・デバフと強制連続大ダメージを与え、準晴明レベルになる。大人モードでは通常攻撃と同時に複数の特殊技が自動発動し（自動分は威力控えめ）、特殊技ゲージ／魔力もほぼ即時で溜まる。（同格組より下、通常楼蘭・それ以外より上。ジャッジ相手には透過して通らない）。手数の多いキャラはヒット数・経過ターンで性能変化し（鬼一・晴明・タタラ・ジェロニモ・鬼灯は残HPも条件。信・ヘルマン・ソルグンナ・ビアンカの段階は残HPでは進まない）、段階がHUDに表示される。オーウェンは嘘の信じ込み、鬼灯はスロースターターで性能変化する。ジャッジはHP1・透過のまま残HP連動なし。式神（ビアンカのふらり火も含む）にはHPがあり、倒れると一定ターン後に復活する。設定上の手数は照合済みで、追加技も自機・敵の両方が使う。楼蘭は時間停止で急にダメージが減ったり位置が変わったりする。鬼一法眼は六韜・三略『外典』応用『迦楼羅』（筋収縮の電気信号を雷として増幅し、血液を水として操って血流と脈拍を加速させ、周囲のみを低気圧化して負荷を軽減する自己強化）で速度・回避・連撃数・技の回転が上がる。残HP25%以下でのみ迦楼羅モードへ入り、能動技も同じ条件でのみ発動できる（回復して25%を超えると戻る。全開は残HP25%以下かつ段階3）。低HPでは領域展開『天憑綴音』（必中）にも寄る。モード中は質が変わり、「何もかもが遅く見える」速度で相手の防御・軽減・無効化・適応を上回って攻撃が成立し、回避も大幅に上がって通常攻撃が多段化する。ジャッジだけは透過する。";
+  $("game-help").innerHTML=(passiveText(player)?esc(passiveText(player))+" ":"")+(interceptText(player)?esc(interceptText(player))+" ":"")+"技を選んで戦う。技ごとにバフ／デバフ（攻撃・防御・命中・回避・速度・魔力回復の上下、絡みなど）が付き、残りターンは名前の下に表示される。魔力（資源）は毎ターン自動回復する。回復幅はキャラごとに違う（"+esc(player.name)+"は毎ターン+"+regenPerTurn(player)+"）。防御・集中でさらに回復。敵はボスとして格付け比例にHP・防御・攻撃・技の回転が強く、HP66%／33%で加速・最終局面に入る（弱い相手は弱いまま、連戦は通常より抑えた係数）。回復技持ちは敵側もHP自動回復する（敵側は抑えられ、五現神・元五現神はHPプールが大きい分さらに抑えられる）。連戦では残HPだけを引き継ぎ、魔力は各戦闘の開始時に全回復する。ジャッジ相手はダメージが通らないので、撤退も立派な判断（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。ジャッジの火力は桁違いで一撃が重く、自機で使う場合も同じ。晴明は自機・敵のどちらでも残HP25%以下で呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくして毎ターン群れが追加攻撃し、物量（連撃数・群れ）と威力が倍増する（段階倍率とは重ならない。個体にもHPがあり倒せるが補充される。防御・結界・回復で凌げる）。朝霧紅月（暁）は被弾して残HPが減るほど『鬼乃怒号』の斬撃だけが鋭くなり、鬼神化解除後は大きな負荷で弱る。鏡楼蘭は残HP25%以下の瀕死域で一度だけ半神性存在化し、白く発光してHPが半分まで戻り、晴明・鬼一・うの・元五現神と同格に並ぶ（ダメージ×2.15・時間停止の軽減も厚くなる。通常楼蘭は同格組より下。力関係は五現神＞元五現神＝晴明＝鬼一＝うの＝半神楼蘭＞大人アシュベル＞通常楼蘭・それ以外）。アシュベルは子供モードでは11歳相応の体力で特殊技の回転が爆速、保有術式666から色々な技を使い、HP自動回復を持つ。死んだ瞬間に『捷血路』の成人形態（大人モード）へ変貌し、71術式を即時同時使用（全術式名がキャラの後ろをエンドロールで流れ、戦闘は止まらない）して複数のバフ・デバフと強制連続大ダメージを与え、準晴明レベルになる。大人モードでは通常攻撃と同時に複数の特殊技が自動発動し（自動分は威力控えめ）、特殊技ゲージ／魔力もほぼ即時で溜まる。（同格組より下、通常楼蘭・それ以外より上。ジャッジ相手には透過して通らない）。手数の多いキャラはヒット数・経過ターンで性能変化し（鬼一・晴明・タタラ・ジェロニモ・鬼灯は残HPも条件。信・ヘルマン・ソルグンナ・ビアンカの段階は残HPでは進まない）、段階がHUDに表示される。オーウェンは嘘の信じ込み、鬼灯はスロースターターで性能変化する。ジャッジはHP1・透過のまま残HP連動なし。式神（ビアンカのふらり火も含む）にはHPがあり、倒れると一定ターン後に復活する。設定上の手数は照合済みで、追加技も自機・敵の両方が使う。楼蘭は時間停止で急にダメージが減ったり位置が変わったりする。鬼一法眼は六韜・三略『外典』応用『迦楼羅』（筋収縮の電気信号を雷として増幅し、血液を水として操って血流と脈拍を加速させ、周囲のみを低気圧化して負荷を軽減する自己強化）で速度・回避・連撃数・技の回転が上がる。残HP25%以下でのみ迦楼羅モードへ入り、能動技も同じ条件でのみ発動できる（回復して25%を超えると戻る。全開は残HP25%以下かつ段階3）。低HPでは領域展開『天憑綴音』（必中）にも寄る。モード中は質が変わり、「何もかもが遅く見える」速度で相手の防御・軽減・無効化・適応を上回って攻撃が成立し、回避も大幅に上がって通常攻撃が多段化する。ジャッジだけは透過する。";
   const road=mode==="road-turn";
   G={kind:"turn",mode,road,player,stage:chosenStage(),round:0,ladder:road?roadLadder(8):null,
      carryHp:null,frame:0,paused:false,busy:false,over:false,turn:1,timers:[],
@@ -7515,7 +7521,7 @@ function nextTurnBattle(){
   log("―― "+G.player.name+" VS "+enemy.name+"（"+enemy.rate+"）／ "+G.stage.name+" ――","sys");
   if(!enemy.weak&&!enemy.invulnerable)
     log("敵HP "+G.e.maxHp+"。ボスとして格付け比例に硬く、攻撃と技の回転も重い。"+(G.road?"連戦のため通常ボスより抑えた係数で出てくる。":""),"bad");
-  if(enemy.invulnerable)log(G.player.id==="judge"?"警告：ジャッジ同士であれば攻撃が通る。HP1なので当たれば即死する。相手の攻撃もこちらに通る。":"警告：ジャッジには通常の物理・魔術・呪術・異能がすべて透過する。ダメージは通らない。ジャッジ同士であれば攻撃が通る。","bad");
+  if(enemy.invulnerable)log(G.player.id==="judge"?"警告：ジャッジ同士であれば攻撃が通る。HP1なので当たれば即死する。相手の攻撃もこちらに通る。":"警告：ジャッジには通常の物理・魔術・呪術・異能がすべて透過する。ダメージは通らない。ジャッジ同士であれば攻撃が通る。火力は桁違いで一撃が重い。","bad");
   if(enemy.id==="seimei")log("警告：晴明は呪力もHPも桁違いに多い。短期決戦は望めない。残HP25%以下で呪霊操術を全開にし、数十体の呪霊がフィールドを埋めつくして追加攻撃し、物量と威力も倍増する。","bad");
   if(menaceLevel(enemy)>=.35){
     const gt=godTitle(enemy);
@@ -7550,6 +7556,8 @@ function nextTurnBattle(){
     if(d){const k=famKind(pair[1]);
       log(pair[1].name+"は"+k+"を"+(k==="式神"?"出した":"連れている")+"（"+activeFamiliars(f).map(x=>x.name).join("・")+"）。一対多で戦う。"+k+"にはHPがあり、追加攻撃と肩代わりをし、倒れると一定ターン後に復活する。",pair[2]);}
   });
+  /* ターン制は各戦の冒頭で敵（ボス）が現れる。登場台詞はその登場に伴って出し、約3秒で消える。
+     連戦でも各戦ごとにここを通る。 */
   showStartKakeai(G.player,enemy);
   updateTurnHud();renderTurnControls();
 }
@@ -7918,6 +7926,14 @@ function applySkill(att,def,skillIdx,isPlayer,autoScale){ /* autoScale: 大人�
     return;
   }
   spawnSkillFx(att.ch,s,ax,ay,dx,dy,1);
+  if(att.ch.id==="judge"){
+    /* ターン制でも予告なしに画面いっぱいのビーム（火力は技威力・攻撃力に反映済み） */
+    const col=fxColorFor(att.ch,"laser");
+    for(let i=-3;i<=3;i++)spawnFx("laser",ax,ay-24,dx+dir*190,dy+i*46,col,2.4,22);
+    spawnFx("laser",ax,ay-70,dx+dir*190,dy+90,col,2,22);
+    spawnFx("laser",ax,ay+50,dx+dir*190,dy-90,col,2,22);
+    log("予告なし、ノータイムで画面いっぱいのビーム！",isPlayer?"good":"bad");
+  }
   if(godTier(att.ch)&&(s[2]>=2.4||s[5]))godSkillFx(att.ch,s,ax,ay,dx,dy);
   if(pierceAll){ /* 連撃の全段を斬撃の重なりで見せる（段数は否定の段階で増える） */
     const comboN=3+(att.evo?att.evo.stage:0);
@@ -8858,7 +8874,7 @@ function endTurnBattle(won,retreated){
 /* ============ shooting ============ */
 function startShooting(mode,player){
   canvas.width=480;canvas.height=640;canvas.className="";
-  $("game-help").innerHTML="射程制限："+esc(player.name)+"は"+esc(rangeText(player))+"、ボスは"+esc(rangeText(charById(state.enemyId)))+"（連戦では相手ごとに変わる）。近接・短射程は近づかないと弾が届かず、弾は射程の端で消える（画面の点線が自機の射程の目安）。ボスの通常弾にも同じ制限がかかるが、短射程のボスは間合いを詰めてきて、予告付き特殊技は射程外にも届く。"+(passiveText(player)?esc(passiveText(player)):"")+(interceptText(player)?esc(interceptText(player)):"")+"操作：ドラッグ／<span class='kbd'>←↑↓→</span>・<span class='kbd'>WASD</span>で移動、弾は自動。拘束（絡み）中はタップ／ドラッグ／キーでも移動できない。特殊技はボタンか<span class='kbd'>Space</span>で、技ごとにバフ（自分）／デバフ（ボス・敵波）が数秒付く。ボスも予告（⚠と技名の溜め）付きで自分の特殊技を使い、バフ・デバフ・回復・結界も張ってくる。通常ボスの溜めは特殊技で中断できるが、チート格の溜めは止まらない。ボスの圧（HP・防御・弾幕の密度と弾速・移動・特殊技の頻度）はレートと格付けに比例して強く、弱い相手は弱いまま、強い相手ほど設定通りに強い。格付け上位のボスは通常弾幕にも僅かな先読み付きの狙い撃ちと螺旋を混ぜ、長射程でも踏み込んで間合いを詰める（方向転換で抜けられ、予告と隙間は残る）。晴明ボスは借用・摘出術式の回転が速く、呪霊・マコラの随伴射撃と呪霊の群れの圧も高い。自機の特殊技で消えるのは周囲の敵弾だけで、特殊技に付随する回復は回数で逓減する。連戦のボスは残HP引き継ぎのため通常ボスより抑えた係数で出る。当たったダメージは数字で表示され、大ダメージではヒットストップと画面揺れが入る。凍結も格付けが高いボスほど早く振りほどく。HPが減るとボスの弾幕と移動は激しくなり、フェーズ移行時には隙間のある環状弾幕を放つ。晴明がボスのときは『理御』の借用・摘出術式（天星/星崩/黒衝星・構築術式・赤血操術の穿血/超新星・無下限の蒼/赫・仮想霊式神・「解」「捌」・呪霊操術うずまき・呪言・神蟠毒・未来視・十種影法術の玉犬・混/万象・破戒拳・領域展開）を性能変化の段階で解放しながらローテーションで使い、残HP25%以下で呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくして物量（弾数・群れ）と威力が倍増する（出現予告と環状弾幕の隙間は残る。自機が晴明の場合も弾数と群れの追撃が倍増する）。朝霧紅月（暁）は残HPが減るほど斬撃だけが鋭くなり鬼神化解除後は負荷で弱り、鏡楼蘭は残HP25%以下で一度だけ半神性存在化し、白く発光してHPが半分まで戻り、晴明・鬼一・うの・元五現神と同格に並ぶ（通常楼蘭は同格組より下。力関係は五現神＞元五現神＝晴明＝鬼一＝うの＝半神楼蘭＞大人アシュベル＞通常楼蘭・それ以外）。強敵は格付け比例でオーラや登場演出が重くなるが、当たり判定は変わらない。残り秒数は名前の下に表示される。魔力ゲージは時間で自動回復する（"+esc(player.name)+"は毎秒+"+regenPerSec(player)+"、命中・撃破でも少し増える）。回復幅はキャラごとに違う。回復技持ちはボス側もHP自動回復する（ボス側はHPプールが大きい分さらに抑えられ、被弾直後は自機・ボスとも自動回復が止まる）。結界は時間で薄れる。連戦では残HPだけを引き継ぎ、戦闘間では全快せず、魔力ゲージは各戦闘の開始時に初期値へ戻る。ジャッジ相手は弾が透過する（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。アシュベルは子供モードでは11歳相応の体力で特殊技ゲージが爆速で溜まり、保有術式666から色々な技を使い、HP自動回復を持つ。死んだ瞬間に『捷血路』の成人形態（大人モード）へ変貌し、71術式を即時同時使用（全術式名がキャラの後ろをエンドロールで流れ、戦闘は止まらない）して複数のバフ・デバフと強制連続大ダメージを与え、準晴明レベルになる。大人モードでは通常攻撃と同時に複数の特殊技が自動発動し（自動分は威力控えめ）、特殊技ゲージ／魔力もほぼ即時で溜まる。（同格組より下、通常楼蘭・それ以外より上。ジャッジ相手には透過して通らない）。手数の多いキャラはヒット数・経過時間で性能変化し（鬼一・晴明・タタラ・ジェロニモ・鬼灯は残HPも条件。信・ヘルマン・ソルグンナ・ビアンカの段階は残HPでは進まない）、段階・蓄積・残HP連動がHUDに表示される。ジャッジはHP1・透過のまま残HP連動なし。オーウェンは嘘の信じ込み（外れた弾も「当たった」嘘で命中扱いになることがあり、八つの大嘘は残り3つ）、鬼灯はスロースターターと外付けストック・三重フィルター・死亡予約リセットで戦う。式神（ビアンカのふらり火も含む）にはHPがあり撃ち落とせ、倒れると影と残り秒数を出して一定時間後に復活する。呪霊の群れの個体もHPを持ち撃ち落とせる（全開中は補充）。設定上の手数は照合済みで、追加技は自機の特殊技ローテーションとボスの予告付き特殊技の両方に入る。楼蘭は時間停止で急に位置が変わり、受けたダメージの一部が減っている。鬼一法眼は六韜・三略『外典』応用『迦楼羅』（筋収縮の電気信号を雷として増幅し、血液を水として操って血流と脈拍を加速させ、周囲のみを低気圧化して負荷を軽減する自己強化）で速度・回避・連撃数・技の回転が上がる。残HP25%以下でのみ迦楼羅モードへ入り、特殊技ローテーションの能動技も同じ条件でのみ出る（回復して25%を超えると戻る。全開は残HP25%以下かつ段階3）。低HPでは領域展開『天憑綴音』（必中）にも寄る。モード中は質が変わり、「何もかもが遅く見える」速度で相手の防御・軽減・無効化・適応を上回って攻撃が成立し、回避も大幅に上がって通常攻撃が多段化する。自機・ボスとも多方向・螺旋・波状のピンク・白・青緑の高密度弾幕になり、ボス時は予告と回避可能な隙間が残る。ジャッジだけは透過する。";
+  $("game-help").innerHTML="射程制限："+esc(player.name)+"は"+esc(rangeText(player))+"、ボスは"+esc(rangeText(charById(state.enemyId)))+"（連戦では相手ごとに変わる）。近接・短射程は近づかないと弾が届かず、弾は射程の端で消える（画面の点線が自機の射程の目安）。ボスの通常弾にも同じ制限がかかるが、短射程のボスは間合いを詰めてきて、予告付き特殊技は射程外にも届く。"+(passiveText(player)?esc(passiveText(player)):"")+(interceptText(player)?esc(interceptText(player)):"")+"操作：ドラッグ／<span class='kbd'>←↑↓→</span>・<span class='kbd'>WASD</span>で移動、弾は自動。拘束（絡み）中はタップ／ドラッグ／キーでも移動できない。特殊技はボタンか<span class='kbd'>Space</span>で、技ごとにバフ（自分）／デバフ（ボス・敵波）が数秒付く。ボスも予告（⚠と技名の溜め）付きで自分の特殊技を使い、バフ・デバフ・回復・結界も張ってくる（ジャッジだけは予告なしに即時ビームを画面いっぱいに出す）。通常ボスの溜めは特殊技で中断できるが、チート格の溜めは止まらない。ボスの圧（HP・防御・弾幕の密度と弾速・移動・特殊技の頻度）はレートと格付けに比例して強く、弱い相手は弱いまま、強い相手ほど設定通りに強い。格付け上位のボスは通常弾幕にも僅かな先読み付きの狙い撃ちと螺旋を混ぜ、長射程でも踏み込んで間合いを詰める（方向転換で抜けられ、予告と隙間は残る）。晴明ボスは借用・摘出術式の回転が速く、呪霊・マコラの随伴射撃と呪霊の群れの圧も高い。自機の特殊技で消えるのは周囲の敵弾だけで、特殊技に付随する回復は回数で逓減する。連戦のボスは残HP引き継ぎのため通常ボスより抑えた係数で出る。当たったダメージは数字で表示され、大ダメージではヒットストップと画面揺れが入る。凍結も格付けが高いボスほど早く振りほどく。HPが減るとボスの弾幕と移動は激しくなり、フェーズ移行時には隙間のある環状弾幕を放つ。晴明がボスのときは『理御』の借用・摘出術式（天星/星崩/黒衝星・構築術式・赤血操術の穿血/超新星・無下限の蒼/赫・仮想霊式神・「解」「捌」・呪霊操術うずまき・呪言・神蟠毒・未来視・十種影法術の玉犬・混/万象・破戒拳・領域展開）を性能変化の段階で解放しながらローテーションで使い、残HP25%以下で呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくして物量（弾数・群れ）と威力が倍増する（出現予告と環状弾幕の隙間は残る。自機が晴明の場合も弾数と群れの追撃が倍増する）。朝霧紅月（暁）は残HPが減るほど斬撃だけが鋭くなり鬼神化解除後は負荷で弱り、鏡楼蘭は残HP25%以下で一度だけ半神性存在化し、白く発光してHPが半分まで戻り、晴明・鬼一・うの・元五現神と同格に並ぶ（通常楼蘭は同格組より下。力関係は五現神＞元五現神＝晴明＝鬼一＝うの＝半神楼蘭＞大人アシュベル＞通常楼蘭・それ以外）。強敵は格付け比例でオーラや登場演出が重くなるが、当たり判定は変わらない。残り秒数は名前の下に表示される。魔力ゲージは時間で自動回復する（"+esc(player.name)+"は毎秒+"+regenPerSec(player)+"、命中・撃破でも少し増える）。回復幅はキャラごとに違う。回復技持ちはボス側もHP自動回復する（ボス側はHPプールが大きい分さらに抑えられ、被弾直後は自機・ボスとも自動回復が止まる）。結界は時間で薄れる。連戦では残HPだけを引き継ぎ、戦闘間では全快せず、魔力ゲージは各戦闘の開始時に初期値へ戻る。ジャッジ相手は弾が透過する（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。ジャッジは予告（溜め）なしにノータイムで画面いっぱいにビームを出し続け、隙間は厳しい。自機で使う場合も同じ火力。アシュベルは子供モードでは11歳相応の体力で特殊技ゲージが爆速で溜まり、保有術式666から色々な技を使い、HP自動回復を持つ。死んだ瞬間に『捷血路』の成人形態（大人モード）へ変貌し、71術式を即時同時使用（全術式名がキャラの後ろをエンドロールで流れ、戦闘は止まらない）して複数のバフ・デバフと強制連続大ダメージを与え、準晴明レベルになる。大人モードでは通常攻撃と同時に複数の特殊技が自動発動し（自動分は威力控えめ）、特殊技ゲージ／魔力もほぼ即時で溜まる。（同格組より下、通常楼蘭・それ以外より上。ジャッジ相手には透過して通らない）。手数の多いキャラはヒット数・経過時間で性能変化し（鬼一・晴明・タタラ・ジェロニモ・鬼灯は残HPも条件。信・ヘルマン・ソルグンナ・ビアンカの段階は残HPでは進まない）、段階・蓄積・残HP連動がHUDに表示される。ジャッジはHP1・透過のまま残HP連動なし。オーウェンは嘘の信じ込み（外れた弾も「当たった」嘘で命中扱いになることがあり、八つの大嘘は残り3つ）、鬼灯はスロースターターと外付けストック・三重フィルター・死亡予約リセットで戦う。式神（ビアンカのふらり火も含む）にはHPがあり撃ち落とせ、倒れると影と残り秒数を出して一定時間後に復活する。呪霊の群れの個体もHPを持ち撃ち落とせる（全開中は補充）。設定上の手数は照合済みで、追加技は自機の特殊技ローテーションとボスの予告付き特殊技の両方に入る。楼蘭は時間停止で急に位置が変わり、受けたダメージの一部が減っている。鬼一法眼は六韜・三略『外典』応用『迦楼羅』（筋収縮の電気信号を雷として増幅し、血液を水として操って血流と脈拍を加速させ、周囲のみを低気圧化して負荷を軽減する自己強化）で速度・回避・連撃数・技の回転が上がる。残HP25%以下でのみ迦楼羅モードへ入り、特殊技ローテーションの能動技も同じ条件でのみ出る（回復して25%を超えると戻る。全開は残HP25%以下かつ段階3）。低HPでは領域展開『天憑綴音』（必中）にも寄る。モード中は質が変わり、「何もかもが遅く見える」速度で相手の防御・軽減・無効化・適応を上回って攻撃が成立し、回避も大幅に上がって通常攻撃が多段化する。自機・ボスとも多方向・螺旋・波状のピンク・白・青緑の高密度弾幕になり、ボス時は予告と回避可能な隙間が残る。ジャッジだけは透過する。";
   const road=mode==="road-shooting";
   G={kind:"shooting",mode,road,player,stage:chosenStage(),round:0,ladder:road?roadLadder(6):null,
      carryHp:null,frame:0,paused:false,over:false,timers:[],score:0,
@@ -8912,7 +8928,7 @@ function nextShootingRound(){
   G.bFams=[];G.bFamT=90;G.bFamRotate=0;
   stageInfoText(G.stage,G.road?("連戦 "+(G.round+1)+" / "+G.ladder.length+"戦目・残HP引き継ぎ中・魔力ゲージは初期値"):"ボス："+enemy.name);
   log("―― 出撃："+G.player.name+" ／ ボス "+enemy.name+"（"+enemy.rate+"）／ "+G.stage.name+" ――","sys");
-  if(enemy.invulnerable)log(G.player.id==="judge"?"警告：ジャッジ同士であれば弾が通る。HP1なので当たれば即死する。相手の弾もこちらに通る。":"警告：ジャッジには弾が透過する（ジャッジ同士であれば攻撃が通る）。45秒生存すれば撤退判定になる。","bad");
+  if(enemy.invulnerable)log(G.player.id==="judge"?"警告：ジャッジ同士であれば弾が通る。HP1なので当たれば即死する。相手の弾もこちらに通る。":"警告：ジャッジには弾が透過する（ジャッジ同士であれば攻撃が通る）。予告なしに画面いっぱいのビームを出し続けるので、隙間へ逃げ続けて45秒生存すれば撤退判定になる。","bad");
   if(enemy.id==="seimei")log("警告：晴明のHPは桁違い。特殊技を温存して削り切れ。定期的に呪霊操術極ノ番『うずまき』（予告の帯から横へ逃げろ）を撃ち、残HP25%以下で呪霊操術全開となり数十体の呪霊がフィールドを埋めつくして物量と威力が倍増する。","bad");
   if(godTitle(enemy))log("警告：【"+godTitle(enemy)+"】"+enemy.name+"。晴明・鬼一・うの同格組より"+(godTier(enemy)>=2?"明確に上の格":"晴明・鬼一・うのと同格で対等、それ以外より上の格")+"で、弾幕・特殊技の回転・フェーズ圧も最上位。予告と隙間は残る。","bad");
   if(godTitle(G.player))log("自機は【"+godTitle(G.player)+"】"+G.player.name+"。格付け最上位の手数で戦う。","good");
@@ -8935,7 +8951,7 @@ function nextShootingRound(){
   if(extraSkillIdxs(G.player).length)log(G.player.name+"の特殊技は追加技（"+extraSkillIdxs(G.player).map(i=>G.player.skills[i][0]).join("／")+"）までローテーションする。","sys");
   if(G.player.id==="tatara")log("タタラの特殊技『釈魂刀・強制貫通連撃』は斬撃の連射で、防御・結界・回避・自動迎撃を貫通する。ジャッジだけは透過する。","good");
   if(enemy.id==="tatara")log("警告：ボス・タタラは予告付きで『釈魂刀・強制貫通連撃』を撃ってくる。斬撃の隙間へ逃げれば避けられるが、結界・防御・自動迎撃では防げない。","bad");
-  showStartKakeai(G.player,enemy);
+  /* 登場台詞はここ（出撃直後）では出さず、ボス出現時（spawnBoss）に伴って出す */
   updateShootingHud();
 }
 function shootStatusObj(map,shieldAmt){
@@ -8977,7 +8993,8 @@ function bossGradeF(){return bossGradeFFor(G.enemy)}
    同格組の中でボス圧が弱かった晴明は、借用・摘出術式の回転と威力、
    呪霊・マコラ随伴の射撃、呪霊の群れの圧も合わせて引き上げた。 */
 function bossPressureFFor(ch){
-  if(!ch||ch.weak||ch.invulnerable)return 0;
+  if(!ch||ch.weak)return 0;
+  if(ch.invulnerable)return 1; /* ジャッジ: HP1・透過は維持したまま、火力と圧は最上位（予告なし即時ビーム） */
   return clamp((bossGradeFFor(ch)-.24)/.64,0,1);
 }
 function bossPressureF(){return bossPressureFFor(G.enemy)}
@@ -9373,6 +9390,9 @@ function spawnBoss(){
   }else if(menace>=.35)log("画面の空気が重い。"+G.enemy.name+"（"+G.enemy.rate+"）は格が違う。","bad");
   spawnFx("burst",240,110,240,110,"#ff4d6d",1.6+menace*.5);
   log("ボス "+G.enemy.name+" 出現。HP "+hp+"（"+rangeText(G.enemy)+"）。通常敵とは格が違う。予告付きで特殊技を使ってくる。"+(rangePxFor(G.enemy)<=275?"短射程のため、間合いを詰めてくる。":"")+(G.enemy.hpRegenSecFrac?"HP自動回復は"+hpRegenSecLabel(G.enemy,hp,true,G.road,bossRegenFactor(G.enemy,G.road))+"。":"")+(G.road&&tier!=="judge"&&tier!=="weak"?"連戦のため通常ボスより抑えた係数（HP68%・攻撃と弾幕も抑制）で出てくる。":""),"bad");
+  /* 登場台詞（ジャッジ／開始時掛け合い）はボス登場の演出に伴って出し、約3秒で消える。
+     連戦でも各戦のボス出現ごとにここを通る。 */
+  showStartKakeai(G.player,G.enemy);
 }
 /* 式神の随伴位置。信は入れ替えで、性能変化の段階で同時数が増える。
    シューティングの式神HPは格付けに合わせて調整する（魔虚羅は適応で硬めだが倒せる）。 */
@@ -9493,7 +9513,14 @@ function playerShot(){
   if(ashbelAdultActive(ch,G.pEvo)){mk1(G.px-24,G.py-24,-2,-spd,5,.55);mk1(G.px+24,G.py-24,2,-spd,5,.55)} /* 大人モードは保有術式の追撃弾が増える */
   switch(ch.shot){
     case "spread":case "burst":mk(G.px,G.py-34,0,-spd);mk(G.px-14,G.py-26,-1.6,-spd);mk(G.px+14,G.py-26,1.6,-spd);break;
-    case "laser":mk(G.px,G.py-40,0,-13,7);break;
+    case "laser":
+      if(ch.id==="judge"){
+        /* ジャッジ自機: ノータイムのレーザーを扇で画面いっぱいに撃ち続ける */
+        mk1(G.px,G.py-40,0,-14,8,1);
+        mk1(G.px-16,G.py-34,-2.4,-13.4,7,.7);mk1(G.px+16,G.py-34,2.4,-13.4,7,.7);
+        mk1(G.px-32,G.py-28,-4.8,-12.4,7,.55);mk1(G.px+32,G.py-28,4.8,-12.4,7,.55);
+      }else mk(G.px,G.py-40,0,-13,7);
+      break;
     case "slash":mk(G.px-18,G.py-30,-2.6,-8,8);mk(G.px+18,G.py-30,2.6,-8,8);mk(G.px,G.py-38,0,-10,7);break;
     case "orbit":mk(G.px-24,G.py-10,-.7,-spd);mk(G.px+24,G.py-10,.7,-spd);mk(G.px,G.py-38,0,-spd);break;
     case "rain":mk(G.px+rand(-40,40),G.py-30,rand(-1,1),-spd);mk(G.px,G.py-38,0,-spd);break;
@@ -9520,8 +9547,13 @@ function enemyShot(x,y,atk,pattern,opts){
     drainBoss:!!(opts.boss&&G.enemy.skills[0][3]==="drain")})}
   if(pattern==="spread"||pattern==="burst"){const step=(opts.dense?.15:.225)/vol;
     for(let a=-.45;a<=.451;a+=step){const s=3.4;mk(Math.sin(a)*s+dx/len*1.2,Math.cos(a)*s)}}
-  else if(pattern==="laser"){mk(dx/len*5.2,dy/len*5.2);
-    if(vol===2)mk(dx/len*5.2-1.1,dy/len*5.2)}
+  else if(pattern==="laser"){
+    if(opts.boss&&G.enemy.id==="judge"){
+      /* ジャッジ通常弾幕: 高速レーザーの扇。中心にも来るので横移動が要る */
+      const aim=Math.atan2(dx,dy);
+      [-.34,-.17,0,.17,.34].forEach(off=>{const a=aim+off;mk(Math.sin(a)*6.4,Math.cos(a)*6.4)});
+    }else{mk(dx/len*5.2,dy/len*5.2);
+      if(vol===2)mk(dx/len*5.2-1.1,dy/len*5.2)}}
   else if(pattern==="rain"){const n=(opts.dense?7:5)*vol;for(let i=0;i<n;i++)mk(rand(-2,2),rand(2.6,4))}
   else if(pattern==="orbit"||pattern==="wave"){const step=(opts.dense?Math.PI/7:Math.PI/5)/vol;
     for(let a=0;a<Math.PI*2;a+=step)mk(Math.cos(a)*2.6,Math.sin(a)*2.6+1)}
@@ -9606,6 +9638,53 @@ function bossRing(n,speed,kind,dmg,opts){
     bossBullet(b.x,b.y+10,Math.cos(a)*speed,Math.sin(a)*speed+ .7,dmg,kind,opts);
   }
 }
+/* ジャッジの即時ビーム: 予告（溜め・照準帯）なしにノータイムで画面いっぱいに出る。
+   隙間は厳しいが必ず残す（扇の中心・自機の列／行を空ける）。HP1・透過は不変で、
+   ジャッジ自機には damagePlayer 側の透過判定で当たらない（ジャッジ同士は通る）。 */
+function judgeBeam(x,y,ang,width,dmg,life){
+  if(G.bossHazards.length>60)return;
+  G.bossHazards.push({type:"beam",state:"active",x,y,ang,width,t:0,life:life||20,
+    dmg,kind:"laser",judge:true});
+}
+function judgeBeamFan(n,dmg,width,life){
+  const b=G.boss;if(!b)return;
+  const base=Math.atan2(G.py-(b.y+16),G.px-b.x);
+  for(let i=0;i<n;i++){
+    const off=(i-(n-1)/2)*.19;
+    if(Math.abs(off)<.1)continue; /* 中心に厳しい隙間を残す */
+    judgeBeam(b.x,b.y+16,base+off,width,dmg,life);
+  }
+}
+function judgeBeamBarrage(power){
+  const b=G.boss;if(!b||G.enemy.id!=="judge")return;
+  const dmg=G.enemy.atk*(.30+(power||2)*.045)*(G.road?.82:1);
+  const pat=(G.judgeBeamPat=(G.judgeBeamPat||0)+1)%4;
+  if(pat===1){
+    judgeBeamFan(9,dmg,44,20); /* 扇で画面を埋める。中心の隙間だけが逃げ道 */
+  }else if(pat===2){
+    for(let x=36;x<=444;x+=58){
+      if(Math.abs(x-G.px)<58)continue; /* 自機の列を空ける */
+      judgeBeam(x,-20,Math.PI/2,46,dmg,20);
+    }
+    judgeBeamFan(5,dmg*.85,34,16);
+  }else if(pat===3){
+    let row=0;
+    for(let y=96;y<=618;y+=66,row++){
+      if(Math.abs(y-G.py)<66)continue; /* 自機の行を空ける */
+      judgeBeam(row%2?500:-20,y,row%2?Math.PI:0,44,dmg,20);
+    }
+    judgeBeamFan(5,dmg*.85,34,16);
+  }else{
+    /* 四隅からの斜めビーム＋扇。自機の周囲にだけ隙間が残る */
+    [[-20,-20],[500,-20],[-20,660],[500,660]].forEach(c=>{
+      const tx=G.px+(c[0]<240?95:-95),ty=G.py+(c[1]<320?75:-75);
+      judgeBeam(c[0],c[1],Math.atan2(ty-c[1],tx-c[0]),40,dmg,20);
+    });
+    judgeBeamFan(7,dmg,40,20);
+  }
+  spawnParticles(b.x,b.y+16,36,"#e02040",5.5,34,4.5);
+  fxShake(8,18);fxFlash("#e02040",6);sfx("special");
+}
 function bossSkillDelivery(skill,idx){
   const ch=G.enemy,kind=fxKindFor(ch,skill),eff=skill[3],ult=idx===2;
   if(tataraPierce(ch,skill))return "piercefan"; /* 予告付き貫通連撃。隙間へ逃げれば避けられるが結界・防御・自動迎撃では防げない */
@@ -9678,6 +9757,17 @@ function bossNextSkillIdx(){
 }
 function startBossCharge(){
   const b=G.boss,ch=G.enemy,tier=bossTier();
+  if(ch.id==="judge"){
+    /* ジャッジだけは予告（溜め・照準）なし。ノータイムで即時ビームが画面を埋める。
+       凍結中だけは発動を遅らせる（永久停止にはならない）。 */
+    if(G.freezeT>0){b.specialT=36;return}
+    const jidx=bossNextSkillIdx(),jskill=ch.skills[jidx];
+    b.skillIdx=jidx;b.atkT=20;b.technique=null;b.uzumaki=false;
+    b.skillName=skillDisplayName(ch,jskill,jidx,G.bEvo);
+    b.delivery="judgebeams";b.specialCount=(b.specialCount||0)+1;
+    executeBossSkill();
+    return;
+  }
   const idx=bossNextSkillIdx(),skill=ch.skills[idx];
   b.skillIdx=idx;b.state="charge";b.atkT=20;
   /* 晴明ボス（敵側のみ）: 『理御』の借用・摘出術式を全部ローテーションで使う。
@@ -9957,7 +10047,7 @@ function executeBossSkill(){
   b.state="recover";b.chargeT=36;b.atkT=22;
   fxBanner(skill[0],(godTitle(ch)?"【"+godTitle(ch)+"】":"")+ch.name+"の特殊技","#ff7a9a",godTier(ch)?72:56);
   if(godTier(ch))godSkillFx(ch,skill,b.x,b.y+16,G.px,G.py);
-  log("ボス特殊技「"+skill[0]+"」！","bad");
+  log("ボス特殊技「"+skill[0]+"」！"+(ch.id==="judge"?"予告なし、ノータイムで画面いっぱいのビーム！ 隙間へ逃げろ。":""),"bad");
   const bits=[];
   /* 自分へのバフ（サラの書き換え・指揮・回避特化など） */
   profile.self.forEach(x=>{
@@ -10066,7 +10156,10 @@ function executeBossSkill(){
   /* 弾・ハザードの発動 */
   const delivery=b.delivery||"fan";
   const nFan=Math.round((ult?9:6)*tierN)+(tier==="weak"?(b.phase>=3?2:0):(b.phase>=3?4:b.phase>=2?2:0))+garudaComboBonus(ch,G.bEvo)*2; /* 『迦楼羅』連撃 */
-  if(delivery==="beam"||delivery==="blast"||delivery==="columns"){
+  if(delivery==="judgebeams"){
+    judgeBeamBarrage(skill[2]);
+    bossRing(Math.round(14*tierN),2.9,kind,dmg*.8,{});
+  }else if(delivery==="beam"||delivery==="blast"||delivery==="columns"){
     G.bossHazards.forEach(hz=>{
       if(hz.state!=="warn")return;
       hz.state="active";hz.t=0;
@@ -10132,7 +10225,7 @@ function executeBossSkill(){
   }
   extraTagShoot("b",skill);
   /* 次の特殊技までの間隔 */
-  const base=tier==="weak"?rand(600,720):(tier==="cheat"||tier==="judge")?rand(330-45*gf-115*bossPressureF(),430-55*gf-125*bossPressureF()):rand(380-55*gf-55*bossPressureF(),485-65*gf-60*bossPressureF());
+  const base=tier==="weak"?rand(600,720):tier==="judge"?rand(150,215):tier==="cheat"?rand(330-45*gf-115*bossPressureF(),430-55*gf-125*bossPressureF()):rand(380-55*gf-55*bossPressureF(),485-65*gf-60*bossPressureF()); /* ジャッジは即時ビームの回転も速い */
   const phaseMul=tier==="weak"?(b.phase>=3?.8:1):b.phase>=3?.66-.08*gf:b.phase>=2?.86:1;
   b.specialT=Math.round(base*phaseMul*(G.road?(tier==="weak"?1.15:1.22):1)
     /(godTier(ch)>=2?1.18:godTier(ch)===1?1.08:1)/(garudaCycleMul(ch,G.bEvo)*ashBossCycleMul(ch,G.bEvo))); /* 『迦楼羅』で技の回転が上がる */
@@ -10628,7 +10721,7 @@ function useSpecial(){
   log("特殊技「"+skillDisplayName(G.player,s,judgeIdx,G.pEvo)+"」！","sys");
   if(pierceAll)log("領域展延＋『ジ・イレイサー』で否定し、『釈魂刀』の斬撃が"+(3+(G.pEvo?G.pEvo.stage:0))+"段連射される。防御・結界・回避・自動迎撃を貫通する。","sys");
   fxBanner(skillDisplayName(G.player,s,judgeIdx,G.pEvo),G.player.name,"#ffd23f",62);
-  let dmg=s[2]*G.player.atk*2.2*evolveDmgMul(G.player,G.pEvo,judgeIdx,G.pmax?G.php/G.pmax:1)*fidelitySpecialMulShoot("p",s);
+  let dmg=s[2]*G.player.atk*2.2*evolveDmgMul(G.player,G.pEvo,judgeIdx,G.pmax?G.php/G.pmax:1)*fidelitySpecialMulShoot("p",s)*(G.player.id==="judge"?1.5:1); /* ジャッジ自機も桁違いの火力 */
   if(s[5]==="stack")dmg*=1+Math.min(extraUsesOf(G,"p:"+s[0]),5)*.09;
   if(s[5]==="random")dmg*=rand(.75,1.45);
   if(s[5]==="selfharm"&&extraUsesOf(G,"p:"+s[0])>0)dmg*=.55;
@@ -10732,6 +10825,15 @@ function useSpecial(){
     sfx("special");
   }else{
     spawnSkillFx(G.player,s,G.px,G.py-30,tx,ty,1.55);
+    if(G.player.id==="judge"){
+      /* 予告なしに画面いっぱいのビーム。自機から扇＋画面端からの斜めビーム */
+      const col=fxColorFor(G.player,"laser");
+      for(let i=-4;i<=4;i++)
+        spawnFx("laser",G.px,G.py-30,G.px+i*95,-30,col,2.6,20);
+      [[-20,-20],[500,-20],[-20,660],[500,660]].forEach(c=>
+        spawnFx("laser",c[0],c[1],tx+(c[0]<240?80:-80),ty+(c[1]<320?60:-60),col,2.2,20));
+      log("予告なし、ノータイムで画面いっぱいのビーム！","sys");
+    }
     if(godTier(G.player))godSkillFx(G.player,s,G.px,G.py-30,tx,ty);
     if(pierceAll){ /* 斬撃の連射として重ねる。全段が貫通し、段数は否定の段階で増える */
       const comboN=3+(G.pEvo?G.pEvo.stage:0);
@@ -10753,9 +10855,10 @@ function useSpecial(){
      ボスの弾幕が数秒ごとに無効化され、同格ボスでも無傷で済んでいた。
      周囲の弾は火花になって消えるが、遠くの弾幕は残る。 */
   G.ebullets=G.ebullets.filter(b=>{
-    if(Math.hypot(b.x-G.px,b.y-G.py)<175){spawnParticles(b.x,b.y,2,"#ffd23f",2,20,3);return false}
+    if(G.player.id==="judge"||Math.hypot(b.x-G.px,b.y-G.py)<175){spawnParticles(b.x,b.y,2,"#ffd23f",2,20,3);return false}
     return true;
   });
+  if(G.player.id==="judge")G.bossHazards=[]; /* 画面いっぱいのビームが相手のビームも薙ぎ払う */
   if(G.boss){
     if(judgeThrough(G.player,G.enemy))log(pierceAll?"しかしジャッジだけは透過した。強制貫通連撃も当たらない。ダメージ0。デバフも通らない。":"特殊技もジャッジを透過した。ダメージ0。デバフも通らない。","bad");
     else{
@@ -11155,7 +11258,7 @@ function shootingLoop(){
     /* fire */
     G.fireT--;
     garudaAutoShootTick();garudaAutoBossTick();ashbelAutoShootTick();ashbelAutoBossTick();
-    if(G.fireT<=0){playerShot();G.fireT=Math.max(4,Math.round((13-G.player.spd/12)*(G.player.id==="maicho"?1.9:1)*(G.buffs.accUp>0?.72:1)*(G.buffs.accDown>0?1.35:1)/(1+garudaLevel(G.player,G.pEvo)*.22)))} /* 『迦楼羅』連射 */
+    if(G.fireT<=0){playerShot();G.fireT=Math.max(4,Math.round((13-G.player.spd/12)*(G.player.id==="maicho"?1.9:G.player.id==="judge"?.55:1)*(G.buffs.accUp>0?.72:1)*(G.buffs.accDown>0?1.35:1)/(1+garudaLevel(G.player,G.pEvo)*.22)))} /* 『迦楼羅』連射／ジャッジはビーム連射 */
     /* 式神の追加射撃（自機） */
     if(G.pFams&&G.pFams.length&&!G.dyingPlayer&&!(G.diesB>0)){
       if(G.frame%240===0&&shikigamiDef(G.player)&&shikigamiDef(G.player).mode==="rotate")G.pFamRotate++;
@@ -11391,6 +11494,9 @@ function shootingLoop(){
             const dense=tier!=="weak"&&(b.phase>=2||gf>=.6||garudaLevel(G.enemy,G.bEvo)>=1); /* 『迦楼羅』連撃 */
             enemyShot(b.x,b.y+30,G.enemy.atk,G.enemy.shot,
               {boss:true,kind,dmgMul:bossAtkMul(),spdMul,dense});
+            /* ジャッジは通常弾幕にも予告なしの即時ビームを混ぜる（中心に隙間） */
+            if(G.enemy.id==="judge"&&b.volleyN%2===0)
+              judgeBeamFan(b.phase>=3?9:7,G.enemy.atk*.26*(G.road?.82:1),36,15);
             /* 格付け上位ボスは通常弾幕にも狙い撃ち・螺旋を混ぜる（2027-01-02）。
                環状・波状だけでは下段で微調整するだけで無傷で済んでいた。
                狙い撃ちは横移動、螺旋は腕の間の隙間で抜けられる。 */
@@ -11431,8 +11537,8 @@ function shootingLoop(){
               if(b.phase>=3&&gf>=.6)enemyShot(b.x,b.y+30,G.enemy.atk*.66,"spread",
                 {boss:true,kind,dmgMul:bossAtkMul(),spdMul,dense});
             }
-            const base=tier==="weak"?104:(tier==="cheat"||tier==="judge")?50-6*gf-25*pf:60-10*gf-15*pf;
-            const phaseMul=tier==="weak"?[1,1,.93,.86][b.phase]:[1,1,.78-.05*gf-.07*pf,.6-.07*gf-.13*pf][b.phase];
+            const base=tier==="weak"?104:tier==="judge"?40:tier==="cheat"?50-6*gf-25*pf:60-10*gf-15*pf;
+            const phaseMul=tier==="weak"?[1,1,.93,.86][b.phase]:tier==="judge"?[1,1,.85,.72][b.phase]:[1,1,.78-.05*gf-.07*pf,.6-.07*gf-.13*pf][b.phase];
             /* 連戦は残HP引き継ぎのため、弾幕間隔も通常より明確に空ける */
             b.shootT=base*phaseMul*(G.road?(tier==="weak"?1.1:1.18):1)*(G.bossDebuffs.accDown>0?1.45:1)*(slowed?1.3:1)
               /(G.enemy.id==="seimei"&&!G.road?1.12:1)
@@ -11999,7 +12105,7 @@ function startLibrary(player){
   if(player.reviveOnce)log(player.name+"は『"+reviveName(player)+"』を持つ。致命傷を受けても戦闘中1回だけHP"+Math.round(reviveFrac(player)*100)+"%で復帰する。"+(player.id==="hozuki"?"自身の死を条件に予約発動し、肉体を丸一日分リセットする。":""),"sys");
   if(player.id==="owen")log("オーウェン：『八つの大嘘（ライアー・エイト）』残弾は残り3つ。「当たっていない」という嘘を確定させる。","sys");
   if(player.id==="hozuki")log("鬼灯：外付けストック3つ。距離帳消しはストック制で常時無敵ではない。魔力の湯気で衝突をたまに受け流す。序盤は手加減し、進むほど本気化する。","sys");
-  if(player.id==="judge")showStartKakeai(player,player);
+  /* 登場台詞はボス登場に伴うもの。ボスのいない図書館では出さない */
   updateLibraryHud();libraryLoop();
 }
 function updateLibraryHud(){
@@ -12170,7 +12276,7 @@ function startRun(player){
   stageInfoText(G.stage,"検証特区ラン開始・特殊技「"+sp.name+"」");
   log("検証特区ラン開始。13特区を駆け抜けろ。特殊技は「"+sp.name+"」（クールダウン"+sp.cd+"秒）。","sys");
   if(player.hpRegenTurnFrac)log(player.name+"はHP自動回復パッシブ（"+hpRegenRunLabel(player)+"）を持つ。"+(player.reviveOnce?"致命傷を受けても『蘇生』で一度だけHP半分（2）で復帰する。":""),"sys");
-  if(player.id==="judge")showStartKakeai(player,player);
+  /* 登場台詞はボス登場に伴うもの。ボスのいないランでは出さない */
   updateRunHud();runLoop();
 }
 /* ランはHP3つ制。残HP25%以下の瀕死域はHP1、暁の鋭さはHP2で中間として翻訳する。 */
