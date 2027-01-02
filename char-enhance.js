@@ -87,9 +87,11 @@
       '<a href="https://soniahieronymus.github.io/relations-char.html?v=3&name='+encodeURIComponent(jpName)+'&first='+encodeURIComponent(firstName)+'&title='+encodeURIComponent(name)+'" style="color:#39ff6a;border:1px solid #39ff6a;font-weight:900;font-size:13px;padding:7px 13px;text-decoration:none;border-radius:4px">関係図</a>'+
       '<button id="ce-random" style="color:#39ff6a;background:transparent;border:1px solid #39ff6a;font-weight:900;font-size:13px;padding:7px 13px;border-radius:4px;cursor:pointer">ランダム人物</button>'+
       '</div>';
-    var header=document.querySelector('.jtpl-main__inner .j-header')||document.querySelector('.j-header');
+    var content=document.querySelector('.jtpl-content__inner');
+    var header=content?content.querySelector('.j-header'):null;
     if(header&&header.parentNode){header.parentNode.insertBefore(panel,header.nextSibling)}
     else if(h1&&h1.parentNode){h1.parentNode.insertBefore(panel,h1.nextSibling)}
+    else if(content){var firstP=content.querySelector('p');if(firstP&&firstP.parentNode){firstP.parentNode.insertBefore(panel,firstP.nextSibling)}else{content.insertBefore(panel,content.firstChild)}}
     else{document.body.insertBefore(panel,document.body.firstChild)}
     fetch('https://soniahieronymus.github.io/latest.json').then(function(r){return r.json()}).then(function(d){
       var e=d[firstName]||d[name]; var el=document.getElementById('ce-latest');
