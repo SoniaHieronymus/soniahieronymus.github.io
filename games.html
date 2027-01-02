@@ -9,8 +9,13 @@
 <style>
 :root{--bg:#020604;--panel:#06110a;--panel2:#0a1a10;--line:#1e5c38;--green:#39ff88;--green2:#b6ffd2;--dim:#7fb894;--amber:#ffd23f;--red:#ff4d6d;--cyan:#4de8ff;--violet:#c792ff;--ink:#eafff1}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg)}
-body{margin:0;background:radial-gradient(900px 500px at 50% -10%,#0d2b18 0%,var(--bg) 60%);color:var(--ink);font-family:"IBM Plex Mono","SFMono-Regular",Consolas,"Hiragino Kaku Gothic ProN","Yu Gothic",monospace;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));min-height:100vh}
+/* 誤タップ／長押しで文字選択され、Chromeの「タップして検索」（画面下のGoogle検索）が
+   開くのを防ぐ。入力欄だけはコピー・貼り付けのため選択可能に戻す。 */
+html{background:var(--bg);-webkit-touch-callout:none;overscroll-behavior:none}
+body{margin:0;background:radial-gradient(900px 500px at 50% -10%,#0d2b18 0%,var(--bg) 60%);color:var(--ink);font-family:"IBM Plex Mono","SFMono-Regular",Consolas,"Hiragino Kaku Gothic ProN","Yu Gothic",monospace;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));min-height:100vh;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img,canvas{-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+button{-webkit-touch-callout:none;touch-action:manipulation}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
 button,input,select,textarea{font:inherit;color:inherit}
 button{min-height:44px;cursor:pointer}
@@ -235,11 +240,8 @@ body.playing .wrap{padding-top:6px}
   #screen-game[data-fit] .result{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,520px);z-index:70;box-shadow:0 0 0 2px rgba(255,210,63,.35),0 18px 60px rgba(0,0,0,.85);margin:0;max-height:88dvh;overflow:auto}
 }
 @media(prefers-reduced-motion:reduce){.blink{animation:none}}
-.ash-roll{position:absolute;inset:0;z-index:5;overflow:hidden;background:rgba(12,2,7,.2);pointer-events:none}
-.ash-roll.hidden{display:none}
-.ash-roll-track{position:absolute;left:0;right:0;top:0;padding:0 14px;text-align:center;color:#ffd7e2;font-size:15px;line-height:1.95;font-weight:700;text-shadow:0 0 6px #000,0 0 12px rgba(200,32,32,.95),0 2px 2px #000;will-change:transform}
-.ash-roll-track .ash-roll-head{font-size:20px;color:#ffb3c2;margin-bottom:.5em}
-.ash-roll-track .ash-roll-foot{font-size:17px;color:#ffb3c2;margin-top:.5em}
+/* アシュベル71術式エンドロールはDOMオーバーレイではなく、キャンバスの
+   背景レイヤー（キャラ・弾の後ろ）に描く。画面が見えなくならないため。 */
 </style>
 </head>
 <body>
@@ -493,7 +495,7 @@ body.playing .wrap{padding-top:6px}
     </div>
     <p class="small" id="game-stage-info"></p>
     <div class="hud" id="game-hud"></div>
-    <div class="canvas-wrap"><canvas id="game-canvas" width="480" height="640"></canvas><div class="ash-roll hidden" id="ashbel-roll" aria-hidden="true"><div class="ash-roll-track" id="ashbel-roll-track"></div></div></div>
+    <div class="canvas-wrap"><canvas id="game-canvas" width="480" height="640"></canvas></div>
     <div class="touch-pad hidden" id="touch-pad"></div>
     <div class="controls" id="game-controls"></div>
     <div class="result hidden" id="game-result"></div>
@@ -508,6 +510,16 @@ body.playing .wrap{padding-top:6px}
 </div>
 <script>
 "use strict";
+/* 誤タップ対策: 長押し・ダブルタップでの文字選択や画像の長押しメニューから
+   ChromeのGoogle検索（タップして検索／画像検索）が下に出るのを止める。
+   入力欄（検索・パスワード・セーブコード等）だけは選択・コピーを許可する。 */
+(function(){
+  const editable=t=>t&&t.closest&&t.closest('input,textarea,select,[contenteditable="true"]');
+  ["contextmenu","selectstart","dragstart"].forEach(type=>{
+    document.addEventListener(type,e=>{if(!editable(e.target))e.preventDefault()},{capture:true});
+  });
+  document.addEventListener("dblclick",e=>{if(!editable(e.target))e.preventDefault()},{capture:true});
+})();
 /* ============ utilities ============ */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -842,7 +854,7 @@ C("zera","ゼラ・ヴァン=ヘルシング","未公表","エルドレッド魔
  ["対吸血鬼の体術",50,1.9,"multi","対吸血鬼戦を想定して鍛えられた体術と敏捷性。素手格闘でも上位に置かれる。"],
  ["血の矢『千客万雷』",160,3.4,"pierce","電気を纏う血の矢。雷属性と明言した原文は見つかっていないため、属性の断定はしない。"],
  ["血の盾",55,0,"shield","血を硬質化させて盾にする血法術の防御。回復ではない。"]],{}),
-C("ashbel","アシュベル","SS","エルドレッド魔法学園","魔術","未公表",460,560,92,84,40,"wave",V("long","#d8c2c6","#c82020","#23232b","#c82020","blazer","none"),"アシュベル・ヴァン=ヘルシング。SSレート、11歳の少女、エルドレッド魔法学園1年生、アイアイエ寮。淡い灰桃色のロングヘアに赤い瞳、黒いケープコート風ローブに赤いネクタイ、黒いベストとプリーツスカート、白い脚に黒い靴。父は現VH協会会長ベンジャミンで、父によって血液に魔法式と魔法陣を大量に書き込まれている（ほとんど人体改造とされる）。血法術系ユニーク魔法『捷血路（リストカットオフ）』は、手首を切ることで個人の時間をショートカットし結果を先取りする。保有術式は666で、術式は脳や魂ではなく全身の細胞の間を移動する臓器のようなものに『浴』によって搭載されている。魔力吸収の描写もあり、暁との模擬戦決勝は魔力吸収で締め上がる局面で介入により中断し決着していない（魔力吸収はHP回復ではない）。射程・中。ケープコート風ローブはエルドレッド生徒の制服。【子供モード】体力は11歳相応でHP自動回復を持つ。特殊技ゲージ（魔力）が爆速で溜まり、保有術式666の中から色々な技を次々に使う。【大人モード】発動条件は「死ぬこと」。死んだ瞬間に『捷血路』の成人形態へ変貌し（13年もの時間をショートカットすることの問題がジャッジによって語られた拡張運用）、下記の71術式を即時同時使用する（全術式名がバトル画面をエンドロールで流れる。複数のバフ・デバフと強制連続大ダメージ。ジャッジ相手には透過して通らない）。大人モードでは通常攻撃と同時に複数の特殊技が自動発動し（自動分は威力控えめ）、特殊技ゲージ／魔力もほぼ即時で溜まる。大人モード化の瞬間にHPは全回復する。大人モードは準晴明レベルで、力関係は五現神＞元五現神＝晴明＝鬼一＝うの＝半神楼蘭＞大人アシュベル＞通常楼蘭・それ以外（同格組より下）。大人モードの姿は前髪がセンターパートでつり目になり、肩を出して露出度が増し、周囲に血のエフェクトが漂って子供モードとの差がはっきり分かる。立ち絵も大人モードへ切り替わり、ドット絵一覧でも通常／大人モードを切り替えられる。連戦では大人モード化は1回だけ。",[
+C("ashbel","アシュベル","SS","エルドレッド魔法学園","魔術","未公表",460,560,92,84,40,"wave",V("long","#d8c2c6","#c82020","#23232b","#c82020","blazer","none"),"アシュベル・ヴァン=ヘルシング。SSレート、11歳の少女、エルドレッド魔法学園1年生、アイアイエ寮。淡い灰桃色のロングヘアに赤い瞳、黒いケープコート風ローブに赤いネクタイ、黒いベストとプリーツスカート、白い脚に黒い靴。父は現VH協会会長ベンジャミンで、父によって血液に魔法式と魔法陣を大量に書き込まれている（ほとんど人体改造とされる）。血法術系ユニーク魔法『捷血路（リストカットオフ）』は、手首を切ることで個人の時間をショートカットし結果を先取りする。保有術式は666で、術式は脳や魂ではなく全身の細胞の間を移動する臓器のようなものに『浴』によって搭載されている。魔力吸収の描写もあり、暁との模擬戦決勝は魔力吸収で締め上がる局面で介入により中断し決着していない（魔力吸収はHP回復ではない）。射程・中。ケープコート風ローブはエルドレッド生徒の制服。【子供モード】体力は11歳相応でHP自動回復を持つ。特殊技ゲージ（魔力）が爆速で溜まり、保有術式666の中から色々な技を次々に使う。【大人モード】発動条件は「死ぬこと」。死んだ瞬間に『捷血路』の成人形態へ変貌し（13年もの時間をショートカットすることの問題がジャッジによって語られた拡張運用）、下記の71術式を即時同時使用する（全術式名がキャラの後ろをエンドロールで流れる。複数のバフ・デバフと強制連続大ダメージ。ジャッジ相手には透過して通らない）。大人モードでは通常攻撃と同時に複数の特殊技が自動発動し（自動分は威力控えめ）、特殊技ゲージ／魔力もほぼ即時で溜まる。大人モード化の瞬間にHPは全回復する。大人モードは準晴明レベルで、力関係は五現神＞元五現神＝晴明＝鬼一＝うの＝半神楼蘭＞大人アシュベル＞通常楼蘭・それ以外（同格組より下）。大人モードの姿は前髪がセンターパートでつり目になり、肩を出して露出度が増し、周囲に血のエフェクトが漂って子供モードとの差がはっきり分かる。立ち絵も大人モードへ切り替わり、ドット絵一覧でも通常／大人モードを切り替えられる。連戦では大人モード化は1回だけ。",[
  ["保有術式・血法術",0,1.25,"dmg","血液に書き込まれた魔法式と魔法陣による血法術。保有術式は666。"],
  ["魔力吸収",45,1.6,"drain","相手の魔力を吸収する描写がある。暁戦では魔力吸収で締め上がる局面まで進んだ。HPは回復しない。"],
  ["ユニーク魔法『捷血路（リストカットオフ）』",210,3.1,"control","個人の時間をショートカットし、結果を先取りする。13年のショートカットが問題として語られるため、代償なしの万能技ではない。"],
@@ -1417,7 +1429,7 @@ const TAG_PROFILE={
 };
 /* アシュベル大人モード: 発動条件は「死ぬこと」（2027-01-02 Rgray指示）。
    死んだ瞬間に『捷血路』の成人形態へ変貌し、下記71術式を即時同時使用する。
-   全術式名はオーバーレイ一覧とキャラ詳細に原文のまま表記する。
+   全術式名はキャラの後ろを流れるエンドロールとキャラ詳細に原文のまま表記する。
    効果は複数のバフ・デバフ＋強制連続大ダメージとして翻訳する。
    ジャッジ相手には透過して通らない。準晴明レベル（同格組より下）。 */
 const ASH_DEATH_SKILLS=[
@@ -1707,7 +1719,7 @@ const EXTRA_PASSIVES={
 };
 /* 復活系パッシブの名前と復帰割合（紫苑の『蘇生』は既存のまま半分） */
 EXTRA_PASSIVES.ashbel={name:"保有術式666・爆速展開／死ぬことで大人モード化",
- text:"パッシブ『保有術式666』：子供モードは11歳相応の体力でHP自動回復を持ち、特殊技ゲージが爆速で溜まって保有術式666から色々な技を次々に使う（魔力吸収はHP回復ではない）。大人モード化の発動条件は「死ぬこと」で、死んだ瞬間に『捷血路（リストカットオフ）』の成人形態へ変貌し、71術式を即時同時使用する（全術式名がバトル画面をエンドロールで流れる。複数のバフ・デバフと強制連続大ダメージ。ジャッジ相手には透過して通らない）。大人モードでは通常攻撃と同時に複数の特殊技が自動発動し（自動分は威力控えめ）、特殊技ゲージ／魔力もほぼ即時で溜まる。大人モードは準晴明レベル（晴明＝鬼一＝うの＝半神楼蘭の同格組より下、通常楼蘭・それ以外より上）で、立ち絵も切り替わる。連戦では大人モード化は1回だけ。"};
+ text:"パッシブ『保有術式666』：子供モードは11歳相応の体力でHP自動回復を持ち、特殊技ゲージが爆速で溜まって保有術式666から色々な技を次々に使う（魔力吸収はHP回復ではない）。大人モード化の発動条件は「死ぬこと」で、死んだ瞬間に『捷血路（リストカットオフ）』の成人形態へ変貌し、71術式を即時同時使用する（全術式名がキャラの後ろをエンドロールで流れる。複数のバフ・デバフと強制連続大ダメージ。ジャッジ相手には透過して通らない）。大人モードでは通常攻撃と同時に複数の特殊技が自動発動し（自動分は威力控えめ）、特殊技ゲージ／魔力もほぼ即時で溜まる。大人モードは準晴明レベル（晴明＝鬼一＝うの＝半神楼蘭の同格組より下、通常楼蘭・それ以外より上）で、立ち絵も切り替わる。連戦では大人モード化は1回だけ。"};
 const REVIVE_DEFS={ashbel:{name:"『捷血路』成人形態（大人モード化・HP全回復）",frac:1},shion:{name:"蘇生",frac:.5},sarnia:{name:"意識転送",frac:.35},
   sonia:{name:"不老不死",frac:.4},bianca:{name:"遺言回し",frac:.35},
   hozuki:{name:"『メルヒェン』死亡予約リセット",frac:.55}};
@@ -3981,7 +3993,7 @@ const EVOLVE_DEFS={
   ashbel:{label:"保有術式666／大人モード",stages:["子供モード","保有術式666・爆速展開","大人モード","大人モード"],
     hits:[0,9999,9999,9999],hp:null,turns:[0,9999,9999,9999],secs:[0,99999,99999,99999],
     unlock:["","","死んだ瞬間に『捷血路』の成人形態へ変貌し、71術式を即時同時使用した。準晴明レベル（同格組より下）。",""],
-    desc:"子供モードは11歳相応の体力でHP自動回復を持ち、特殊技ゲージが爆速で溜まって保有術式666から色々な技を次々に使う。大人モード化の発動条件は「死ぬこと」で、死んだ瞬間に『捷血路（リストカットオフ）』の成人形態へ変貌し、71術式を即時同時使用する（全術式名がバトル画面をエンドロールで流れる。複数のバフ・デバフと強制連続大ダメージ。ジャッジ相手には透過して通らない）。大人モードでは通常攻撃と同時に複数の特殊技が自動発動し（自動分は威力控えめ）、特殊技ゲージ／魔力もほぼ即時で溜まる。大人モードは準晴明レベルで、晴明＝鬼一＝うの＝半神楼蘭の同格組より下、通常楼蘭・それ以外より上。立ち絵も大人モードへ切り替わる。連戦では大人モード化は1回だけ。"},
+    desc:"子供モードは11歳相応の体力でHP自動回復を持ち、特殊技ゲージが爆速で溜まって保有術式666から色々な技を次々に使う。大人モード化の発動条件は「死ぬこと」で、死んだ瞬間に『捷血路（リストカットオフ）』の成人形態へ変貌し、71術式を即時同時使用する（全術式名がキャラの後ろをエンドロールで流れる。複数のバフ・デバフと強制連続大ダメージ。ジャッジ相手には透過して通らない）。大人モードでは通常攻撃と同時に複数の特殊技が自動発動し（自動分は威力控えめ）、特殊技ゲージ／魔力もほぼ即時で溜まる。大人モードは準晴明レベルで、晴明＝鬼一＝うの＝半神楼蘭の同格組より下、通常楼蘭・それ以外より上。立ち絵も大人モードへ切り替わる。連戦では大人モード化は1回だけ。"},
   judge:{label:"使用技・解放",stages:["基本3技","爆破・地震解放","解除・気絶解放","有罪・ヴァーチャル解放"],
     hits:[0,6,14,24],hp:null,turns:[0,3,6,9],secs:[0,20,45,75],
     unlock:["","爆破と地震・大地割れが解放された。","プロテクト解除と気絶が解放された。","『有罪（ギルティ）』と『ヴァーチャル・インサニティ』が解放された。9技全部を使う。"],
@@ -4214,53 +4226,64 @@ const ASH_AUTO_CYCLE=[1,2,3,4,5,6,7]; /* 自動発動する特殊技のローテ
    ターン制は自機status.bind。持続・解除条件は既存のまま、移動入力だけ止める。 */
 function playerBound(){return !!(typeof G!=="undefined"&&G&&((G.buffs&&G.buffs.bind>0)||(G.bindT>0)||(G.p&&G.p.status&&G.p.status.bind>0)))}
 function ashbelTakenMul(ch,evo){return ashbelAdultActive(ch,evo)?ASH_ADULT.takenMul:1}
-/* 大人モード化: 71術式名をバトル画面に爆速エンドロールで流す（エフェクト同様、戦闘は止めない） */
-let ashRollTimer=null,ashRollAnim=null,ashRollEndsAt=0,ashRollRemain=0;
+/* 大人モード化: 71術式名をキャラの後ろ（背景レイヤー）に爆速エンドロールで流す。
+   DOMオーバーレイだとキャラ・弾の前に出て画面が見えなくなるため、各モードの
+   背景描画直後・キャラ描画前に drawAshbelRollBg() でキャンバスへ直接描く。
+   エフェクト同様、戦闘は止めない。 */
+let ashRollState=null,ashRollTimer=null;
 function showAshbelSkills(note){
-  try{
-    const roll=document.getElementById("ashbel-roll");
-    const track=document.getElementById("ashbel-roll-track");
-    if(!roll||!track)return;
-    const head=note||"『捷血路（リストカットオフ）』成人形態――大人モード\n"+ASH_DEATH_SKILLS.length+"術式・即時同時使用";
-    track.innerHTML=head.split("\n").map(x=>"<div class=\"ash-roll-head\">"+esc(x)+"</div>").join("")
-      +ASH_DEATH_SKILLS.map(x=>"<div>"+esc(x)+"</div>").join("")
-      +"<div class=\"ash-roll-foot\">――以上"+ASH_DEATH_SKILLS.length+"術式、同時使用――</div>";
-    roll.classList.remove("hidden");
-    const wrapH=roll.clientHeight||480,trackH=track.scrollHeight||2200;
-    const dur=7000; /* 爆速: 全71術式が約7秒で流れ切る */
-    track.style.transform="translateY("+wrapH+"px)";
-    if(ashRollAnim&&ashRollAnim.cancel)ashRollAnim.cancel();
-    if(track.animate){
-      ashRollAnim=track.animate(
-        [{transform:"translateY("+wrapH+"px)"},{transform:"translateY("+(-trackH)+"px)"}],
-        {duration:dur,easing:"linear",fill:"forwards"});
-    }else{
-      track.style.transition="transform "+dur+"ms linear";
-      track.style.transform="translateY("+(-trackH)+"px)";
-    }
-    if(ashRollTimer)clearTimeout(ashRollTimer);
-    ashRollRemain=dur+80;ashRollEndsAt=Date.now()+ashRollRemain;
-    ashRollTimer=setTimeout(()=>{hideAshbelRoll()},ashRollRemain);
-    if(typeof G!=="undefined"&&G&&G.paused)setAshbelRollPaused(true);
-  }catch(e){}
+  const head=note||"『捷血路（リストカットオフ）』成人形態――大人モード\n"+ASH_DEATH_SKILLS.length+"術式・即時同時使用";
+  const lines=head.split("\n").map(x=>({text:x,kind:"head"}))
+    .concat(ASH_DEATH_SKILLS.map(x=>({text:x,kind:"skill"})))
+    .concat([{text:"――以上"+ASH_DEATH_SKILLS.length+"術式、同時使用――",kind:"foot"}]);
+  ashRollState={lines:lines,startAt:Date.now(),dur:7000,pausedAt:0}; /* 爆速: 全71術式が約7秒で流れ切る */
+  if(ashRollTimer)clearTimeout(ashRollTimer);
+  ashRollTimer=setTimeout(()=>{hideAshbelRoll()},ashRollState.dur+80);
+  if(typeof G!=="undefined"&&G&&G.paused)setAshbelRollPaused(true);
 }
 function hideAshbelRoll(){
-  try{const roll=document.getElementById("ashbel-roll");if(roll)roll.classList.add("hidden")}catch(e){}
+  ashRollState=null;
   if(ashRollTimer){clearTimeout(ashRollTimer);ashRollTimer=null}
-  if(ashRollAnim&&ashRollAnim.cancel)ashRollAnim.cancel();
-  ashRollAnim=null;ashRollEndsAt=0;ashRollRemain=0;
 }
 /* 手動の一時停止中だけはエフェクト同様ロールも止める（戦闘自体は止めない） */
 function setAshbelRollPaused(paused){
-  if(paused){
-    if(ashRollTimer){clearTimeout(ashRollTimer);ashRollTimer=null;
-      ashRollRemain=Math.max(0,ashRollEndsAt-Date.now())}
-    if(ashRollAnim&&ashRollAnim.pause)ashRollAnim.pause();
-  }else if(ashRollRemain>0){
-    if(ashRollAnim&&ashRollAnim.play)ashRollAnim.play();
-    ashRollEndsAt=Date.now()+ashRollRemain;
-    ashRollTimer=setTimeout(()=>{hideAshbelRoll()},ashRollRemain);
+  if(!ashRollState)return;
+  if(paused&&!ashRollState.pausedAt){
+    ashRollState.pausedAt=Date.now();
+    if(ashRollTimer){clearTimeout(ashRollTimer);ashRollTimer=null}
+  }else if(!paused&&ashRollState.pausedAt){
+    ashRollState.startAt+=Date.now()-ashRollState.pausedAt;
+    ashRollState.pausedAt=0;
+    const remain=Math.max(0,ashRollState.dur-(Date.now()-ashRollState.startAt));
+    if(ashRollTimer)clearTimeout(ashRollTimer);
+    ashRollTimer=setTimeout(()=>{hideAshbelRoll()},remain+80);
   }
+}
+/* 背景レイヤーへの描画。各ループで背景の直後・キャラ／弾／障害物の前に呼ぶ */
+function drawAshbelRollBg(ctx,w,h){
+  const st=ashRollState;if(!st)return;
+  const now=st.pausedAt||Date.now();
+  const t=(now-st.startAt)/st.dur;
+  if(t<0)return;
+  if(t>=1){hideAshbelRoll();return}
+  const lineH=Math.max(22,Math.min(30,h/20));
+  const totalH=st.lines.length*lineH+lineH*2;
+  const y0=h-(h+totalH)*t+lineH;
+  ctx.save();
+  ctx.globalAlpha=1;ctx.filter="none"; /* 前フレーム／他演出の透明度を継承しない */
+  ctx.fillStyle="rgba(12,2,7,.18)";ctx.fillRect(0,0,w,h);
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.shadowColor="rgba(200,32,32,.95)";ctx.shadowBlur=8;ctx.shadowOffsetY=2;
+  for(let i=0;i<st.lines.length;i++){
+    const y=y0+i*lineH;
+    if(y<-lineH||y>h+lineH)continue;
+    const ln=st.lines[i];
+    if(ln.kind==="head"){ctx.font="bold "+Math.round(lineH*.82)+"px 'DotGothic16',sans-serif";ctx.fillStyle="rgba(255,179,194,.98)"}
+    else if(ln.kind==="foot"){ctx.font="bold "+Math.round(lineH*.7)+"px 'DotGothic16',sans-serif";ctx.fillStyle="rgba(255,179,194,.98)"}
+    else{ctx.font="bold "+Math.round(lineH*.62)+"px 'DotGothic16',sans-serif";ctx.fillStyle="rgba(255,215,226,.92)"}
+    ctx.fillText(ln.text,w/2,y,w-24);
+  }
+  ctx.restore();
 }
 function ashbelAdultBanner(isPlayerSide,x,y){
   fxBanner("大人モード","アシュベル・『捷血路』成人形態／71術式同時使用・準晴明レベル","#ff5fa2",110);
@@ -7280,7 +7303,7 @@ function tryTurnRevive(f,isPlayer){
 function startTurn(mode,player){
   canvas.width=480;canvas.height=360;canvas.className="wide";
   $("touch-pad").classList.add("hidden");
-  $("game-help").innerHTML=(passiveText(player)?esc(passiveText(player))+" ":"")+(interceptText(player)?esc(interceptText(player))+" ":"")+"技を選んで戦う。技ごとにバフ／デバフ（攻撃・防御・命中・回避・速度・魔力回復の上下、絡みなど）が付き、残りターンは名前の下に表示される。魔力（資源）は毎ターン自動回復する。回復幅はキャラごとに違う（"+esc(player.name)+"は毎ターン+"+regenPerTurn(player)+"）。防御・集中でさらに回復。敵はボスとして格付け比例にHP・防御・攻撃・技の回転が強く、HP66%／33%で加速・最終局面に入る（弱い相手は弱いまま、連戦は通常より抑えた係数）。回復技持ちは敵側もHP自動回復する（敵側は抑えられ、五現神・元五現神はHPプールが大きい分さらに抑えられる）。連戦では残HPだけを引き継ぎ、魔力は各戦闘の開始時に全回復する。ジャッジ相手はダメージが通らないので、撤退も立派な判断（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。晴明は自機・敵のどちらでも残HP25%以下で呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくして毎ターン群れが追加攻撃し、物量（連撃数・群れ）と威力が倍増する（段階倍率とは重ならない。個体にもHPがあり倒せるが補充される。防御・結界・回復で凌げる）。朝霧紅月（暁）は被弾して残HPが減るほど『鬼乃怒号』の斬撃だけが鋭くなり、鬼神化解除後は大きな負荷で弱る。鏡楼蘭は残HP25%以下の瀕死域で一度だけ半神性存在化し、白く発光してHPが半分まで戻り、晴明・鬼一・うの・元五現神と同格に並ぶ（ダメージ×2.15・時間停止の軽減も厚くなる。通常楼蘭は同格組より下。力関係は五現神＞元五現神＝晴明＝鬼一＝うの＝半神楼蘭＞大人アシュベル＞通常楼蘭・それ以外）。アシュベルは子供モードでは11歳相応の体力で特殊技の回転が爆速、保有術式666から色々な技を使い、HP自動回復を持つ。死んだ瞬間に『捷血路』の成人形態（大人モード）へ変貌し、71術式を即時同時使用（全術式名がバトル画面をエンドロールで流れ、戦闘は止まらない）して複数のバフ・デバフと強制連続大ダメージを与え、準晴明レベルになる。大人モードでは通常攻撃と同時に複数の特殊技が自動発動し（自動分は威力控えめ）、特殊技ゲージ／魔力もほぼ即時で溜まる。（同格組より下、通常楼蘭・それ以外より上。ジャッジ相手には透過して通らない）。手数の多いキャラはヒット数・経過ターンで性能変化し（鬼一・晴明・タタラ・ジェロニモ・鬼灯は残HPも条件。信・ヘルマン・ソルグンナ・ビアンカの段階は残HPでは進まない）、段階がHUDに表示される。オーウェンは嘘の信じ込み、鬼灯はスロースターターで性能変化する。ジャッジはHP1・透過のまま残HP連動なし。式神（ビアンカのふらり火も含む）にはHPがあり、倒れると一定ターン後に復活する。設定上の手数は照合済みで、追加技も自機・敵の両方が使う。楼蘭は時間停止で急にダメージが減ったり位置が変わったりする。鬼一法眼は六韜・三略『外典』応用『迦楼羅』（筋収縮の電気信号を雷として増幅し、血液を水として操って血流と脈拍を加速させ、周囲のみを低気圧化して負荷を軽減する自己強化）で速度・回避・連撃数・技の回転が上がる。残HP25%以下でのみ迦楼羅モードへ入り、能動技も同じ条件でのみ発動できる（回復して25%を超えると戻る。全開は残HP25%以下かつ段階3）。低HPでは領域展開『天憑綴音』（必中）にも寄る。モード中は質が変わり、「何もかもが遅く見える」速度で相手の防御・軽減・無効化・適応を上回って攻撃が成立し、回避も大幅に上がって通常攻撃が多段化する。ジャッジだけは透過する。";
+  $("game-help").innerHTML=(passiveText(player)?esc(passiveText(player))+" ":"")+(interceptText(player)?esc(interceptText(player))+" ":"")+"技を選んで戦う。技ごとにバフ／デバフ（攻撃・防御・命中・回避・速度・魔力回復の上下、絡みなど）が付き、残りターンは名前の下に表示される。魔力（資源）は毎ターン自動回復する。回復幅はキャラごとに違う（"+esc(player.name)+"は毎ターン+"+regenPerTurn(player)+"）。防御・集中でさらに回復。敵はボスとして格付け比例にHP・防御・攻撃・技の回転が強く、HP66%／33%で加速・最終局面に入る（弱い相手は弱いまま、連戦は通常より抑えた係数）。回復技持ちは敵側もHP自動回復する（敵側は抑えられ、五現神・元五現神はHPプールが大きい分さらに抑えられる）。連戦では残HPだけを引き継ぎ、魔力は各戦闘の開始時に全回復する。ジャッジ相手はダメージが通らないので、撤退も立派な判断（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。晴明は自機・敵のどちらでも残HP25%以下で呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくして毎ターン群れが追加攻撃し、物量（連撃数・群れ）と威力が倍増する（段階倍率とは重ならない。個体にもHPがあり倒せるが補充される。防御・結界・回復で凌げる）。朝霧紅月（暁）は被弾して残HPが減るほど『鬼乃怒号』の斬撃だけが鋭くなり、鬼神化解除後は大きな負荷で弱る。鏡楼蘭は残HP25%以下の瀕死域で一度だけ半神性存在化し、白く発光してHPが半分まで戻り、晴明・鬼一・うの・元五現神と同格に並ぶ（ダメージ×2.15・時間停止の軽減も厚くなる。通常楼蘭は同格組より下。力関係は五現神＞元五現神＝晴明＝鬼一＝うの＝半神楼蘭＞大人アシュベル＞通常楼蘭・それ以外）。アシュベルは子供モードでは11歳相応の体力で特殊技の回転が爆速、保有術式666から色々な技を使い、HP自動回復を持つ。死んだ瞬間に『捷血路』の成人形態（大人モード）へ変貌し、71術式を即時同時使用（全術式名がキャラの後ろをエンドロールで流れ、戦闘は止まらない）して複数のバフ・デバフと強制連続大ダメージを与え、準晴明レベルになる。大人モードでは通常攻撃と同時に複数の特殊技が自動発動し（自動分は威力控えめ）、特殊技ゲージ／魔力もほぼ即時で溜まる。（同格組より下、通常楼蘭・それ以外より上。ジャッジ相手には透過して通らない）。手数の多いキャラはヒット数・経過ターンで性能変化し（鬼一・晴明・タタラ・ジェロニモ・鬼灯は残HPも条件。信・ヘルマン・ソルグンナ・ビアンカの段階は残HPでは進まない）、段階がHUDに表示される。オーウェンは嘘の信じ込み、鬼灯はスロースターターで性能変化する。ジャッジはHP1・透過のまま残HP連動なし。式神（ビアンカのふらり火も含む）にはHPがあり、倒れると一定ターン後に復活する。設定上の手数は照合済みで、追加技も自機・敵の両方が使う。楼蘭は時間停止で急にダメージが減ったり位置が変わったりする。鬼一法眼は六韜・三略『外典』応用『迦楼羅』（筋収縮の電気信号を雷として増幅し、血液を水として操って血流と脈拍を加速させ、周囲のみを低気圧化して負荷を軽減する自己強化）で速度・回避・連撃数・技の回転が上がる。残HP25%以下でのみ迦楼羅モードへ入り、能動技も同じ条件でのみ発動できる（回復して25%を超えると戻る。全開は残HP25%以下かつ段階3）。低HPでは領域展開『天憑綴音』（必中）にも寄る。モード中は質が変わり、「何もかもが遅く見える」速度で相手の防御・軽減・無効化・適応を上回って攻撃が成立し、回避も大幅に上がって通常攻撃が多段化する。ジャッジだけは透過する。";
   const road=mode==="road-turn";
   G={kind:"turn",mode,road,player,stage:chosenStage(),round:0,ladder:road?roadLadder(8):null,
      carryHp:null,frame:0,paused:false,busy:false,over:false,turn:1,timers:[],
@@ -7391,6 +7414,7 @@ function turnLoop(){
   drawGodBackdrop(ctx,w,h,G.enemy,G.e.phase||1,G.frame);
   ctx.fillStyle="rgba(0,0,0,.35)";ctx.fillRect(0,h-64,w,64);
   drawMenaceVignette(ctx,w,h,menaceLevel(G.enemy),(G.e.curseFull||G.p.curseFull)?3:(G.e.phase||1),G.frame);
+  drawAshbelRollBg(ctx,w,h); /* 71術式ロールはキャラの後ろ */
   if(godTier(G.player)&&G.p.hp>0)drawMenaceAura(ctx,120,h-150,menaceLevel(G.player),1,G.frame,"#5eff9a");
   if(G.e.hp>0)drawMenaceAura(ctx,w-120,h-150,menaceLevel(G.enemy),
     G.e.curseFull?3:(G.e.phase||1),G.frame,"#ff4d6d");
@@ -8654,7 +8678,7 @@ function endTurnBattle(won,retreated){
 /* ============ shooting ============ */
 function startShooting(mode,player){
   canvas.width=480;canvas.height=640;canvas.className="";
-  $("game-help").innerHTML="射程制限："+esc(player.name)+"は"+esc(rangeText(player))+"、ボスは"+esc(rangeText(charById(state.enemyId)))+"（連戦では相手ごとに変わる）。近接・短射程は近づかないと弾が届かず、弾は射程の端で消える（画面の点線が自機の射程の目安）。ボスの通常弾にも同じ制限がかかるが、短射程のボスは間合いを詰めてきて、予告付き特殊技は射程外にも届く。"+(passiveText(player)?esc(passiveText(player)):"")+(interceptText(player)?esc(interceptText(player)):"")+"操作：ドラッグ／<span class='kbd'>←↑↓→</span>・<span class='kbd'>WASD</span>で移動、弾は自動。拘束（絡み）中はタップ／ドラッグ／キーでも移動できない。特殊技はボタンか<span class='kbd'>Space</span>で、技ごとにバフ（自分）／デバフ（ボス・敵波）が数秒付く。ボスも予告（⚠と技名の溜め）付きで自分の特殊技を使い、バフ・デバフ・回復・結界も張ってくる。通常ボスの溜めは特殊技で中断できるが、チート格の溜めは止まらない。ボスの圧（HP・防御・弾幕の密度と弾速・移動・特殊技の頻度）はレートと格付けに比例して強く、弱い相手は弱いまま、強い相手ほど設定通りに強い。格付け上位のボスは通常弾幕にも僅かな先読み付きの狙い撃ちと螺旋を混ぜ、長射程でも踏み込んで間合いを詰める（方向転換で抜けられ、予告と隙間は残る）。晴明ボスは借用・摘出術式の回転が速く、呪霊・マコラの随伴射撃と呪霊の群れの圧も高い。自機の特殊技で消えるのは周囲の敵弾だけで、特殊技に付随する回復は回数で逓減する。連戦のボスは残HP引き継ぎのため通常ボスより抑えた係数で出る。当たったダメージは数字で表示され、大ダメージではヒットストップと画面揺れが入る。凍結も格付けが高いボスほど早く振りほどく。HPが減るとボスの弾幕と移動は激しくなり、フェーズ移行時には隙間のある環状弾幕を放つ。晴明がボスのときは『理御』の借用・摘出術式（天星/星崩/黒衝星・構築術式・赤血操術の穿血/超新星・無下限の蒼/赫・仮想霊式神・「解」「捌」・呪霊操術うずまき・呪言・神蟠毒・未来視・十種影法術の玉犬・混/万象・破戒拳・領域展開）を性能変化の段階で解放しながらローテーションで使い、残HP25%以下で呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくして物量（弾数・群れ）と威力が倍増する（出現予告と環状弾幕の隙間は残る。自機が晴明の場合も弾数と群れの追撃が倍増する）。朝霧紅月（暁）は残HPが減るほど斬撃だけが鋭くなり鬼神化解除後は負荷で弱り、鏡楼蘭は残HP25%以下で一度だけ半神性存在化し、白く発光してHPが半分まで戻り、晴明・鬼一・うの・元五現神と同格に並ぶ（通常楼蘭は同格組より下。力関係は五現神＞元五現神＝晴明＝鬼一＝うの＝半神楼蘭＞大人アシュベル＞通常楼蘭・それ以外）。強敵は格付け比例でオーラや登場演出が重くなるが、当たり判定は変わらない。残り秒数は名前の下に表示される。魔力ゲージは時間で自動回復する（"+esc(player.name)+"は毎秒+"+regenPerSec(player)+"、命中・撃破でも少し増える）。回復幅はキャラごとに違う。回復技持ちはボス側もHP自動回復する（ボス側はHPプールが大きい分さらに抑えられ、被弾直後は自機・ボスとも自動回復が止まる）。結界は時間で薄れる。連戦では残HPだけを引き継ぎ、戦闘間では全快せず、魔力ゲージは各戦闘の開始時に初期値へ戻る。ジャッジ相手は弾が透過する（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。アシュベルは子供モードでは11歳相応の体力で特殊技ゲージが爆速で溜まり、保有術式666から色々な技を使い、HP自動回復を持つ。死んだ瞬間に『捷血路』の成人形態（大人モード）へ変貌し、71術式を即時同時使用（全術式名がバトル画面をエンドロールで流れ、戦闘は止まらない）して複数のバフ・デバフと強制連続大ダメージを与え、準晴明レベルになる。大人モードでは通常攻撃と同時に複数の特殊技が自動発動し（自動分は威力控えめ）、特殊技ゲージ／魔力もほぼ即時で溜まる。（同格組より下、通常楼蘭・それ以外より上。ジャッジ相手には透過して通らない）。手数の多いキャラはヒット数・経過時間で性能変化し（鬼一・晴明・タタラ・ジェロニモ・鬼灯は残HPも条件。信・ヘルマン・ソルグンナ・ビアンカの段階は残HPでは進まない）、段階・蓄積・残HP連動がHUDに表示される。ジャッジはHP1・透過のまま残HP連動なし。オーウェンは嘘の信じ込み（外れた弾も「当たった」嘘で命中扱いになることがあり、八つの大嘘は残り3つ）、鬼灯はスロースターターと外付けストック・三重フィルター・死亡予約リセットで戦う。式神（ビアンカのふらり火も含む）にはHPがあり撃ち落とせ、倒れると影と残り秒数を出して一定時間後に復活する。呪霊の群れの個体もHPを持ち撃ち落とせる（全開中は補充）。設定上の手数は照合済みで、追加技は自機の特殊技ローテーションとボスの予告付き特殊技の両方に入る。楼蘭は時間停止で急に位置が変わり、受けたダメージの一部が減っている。鬼一法眼は六韜・三略『外典』応用『迦楼羅』（筋収縮の電気信号を雷として増幅し、血液を水として操って血流と脈拍を加速させ、周囲のみを低気圧化して負荷を軽減する自己強化）で速度・回避・連撃数・技の回転が上がる。残HP25%以下でのみ迦楼羅モードへ入り、特殊技ローテーションの能動技も同じ条件でのみ出る（回復して25%を超えると戻る。全開は残HP25%以下かつ段階3）。低HPでは領域展開『天憑綴音』（必中）にも寄る。モード中は質が変わり、「何もかもが遅く見える」速度で相手の防御・軽減・無効化・適応を上回って攻撃が成立し、回避も大幅に上がって通常攻撃が多段化する。自機・ボスとも多方向・螺旋・波状のピンク・白・青緑の高密度弾幕になり、ボス時は予告と回避可能な隙間が残る。ジャッジだけは透過する。";
+  $("game-help").innerHTML="射程制限："+esc(player.name)+"は"+esc(rangeText(player))+"、ボスは"+esc(rangeText(charById(state.enemyId)))+"（連戦では相手ごとに変わる）。近接・短射程は近づかないと弾が届かず、弾は射程の端で消える（画面の点線が自機の射程の目安）。ボスの通常弾にも同じ制限がかかるが、短射程のボスは間合いを詰めてきて、予告付き特殊技は射程外にも届く。"+(passiveText(player)?esc(passiveText(player)):"")+(interceptText(player)?esc(interceptText(player)):"")+"操作：ドラッグ／<span class='kbd'>←↑↓→</span>・<span class='kbd'>WASD</span>で移動、弾は自動。拘束（絡み）中はタップ／ドラッグ／キーでも移動できない。特殊技はボタンか<span class='kbd'>Space</span>で、技ごとにバフ（自分）／デバフ（ボス・敵波）が数秒付く。ボスも予告（⚠と技名の溜め）付きで自分の特殊技を使い、バフ・デバフ・回復・結界も張ってくる。通常ボスの溜めは特殊技で中断できるが、チート格の溜めは止まらない。ボスの圧（HP・防御・弾幕の密度と弾速・移動・特殊技の頻度）はレートと格付けに比例して強く、弱い相手は弱いまま、強い相手ほど設定通りに強い。格付け上位のボスは通常弾幕にも僅かな先読み付きの狙い撃ちと螺旋を混ぜ、長射程でも踏み込んで間合いを詰める（方向転換で抜けられ、予告と隙間は残る）。晴明ボスは借用・摘出術式の回転が速く、呪霊・マコラの随伴射撃と呪霊の群れの圧も高い。自機の特殊技で消えるのは周囲の敵弾だけで、特殊技に付随する回復は回数で逓減する。連戦のボスは残HP引き継ぎのため通常ボスより抑えた係数で出る。当たったダメージは数字で表示され、大ダメージではヒットストップと画面揺れが入る。凍結も格付けが高いボスほど早く振りほどく。HPが減るとボスの弾幕と移動は激しくなり、フェーズ移行時には隙間のある環状弾幕を放つ。晴明がボスのときは『理御』の借用・摘出術式（天星/星崩/黒衝星・構築術式・赤血操術の穿血/超新星・無下限の蒼/赫・仮想霊式神・「解」「捌」・呪霊操術うずまき・呪言・神蟠毒・未来視・十種影法術の玉犬・混/万象・破戒拳・領域展開）を性能変化の段階で解放しながらローテーションで使い、残HP25%以下で呪霊操術全開となり、数十体の呪霊がフィールドを埋めつくして物量（弾数・群れ）と威力が倍増する（出現予告と環状弾幕の隙間は残る。自機が晴明の場合も弾数と群れの追撃が倍増する）。朝霧紅月（暁）は残HPが減るほど斬撃だけが鋭くなり鬼神化解除後は負荷で弱り、鏡楼蘭は残HP25%以下で一度だけ半神性存在化し、白く発光してHPが半分まで戻り、晴明・鬼一・うの・元五現神と同格に並ぶ（通常楼蘭は同格組より下。力関係は五現神＞元五現神＝晴明＝鬼一＝うの＝半神楼蘭＞大人アシュベル＞通常楼蘭・それ以外）。強敵は格付け比例でオーラや登場演出が重くなるが、当たり判定は変わらない。残り秒数は名前の下に表示される。魔力ゲージは時間で自動回復する（"+esc(player.name)+"は毎秒+"+regenPerSec(player)+"、命中・撃破でも少し増える）。回復幅はキャラごとに違う。回復技持ちはボス側もHP自動回復する（ボス側はHPプールが大きい分さらに抑えられ、被弾直後は自機・ボスとも自動回復が止まる）。結界は時間で薄れる。連戦では残HPだけを引き継ぎ、戦闘間では全快せず、魔力ゲージは各戦闘の開始時に初期値へ戻る。ジャッジ相手は弾が透過する（ジャッジ同士であれば攻撃が通る。HP1で当たれば即死）。アシュベルは子供モードでは11歳相応の体力で特殊技ゲージが爆速で溜まり、保有術式666から色々な技を使い、HP自動回復を持つ。死んだ瞬間に『捷血路』の成人形態（大人モード）へ変貌し、71術式を即時同時使用（全術式名がキャラの後ろをエンドロールで流れ、戦闘は止まらない）して複数のバフ・デバフと強制連続大ダメージを与え、準晴明レベルになる。大人モードでは通常攻撃と同時に複数の特殊技が自動発動し（自動分は威力控えめ）、特殊技ゲージ／魔力もほぼ即時で溜まる。（同格組より下、通常楼蘭・それ以外より上。ジャッジ相手には透過して通らない）。手数の多いキャラはヒット数・経過時間で性能変化し（鬼一・晴明・タタラ・ジェロニモ・鬼灯は残HPも条件。信・ヘルマン・ソルグンナ・ビアンカの段階は残HPでは進まない）、段階・蓄積・残HP連動がHUDに表示される。ジャッジはHP1・透過のまま残HP連動なし。オーウェンは嘘の信じ込み（外れた弾も「当たった」嘘で命中扱いになることがあり、八つの大嘘は残り3つ）、鬼灯はスロースターターと外付けストック・三重フィルター・死亡予約リセットで戦う。式神（ビアンカのふらり火も含む）にはHPがあり撃ち落とせ、倒れると影と残り秒数を出して一定時間後に復活する。呪霊の群れの個体もHPを持ち撃ち落とせる（全開中は補充）。設定上の手数は照合済みで、追加技は自機の特殊技ローテーションとボスの予告付き特殊技の両方に入る。楼蘭は時間停止で急に位置が変わり、受けたダメージの一部が減っている。鬼一法眼は六韜・三略『外典』応用『迦楼羅』（筋収縮の電気信号を雷として増幅し、血液を水として操って血流と脈拍を加速させ、周囲のみを低気圧化して負荷を軽減する自己強化）で速度・回避・連撃数・技の回転が上がる。残HP25%以下でのみ迦楼羅モードへ入り、特殊技ローテーションの能動技も同じ条件でのみ出る（回復して25%を超えると戻る。全開は残HP25%以下かつ段階3）。低HPでは領域展開『天憑綴音』（必中）にも寄る。モード中は質が変わり、「何もかもが遅く見える」速度で相手の防御・軽減・無効化・適応を上回って攻撃が成立し、回避も大幅に上がって通常攻撃が多段化する。自機・ボスとも多方向・螺旋・波状のピンク・白・青緑の高密度弾幕になり、ボス時は予告と回避可能な隙間が残る。ジャッジだけは透過する。";
   const road=mode==="road-shooting";
   G={kind:"shooting",mode,road,player,stage:chosenStage(),round:0,ladder:road?roadLadder(6):null,
      carryHp:null,frame:0,paused:false,over:false,timers:[],score:0,
@@ -10755,6 +10779,7 @@ function shootingLoop(){
   drawStageBg(ctx,w,h,stage,G.frame);
   if(G.boss&&!G.dying)drawGodBackdrop(ctx,w,h,G.enemy,G.boss.phase,G.frame);
   if(G.boss&&!G.dying)drawMenaceVignette(ctx,w,h,G.boss.menace||0,G.boss.phase,G.frame);
+  drawAshbelRollBg(ctx,w,h); /* 71術式ロールは自機・ボス・弾の後ろ */
   if(godTier(G.player)&&!G.dyingPlayer&&G.php>0)
     drawMenaceAura(ctx,G.px,G.py+6,menaceLevel(G.player),1,G.frame,"#5eff9a");
   /* hitstop + death slow-motion: logic pauses, FX keep moving */
@@ -11812,6 +11837,7 @@ function libraryLoop(){
   ctx.strokeStyle="rgba(201,162,39,.16)";
   for(let x=0;x<w;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
   for(let y=0;y<h;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+  drawAshbelRollBg(ctx,w,h); /* 71術式ロールは本棚・キャラの後ろ */
   if(!G.over){
     G.time--;
     /* 回復技持ち全員: 回復率に応じた間隔でHP1自動回復（紫苑は20秒ごと） */
@@ -12227,6 +12253,7 @@ function runLoop(){
     for(let wy=0;wy<4;wy++)for(let wx=0;wx<3;wx++)if((i+wx+wy)%3===0)ctx.fillRect(x+10+wx*18,G.groundY-bh+12+wy*22,7,9);
     ctx.globalAlpha=1;ctx.fillStyle="rgba(0,0,0,.5)";
   }
+  drawAshbelRollBg(ctx,w,h); /* 71術式ロールはキャラ・障害物の後ろ */
   let logic=true;
   if(G.hitstop>0){G.hitstop--;logic=false}
   if(!G.over&&logic){
