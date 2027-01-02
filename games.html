@@ -163,6 +163,10 @@ label{font-size:12px;color:var(--dim);display:block;margin:10px 0 5px;letter-spa
 .winner-line .wl-quote{display:block;color:#fff;font-size:17px;line-height:1.65}
 .winner-line .wl-note{display:block;color:var(--dim);font-size:12px;line-height:1.6;margin-top:5px}
 .winner-line .wl-close{position:absolute;top:6px;right:12px;color:var(--dim);font-size:18px;line-height:1}
+.winner-line.kakeai{width:min(94vw,520px);padding:8px 34px 8px 12px;background:rgba(3,18,9,.88)}
+.winner-line .wl-line{margin:2px 0}
+.winner-line .wl-line .wl-name{display:inline;margin:0 6px 0 0;font-size:12px}
+.winner-line .wl-line .wl-quote{display:inline;font-size:14px;line-height:1.55}
 .touch-pad{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
 .touch-pad .btn{text-align:center;font-size:18px;padding:14px 6px}
 .kbd{border:1px solid var(--line);border-bottom-width:3px;padding:1px 7px;font-size:12px;color:var(--green2)}
@@ -6474,37 +6478,82 @@ function hideResult(){$("game-result").classList.add("hidden");$("game-result").
    そのキャラが勝ってもセリフは出ない。オリキャラも同様。検証特区ランの完走時も、対戦相手がいないので通常セリフを出す。
    PAIR_LINESは全戦闘まとめ（戦闘415件）から抽出した、ロスター同士が実際に戦った18組の特別仕様。
    その対戦の実ログから両者の台詞を拾い、canonは原作で勝者が決まっている場合の勝者id（決着なしはnull）。 */
-const WIN_LINES={"al": "美しくない！", "ashbel": "降参なら今のうちだよ──そのうち声も出せなくなる。", "beatrice": "よし。じゃお開きにしよっか。先生が戻って来れないのならここに居ても仕方ないからね。", "believe": "お互いに奥義か…面白い…！", "beret": "まぁ、一時の楽しみとして置くとしよう。", "bianca": "……蓄積ね。でもこの程度じゃ私には無意味よ。", "cannon": "いただきまーす", "chris": "くだらん作品を楽しめる人生の方が面白いぞ。", "claudia": "微笑ましいな──きっとまた会えるさ。", "crack": "……名残惜しいけれど──またね。", "crevasse": "……チェックメイトだ。", "debora": "……神の御加護があらんことを。", "douman": "まぁまぁね〜、万が一にも負けることは無いだろうけど。", "duran": "カッ！俺たちにゃ話を聞かれたくねぇってか。そんじゃお暇するよ。", "eredi": "楽しかったわよ、意外と。リベンジならいつでも受け付ける。", "gee": "毒の雪に埋もれて死ね", "genei": "ふむ……。なら私の勝ちだな。夕食は私が作らせてもらうぞ。", "geronimo": "……もう一度言う。立ち去れ。そうすれば危害は加えない。", "hagane": "じゃーなーっ！また会おうぜッ！", "haoyu": "まだまだお楽しみ頂きますよぉッ！", "hayes": "…とっくに終わらせてますよ。", "heine": "………俺の勝ちだ…。", "hermann": "さてと。時間が惜しい。今できることをしましょう。", "hozuki": "さっさと負けてよね。", "ilya": "楽しかったよ。", "judge": "……懲罰房にでも入ってろ。", "kafka": "ふふふ。参ったね。僕はどうやら人気者らしい。", "kagero": "へぇっ……！いいじゃあねえか。面白ぇ。", "kaito": "……俺の勝ちだ", "kazuma": "面白いですね、そういう顔も。", "kenes": "楽しみにしているよ。", "kougetsu": "だいたい終わった", "lilyva": "終わったようですよ。", "maicho": "……ちえっ、面白くないなぁ……。", "mary": "おぉ、やる気満々だね。あたしも聴く準備はできてるよ、いつでもどうぞ？", "misty": "だろうね。いいよ別に。それが戦いだ。", "nero": "ぬるいってんだのぉ……弱いものいじめは趣味じゃねぇんじゃ。", "nie": "……ありがとう。", "nom": "また会いましょう。", "oniichi": "あっそ──じゃあ死ね！", "owen": "はい、この話終わり。", "rouran": "……ゆっくり眠れ──それが俺に出来る精一杯の手向けだ。", "rumble": "勝った気がしねぇ……。", "seimei": "終わったな。", "seth": "っははは！！キタキタ、お前ら行くぞ！！道筋は出来た、この「試合」貰うぜぇ！！", "sharon": "話し終わったなら帰るねー。", "shigure": "……それじゃあね。", "shiine": "……勝った……。", "shin": "大したことではありませんよ。", "shion": "斬撃は悪くなかったぞ。", "solgunna": "うふ。傑作よね。剥製にしてうちのエントランスに飾りたい表情だったわ。", "sourin": "ふふふ。私なんてまだまだですよ。しかしそのお言葉は有難く頂戴致します。", "spiritus": "気遣ったわけじゃあないよ。正しく評価しただけ。", "svetlana": "話は今終わったところよ。", "tatara": "……チッ。楽しいといっつも直ぐ終わっちまう。クソが……。", "termidor": "どういたしまして〜。…っと。一通り終わったかな？", "thomas": "俺に任せろ！！！うおおお！！！！", "toa": "頑張りすぎね。そのお陰で勝てはしたけれど……", "trishula": "最後のファンサービスぐらい受け取れェァ！！！！", "valter": "人は勝とうと思わないと勝てんからな。", "yuri": "こちらこそ。面白い話を聞かせてくれてありがとうね。ばいば〜い。", "zera": "降伏すんなら──今のうちだぜっ！"};
+const WIN_LINES={"al": "美しくない！", "ashbel": "降参なら今のうちだよ──そのうち声も出せなくなる。", "beatrice": "よし。じゃお開きにしよっか。", "believe": "お互いに奥義か…面白い…！", "beret": "まぁ、一時の楽しみとして置くとしよう。", "bianca": "……でもこの程度じゃ私には無意味よ。", "cannon": "いただきまーす", "chris": "くだらん作品を楽しめる人生の方が面白いぞ。", "claudia": "微笑ましいな──きっとまた会えるさ。", "crack": "……名残惜しいけれど──またね。", "crevasse": "……チェックメイトだ。", "debora": "……神の御加護があらんことを。", "douman": "まぁまぁね〜、万が一にも負けることは無いだろうけど。", "duran": "カッ！俺たちにゃ話を聞かれたくねぇってか。そんじゃお暇するよ。", "eredi": "楽しかったわよ、意外と。リベンジならいつでも受け付ける。", "gee": "毒の雪に埋もれて死ね。", "genei": "……。", "geronimo": "……もう一度言う。立ち去れ。そうすれば危害は加えない。", "hagane": "じゃーなーっ！また会おうぜッ！", "haoyu": "まだまだお楽しみ頂きますよぉッ！", "hayes": "…とっくに終わらせてますよ。", "heine": "………俺の勝ちだ…。", "hermann": "さてと。時間が惜しい。今できることをしましょう。", "hozuki": "さっさと負けてよね。", "ilya": "楽しかったよ。", "judge": "……懲罰房にでも入ってろ。", "kafka": "ふふふ。参ったね。僕はどうやら人気者らしい。", "kagero": "へぇっ……！いいじゃあねえか。面白ぇ。", "kaito": "……俺の勝ちだ", "kazuma": "面白いですね、そういう顔も。", "kenes": "次の戦いを、楽しみにしているよ！", "kougetsu": "だいたい終わった", "lilyva": "終わったようですよ。", "maicho": "……ちえっ、面白くないなぁ……。", "mary": "おぉ、やる気満々だね。あたしも聴く準備はできてるよ、いつでもどうぞ？", "misty": "いいよ別に。それが戦いだ。", "nero": "ぬるいってんだのぉ……弱いものいじめは趣味じゃねぇんじゃ。", "nie": "……ありがとう。", "nom": "また会いましょう。", "oniichi": "オマエも──所詮は花だったか。", "owen": "はい、この話終わり。", "rouran": "……ゆっくり眠れ──それが俺に出来る精一杯の手向けだ。", "rumble": "勝った気がしねぇ……。", "seimei": "終わったな。", "seth": "っははは！！キタキタ、お前ら行くぞ！！道筋は出来た、この「試合」貰うぜぇ！！", "sharon": "話し終わったなら帰るねー。", "shigure": "……それじゃあね。", "shiine": "……勝った……。", "shin": "大したことではありませんよ。", "shion": "悪くなかったぞ。此方の弟子にしてやらんでもないが？", "solgunna": "生霊として飼ってあげようかしら。", "sourin": "ふふふ。私なんてまだまだですよ。しかしこの勝利は有難く頂戴致します。", "spiritus": "気遣ったわけじゃあないよ。正しく評価しただけ。", "svetlana": "話は今終わったところよ。", "tatara": "……チッ。楽しいといっつも直ぐ終わっちまう。クソが……。", "termidor": "どういたしまして〜。…っと。一通り終わったかな？", "thomas": "俺に任せろ！！！うおおお！！！！", "toa": "頑張りすぎね。そのお陰で勝てはしたけれど……", "trishula": "最後のファンサービスぐらい受け取れェァ！！！！", "valter": "人は勝とうと思わないと勝てんからな。", "yuri": "面白い話をきかせてくれてありがとうね。ばいば〜い。", "zera": "降伏すんなら──今のうちだぜっ！"};
 const PAIR_LINES={"ashbel|ilya": {"canon": "ilya", "lines": {"ashbel": "降参なら今のうちだよ──そのうち声も出せなくなる。", "ilya": "双方、それまで─────動けばこの場で一度「静かに」してもらいます…審判。"}, "title": "イリヤ・カフカ vs アシュベル（成人化）"}, "ashbel|kafka": {"canon": "kafka", "lines": {"ashbel": "キヒッ。", "kafka": "……あっちゃいけないんだ。親が子どもの人生を縛るなんて……。絶対に。"}, "title": "イリヤ・カフカ vs アシュベル（成人化）"}, "ashbel|kougetsu": {"canon": null, "lines": {"ashbel": "降参なら今のうちだよ──そのうち声も出せなくなる。", "kougetsu": "するわけないだろ！AATF！"}, "title": "暁・黒栗 vs アシュベル（模擬戦トーナメント決勝）"}, "believe|lilyva": {"canon": "lilyva", "lines": {"believe": "お互いに奥義か…面白い…！", "lilyva": "審判、判定をお願いします。"}, "title": "リリーヴァ・シィ・アルストロア vs ビリーヴ"}, "bianca|douman": {"canon": null, "lines": {"bianca": "……蓄積ね。でもこの程度じゃ私には無意味よ。", "douman": "あーあ、せっかくいい所だったのに。"}, "title": "安倍晴明・道満 vs ビアンカ・アレハンドロ・ふらり火"}, "bianca|seimei": {"canon": null, "lines": {"bianca": "まだまだ──ッ！", "seimei": "ふふふふふふ………っははは!!!!!!いい、実にいいぞ!!!!ここまで追い込まれたのは実に久しぶりだ!!!!!!"}, "title": "安倍晴明・道満 vs ビアンカ・アレハンドロ・ふらり火"}, "bianca|tatara": {"canon": "tatara", "lines": {"bianca": "……悪い、わね。頼んだわよ。", "tatara": "──最高だ、手前！"}, "title": "ビアンカ vs タタラ"}, "douman|seimei": {"canon": null, "lines": {"douman": "いいわねぇ！！いっちょやってやるわよ！！", "seimei": "なら、少しギアを上げるか。"}, "title": "晴明 vs 道満（修行）"}, "eredi|misty": {"canon": "eredi", "lines": {"eredi": "私の、勝ち…。", "misty": "──タダじゃあ負けないっ……！"}, "title": "エレディ・アンバーディア vs ミスティ・マイム=ベッサンソン"}, "eredi|zera": {"canon": "eredi", "lines": {"eredi": "「これからも家族思いでいなさい」…てね。", "zera": "──堕ちろ。"}, "title": "エレディ・アンバーディア vs ゼラ"}, "genei|geronimo": {"canon": "genei", "lines": {"genei": "……やれやれ……、まさか偉人を……、斬ることになるとは……。", "geronimo": "──結論を出す前に死ねば無益──それは余りにも悲しいぞ。"}, "title": "幻影・オーウェン・ロボ vs ジェロニモ"}, "geronimo|owen": {"canon": "owen", "lines": {"geronimo": "──結論を出す前に死ねば無益──それは余りにも悲しいぞ。", "owen": "堕ちろ、どん底まで。"}, "title": "幻影・オーウェン・ロボ vs ジェロニモ"}, "hozuki|toa": {"canon": "toa", "lines": {"hozuki": "さっさと負けてよね。", "toa": "頑張りすぎね。そのお陰で勝てはしたけれど……"}, "title": "トア＆みみず＆媚娘 vs 鬼灯（傘奪取の賭け試合）"}, "ilya|kafka": {"canon": null, "lines": {"ilya": "…っと、残念。時間ね。", "kafka": "見えるね──少なくとも僕よりは。"}, "title": "イリヤ・ハーレクイン vs カフカ・ロビンフッド（鍛錬・模擬戦）"}, "kagero|owen": {"canon": null, "lines": {"kagero": "俺はこう見えて依頼人第一を掲げててね……。悪ィが宴は此処いらでお開きだ。いつか一緒に呑もうぜ。", "owen": "残念ながらフィナーレだ。"}, "title": "オーウェン vs 陽炎"}, "oniichi|seimei": {"canon": "seimei", "lines": {"oniichi": "面白い……！", "seimei": "───────見事。"}, "title": "安倍晴明 vs 鬼一"}, "seimei|shigure": {"canon": null, "lines": {"seimei": "お前もここまで引き出せるわけか。", "shigure": "手ェ抜いたら殺すからね。"}, "title": "晴明 vs 時雨（修練場の稽古）"}, "seimei|tatara": {"canon": null, "lines": {"seimei": "惜しいな。そして、今。お前を認めよう。", "tatara": "殺し合いは今度にした！"}, "title": "安倍晴明 vs タタラ"}};
+/* ============ 掛け合い（開始時・決着時） ============
+   実際に戦った組み合わせのみ。開始時は戦闘開始時に小さく表示し、タップで閉じられ自動で消える。
+   決着時は原作の勝者想定に合う結果の時だけ表示し、逆の結果では通常の勝者セリフに落とす
+   （イリヤ×クレバスのみ勝敗どちらでも表示）。優先順位: 決着時掛け合い ＞ 原作対戦 ＞ 通常勝者セリフ。
+   ジャッジは登場時、相手が誰でも一律で「貴様は『有罪（ギルティ）』だ。」と言う。 */
+const KAKEAI_START={
+ "oniichi|seimei":[["oniichi","……戦う前に少し話をしようか、安倍晴明──"],["seimei","腕試しがお望みか？"]],
+ "seimei|shigure":[["seimei","持てる全てで来い。見合った力加減で戦ってやる。"],["shigure","は？……このやろ〜……、後悔させてやるよ。博依、呪具。"]],
+ "kagero|owen":[["kagero","さァて……。楽しく酔おうや。最強。"]],
+ "genei|geronimo":[["genei","……頑固者め。"],["geronimo","お互い様だろう。"]],
+ "bianca|tatara":[["tatara","その程度かァッ！まだだまだだ、もっと気合いを入れろ！！"]],
+ "believe|lilyva":[["believe","…いい試合にしよう、リリーヴァ君。勝っても負けても恨みっこなしだ"]],
+ "geronimo|owen":[["geronimo","……まあいい。最後のチャンスだ。今退くならもう何もしない。"],["owen","最後のチャンスだよ、今こっちに来るなら痛めつけずに済む。"]],
+ "ashbel|kougetsu":[["ashbel","いいよ。"],["kougetsu","大丈夫です。"]]
+};
+const KAKEAI_END={
+ "oniichi|seimei":{winner:"seimei",lines:[["oniichi","……何故だろうな。負けたのに負けた気がしない。……負けたのも人生で初めてだ。"],["seimei","いい経験になったな。"]]},
+ "ilya|kafka":{winner:"kafka",lines:[["kafka","そして白兵戦においては──僕の方が一枚上手だ！"],["ilya","いっっったーーーーい…！！やったわね…！！"]]},
+ "kagero|owen":{winner:"owen",lines:[["owen","その傷じゃ死ねない。それは僕の予約サイン……"],["kagero","……はッ。来世に、魂ねぇ……。酒代欲しさに、ンなもん売っぱらっちまったさ。"]]},
+ "believe|lilyva":{winner:"lilyva",lines:[["believe","…やる…ね……"]]},
+ "crevasse|ilya":{winner:null,lines:[["crevasse","そうか……、この目を覚えておけ、イリヤ・ハーレクイン。"],["ilya","よーく覚えておくわ、クレバス・ユーリエフ。いつか貴方が努力に膝を折るその日まで。"],["crevasse","膝も心も折れないさ。"]]},
+ "eredi|misty":{winner:"eredi",lines:[["misty","くそ〜っ！負けた……！！"],["eredi","楽しかったわよ、意外と。リベンジならいつでも受け付ける。"]]}
+};
 let winnerLineTimer=null;
 function hideWinnerLine(){
-  const el=$("winner-line");if(el){el.classList.add("hidden");el.innerHTML=""}
+  const el=$("winner-line");if(el){el.classList.add("hidden");el.classList.remove("kakeai");el.innerHTML=""}
   if(winnerLineTimer){clearTimeout(winnerLineTimer);winnerLineTimer=null}
+}
+function showDialogue(badge,entries,note,aria,ms){
+  const el=$("winner-line");if(!el||!entries||!entries.length)return;
+  el.innerHTML=(badge?'<span class="wl-badge">'+esc(badge)+'</span>':"")
+    +entries.map(e=>'<div class="wl-line"><span class="wl-name">'+esc(e[0])+'</span><span class="wl-quote">「'+esc(e[1])+'」</span></div>').join("")
+    +(note?'<span class="wl-note">'+esc(note)+'</span>':"")
+    +'<span class="wl-close" aria-hidden="true">×</span>';
+  el.classList.add("kakeai");el.classList.remove("hidden");
+  el.setAttribute("aria-label",aria+"。タップで閉じる");
+  entries.forEach(e=>log("―― "+e[0]+"「"+e[1]+"」"+(badge?"（"+badge+"）":""),"sys"));
+  if(winnerLineTimer)clearTimeout(winnerLineTimer);
+  winnerLineTimer=setTimeout(hideWinnerLine,ms||8000);
+}
+function kakeaiEntries(lines){return lines.map(l=>[charById(l[0]).name,l[1]])}
+function showStartKakeai(player,enemy){
+  if(!player||!enemy)return;
+  if(player.id==="judge"||enemy.id==="judge"){
+    showDialogue("掛け合い",[[charById("judge").name,"貴様は『有罪（ギルティ）』だ。"]],"","ジャッジの登場セリフ",7000);return;
+  }
+  if(player.id===enemy.id)return;
+  const lines=KAKEAI_START[[player.id,enemy.id].sort().join("|")];
+  if(lines)showDialogue("掛け合い",kakeaiEntries(lines),"","開始時の掛け合い",7000);
 }
 function showWinnerLine(winner,loser){
   if(!winner||!winner.id)return;
-  let line=WIN_LINES[winner.id],special=null,note="";
   if(loser&&loser.id&&loser.id!==winner.id){
-    const p=PAIR_LINES[[winner.id,loser.id].sort().join("|")];
-    if(p&&p.lines[winner.id]){
-      line=p.lines[winner.id];special=p;
-      if(p.canon&&p.canon!==winner.id)note="原作では"+charById(p.canon).name+"が勝った対戦。今回は逆の決着。";
-      else if(p.canon===winner.id)note="原作でも"+winner.name+"が勝った対戦。";
-      else note="原作では決着がついていない対戦。";
+    const key=[winner.id,loser.id].sort().join("|");
+    const k=KAKEAI_END[key];
+    if(k){
+      if(!k.winner||k.winner===winner.id){
+        showDialogue("決着の掛け合い",kakeaiEntries(k.lines),"原作対戦","決着時の掛け合い",9000);return;
+      }
+      /* 逆の結果では原作対戦セリフも出さず、通常の勝者セリフに落とす */
+    }else{
+      const p=PAIR_LINES[key];
+      if(p&&p.lines[winner.id]){
+        let note;
+        if(p.canon&&p.canon!==winner.id)note="原作では"+charById(p.canon).name+"が勝った対戦。今回は逆の決着。";
+        else if(p.canon===winner.id)note="原作でも"+winner.name+"が勝った対戦。";
+        else note="原作では決着がついていない対戦。";
+        showDialogue("原作対戦",[[winner.name,p.lines[winner.id]]],p.title+"／"+note,winner.name+"の勝者セリフ",8000);return;
+      }
     }
   }
+  const line=WIN_LINES[winner.id];
   if(!line)return;
-  const el=$("winner-line");if(!el)return;
-  el.innerHTML=(special?'<span class="wl-badge">原作対戦</span>':"")
-    +'<span class="wl-name">'+esc(winner.name)+'</span>'
-    +'<span class="wl-quote">「'+esc(line)+'」</span>'
-    +(special?'<span class="wl-note">'+esc(special.title)+'／'+esc(note)+'</span>':"")
-    +'<span class="wl-close" aria-hidden="true">×</span>';
-  el.classList.remove("hidden");
-  el.setAttribute("aria-label",winner.name+"の勝者セリフ。タップで閉じる");
-  log("―― "+winner.name+"「"+line+"」"+(special?"（原作対戦："+special.title+"）":""),"sys");
-  if(winnerLineTimer)clearTimeout(winnerLineTimer);
-  winnerLineTimer=setTimeout(hideWinnerLine,8000);
+  showDialogue("",[[winner.name,line]],"",winner.name+"の勝者セリフ",8000);
 }
 $("winner-line").addEventListener("click",hideWinnerLine);
 $("winner-line").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();hideWinnerLine()}});
@@ -7423,6 +7472,7 @@ function nextTurnBattle(){
     if(d){const k=famKind(pair[1]);
       log(pair[1].name+"は"+k+"を"+(k==="式神"?"出した":"連れている")+"（"+activeFamiliars(f).map(x=>x.name).join("・")+"）。一対多で戦う。"+k+"にはHPがあり、追加攻撃と肩代わりをし、倒れると一定ターン後に復活する。",pair[2]);}
   });
+  showStartKakeai(G.player,enemy);
   updateTurnHud();renderTurnControls();
 }
 function renderTurnControls(){
@@ -8807,6 +8857,7 @@ function nextShootingRound(){
   if(extraSkillIdxs(G.player).length)log(G.player.name+"の特殊技は追加技（"+extraSkillIdxs(G.player).map(i=>G.player.skills[i][0]).join("／")+"）までローテーションする。","sys");
   if(G.player.id==="tatara")log("タタラの特殊技『釈魂刀・強制貫通連撃』は斬撃の連射で、防御・結界・回避・自動迎撃を貫通する。ジャッジだけは透過する。","good");
   if(enemy.id==="tatara")log("警告：ボス・タタラは予告付きで『釈魂刀・強制貫通連撃』を撃ってくる。斬撃の隙間へ逃げれば避けられるが、結界・防御・自動迎撃では防げない。","bad");
+  showStartKakeai(G.player,enemy);
   updateShootingHud();
 }
 function shootStatusObj(map,shieldAmt){
@@ -11870,6 +11921,7 @@ function startLibrary(player){
   if(player.reviveOnce)log(player.name+"は『"+reviveName(player)+"』を持つ。致命傷を受けても戦闘中1回だけHP"+Math.round(reviveFrac(player)*100)+"%で復帰する。"+(player.id==="hozuki"?"自身の死を条件に予約発動し、肉体を丸一日分リセットする。":""),"sys");
   if(player.id==="owen")log("オーウェン：『八つの大嘘（ライアー・エイト）』残弾は残り3つ。「当たっていない」という嘘を確定させる。","sys");
   if(player.id==="hozuki")log("鬼灯：外付けストック3つ。距離帳消しはストック制で常時無敵ではない。魔力の湯気で衝突をたまに受け流す。序盤は手加減し、進むほど本気化する。","sys");
+  if(player.id==="judge")showStartKakeai(player,player);
   updateLibraryHud();libraryLoop();
 }
 function updateLibraryHud(){
@@ -12040,6 +12092,7 @@ function startRun(player){
   stageInfoText(G.stage,"検証特区ラン開始・特殊技「"+sp.name+"」");
   log("検証特区ラン開始。13特区を駆け抜けろ。特殊技は「"+sp.name+"」（クールダウン"+sp.cd+"秒）。","sys");
   if(player.hpRegenTurnFrac)log(player.name+"はHP自動回復パッシブ（"+hpRegenRunLabel(player)+"）を持つ。"+(player.reviveOnce?"致命傷を受けても『蘇生』で一度だけHP半分（2）で復帰する。":""),"sys");
+  if(player.id==="judge")showStartKakeai(player,player);
   updateRunHud();runLoop();
 }
 /* ランはHP3つ制。残HP25%以下の瀕死域はHP1、暁の鋭さはHP2で中間として翻訳する。 */
